@@ -2,6 +2,7 @@ package com.example.goodphone.ui.admin;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
@@ -128,7 +129,13 @@ public class AdminListViewModelsTest {
         HttpUrl url = backend.request().getRequestUrl();
         assertEquals("top_spending", url.queryParameter("sort"));
         assertEquals("an", url.queryParameter("q"));
-        assertEquals(3, backend.server.getRequestCount());
+        assertNull(url.queryParameter("isBlocked"));
+
+        backend.answer(200, NOTHING);
+        customers.showBlockedOnly(true);
+        assertEquals("true",
+                backend.request().getRequestUrl().queryParameter("isBlocked"));
+        assertEquals(4, backend.server.getRequestCount());
     }
 
     @Test

@@ -90,6 +90,8 @@ public final class ProductFilterBar {
                 return R.string.sort_price_asc;
             case PRICE_DESC:
                 return R.string.sort_price_desc;
+            case TOP_RATED:
+                return R.string.sort_top_rated;
             case NAME:
                 return R.string.sort_name;
             case STOCK_ASC:

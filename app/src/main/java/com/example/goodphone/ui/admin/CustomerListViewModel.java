@@ -19,6 +19,7 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
     private final CustomerRepository customers;
     private String text = "";
     private boolean topSpendingFirst;
+    private boolean blockedOnly;
 
     @Inject
     public CustomerListViewModel(@NonNull CustomerRepository customers) {
@@ -26,8 +27,9 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
         reload();
     }
 
-    public String text() {
-        return text;
+    /** Whether the list leaves customers out, so that an empty one says little about the shop. */
+    public boolean isNarrowed() {
+        return blockedOnly || !text.isEmpty();
     }
 
     public void search(@NonNull String wanted) {
@@ -40,6 +42,13 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
     public void putTopSpendingFirst(boolean wanted) {
         if (wanted != topSpendingFirst) {
             topSpendingFirst = wanted;
+            reload();
+        }
+    }
+
+    public void showBlockedOnly(boolean wanted) {
+        if (wanted != blockedOnly) {
+            blockedOnly = wanted;
             reload();
         }
     }
@@ -73,6 +82,6 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
 
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Customer>> callback) {
-        customers.list(text, topSpendingFirst, page, callback);
+        customers.list(text, topSpendingFirst, blockedOnly, page, callback);
     }
 }

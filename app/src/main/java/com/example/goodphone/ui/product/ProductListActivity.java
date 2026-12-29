@@ -70,7 +70,8 @@ public class ProductListActivity extends AppCompatActivity {
 
     private void bindFilters() {
         ProductFilterBar.bind(binding.filters, viewModel,
-                Sort.NEWEST, Sort.BEST_SELLING, Sort.PRICE_ASC, Sort.PRICE_DESC, Sort.NAME);
+                Sort.NEWEST, Sort.BEST_SELLING, Sort.TOP_RATED, Sort.PRICE_ASC, Sort.PRICE_DESC,
+                Sort.NAME);
     }
 
     private void show(UiState<List<ProductSummary>> items) {

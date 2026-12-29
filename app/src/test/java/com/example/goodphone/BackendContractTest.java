@@ -180,6 +180,9 @@ public class BackendContractTest {
         Page<ProductSummary> found = ok(done -> guest.products.list(
                 new ProductQuery(product.name, null, ProductQuery.Sort.NEWEST), 1, done));
         assertTrue(found.pagination.total >= 1);
+        assertFalse(ok((ResultCallback<Page<ProductSummary>> done) -> guest.products.list(
+                new ProductQuery(null, null, ProductQuery.Sort.TOP_RATED), 1, done))
+                .items.isEmpty());
         Page<ProductSummary> bargains = ok(done -> guest.products.list(
                 new ProductQuery(null, null, ProductQuery.Sort.PRICE_ASC)
                         .withPrice(ProductQuery.Price.FROM_20_MILLION).withOnSaleOnly(true),
@@ -536,7 +539,7 @@ public class BackendContractTest {
         receive(customer, customer.productInStock().id);
 
         Customer found = ok((ResultCallback<Page<Customer>> done) ->
-                staff.customers.list(email, true, 1, done)).items.get(0);
+                staff.customers.list(email, true, false, 1, done)).items.get(0);
         assertEquals(email, found.email);
         assertEquals(1, found.orderCount);
         List<Order> theirs = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
@@ -554,10 +557,14 @@ public class BackendContractTest {
 
         assertTrue(ok((ResultCallback<Customer> done) ->
                 staff.customers.setBlocked(found.id, true, done)).isBlocked);
+        assertEquals(1, ok((ResultCallback<Page<Customer>> done) ->
+                staff.customers.list(email, false, true, 1, done)).items.size());
         assertEquals(AppError.ACCOUNT_BLOCKED, error((ResultCallback<User> done) ->
                 new App().auth.login(email, "first-Pass-123", done)).code);
         assertFalse(ok((ResultCallback<Customer> done) ->
                 staff.customers.setBlocked(found.id, false, done)).isBlocked);
+        assertEquals(0, ok((ResultCallback<Page<Customer>> done) ->
+                staff.customers.list(email, false, true, 1, done)).items.size());
         customer.signIn(email, "first-Pass-123");
 
         Stats after = ok(staff.stats::get);

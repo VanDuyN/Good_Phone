@@ -17,6 +17,7 @@ public final class ProductQuery {
         BEST_SELLING("best_selling"),
         PRICE_ASC("price_asc"),
         PRICE_DESC("price_desc"),
+        TOP_RATED("top_rated"),
         NAME("name"),
         /** The emptiest shelf first; for the shop's own staff. */
         STOCK_ASC("stock_asc");
