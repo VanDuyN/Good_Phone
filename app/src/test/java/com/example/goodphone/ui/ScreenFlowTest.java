@@ -36,6 +36,8 @@ import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
+import com.example.goodphone.ui.review.ReviewListActivity;
+import com.example.goodphone.ui.review.StaffReviewsActivity;
 
 import com.google.android.material.chip.Chip;
 import com.google.gson.JsonObject;
@@ -252,7 +254,7 @@ public class ScreenFlowTest {
     }
 
     @Test
-    public void aHiddenProductHasNoReviewsToOpen() {
+    public void staffReadTheReviewsOfAHiddenProductToo() {
         backend.signIn("admin");
         JsonObject product = JsonParser.parseString(backend.answerTo("GET admin/products/*"))
                 .getAsJsonObject();
@@ -261,8 +263,9 @@ public class ScreenFlowTest {
             backend.answer("GET admin/products/*", product.toString());
             open(new Intent(app(), ProductEditActivity.class)
                     .putExtra(ProductEditViewModel.ARG_ID, "p1"));
-            assertEquals(hidden ? View.GONE : View.VISIBLE,
-                    screen.get().findViewById(R.id.btn_reviews).getVisibility());
+            tap(R.id.btn_reviews);
+            assertEquals((hidden ? StaffReviewsActivity.class : ReviewListActivity.class).getName(),
+                    nextScreen());
         }
     }
 

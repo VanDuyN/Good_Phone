@@ -48,6 +48,7 @@ import com.example.goodphone.ui.profile.ProfileActivity;
 import com.example.goodphone.ui.review.ReviewListActivity;
 import com.example.goodphone.ui.review.ReviewListViewModel;
 import com.example.goodphone.ui.review.StaffReviewsActivity;
+import com.example.goodphone.ui.review.StaffReviewsViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -248,6 +249,12 @@ public final class Navigator {
 
     public static void openAllReviews(@NonNull Context from) {
         from.startActivity(intent(from, StaffReviewsActivity.class));
+    }
+
+    /** The shop shows no reviews of a hidden product; only staff can still read them. */
+    public static void openHiddenProductReviews(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, StaffReviewsActivity.class)
+                .putExtra(StaffReviewsViewModel.ARG_PRODUCT, productId));
     }
 
     public static void openDiscounts(@NonNull Context from) {

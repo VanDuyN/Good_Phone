@@ -1,9 +1,11 @@
 package com.example.goodphone.ui.review;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
@@ -40,6 +42,18 @@ public class StaffReviewsViewModelTest {
         assertEquals("/api/v1/admin/reviews?page=1&limit=20", backend.request().getPath());
         assertEquals("Sorry", list.items().getValue().data.get(0).replyText());
         assertEquals(2, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void showsAllReviewsOfOneProduct() throws Exception {
+        backend.answer(200, ANSWERED);
+        SavedStateHandle args = new SavedStateHandle();
+        args.set(StaffReviewsViewModel.ARG_PRODUCT, "p1");
+        StaffReviewsViewModel list = open(args);
+
+        assertEquals("/api/v1/admin/reviews?product=p1&page=1&limit=20",
+                backend.request().getPath());
+        assertFalse(list.unansweredOnly());
     }
 
     @Test
@@ -83,7 +97,11 @@ public class StaffReviewsViewModelTest {
     }
 
     private StaffReviewsViewModel open() {
-        return new StaffReviewsViewModel(new ReviewRepository(backend.api));
+        return open(new SavedStateHandle());
+    }
+
+    private StaffReviewsViewModel open(SavedStateHandle args) {
+        return new StaffReviewsViewModel(new ReviewRepository(backend.api), args);
     }
 
     private static String page(String items) {

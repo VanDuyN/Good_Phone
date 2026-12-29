@@ -55,10 +55,15 @@ public class ReviewRepository {
         ApiCall.enqueue(api.deleteReview(reviewId), callback);
     }
 
-    /** Staff only. The reviews of all products, newest first. */
-    public void listAll(boolean unansweredOnly, int page,
+    /**
+     * Staff only. Newest first, those of hidden products included.
+     *
+     * @param productId only the reviews of this product, or null for all
+     */
+    public void listAll(@Nullable String productId, boolean unansweredOnly, int page,
                         @NonNull ResultCallback<Page<Review>> callback) {
-        ApiCall.enqueue(api.allReviews(unansweredOnly ? false : null, page, PAGE_SIZE), callback);
+        ApiCall.enqueue(api.allReviews(productId, unansweredOnly ? false : null, page, PAGE_SIZE),
+                callback);
     }
 
     /** Staff only. Replaces an earlier answer. */

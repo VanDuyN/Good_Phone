@@ -455,6 +455,9 @@ public class BackendContractTest {
                 new ProductQuery(null, null, ProductQuery.Sort.NEWEST).withHiddenOnly(true),
                 1, done)).items.stream().anyMatch(hidden -> hidden.id.equals(created.id)));
 
+        assertTrue(ok((ResultCallback<Page<Review>> done) ->
+                staff.reviews.listAll(created.id, false, 1, done)).items.isEmpty());
+
         App customer = new App().register(newEmail());
         assertEquals(AppError.FORBIDDEN, error((ResultCallback<Void> done) ->
                 customer.products.delete(created.id, done)).code);
@@ -522,9 +525,12 @@ public class BackendContractTest {
                 customer.reviews.list(product, 5, 1, done)).items.get(0).replyText());
         ok((ResultCallback<Void> done) -> staff.reviews.deleteReply(written.id, done));
         Review waiting = ok((ResultCallback<Page<Review>> done) ->
-                staff.reviews.listAll(true, 1, done)).items.get(0);
+                staff.reviews.listAll(null, true, 1, done)).items.get(0);
         assertEquals(written.id, waiting.id);
         assertEquals(product, waiting.product.id);
+        assertTrue(ok((ResultCallback<Page<Review>> done) -> staff.reviews.listAll(
+                product, false, 1, done)).items.stream()
+                .allMatch(review -> review.product.id.equals(product)));
         ok((ResultCallback<Void> done) -> staff.reviews.delete(written.id, done));
         assertNull(ok((ResultCallback<MyReview> done) ->
                 customer.reviews.mine(product, done)).review);

@@ -188,7 +188,8 @@ public interface ApiService {
     Call<Void> deleteMyReview(@Path("id") String productId);
 
     @GET("admin/reviews")
-    Call<Page<Review>> allReviews(@Query("answered") Boolean answered, @Query("page") int page,
+    Call<Page<Review>> allReviews(@Query("product") String productId,
+                                  @Query("answered") Boolean answered, @Query("page") int page,
                                   @Query("limit") int limit);
 
     @PUT("admin/reviews/{id}/reply")
