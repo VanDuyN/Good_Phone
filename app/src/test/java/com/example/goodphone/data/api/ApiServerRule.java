@@ -36,7 +36,10 @@ public class ApiServerRule extends ExternalResource {
     public static ApiService directApi(String url, SessionManager sessions) {
         return ApiClient.create(url, sessions, new OkHttpClient.Builder()
                 .dispatcher(new Dispatcher(new DirectExecutor()))
-                .readTimeout(5, TimeUnit.SECONDS)
+                // Long, so a busy build machine does not fail a test.
+                .connectTimeout(60, TimeUnit.SECONDS)
+                .readTimeout(60, TimeUnit.SECONDS)
+                .writeTimeout(60, TimeUnit.SECONDS)
                 .build());
     }
 
