@@ -40,7 +40,6 @@ import com.google.firebase.firestore.QuerySnapshot;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
-import org.checkerframework.checker.lock.qual.LockHeld;
 
 import java.util.ArrayList;
 
