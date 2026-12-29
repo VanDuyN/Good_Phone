@@ -92,6 +92,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Báo cáo bán hàng theo tháng, năm | Chỉ xem được bảy ngày gần nhất, không biết máy nào bán chạy | xong `feat/sales-report` |
 | Lịch sử thay đổi của một sản phẩm | Nhiều người cùng sửa giá và kho mà không biết ai đã sửa gì | xong `feat/product-history` |
 | Lọc khách bị khóa; sắp xếp máy theo đánh giá | Khóa xong khó tìm lại để mở; khách muốn xem máy được khen trước | xong `feat/more-filters` |
+| Kéo danh sách xuống để tải lại | Muốn xem đơn mới phải thoát ra vào lại | xong `feat/pull-to-refresh` |
 
 ## Tài liệu
 

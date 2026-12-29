@@ -40,10 +40,16 @@
         android:textColor="@color/black_800"
         android:textSize="@dimen/text_15" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/customer_list"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/customer_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.example.goodphone.ui.common.StateView
         android:id="@+id/customer_state"

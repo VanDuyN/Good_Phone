@@ -15,6 +15,10 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 public class OrderListViewModelTest {
     @Rule
     public final InstantTaskExecutorRule instant = new InstantTaskExecutorRule();
@@ -70,6 +74,19 @@ public class OrderListViewModelTest {
         orders.loadMore();
         assertEquals(2, orders.items().getValue().data.size());
         assertEquals("o0", orders.items().getValue().data.get(1).id);
+    }
+
+    @Test
+    public void pullingTheListEndsWithTheAnswerEvenAFailedOne() {
+        List<Boolean> seen = new ArrayList<>();
+        orders.pulled().observeForever(seen::add);
+        backend.answer(200, page(order("o2", "GP-2")));
+        orders.pull();
+        assertEquals("o2", first().id);
+        backend.answerError(500, "INTERNAL");
+        orders.pull();
+        assertEquals("o2", first().id);
+        assertEquals(Arrays.asList(false, true, false, true, false), seen);
     }
 
     private Order first() {

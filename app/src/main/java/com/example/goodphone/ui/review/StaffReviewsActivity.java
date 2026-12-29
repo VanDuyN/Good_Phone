@@ -12,6 +12,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.databinding.ActivityStaffReviewsBinding;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -37,6 +38,7 @@ public class StaffReviewsActivity extends AppCompatActivity {
         binding.reviewList.setLayoutManager(new LinearLayoutManager(this));
         binding.reviewList.setAdapter(adapter);
         binding.reviewList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
         binding.cbUnanswered.setChecked(viewModel.unansweredOnly());
         binding.cbUnanswered.setOnCheckedChangeListener(
                 (box, checked) -> viewModel.showUnansweredOnly(checked));
@@ -52,7 +54,7 @@ public class StaffReviewsActivity extends AppCompatActivity {
 
     private void show(UiState<List<Review>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        binding.reviewList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             binding.reviewState.showLoading();

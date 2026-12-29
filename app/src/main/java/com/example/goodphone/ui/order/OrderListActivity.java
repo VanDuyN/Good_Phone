@@ -18,6 +18,7 @@ import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import java.util.List;
@@ -52,6 +53,7 @@ public abstract class OrderListActivity extends AppCompatActivity
         views.list.setLayoutManager(new LinearLayoutManager(this));
         views.list.setAdapter(adapter);
         views.list.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, views.refresh, viewModel);
 
         views.tabs.forEach((group, tab) ->
                 tab.button.setOnClickListener(view -> open(group)));
@@ -83,7 +85,7 @@ public abstract class OrderListActivity extends AppCompatActivity
 
     private void show(UiState<List<Order>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        views.list.setVisibility(filled ? View.VISIBLE : View.GONE);
+        views.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             views.state.showLoading();

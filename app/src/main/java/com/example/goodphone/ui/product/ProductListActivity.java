@@ -18,6 +18,7 @@ import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.ProductFilterBar;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.UiState;
 
@@ -59,6 +60,7 @@ public class ProductListActivity extends AppCompatActivity {
         binding.recycleViewProduct.setLayoutManager(new GridLayoutManager(this, COLUMNS));
         binding.recycleViewProduct.setAdapter(adapter);
         binding.recycleViewProduct.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
         Favourites.bind(this, Collections.singleton(adapter));
     }
 
@@ -76,7 +78,7 @@ public class ProductListActivity extends AppCompatActivity {
 
     private void show(UiState<List<ProductSummary>> items) {
         boolean filled = items.data != null && !items.data.isEmpty();
-        binding.recycleViewProduct.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         if (items.isLoading()) {
             binding.productListState.showLoading();
             // A new search or order starts at the top, not where the old list was scrolled to.

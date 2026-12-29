@@ -16,6 +16,7 @@ import com.example.goodphone.databinding.ActivityCustomerListBinding;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.UiState;
 
@@ -55,6 +56,7 @@ public class CustomerListActivity extends AppCompatActivity {
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         binding.customerList.setAdapter(adapter);
         binding.customerList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
         SearchInput.bind(binding.customerSearch, viewModel::search);
         binding.cbTopSpending.setOnCheckedChangeListener(
                 (box, checked) -> viewModel.putTopSpendingFirst(checked));
@@ -81,7 +83,7 @@ public class CustomerListActivity extends AppCompatActivity {
 
     private void show(UiState<List<Customer>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        binding.customerList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             binding.customerState.showLoading();

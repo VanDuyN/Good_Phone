@@ -18,6 +18,7 @@ import com.example.goodphone.data.model.ReviewPage;
 import com.example.goodphone.databinding.ActivityReviewListBinding;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -46,6 +47,7 @@ public class ReviewListActivity extends AppCompatActivity {
         binding.reviewList.setLayoutManager(new LinearLayoutManager(this));
         binding.reviewList.setAdapter(adapter);
         binding.reviewList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
 
         viewModel.items().observe(this, this::show);
         viewModel.counts().observe(this, this::showCounts);
@@ -112,7 +114,7 @@ public class ReviewListActivity extends AppCompatActivity {
 
     private void show(UiState<List<Review>> items) {
         boolean filled = items.data != null && !items.data.isEmpty();
-        binding.reviewList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         if (items.isLoading()) {
             binding.reviewState.showLoading();
         } else if (items.error != null) {

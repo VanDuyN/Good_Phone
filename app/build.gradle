@@ -115,6 +115,7 @@ dependencies {
     implementation libs.androidx.lifecycle.viewmodel
     implementation libs.androidx.lifecycle.viewmodel.savedstate
     implementation libs.androidx.recyclerview
+    implementation libs.androidx.swiperefreshlayout
     implementation libs.androidx.viewpager2
     implementation libs.material
 

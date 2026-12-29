@@ -15,6 +15,7 @@ import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.databinding.ActivityDiscountListBinding;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -53,6 +54,7 @@ public class DiscountListActivity extends AppCompatActivity {
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         binding.discountList.setAdapter(adapter);
         binding.discountList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
 
         viewModel.items().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -72,7 +74,7 @@ public class DiscountListActivity extends AppCompatActivity {
 
     private void show(UiState<List<Discount>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        binding.discountList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             binding.discountState.showLoading();

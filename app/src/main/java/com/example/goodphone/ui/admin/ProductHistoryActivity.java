@@ -13,6 +13,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductEvent;
 import com.example.goodphone.databinding.ActivityProductHistoryBinding;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -40,13 +41,14 @@ public class ProductHistoryActivity extends AppCompatActivity {
                 new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         binding.historyList.setAdapter(adapter);
         binding.historyList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
 
         viewModel.items().observe(this, this::show);
     }
 
     private void show(UiState<List<ProductEvent>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        binding.historyList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             binding.historyState.showLoading();
