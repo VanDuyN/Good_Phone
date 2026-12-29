@@ -33,6 +33,7 @@ import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
 import com.example.goodphone.data.model.ReviewPage;
+import com.example.goodphone.data.model.SalesReport;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
@@ -56,6 +57,7 @@ import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.CheckoutForm;
 import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.domain.ProductForm;
+import com.example.goodphone.domain.SalesPeriod;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -526,6 +528,26 @@ public class BackendContractTest {
     }
 
     /** Buys one of the product and has it delivered. */
+    @Test
+    public void salesOfAPeriod() {
+        App customer = new App().register(newEmail());
+        String productId = customer.productInStock().id;
+        receive(customer, productId);
+
+        App staff = admin();
+        for (SalesPeriod period : SalesPeriod.values()) {
+            long now = System.currentTimeMillis();
+            SalesReport report = ok((ResultCallback<SalesReport> done) ->
+                    staff.stats.sales(period.from(now), period.to(now), done));
+            assertEquals(period.from(now), report.from);
+            assertEquals(period.to(now), report.days.get(report.days.size() - 1).day);
+            if (period == SalesPeriod.THIS_MONTH) {
+                assertTrue(report.orders >= 1);
+                assertFalse(report.topProducts.isEmpty());
+            }
+        }
+    }
+
     @Test
     public void sendingAnOrderBack() {
         App customer = new App().register(newEmail());

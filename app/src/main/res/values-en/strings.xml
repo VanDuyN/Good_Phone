@@ -558,4 +558,20 @@
     <string name="stats_returns_requested">Returns waiting for an answer</string>
     <string name="stats_returns_accepted">Returns waiting for a refund</string>
     <string name="order_updating">Updating the order…</string>
+
+    <!-- Sales report -->
+    <string name="sales_title">Sales report</string>
+    <string name="sales_open">See months and years</string>
+    <string name="sales_period">Period</string>
+    <string name="sales_this_month">This month</string>
+    <string name="sales_last_month">Last month</string>
+    <string name="sales_last_90_days">Last 90 days</string>
+    <string name="sales_this_year">This year</string>
+    <string name="sales_last_year">Last year</string>
+    <string name="sales_range">From %1$s to %2$s</string>
+    <string name="sales_orders">Completed orders: %1$d</string>
+    <string name="sales_quantity">x %1$d</string>
+    <string name="sales_products">Best sellers</string>
+    <string name="sales_by_day">By day</string>
+    <string name="sales_by_month">By month</string>
 </resources>

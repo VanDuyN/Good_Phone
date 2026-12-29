@@ -24,6 +24,7 @@ import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
 import com.example.goodphone.ui.admin.ProductPhotosActivity;
 import com.example.goodphone.ui.admin.ProductPhotosViewModel;
+import com.example.goodphone.ui.admin.SalesActivity;
 import com.example.goodphone.ui.admin.StatsActivity;
 import com.example.goodphone.ui.auth.*;
 import com.example.goodphone.ui.auth.LoginActivity;
@@ -119,7 +120,8 @@ public class ScreenSmokeTest {
                 screen(CustomerListActivity.class, "admin"),
                 screen(DiscountListActivity.class, "admin"),
                 screen(DiscountCreateActivity.class, "admin"),
-                screen(StatsActivity.class, "admin"));
+                screen(StatsActivity.class, "admin"),
+                screen(SalesActivity.class, "admin"));
     }
 
     private static Object[] screen(Class<? extends Activity> type, String role, Object... extras) {

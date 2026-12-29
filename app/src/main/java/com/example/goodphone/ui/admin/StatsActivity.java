@@ -36,6 +36,7 @@ public class StatsActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(StatsViewModel.class);
         binding.titleBar.tvTitle.setText(R.string.stats_title);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());
+        binding.btnSales.setOnClickListener(view -> Navigator.openSales(this));
         viewModel.stats().observe(this, this::show);
     }
 
@@ -64,7 +65,7 @@ public class StatsActivity extends AppCompatActivity {
 
         binding.weekRows.removeAllViews();
         for (Stats.Day day : stats.salesByDay) {
-            addRow(binding.weekRows, Timestamps.shortDay(day.day),
+            StatRows.add(binding.weekRows, Timestamps.shortDay(day.day),
                     getString(R.string.stats_day_orders, day.orders), Money.format(day.revenue));
         }
 
@@ -84,7 +85,7 @@ public class StatsActivity extends AppCompatActivity {
         binding.tvLowStockNone.setVisibility(stats.lowStock.isEmpty() ? View.VISIBLE : View.GONE);
         binding.lowStockRows.removeAllViews();
         for (ProductSummary product : stats.lowStock) {
-            addRow(binding.lowStockRows, product.name, null,
+            StatRows.add(binding.lowStockRows, product.name, null,
                     getString(R.string.stats_stock_left, product.stock))
                     .setOnClickListener(view -> Navigator.editProduct(this, product.id));
         }
@@ -92,22 +93,13 @@ public class StatsActivity extends AppCompatActivity {
 
     private void addStatus(Stats stats, String status, @StringRes int label) {
         Integer count = stats.ordersByStatus.get(status);
-        addRow(binding.orderRows, getString(label), null, String.valueOf(count == null ? 0 : count));
+        StatRows.add(binding.orderRows, getString(label), null, String.valueOf(count == null ? 0 : count));
     }
 
     private void addReturns(String status, @StringRes int label, int count) {
-        View row = addRow(binding.orderRows, getString(label), null, String.valueOf(count));
+        View row = StatRows.add(binding.orderRows, getString(label), null, String.valueOf(count));
         if (count > 0) {
             row.setOnClickListener(view -> Navigator.openReturns(this, status));
         }
-    }
-
-    private View addRow(@NonNull ViewGroup rows, String label, @Nullable String detail,
-                        String value) {
-        ItemStatBinding row = ItemStatBinding.inflate(getLayoutInflater(), rows, true);
-        row.tvLabel.setText(label);
-        row.tvDetail.setText(detail);
-        row.tvValue.setText(value);
-        return row.getRoot();
     }
 }

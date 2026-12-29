@@ -89,6 +89,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Báo khi máy hết hàng có lại | Khách gặp máy hết hàng chỉ biết quay lại xem; API đã có | xong `feat/stock-alerts`: email chỉ được gửi khi máy chủ có cấu hình mail |
 | Lọc đơn theo ngày, loại khách, sắp xếp cho quản lý | Danh sách dài lên thì chỉ tìm được bằng mã hoặc tên | xong `feat/order-filters` |
 | Trả hàng và hoàn tiền | Khách nhận máy lỗi chỉ còn cách gọi điện, cửa hàng không có chỗ ghi | xong `feat/returns` |
+| Báo cáo bán hàng theo tháng, năm | Chỉ xem được bảy ngày gần nhất, không biết máy nào bán chạy | xong `feat/sales-report` |
 
 ## Tài liệu
 
