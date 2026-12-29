@@ -111,3 +111,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | CI chạy build, lint, test | Lỗi phải lộ ra trước khi gộp | xong (`ci/build-lint-test`) |
 | Lớp ghi log và bộ bắt lỗi cuối | Lỗi ở máy khách hiện không để lại dấu vết | xong `feat/diagnostics` |
 | Ký và phát hành bản release | Chưa có khóa ký | chưa làm: chủ dự án phải tạo và giữ keystore |
+| Mã ứng dụng riêng thay cho `com.example.goodphone` | Google Play không nhận mã bắt đầu bằng `com.example` | chưa làm: chủ dự án chọn mã, rồi đổi `applicationId` trong `app/build.gradle` |
+| Giấy phép mã nguồn (`LICENSE`) | Repo công khai mà không có giấy phép thì người khác không được dùng lại | chưa làm: chủ dự án chọn giấy phép |
+| Tự báo thư viện cũ (Dependabot) | Bản vá bảo mật dễ bị bỏ sót | chưa làm: nó tự mở pull request trong repo, nên để chủ dự án bật |
+| Địa chỉ máy chủ thật cho bản `prod` | Bản `prod` không dựng được khi thiếu địa chỉ https | chưa làm: cần chủ dự án đưa backend lên máy chủ thật |
