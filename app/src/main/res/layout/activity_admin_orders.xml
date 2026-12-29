@@ -17,16 +17,16 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_margin="18dp"
-            android:src="@drawable/ic_back_left"/>
+            android:src="@drawable/ic_back_left" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:text="@string/orders_all"
-            android:textSize="27dp"
+            android:textSize="27sp"
             android:textColor="@color/black_700"
             android:textFontWeight="600"
-            tools:targetApi="p"/>
+            tools:targetApi="p" />
     </LinearLayout>
     <androidx.appcompat.widget.SearchView
         android:id="@+id/search_view_order"
@@ -39,6 +39,7 @@
         app:queryHint="@string/orders_search_hint" />
 
     <LinearLayout
+        android:baselineAligned="false"
         android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -57,13 +58,13 @@
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_undelivered"
-                android:textSize="18dp"
-                android:textColor="@color/green_dark"/>
+                android:textSize="18sp"
+                android:textColor="@color/green_dark" />
             <View
                 android:id="@+id/v_Waiting_for_delivery"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
-                android:background="@color/green_dark"/>
+                android:background="@color/green_dark" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/btn_delivered"
@@ -78,13 +79,13 @@
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_delivered_staff"
-                android:textSize="18dp"
-                android:textColor="@color/black_800"/>
+                android:textSize="18sp"
+                android:textColor="@color/black_800" />
             <View
                 android:id="@+id/v_delivered"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
-                android:background="@color/black_800"/>
+                android:background="@color/black_800" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/btn_cancel"
@@ -98,13 +99,13 @@
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_cancelled"
-                android:textSize="18dp"
-                android:textColor="@color/black_800"/>
+                android:textSize="18sp"
+                android:textColor="@color/black_800" />
             <View
                 android:id="@+id/v_cancel"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
-                android:background="@color/black_800"/>
+                android:background="@color/black_800" />
         </LinearLayout>
     </LinearLayout>
     <FrameLayout

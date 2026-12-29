@@ -15,7 +15,7 @@
         android:padding="5dp"
         android:text="@string/quantity_to_add"
         android:textColor="@color/black"
-        android:textSize="18dp"
+        android:textSize="18sp"
         tools:ignore="MissingConstraints" />
 
     <LinearLayout
@@ -30,11 +30,11 @@
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
             android:padding="0dp"
-            android:textSize="20dp"
+            android:textSize="20sp"
             android:textColor="@color/white"
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
-            android:text="@string/symbol_minus"/>
+            android:text="@string/symbol_minus" />
         <EditText
             android:id="@+id/edt_Quantity"
             android:layout_width="match_parent"
@@ -43,23 +43,23 @@
             android:background="@drawable/bg_line_green"
             android:padding="4dp"
             android:inputType="number"
-            android:textSize="20dp"
+            android:textSize="20sp"
             android:text="@string/quantity_initial"
             android:layout_margin="5dp"
             android:hint="@string/quantity_hint"
             android:textColorHint="@color/black_400"
-            />
+            android:importantForAutofill="no" />
         <Button
             android:id="@+id/btn_Add_Quantity"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
-            android:textSize="20dp"
+            android:textSize="20sp"
             android:textColor="@color/white"
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
             android:layout_weight="1"
-            android:text="@string/symbol_plus"/>
+            android:text="@string/symbol_plus" />
 
     </LinearLayout>
     <Button
@@ -72,7 +72,7 @@
         android:background="@drawable/bg_line_green"
         android:text="@string/add_now"
         android:textColor="@color/white"
-        android:textSize="20dp"
-        android:textAllCaps="false"/>
+        android:textSize="20sp"
+        android:textAllCaps="false" />
 
 </LinearLayout>

@@ -16,9 +16,9 @@
         android:text="@string/specs_title"
         android:textStyle="bold"
         android:textColor="@color/white"
-        android:textSize="27dp"
+        android:textSize="27sp"
         android:background="@drawable/shape_green_dark_radiustop"
-        android:backgroundTint="@color/green_dark"/>
+        android:backgroundTint="@color/green_dark" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -43,7 +43,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_screen"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -114,7 +114,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_rear_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -169,7 +169,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_front_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -224,7 +224,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_processor"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -264,7 +264,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_memory"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -320,7 +320,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_battery_charging"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -375,7 +375,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_connectivity"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -482,7 +482,7 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/specs_other"
                     android:textColor="@color/black_700"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -539,7 +539,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/close"
-            android:textSize="25dp"
-            android:textAllCaps="false"/>
+            android:textSize="25sp"
+            android:textAllCaps="false" />
     </LinearLayout>
 </LinearLayout>

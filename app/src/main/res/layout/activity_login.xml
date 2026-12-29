@@ -15,7 +15,8 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="-23dp" />
+        tools:layout_editor_absoluteY="-23dp"
+        android:contentDescription="@null" />
 
     <ImageView
         android:id="@+id/imageView"
@@ -26,7 +27,8 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="-57dp" />
+        tools:layout_editor_absoluteY="-57dp"
+        android:contentDescription="@null" />
 
     <ImageView
         android:id="@+id/imageView3"
@@ -37,7 +39,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        android:contentDescription="@null" />
 
     <LinearLayout
         android:id="@+id/linearLayout2"
@@ -80,16 +83,19 @@
         <EditText
             android:id="@+id/edtEmailLogin"
             android:layout_width="match_parent"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
             android:background="@drawable/bg_line_green"
             android:hint="@string/sign_in_email_hint"
             android:textColorHint="@color/black_400"
-            android:textSize="13dp"
+            android:textSize="13sp"
             android:padding="5dp"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="35dp"
-            tools:layout_editor_absoluteY="438dp" />
+            tools:layout_editor_absoluteY="438dp"
+            android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
+            android:minHeight="35dp" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -106,16 +112,18 @@
         <EditText
             android:id="@+id/edtPassLogin"
             android:layout_width="match_parent"
-            android:layout_height="35dp"
+            android:layout_height="wrap_content"
             android:background="@drawable/bg_line_green"
             android:hint="@string/sign_in_password_hint"
             android:textColorHint="@color/black_400"
-            android:textSize="13dp"
+            android:textSize="13sp"
             android:padding="5dp"
             android:inputType="textPassword"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="0dp"
-            tools:layout_editor_absoluteY="521dp" />
+            tools:layout_editor_absoluteY="521dp"
+            android:autofillHints="password"
+            android:minHeight="35dp" />
 
 
     </LinearLayout>
@@ -141,7 +149,7 @@
                 android:text="@string/sign_in_no_account"
                 android:textColor="@color/black"
 
-                android:textSize="10dp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:id="@+id/register_now"
@@ -162,6 +170,6 @@
             android:text="@string/sign_in"
             android:backgroundTint="@color/white"
             android:textColor="@color/green_dark"
-            android:textSize="22dp" />
+            android:textSize="22sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

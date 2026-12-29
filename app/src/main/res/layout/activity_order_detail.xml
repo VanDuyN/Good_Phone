@@ -27,14 +27,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/order_status_label"
-                android:textSize="20dp"
-                android:textStyle="bold"/>
+                android:textSize="20sp"
+                android:textStyle="bold" />
             <TextView
                 android:id="@+id/tvStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textSize="20dp"
-                android:textStyle="bold"/>
+                android:textSize="20sp"
+                android:textStyle="bold" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,7 +42,8 @@
                 <ImageView
                     android:layout_width="70dp"
                     android:layout_height="70dp"
-                    android:src="@drawable/ic_order"/>
+                    android:src="@drawable/ic_order"
+                    android:contentDescription="@null" />
             </LinearLayout>
         </LinearLayout>
         <TableLayout
@@ -72,7 +73,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="@string/order_placed_at"/>
+                    android:text="@string/order_placed_at" />
                 <TextView
                     android:id="@+id/tvBookingDate"
                     android:layout_weight="0.6"
@@ -85,7 +86,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="@string/order_confirmed_at"/>
+                    android:text="@string/order_confirmed_at" />
 
                 <TextView
                     android:id="@+id/tvConfirmationDate"
@@ -99,7 +100,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="@string/order_received_at"/>
+                    android:text="@string/order_received_at" />
                 <TextView
                     android:id="@+id/tvReceivedDate"
                     android:layout_weight="0.6"
@@ -114,7 +115,7 @@
             android:layout_width="match_parent"
             android:layout_height="6dp"
             android:background="@color/black_300"
-            android:layout_below="@id/tbl_time"/>
+            android:layout_below="@id/tbl_time" />
         <LinearLayout
             android:id="@+id/ln_Address"
             android:layout_width="match_parent"
@@ -124,7 +125,8 @@
             <ImageView
                 android:layout_width="30dp"
                 android:layout_height="20dp"
-                android:src="@drawable/ic_location"/>
+                android:src="@drawable/ic_location"
+                android:contentDescription="@null" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -135,7 +137,7 @@
                     android:text="@string/order_delivery_address"
                     android:textColor="@color/black_800"
                     android:textStyle="bold"
-                    android:textSize="17dp"/>
+                    android:textSize="17sp" />
                 <TextView
                     android:id="@+id/tvNameUser"
                     android:layout_width="wrap_content"
@@ -164,13 +166,13 @@
             android:layout_width="wrap_content"
             android:layout_height="6dp"
             android:layout_below="@id/ln_Address"
-            android:background="@color/black_300"/>
+            android:background="@color/black_300" />
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/list_product"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="5dp"
-            android:layout_below="@id/line1"/>
+            android:layout_below="@id/line1" />
         <TableLayout
             android:id="@+id/tbl_price"
             android:layout_width="match_parent"
@@ -182,7 +184,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
-                    android:text="@string/order_items_total"/>
+                    android:text="@string/order_items_total" />
                 <TextView
                     android:id="@+id/tvSumPrice"
                     android:layout_weight="0.5"
@@ -196,7 +198,7 @@
 
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
-                    android:text="@string/order_shipping_total"/>
+                    android:text="@string/order_shipping_total" />
                 <TextView
                     android:id="@+id/tvPriceShipping"
                     android:layout_weight="0.5"
@@ -211,15 +213,15 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
                     android:text="@string/order_amount_due"
-                    android:textSize="17dp"
-                    android:textColor="@color/black_800"/>
+                    android:textSize="17sp"
+                    android:textColor="@color/black_800" />
                 <TextView
                     android:id="@+id/tvSumMoney"
                     android:layout_weight="0.5"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:textSize="17dp"
-                    android:textColor="@color/green_dark"/>
+                    android:textSize="17sp"
+                    android:textColor="@color/green_dark" />
             </TableRow>
         </TableLayout>
         <RelativeLayout
@@ -235,9 +237,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/black"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 android:padding="5dp"
-                android:text="@string/order_cancel_reason"/>
+                android:text="@string/order_cancel_reason" />
 
             <TextView
                 android:id="@+id/tv_Reason"
@@ -251,7 +253,7 @@
                 android:paddingEnd="5dp"
                 android:paddingBottom="5dp"
                 android:textColor="@color/black_800"
-                android:textSize="17dp" />
+                android:textSize="17sp" />
         </RelativeLayout>
 
 
@@ -274,7 +276,7 @@
                 android:text="@string/exit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="16dp" />
+                android:textSize="16sp" />
         </LinearLayout>
     </RelativeLayout>
     </ScrollView>

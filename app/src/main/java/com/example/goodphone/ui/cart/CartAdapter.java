@@ -102,6 +102,8 @@ class CartAdapter extends ListAdapter<CartAdapter.Row, CartAdapter.Holder> {
             binding.imgProductCart.setContentDescription(line.product.name);
             ProductImages.load(binding.imgProductCart, line.product.imageUrl);
 
+            binding.radioItemCart.setContentDescription(itemView.getResources()
+                    .getString(R.string.cart_select_item, line.product.name));
             binding.radioItemCart.setEnabled(line.available);
             binding.radioItemCart.setChecked(row.ticked);
             // A click listener reacts to the user only, not to setChecked above.

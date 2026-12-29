@@ -26,7 +26,7 @@
                 app:queryBackground="@null"
                 app:iconifiedByDefault="false"
                 android:background="@drawable/shape_search"
-                android:textSize="18dp" />
+                android:textSize="18sp" />
             <Button
                 android:background="@drawable/bg_line_black"
                 android:backgroundTint="@color/green_dark"
@@ -36,9 +36,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
                 android:text="@string/sign_in"
-                android:textSize="19dp"
+                android:textSize="19sp"
                 android:textAllCaps="false"
-                android:layout_alignParentEnd="true"/>
+                android:layout_alignParentEnd="true" />
         </RelativeLayout>
 
         <androidx.core.widget.NestedScrollView
@@ -65,19 +65,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/home_all"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllProduct"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
 
@@ -102,19 +102,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/brand_iphone"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllIPhone"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -138,19 +138,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/brand_xiaomi"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllXiaomi"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -174,19 +174,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/brand_samsung"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllSamSung"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -210,19 +210,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/brand_oppo"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllOPPO"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
                 <androidx.recyclerview.widget.RecyclerView
@@ -246,19 +246,19 @@
                         android:paddingStart="10dp"
                         android:text="@string/home_other"
                         android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:textSize="20sp" />
                     <Button
                         android:id="@+id/btnViewAllOther"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17dp"
+                        android:textSize="17sp"
                         android:textAllCaps="false"
                         android:background="@null"
                         android:paddingStart="5dp"
                         android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
+                        android:layout_height="wrap_content" />
                 </RelativeLayout>
 
                 <androidx.recyclerview.widget.RecyclerView

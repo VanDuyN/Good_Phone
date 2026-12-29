@@ -56,7 +56,7 @@
     <string name="out_of_stock">Out of stock</string>
     <string name="quantity_to_add">Enter the quantity to add:</string>
     <string name="quantity_to_buy">Enter the quantity to buy:</string>
-    <string name="quantity_range">Choose 1 to %1$d items</string>
+    <string name="quantity_range">Choose a quantity from 1 to %1$d</string>
     <string name="add_now">Add now</string>
     <string name="buy_now">Buy now</string>
     <string name="added_to_cart">Added to your cart</string>
@@ -255,4 +255,13 @@
     <string name="orders_tab_delivered_staff">Delivered</string>
     <string name="orders_tab_cancelled">Cancelled</string>
     <string name="delivery_city">Ho Chi Minh City</string>
+
+    <!-- Read aloud for icons without a text of their own -->
+    <string name="nav_home">Home</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_profile">Account</string>
+    <string name="profile_edit">Edit details</string>
+    <string name="cart_select_item">Select %1$s for the order</string>
+    <string name="product_delete_item">Delete %1$s</string>
 </resources>

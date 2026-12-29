@@ -14,11 +14,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/cart_title"
-        android:textSize="27dp"
+        android:textSize="27sp"
         android:textColor="@color/black"
         android:textFontWeight="600"
         tools:targetApi="p"
-        android:layout_gravity="center"/>
+        android:layout_gravity="center" />
     <LinearLayout
         android:id="@+id/radio_all"
         android:layout_below="@id/tv"
@@ -29,15 +29,16 @@
         tools:ignore="NotSibling">
         <CheckBox
             android:id="@+id/checkbox_Select_All"
+            android:contentDescription="@string/cart_select_all"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:text="@string/cart_select_all"
-            android:textSize="16dp"
-            android:textColor="@color/black_700"/>
+            android:textSize="16sp"
+            android:textColor="@color/black_700" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -80,7 +81,7 @@
                 android:textFontWeight="600"
                 tools:targetApi="p"
                 android:textColor="@color/black_700"
-                android:textSize="18dp"/>
+                android:textSize="18sp" />
             <RelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
@@ -90,9 +91,9 @@
                     android:layout_height="wrap_content"
                     android:textFontWeight="700"
                     tools:targetApi="p"
-                    android:textSize="20dp"
+                    android:textSize="20sp"
                     android:textColor="@color/green_dark"
-                    tools:text="0 ₫"/>
+                    tools:text="0 ₫" />
 
             </RelativeLayout>
         </LinearLayout>
@@ -108,9 +109,9 @@
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
                 android:text="@string/checkout_action"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 android:textColor="@color/white"
-                android:textAllCaps="false"/>
+                android:textAllCaps="false" />
         </LinearLayout>
     </LinearLayout>
     <FrameLayout
