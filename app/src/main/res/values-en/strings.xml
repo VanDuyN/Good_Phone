@@ -509,4 +509,11 @@
     <string name="product_version">Name of the version</string>
     <string name="product_model_invalid">Enter the model, at most 100 characters</string>
     <string name="product_version_invalid">Enter the name of the version, at most 60 characters</string>
+
+    <!-- Stock alerts -->
+    <string name="stock_alert_ask">Tell me when it is back</string>
+    <string name="stock_alert_stop">Stop telling me</string>
+    <string name="stock_alert_set">The shop will email you when it is back in stock</string>
+    <string name="stock_alert_removed">You will not be told</string>
+    <string name="error_in_stock">It is back in stock, you can order it now</string>
 </resources>

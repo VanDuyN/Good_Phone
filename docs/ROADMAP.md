@@ -86,6 +86,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Khách không có tài khoản tự hủy đơn | Chỉ còn cách gọi cho cửa hàng, dù đơn chưa xác nhận | xong `feat/guest-cancel` |
 | Lịch sử từng bước của đơn cho quản lý | Không biết ai đã xác nhận, ai đã hủy | xong `feat/order-history` |
 | Chọn phiên bản của cùng một máy (128 GB, 256 GB…) | Mỗi dung lượng là một sản phẩm rời, khách phải quay ra tìm lại | xong `feat/phone-versions` |
+| Báo khi máy hết hàng có lại | Khách gặp máy hết hàng chỉ biết quay lại xem; API đã có | xong `feat/stock-alerts`: email chỉ được gửi khi máy chủ có cấu hình mail |
 
 ## Tài liệu
 

@@ -23,6 +23,7 @@ public final class AppError {
     public static final String FORBIDDEN = "FORBIDDEN";
     public static final String NOT_FOUND = "NOT_FOUND";
     public static final String EMAIL_TAKEN = "EMAIL_TAKEN";
+    public static final String IN_STOCK = "IN_STOCK";
     public static final String INSUFFICIENT_STOCK = "INSUFFICIENT_STOCK";
     public static final String QUANTITY_LIMIT = "QUANTITY_LIMIT";
     public static final String PRODUCT_UNAVAILABLE = "PRODUCT_UNAVAILABLE";

@@ -32,6 +32,8 @@ public final class ErrorMessages {
                 return R.string.error_not_found;
             case AppError.VALIDATION_ERROR:
                 return R.string.error_validation;
+            case AppError.IN_STOCK:
+                return R.string.error_in_stock;
             case AppError.INSUFFICIENT_STOCK:
                 return R.string.error_insufficient_stock;
             case AppError.QUANTITY_LIMIT:

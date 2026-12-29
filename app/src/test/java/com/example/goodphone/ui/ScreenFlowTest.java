@@ -108,6 +108,23 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void asksToBeToldWhenASoldOutProductIsBack() {
+        backend.signIn("customer");
+        JsonObject soldOut = JsonParser.parseString(backend.answerTo("GET products/*"))
+                .getAsJsonObject();
+        soldOut.addProperty("stock", 0);
+        backend.answer("GET products/*", soldOut.toString());
+        open(new Intent(app(), ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, ID));
+        TextView button = screen.get().findViewById(R.id.btn_stock_alert);
+        assertEquals(View.VISIBLE, button.getVisibility());
+
+        tap(R.id.btn_stock_alert);
+        assertEquals(1, sent("PUT me/stock-alerts/*").size());
+        assertEquals(app().getString(R.string.stock_alert_stop), button.getText().toString());
+    }
+
+    @Test
     public void anotherVersionTakesThePlaceOfTheOneOnScreen() {
         open(new Intent(app(), ProductDetailActivity.class)
                 .putExtra(ProductDetailViewModel.ARG_ID, ID));
