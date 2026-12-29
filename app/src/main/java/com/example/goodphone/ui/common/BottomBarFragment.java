@@ -13,7 +13,7 @@ import androidx.fragment.app.Fragment;
 
 import com.example.goodphone.AppContainer;
 import com.example.goodphone.Cart;
-import com.example.goodphone.Home;
+import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.Orders;
 import com.example.goodphone.R;
 import com.example.goodphone.ui.auth.LoginActivity;
@@ -27,7 +27,7 @@ public class BottomBarFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        bind(view, R.id.btnBar_Home, Home.class, false);
+        bind(view, R.id.btnBar_Home, HomeActivity.class, false);
         bind(view, R.id.btnBar_Cart, Cart.class, true);
         bind(view, R.id.btnBar_Convert, Orders.class, true);
         bind(view, R.id.btnBar_Profile, ProfileActivity.class, false);
@@ -60,14 +60,14 @@ public class BottomBarFragment extends Fragment {
 
     private void open(Class<? extends Activity> screen) {
         Activity from = requireActivity();
-        if (screen == Home.class) {
-            from.startActivity(new Intent(from, Home.class)
+        if (screen == HomeActivity.class) {
+            from.startActivity(new Intent(from, HomeActivity.class)
                     .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP
                             | Intent.FLAG_ACTIVITY_NO_ANIMATION));
             return;
         }
         from.startActivity(new Intent(from, screen).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION));
-        if (!(from instanceof Home)) {
+        if (!(from instanceof HomeActivity)) {
             from.finish();
         }
     }

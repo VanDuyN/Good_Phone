@@ -23,7 +23,7 @@
             android:name=".Payment"
             android:exported="false" />
         <activity
-            android:name=".Product"
+            android:name=".ui.product.ProductListActivity"
             android:exported="false" />
         <activity
             android:name=".Cart"
@@ -38,10 +38,10 @@
             android:name=".QLSanPhamActivity"
             android:exported="false" />
         <activity
-            android:name=".DetailProduct"
+            android:name=".ui.product.ProductDetailActivity"
             android:exported="false" />
         <activity
-            android:name=".Home"
+            android:name=".ui.home.HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity

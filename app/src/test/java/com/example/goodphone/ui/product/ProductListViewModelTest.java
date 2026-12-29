@@ -1,0 +1,86 @@
+package com.example.goodphone.ui.product;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+
+import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.repo.ProductQuery;
+import com.example.goodphone.data.repo.ProductRepository;
+
+import org.junit.Rule;
+import org.junit.Test;
+
+public class ProductListViewModelTest {
+    @Rule
+    public final InstantTaskExecutorRule instant = new InstantTaskExecutorRule();
+    @Rule
+    public final ApiServerRule backend = new ApiServerRule();
+
+    @Test
+    public void pagesAreAppendedUntilTheLast() {
+        backend.answer(200, page(1, 2, "p1"));
+        ProductListViewModel list = open();
+        backend.answer(200, page(2, 2, "p2"));
+        list.loadMore();
+        assertEquals(2, list.items().getValue().data.size());
+        list.loadMore();
+        assertEquals(2, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void aFailedPageKeepsTheListAndWaitsForTheUser() {
+        backend.answer(200, page(1, 2, "p1"));
+        ProductListViewModel list = open();
+        backend.answerError(500, "INTERNAL_ERROR");
+        list.loadMore();
+        assertEquals(1, list.items().getValue().data.size());
+        assertNotNull(list.message().getValue().take());
+        list.loadMore();
+        assertEquals(2, backend.server.getRequestCount());
+        backend.answer(200, page(2, 2, "p2"));
+        list.allowRetry();
+        list.loadMore();
+        assertEquals(2, list.items().getValue().data.size());
+    }
+
+    @Test
+    public void aFailedFirstPageCanBeRetried() {
+        backend.answerError(500, "INTERNAL_ERROR");
+        ProductListViewModel list = open();
+        assertNotNull(list.items().getValue().error);
+        backend.answer(200, page(1, 1, "p1"));
+        list.reload();
+        assertNull(list.items().getValue().error);
+        assertEquals(1, list.items().getValue().data.size());
+    }
+
+    @Test
+    public void searchStartsOverOnlyWhenTheTextChanges() throws Exception {
+        backend.answer(200, page(1, 1, "p1"));
+        ProductListViewModel list = open();
+        backend.request();
+        backend.answer(200, "{\"items\":[],\"pagination\":"
+                + "{\"page\":1,\"limit\":20,\"total\":0,\"totalPages\":0}}");
+        list.search("nokia");
+        assertTrue(backend.request().getPath().contains("q=nokia"));
+        assertTrue(list.items().getValue().data.isEmpty());
+        list.search("nokia");
+        assertEquals(2, backend.server.getRequestCount());
+    }
+
+    private ProductListViewModel open() {
+        return new ProductListViewModel(new ProductRepository(backend.api),
+                new ProductQuery("", null, ProductQuery.Sort.NEWEST));
+    }
+
+    private static String page(int page, int totalPages, String id) {
+        return "{\"items\":[{\"id\":\"" + id + "\",\"name\":\"Phone\",\"brand\":\"OPPO\","
+                + "\"price\":1000,\"stock\":1,\"imageUrl\":null,\"sold\":0,\"rating\":0}],"
+                + "\"pagination\":{\"page\":" + page + ",\"limit\":1,\"total\":" + totalPages
+                + ",\"totalPages\":" + totalPages + "}}";
+    }
+}

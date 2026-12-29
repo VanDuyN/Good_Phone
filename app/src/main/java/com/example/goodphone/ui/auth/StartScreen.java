@@ -6,7 +6,7 @@ import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.goodphone.Home;
+import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.admin.AdminHomeActivity;
 import com.example.goodphone.data.model.User;
 
@@ -16,7 +16,7 @@ public final class StartScreen {
     }
 
     public static void open(@NonNull Activity from, @Nullable User user) {
-        Class<?> screen = user != null && user.isAdmin() ? AdminHomeActivity.class : Home.class;
+        Class<?> screen = user != null && user.isAdmin() ? AdminHomeActivity.class : HomeActivity.class;
         from.startActivity(new Intent(from, screen)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
     }

@@ -46,4 +46,19 @@
     <string name="invalid_name">Họ và tên không được để trống và tối đa 30 ký tự</string>
     <string name="invalid_phone">Số điện thoại chưa đúng</string>
     <string name="invalid_address">Nhập đủ số nhà, phường và quận</string>
+
+    <!-- Products -->
+    <string name="no_products">Không tìm thấy sản phẩm nào</string>
+    <string name="rating_value">%1$.1f</string>
+    <string name="rating_out_of_five">%1$.1f/5</string>
+    <string name="not_rated">Chưa có đánh giá</string>
+    <string name="sold_count">Đã bán: %1$d</string>
+    <string name="stock_left">Số lượng còn lại: %1$d</string>
+    <string name="out_of_stock">Hết hàng</string>
+    <string name="quantity_to_add">Nhập số lượng muốn thêm:</string>
+    <string name="quantity_to_buy">Nhập số lượng muốn mua:</string>
+    <string name="quantity_range">Chọn từ 1 đến %1$d sản phẩm</string>
+    <string name="add_now">Thêm ngay</string>
+    <string name="buy_now">Mua ngay</string>
+    <string name="added_to_cart">Đã thêm vào giỏ hàng</string>
 </resources>

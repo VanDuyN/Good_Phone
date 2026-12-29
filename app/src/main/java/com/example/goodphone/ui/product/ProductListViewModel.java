@@ -1,0 +1,47 @@
+package com.example.goodphone.ui.product;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.example.goodphone.data.api.ApiCallback;
+import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.data.repo.ProductQuery;
+import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.ui.common.PagedViewModel;
+
+/** Products filtered by brand and text. Also used by the admin product screen. */
+public class ProductListViewModel extends PagedViewModel<ProductSummary> {
+    protected final ProductRepository products;
+    private ProductQuery query;
+
+    public ProductListViewModel(@NonNull ProductRepository products, @NonNull ProductQuery query) {
+        this.products = products;
+        this.query = query;
+        reload();
+    }
+
+    public ProductQuery query() {
+        return query;
+    }
+
+    public void search(@Nullable String text) {
+        apply(query.withText(text));
+    }
+
+    public void sort(@NonNull ProductQuery.Sort sort) {
+        apply(query.withSort(sort));
+    }
+
+    private void apply(ProductQuery changed) {
+        if (!changed.text.equals(query.text) || changed.sort != query.sort) {
+            query = changed;
+            reload();
+        }
+    }
+
+    @Override
+    protected void fetch(int page, @NonNull ApiCallback<Page<ProductSummary>> callback) {
+        products.list(query, page, callback);
+    }
+}
