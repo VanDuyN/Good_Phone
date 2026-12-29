@@ -29,6 +29,8 @@ Newest first. The app has not been released under a version number since the reb
 
 ### Fixed
 
+- A late answer for one account no longer changes the sign-in of another, and lists no longer
+  show an item twice when the page boundary moves
 - Passwords were stored readable in the database, and the staff role was only checked on the phone.
 - Stock was changed by each phone on its own, so two customers could buy the last item.
 - The stored total of an order left out the shipping fee, and the note to the shop was lost.

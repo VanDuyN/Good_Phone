@@ -1,4 +1,5 @@
 package com.example.goodphone.ui.profile;
+import com.example.goodphone.ui.common.ErrorMessages;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -77,7 +78,8 @@ public class ProfileViewModel extends SubmitViewModel {
 
             @Override
             public void onError(@NonNull AppError error) {
-                fail(error);
+                // Not fail(): a save may be running, and it is not the one that failed.
+                show(ErrorMessages.of(error));
             }
         });
         loadAddress();
@@ -93,7 +95,7 @@ public class ProfileViewModel extends SubmitViewModel {
 
             @Override
             public void onError(@NonNull AppError error) {
-                fail(error);
+                show(ErrorMessages.of(error));
             }
         });
     }

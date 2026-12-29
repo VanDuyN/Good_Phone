@@ -1,4 +1,5 @@
 package com.example.goodphone.ui.admin;
+import com.example.goodphone.ui.common.ErrorMessages;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -16,6 +17,7 @@ import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -75,6 +77,7 @@ public class ProductPhotosViewModel extends SubmitViewModel {
             public void onSuccess(Void result) {
                 finish();
                 show(R.string.photos_deleted);
+                remove(photo);
                 read();
             }
 
@@ -94,9 +97,29 @@ public class ProductPhotosViewModel extends SubmitViewModel {
 
             @Override
             public void onError(@NonNull AppError error) {
-                photos.setValue(UiState.failed(error));
+                UiState<List<Photo>> shown = photos.getValue();
+                if (shown == null || shown.data == null) {
+                    photos.setValue(UiState.failed(error));
+                } else {
+                    show(ErrorMessages.of(error));
+                }
             }
         });
+    }
+
+    /** Takes it off the screen at once, so it is gone even when reading again fails. */
+    private void remove(Photo deleted) {
+        UiState<List<Photo>> shown = photos.getValue();
+        if (shown == null || shown.data == null) {
+            return;
+        }
+        List<Photo> left = new ArrayList<>();
+        for (Photo photo : shown.data) {
+            if (!photo.id.equals(deleted.id)) {
+                left.add(photo);
+            }
+        }
+        photos.setValue(UiState.of(left));
     }
 
     private void put(Product product) {

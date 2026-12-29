@@ -77,4 +77,10 @@ public abstract class OrderListViewModel extends PagedViewModel<Order> {
             }
         }
     }
+
+    @NonNull
+    @Override
+    protected final String keyOf(@NonNull Order order) {
+        return order.id;
+    }
 }

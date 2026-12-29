@@ -6,6 +6,7 @@ import androidx.annotation.Nullable;
 import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.User;
 
+import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import javax.inject.Inject;
@@ -76,9 +77,10 @@ public final class SessionManager {
         return true;
     }
 
+    /** Ignores a user other than the one signed in: the answer to an earlier sign-in came late. */
     public synchronized void updateUser(@NonNull User user) {
         Session current = current();
-        if (current == null) {
+        if (current == null || !Objects.equals(current.user.id, user.id)) {
             return;
         }
         Session updated = new Session();

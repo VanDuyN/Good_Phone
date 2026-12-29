@@ -62,6 +62,16 @@ public class OrderListViewModelTest {
         assertTrue(orders.items().getValue().data.isEmpty());
     }
 
+    @Test
+    public void anOrderPushedOntoTheNextPageIsShownOnce() {
+        backend.answer(200, page(order("o1", "GP-1")).replace("\"totalPages\":1", "\"totalPages\":2"));
+        orders.refresh();
+        backend.answer(200, page(order("o1", "GP-1") + "," + order("o0", "GP-0")));
+        orders.loadMore();
+        assertEquals(2, orders.items().getValue().data.size());
+        assertEquals("o0", orders.items().getValue().data.get(1).id);
+    }
+
     private Order first() {
         return orders.items().getValue().data.get(0);
     }

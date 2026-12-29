@@ -9,12 +9,14 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.result.AppError;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import okhttp3.mockwebserver.Dispatcher;
@@ -69,6 +71,31 @@ public class AuthInterceptorTest {
         assertEquals("Bearer access-2", backend.request().getHeader("Authorization"));
         assertEquals("refresh-2", backend.store.stored.refreshToken);
         assertEquals(0, expiries.get());
+    }
+
+    @Test
+    public void aRequestIsNotRepeatedForAnotherAccount() throws Exception {
+        backend.signIn("customer");
+        backend.server.enqueue(new MockResponse().setResponseCode(401)
+                .setHeadersDelay(500, TimeUnit.MILLISECONDS)
+                .setBody("{\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"x\"}}"));
+        Thread switching = new Thread(() -> {
+            try {
+                backend.server.takeRequest(30, TimeUnit.SECONDS);
+            } catch (InterruptedException e) {
+                throw new AssertionError(e);
+            }
+            Session other = ApiServerRule.session("access-9", "refresh-9");
+            other.user.id = "someone-else";
+            backend.sessions.start(other);
+        });
+        switching.start();
+
+        assertEquals(401, backend.api.cart().execute().code());
+
+        switching.join();
+        assertEquals(1, backend.server.getRequestCount());
+        assertEquals("access-9", backend.sessions.current().accessToken);
     }
 
     @Test

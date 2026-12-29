@@ -23,6 +23,12 @@ public class FavouriteListViewModel extends PagedViewModel<ProductSummary> {
         reload();
     }
 
+    @NonNull
+    @Override
+    protected String keyOf(@NonNull ProductSummary product) {
+        return product.id;
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<ProductSummary>> callback) {
         favourites.list(page, callback);

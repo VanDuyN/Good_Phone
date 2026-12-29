@@ -9,7 +9,9 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** A list that arrives page by page while the user scrolls. */
 public abstract class PagedViewModel<T> extends SubmitViewModel {
@@ -23,6 +25,10 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
 
     /** Asks the server for one page; pages count from 1. */
     protected abstract void fetch(int page, @NonNull ResultCallback<Page<T>> callback);
+
+    /** What tells one item from another. */
+    @NonNull
+    protected abstract String keyOf(@NonNull T item);
 
     public final LiveData<UiState<List<T>>> items() {
         return items;
@@ -60,6 +66,21 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
         return state == null || state.data == null ? new ArrayList<>() : state.data;
     }
 
+    /** A new item at the top pushes others onto the next page; those would show up twice. */
+    private List<T> joined(List<T> before, List<T> next) {
+        List<T> all = new ArrayList<>(before);
+        Set<String> known = new HashSet<>();
+        for (T item : before) {
+            known.add(keyOf(item));
+        }
+        for (T item : next) {
+            if (known.add(keyOf(item))) {
+                all.add(item);
+            }
+        }
+        return all;
+    }
+
     private void load(int wanted, List<T> before) {
         int number = ++request;
         loading = true;
@@ -73,9 +94,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
                 loading = false;
                 page = wanted;
                 hasNext = result.hasNext();
-                List<T> all = new ArrayList<>(before);
-                all.addAll(result.items);
-                items.setValue(UiState.of(all));
+                items.setValue(UiState.of(joined(before, result.items)));
             }
 
             @Override
