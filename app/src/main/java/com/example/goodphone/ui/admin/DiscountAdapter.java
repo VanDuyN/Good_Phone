@@ -4,6 +4,7 @@ import android.content.res.Resources;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DiffUtil;
@@ -18,6 +19,8 @@ import com.example.goodphone.domain.Timestamps;
 
 class DiscountAdapter extends ListAdapter<Discount, DiscountAdapter.Holder> {
     interface Listener {
+        void onOpen(@NonNull Discount discount);
+
         void onToggle(@NonNull Discount discount);
     }
 
@@ -73,10 +76,13 @@ class DiscountAdapter extends ListAdapter<Discount, DiscountAdapter.Holder> {
             String days = daysOf(discount);
             binding.tvDays.setVisibility(days == null ? View.GONE : View.VISIBLE);
             binding.tvDays.setText(days);
-            binding.tvUses.setText(discount.maxUses == null
+            itemView.setOnClickListener(view -> listener.onOpen(discount));
+            String uses = discount.maxUses == null
                     ? resources.getString(R.string.discount_used, discount.timesUsed)
                     : resources.getString(R.string.discount_used_of,
-                            discount.timesUsed, discount.maxUses));
+                            discount.timesUsed, discount.maxUses);
+            binding.tvUses.setText(discount.oncePerCustomer
+                    ? resources.getString(R.string.discount_used_once_each, uses) : uses);
             binding.btnToggle.setText(
                     discount.isActive ? R.string.discount_stop : R.string.discount_start);
             binding.btnToggle.setOnClickListener(view -> listener.onToggle(discount));

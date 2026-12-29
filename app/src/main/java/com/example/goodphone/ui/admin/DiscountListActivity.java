@@ -3,6 +3,8 @@ package com.example.goodphone.ui.admin;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -32,7 +34,17 @@ public class DiscountListActivity extends AppCompatActivity {
         binding = ActivityDiscountListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(DiscountListViewModel.class);
-        adapter = new DiscountAdapter(viewModel::toggle);
+        adapter = new DiscountAdapter(new DiscountAdapter.Listener() {
+            @Override
+            public void onOpen(@NonNull Discount discount) {
+                Navigator.editDiscount(DiscountListActivity.this, discount);
+            }
+
+            @Override
+            public void onToggle(@NonNull Discount discount) {
+                viewModel.toggle(discount);
+            }
+        });
         binding.titleBar.tvTitle.setText(R.string.admin_discounts);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());
         binding.btnAddDiscount.setOnClickListener(view -> Navigator.addDiscount(this));
@@ -51,7 +63,7 @@ public class DiscountListActivity extends AppCompatActivity {
         });
     }
 
-    /** A code may have been made on the next screen. */
+    /** A code may have been made or changed on the next screen. */
     @Override
     protected void onRestart() {
         super.onRestart();

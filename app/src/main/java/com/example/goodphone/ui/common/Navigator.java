@@ -7,13 +7,16 @@ import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.ui.admin.AdminHomeActivity;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.AdminOrdersViewModel;
 import com.example.goodphone.ui.admin.AdminProductsActivity;
 import com.example.goodphone.ui.admin.CustomerListActivity;
 import com.example.goodphone.ui.admin.DiscountEditActivity;
+import com.example.goodphone.ui.admin.DiscountEditViewModel;
 import com.example.goodphone.ui.admin.DiscountListActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
@@ -242,6 +245,11 @@ public final class Navigator {
 
     public static void openDiscounts(@NonNull Context from) {
         from.startActivity(intent(from, DiscountListActivity.class));
+    }
+
+    public static void editDiscount(@NonNull Context from, @NonNull Discount discount) {
+        from.startActivity(intent(from, DiscountEditActivity.class)
+                .putExtra(DiscountEditViewModel.ARG_FORM, DiscountForm.of(discount)));
     }
 
     public static void addDiscount(@NonNull Context from) {

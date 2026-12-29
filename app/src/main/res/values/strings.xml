@@ -411,7 +411,7 @@
     <string name="discount_add">Thêm mã giảm giá</string>
     <string name="discount_save">Tạo mã</string>
     <string name="discount_saving">Đang tạo mã…</string>
-    <string name="discount_created">Đã tạo mã giảm giá</string>
+    <string name="discount_saved">Đã lưu mã giảm giá</string>
     <string name="discount_kind_percent">Giảm theo phần trăm</string>
     <string name="discount_kind_amount">Giảm một số tiền</string>
     <string name="discount_value">Mức giảm (phần trăm hoặc đồng)</string>
@@ -586,4 +586,9 @@
     <string name="sales_products">Bán chạy nhất</string>
     <string name="sales_by_day">Theo ngày</string>
     <string name="sales_by_month">Theo tháng</string>
+
+    <!-- Editing a discount code -->
+    <string name="discount_edit">Sửa mã giảm giá</string>
+    <string name="discount_once">Mỗi tài khoản chỉ dùng cho một đơn (khách không đăng nhập không dùng được)</string>
+    <string name="discount_used_once_each">%1$s · mỗi tài khoản một lần</string>
 </resources>

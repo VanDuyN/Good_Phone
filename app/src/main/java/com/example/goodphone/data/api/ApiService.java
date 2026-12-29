@@ -6,6 +6,7 @@ import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.data.model.DiscountInput;
+import com.example.goodphone.data.model.DiscountLimits;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.MyReview;
@@ -259,6 +260,9 @@ public interface ApiService {
 
     @PATCH("admin/discounts/{code}")
     Call<Discount> switchDiscount(@Path("code") String code, @Body Requests.Active body);
+
+    @PATCH("admin/discounts/{code}")
+    Call<Discount> changeDiscount(@Path("code") String code, @Body DiscountLimits limits);
 
     @GET("admin/orders")
     Call<Page<Order>> adminOrders(@QueryMap Map<String, String> query);
