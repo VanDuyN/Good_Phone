@@ -54,6 +54,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 |---|---|---|
 | Phân trang danh sách | Bản cũ tải toàn bộ sản phẩm | xong (`feat/products-backend`) |
 | Rút gọn mã và tài nguyên bản release (R8) | APK nhỏ hơn, khó đọc ngược hơn | xong `build/release-shrinking` |
+| Không tải lại danh sách máy khi chưa có gì đổi | Mỗi lần quay về trang chủ là tải lại nguyên danh sách | xong `perf/http-cache`: vẫn hỏi máy chủ mỗi lần, máy chủ trả 304 khi không đổi |
 
 ## Trải nghiệm
 

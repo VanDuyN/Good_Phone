@@ -6,6 +6,7 @@ Newest first. The app has not been released under a version number since the reb
 
 ### Changed
 
+- Product lists that did not change since the last look are not downloaded again
 - The app talks to [goodphone-backend](https://github.com/VanDuyN/goodphone-backend) instead of Firebase. Prices, totals, stock and the staff role are decided by the server.
 - Structure: MVVM with ViewModel and LiveData, repositories, Hilt, one `Navigator`, ViewBinding, `ListAdapter`. Tests check the rules between the layers.
 - Gradle 8.11, Android Gradle Plugin 8.10, target SDK 36, a version catalog, Material Components.

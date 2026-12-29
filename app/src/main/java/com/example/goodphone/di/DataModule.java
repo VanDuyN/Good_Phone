@@ -16,6 +16,8 @@ import dagger.hilt.InstallIn;
 import dagger.hilt.android.qualifiers.ApplicationContext;
 import dagger.hilt.components.SingletonComponent;
 
+import java.io.File;
+
 import javax.inject.Singleton;
 
 /** What Hilt cannot build from a constructor. Everything else is marked with {@code @Inject}. */
@@ -33,8 +35,9 @@ final class DataModule {
 
     @Provides
     @Singleton
-    static ApiService api(SessionManager sessions) {
+    static ApiService api(@ApplicationContext Context context, SessionManager sessions) {
         return ApiClient.create(
-                ApiBaseUrl.require(BuildConfig.API_BASE_URL, BuildConfig.ALLOW_HTTP), sessions);
+                ApiBaseUrl.require(BuildConfig.API_BASE_URL, BuildConfig.ALLOW_HTTP), sessions,
+                new File(context.getCacheDir(), "answers"));
     }
 }
