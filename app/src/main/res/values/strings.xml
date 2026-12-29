@@ -445,4 +445,14 @@
 
     <!-- Suggestions below a product -->
     <string name="related_title">Có thể bạn cũng thích</string>
+
+    <!-- Price and sale filters -->
+    <string name="filter_on_sale">Đang giảm giá</string>
+    <string name="price_filter_title">Khoảng giá</string>
+    <string name="price_filter">Giá: %1$s ▾</string>
+    <string name="price_any">Tất cả</string>
+    <string name="price_under_5">Dưới 5 triệu</string>
+    <string name="price_5_to_10">5 đến 10 triệu</string>
+    <string name="price_10_to_20">10 đến 20 triệu</string>
+    <string name="price_from_20">Từ 20 triệu</string>
 </resources>

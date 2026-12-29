@@ -433,4 +433,14 @@
 
     <!-- Suggestions below a product -->
     <string name="related_title">You may also like</string>
+
+    <!-- Price and sale filters -->
+    <string name="filter_on_sale">On sale</string>
+    <string name="price_filter_title">Price range</string>
+    <string name="price_filter">Price: %1$s ▾</string>
+    <string name="price_any">Any</string>
+    <string name="price_under_5">Under 5 million</string>
+    <string name="price_5_to_10">5 to 10 million</string>
+    <string name="price_10_to_20">10 to 20 million</string>
+    <string name="price_from_20">From 20 million</string>
 </resources>

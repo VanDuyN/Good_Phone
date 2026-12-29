@@ -64,6 +64,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Yêu thích: trái tim trên thẻ sản phẩm trước đây chỉ là hình | Khách bấm mà không có gì xảy ra | xong (`feat/favourites`) |
 | Đánh giá sản phẩm | API đã có, app chưa dùng | xong (`feat/reviews`) |
 | Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | xong `feat/account-security` |
+| Lọc theo khoảng giá và máy đang giảm giá | Khách mua theo túi tiền; API đã có | xong `feat/sale-filter` |
 | Máy tương tự dưới trang sản phẩm | API đã có; máy hết hàng là khách không còn đường đi tiếp | xong `feat/related-products` |
 | Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Danh sách khách hàng cho admin, đơn của từng khách | Nút cũ không mở gì | xong (`feat/admin-customers`) |

@@ -82,17 +82,17 @@ public class ProductListViewModelTest {
         backend.request();
 
         backend.answer(200, page(1, 1, "p3"));
-        list.sort(ProductQuery.Sort.PRICE_DESC);
+        list.filter(list.query().withSort(ProductQuery.Sort.PRICE_DESC));
         String sorted = backend.request().getPath();
         assertTrue(sorted.contains("sort=price_desc") && sorted.contains("q=nokia"));
 
         backend.answer(200, page(1, 1, "p4"));
-        list.showInStockOnly(true);
+        list.filter(list.query().withInStockOnly(true));
         String filtered = backend.request().getPath();
         assertTrue(filtered.contains("inStock=true") && filtered.contains("sort=price_desc"));
 
-        list.showInStockOnly(true);
-        list.sort(ProductQuery.Sort.PRICE_DESC);
+        list.filter(list.query().withInStockOnly(true));
+        list.filter(list.query().withSort(ProductQuery.Sort.PRICE_DESC));
         assertEquals(4, backend.server.getRequestCount());
     }
 
