@@ -574,6 +574,11 @@
     <string name="sales_products">Best sellers</string>
     <string name="sales_by_day">By day</string>
     <string name="sales_by_month">By month</string>
+    <string name="export_orders">Save the orders placed (CSV)</string>
+    <string name="export_loading">Fetching the orders…</string>
+    <string name="export_saved">Saved. The file holds names, phone numbers and addresses of customers: keep it safe.</string>
+    <string name="export_failed">The file could not be saved. Please try again.</string>
+    <string name="error_export_too_large">Too many orders for one file. Choose a shorter period.</string>
 
     <!-- Editing a discount code -->
     <string name="discount_edit">Edit discount code</string>

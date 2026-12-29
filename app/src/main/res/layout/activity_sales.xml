@@ -58,6 +58,18 @@
                 android:textColor="@color/black_800"
                 android:textSize="@dimen/text_16" />
 
+            <Button
+                android:id="@+id/btn_export"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_15"
+                android:background="@drawable/bg_line_green"
+                android:minHeight="48dp"
+                android:text="@string/export_orders"
+                android:textAllCaps="false"
+                android:textColor="@color/green_dark"
+                android:textSize="@dimen/text_16" />
+
             <TextView
                 android:id="@+id/tv_products"
                 android:layout_width="match_parent"

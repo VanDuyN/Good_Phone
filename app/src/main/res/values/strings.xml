@@ -586,6 +586,11 @@
     <string name="sales_products">Bán chạy nhất</string>
     <string name="sales_by_day">Theo ngày</string>
     <string name="sales_by_month">Theo tháng</string>
+    <string name="export_orders">Lưu danh sách đơn đã đặt (CSV)</string>
+    <string name="export_loading">Đang lấy danh sách đơn…</string>
+    <string name="export_saved">Đã lưu. Tệp có tên, số điện thoại và địa chỉ của khách, hãy giữ cẩn thận.</string>
+    <string name="export_failed">Không lưu được tệp. Hãy thử lại.</string>
+    <string name="error_export_too_large">Quá nhiều đơn cho một tệp. Hãy chọn khoảng thời gian ngắn hơn.</string>
 
     <!-- Editing a discount code -->
     <string name="discount_edit">Sửa mã giảm giá</string>
