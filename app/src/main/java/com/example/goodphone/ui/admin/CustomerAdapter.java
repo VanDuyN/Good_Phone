@@ -18,6 +18,8 @@ import com.example.goodphone.domain.Timestamps;
 class CustomerAdapter extends ListAdapter<Customer, CustomerAdapter.Holder> {
     interface Listener {
         void onOpen(@NonNull Customer customer);
+
+        void onToggleBlocked(@NonNull Customer customer);
     }
 
     private static final DiffUtil.ItemCallback<Customer> DIFF =
@@ -62,7 +64,8 @@ class CustomerAdapter extends ListAdapter<Customer, CustomerAdapter.Holder> {
 
         void bind(Customer customer) {
             Resources resources = itemView.getResources();
-            binding.tvName.setText(customer.fullName());
+            binding.tvName.setText(!customer.isBlocked ? customer.fullName()
+                    : resources.getString(R.string.customer_blocked, customer.fullName()));
             binding.tvEmail.setText(customer.email);
             binding.tvPhone.setText(customer.phone);
             binding.tvOrders.setText(
@@ -71,6 +74,9 @@ class CustomerAdapter extends ListAdapter<Customer, CustomerAdapter.Holder> {
                     R.string.customer_spent, Money.format(customer.totalSpent)));
             binding.tvSince.setText(resources.getString(
                     R.string.customer_since, Timestamps.format(customer.createdAt)));
+            binding.btnBlock.setText(
+                    customer.isBlocked ? R.string.customer_unblock : R.string.customer_block);
+            binding.btnBlock.setOnClickListener(view -> listener.onToggleBlocked(customer));
             itemView.setOnClickListener(view -> listener.onOpen(customer));
         }
     }

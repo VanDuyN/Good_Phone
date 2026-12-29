@@ -2,9 +2,11 @@ package com.example.goodphone.ui.admin;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.repo.CustomerRepository;
+import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.PagedViewModel;
 
@@ -40,6 +42,27 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
             topSpendingFirst = wanted;
             reload();
         }
+    }
+
+    /** Closes the account, or opens a closed one again. */
+    public void toggleBlocked(@NonNull Customer customer) {
+        if (!begin()) {
+            return;
+        }
+        customers.setBlocked(customer.id, !customer.isBlocked, new ResultCallback<Customer>() {
+            @Override
+            public void onSuccess(Customer changed) {
+                finish();
+                show(changed.isBlocked
+                        ? R.string.customer_now_blocked : R.string.customer_now_unblocked);
+                refresh();
+            }
+
+            @Override
+            public void onError(@NonNull AppError error) {
+                fail(error);
+            }
+        });
     }
 
     @NonNull

@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.databinding.ActivityCustomerListBinding;
+import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.SearchInput;
@@ -21,7 +23,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.List;
 
-/** Who shops here. A tap opens that customer's orders. */
+/** Who shops here. A tap opens that customer's orders; the button closes the account. */
 @AndroidEntryPoint
 public class CustomerListActivity extends AppCompatActivity {
     private ActivityCustomerListBinding binding;
@@ -34,8 +36,18 @@ public class CustomerListActivity extends AppCompatActivity {
         binding = ActivityCustomerListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(CustomerListViewModel.class);
-        adapter = new CustomerAdapter(customer ->
-                Navigator.openCustomerOrders(this, customer.id, customer.fullName()));
+        adapter = new CustomerAdapter(new CustomerAdapter.Listener() {
+            @Override
+            public void onOpen(@NonNull Customer customer) {
+                Navigator.openCustomerOrders(
+                        CustomerListActivity.this, customer.id, customer.fullName());
+            }
+
+            @Override
+            public void onToggleBlocked(@NonNull Customer customer) {
+                toggleBlocked(customer);
+            }
+        });
         binding.titleBar.tvTitle.setText(R.string.admin_customers);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());
         binding.customerList.setLayoutManager(new LinearLayoutManager(this));
@@ -54,6 +66,15 @@ public class CustomerListActivity extends AppCompatActivity {
                 Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void toggleBlocked(Customer customer) {
+        if (customer.isBlocked) {
+            viewModel.toggleBlocked(customer);
+        } else {
+            Dialogs.confirm(this, R.string.customer_block_title, R.string.customer_block_detail,
+                    R.string.customer_block, () -> viewModel.toggleBlocked(customer));
+        }
     }
 
     private void show(UiState<List<Customer>> loaded) {

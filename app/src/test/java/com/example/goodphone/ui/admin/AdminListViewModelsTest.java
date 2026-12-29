@@ -19,6 +19,7 @@ import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 
 import okhttp3.HttpUrl;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -121,6 +122,28 @@ public class AdminListViewModelsTest {
         assertEquals("top_spending", url.queryParameter("sort"));
         assertEquals("an", url.queryParameter("q"));
         assertEquals(3, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void blockingACustomerReadsTheListAgain() throws Exception {
+        backend.answer(200, NOTHING);
+        CustomerListViewModel customers =
+                new CustomerListViewModel(new CustomerRepository(backend.api));
+        backend.request();
+        Customer customer = new Customer();
+        customer.id = "c1";
+        backend.answer(200, "{\"id\":\"c1\",\"isBlocked\":true}");
+        backend.answer(200, NOTHING);
+        customers.toggleBlocked(customer);
+        assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/block"));
+        assertEquals(R.string.customer_now_blocked, (int) customers.message().getValue().take());
+        assertTrue(backend.request().getPath().contains("/admin/customers?"));
+
+        customer.isBlocked = true;
+        backend.answerError(404, AppError.NOT_FOUND);
+        customers.toggleBlocked(customer);
+        assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/unblock"));
+        assertEquals(R.string.error_not_found, (int) customers.message().getValue().take());
     }
 
     @Test

@@ -18,6 +18,7 @@ public final class AppError {
     public static final String UNAUTHORIZED = "UNAUTHORIZED";
     public static final String TOKEN_EXPIRED = "TOKEN_EXPIRED";
     public static final String INVALID_CREDENTIALS = "INVALID_CREDENTIALS";
+    public static final String ACCOUNT_BLOCKED = "ACCOUNT_BLOCKED";
     public static final String INVALID_REFRESH_TOKEN = "INVALID_REFRESH_TOKEN";
     public static final String FORBIDDEN = "FORBIDDEN";
     public static final String NOT_FOUND = "NOT_FOUND";
