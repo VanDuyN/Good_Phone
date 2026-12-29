@@ -4,6 +4,7 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.data.api.ApiBaseUrl;
 import com.example.goodphone.data.api.ApiClient;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.repo.AddressRepository;
@@ -27,7 +28,8 @@ public final class AppContainer {
 
     AppContainer(@NonNull Context context) {
         sessions = new SessionManager(new KeystoreSessionStore(context));
-        ApiService api = ApiClient.create(BuildConfig.API_BASE_URL, sessions);
+        ApiService api = ApiClient.create(
+                ApiBaseUrl.require(BuildConfig.API_BASE_URL, BuildConfig.DEBUG), sessions);
         auth = new AuthRepository(api, sessions);
         products = new ProductRepository(api);
         cart = new CartRepository(api);
