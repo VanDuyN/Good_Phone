@@ -110,6 +110,14 @@ public final class Requests {
         }
     }
 
+    public static class Active {
+        public final boolean isActive;
+
+        public Active(boolean isActive) {
+            this.isActive = isActive;
+        }
+    }
+
     public static class Lookup {
         public final String code;
         public final String phone;

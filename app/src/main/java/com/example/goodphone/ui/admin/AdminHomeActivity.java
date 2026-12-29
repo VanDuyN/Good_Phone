@@ -30,6 +30,7 @@ public class AdminHomeActivity extends AppCompatActivity {
         binding.btnQLKH.setOnClickListener(
                 view -> Navigator.openCustomers(this));
         binding.btnStats.setOnClickListener(view -> Navigator.openStats(this));
+        binding.btnDiscounts.setOnClickListener(view -> Navigator.openDiscounts(this));
         binding.btnLogout.setOnClickListener(view -> Dialogs.confirm(this,
                 R.string.logout_title, R.string.logout_detail, R.string.confirm, this::logout));
     }

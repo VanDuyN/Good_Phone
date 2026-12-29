@@ -392,4 +392,42 @@
     <string name="order_discount">Discount code %1$s</string>
     <string name="error_discount_not_valid">This discount code is wrong, has ended or is used up</string>
     <string name="error_discount_below_minimum">The goods cost less than this discount code asks for</string>
+
+    <!-- Discount codes for staff -->
+    <string name="admin_discounts">Discounts</string>
+    <string name="discounts_empty">No discount codes yet</string>
+    <string name="discount_add">Add a discount code</string>
+    <string name="discount_save">Create the code</string>
+    <string name="discount_saving">Creating the code…</string>
+    <string name="discount_created">Discount code created</string>
+    <string name="discount_kind_percent">A percentage off</string>
+    <string name="discount_kind_amount">An amount off</string>
+    <string name="discount_value">Discount (percent or dong)</string>
+    <string name="discount_max_amount">At most, in dong (optional)</string>
+    <string name="discount_min_subtotal">Goods cost at least, in dong (optional)</string>
+    <string name="discount_starts_on">First day, dd/mm/yyyy (optional)</string>
+    <string name="discount_ends_on">Last day, dd/mm/yyyy (optional)</string>
+    <string name="discount_max_uses">Number of uses (optional)</string>
+    <string name="discount_code_stopped">%1$s (off)</string>
+    <string name="discount_percent_off">%1$d%% off</string>
+    <string name="discount_percent_off_most">%1$d%% off, at most %2$s</string>
+    <string name="discount_amount_off">%1$s off</string>
+    <string name="discount_minimum">Goods from %1$s</string>
+    <string name="discount_from">From %1$s</string>
+    <string name="discount_until">Until %1$s</string>
+    <string name="discount_between">%1$s to %2$s</string>
+    <string name="discount_used">Used: %1$d</string>
+    <string name="discount_used_of">Used: %1$d of %2$d</string>
+    <string name="discount_stop">Turn off</string>
+    <string name="discount_start">Turn on</string>
+    <string name="discount_stopped">The code is off</string>
+    <string name="discount_started">The code is on</string>
+    <string name="discount_invalid_code">A code has 3–20 letters, digits or dashes</string>
+    <string name="discount_invalid_value">The discount must be 1 to 100 percent, or 1 to 1 billion dong</string>
+    <string name="discount_invalid_max_amount">The highest discount is not valid</string>
+    <string name="discount_invalid_min_subtotal">The lowest cost of the goods is not valid</string>
+    <string name="discount_invalid_start">The first day is not valid, for example 20/01/2027</string>
+    <string name="discount_invalid_end">The last day is not valid or is before the first</string>
+    <string name="discount_invalid_uses">The number of uses must be 1 to 1,000,000</string>
+    <string name="error_discount_exists">This discount code already exists</string>
 </resources>

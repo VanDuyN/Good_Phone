@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.admin.DiscountCreateActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/space_15">
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_code"
+                android:text="@string/discount_code" />
+
+            <EditText
+                android:id="@+id/edt_code"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="20" />
+
+            <RadioGroup
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_15"
+                android:checkedButton="@id/rb_percent"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rb_percent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/discount_kind_percent"
+                    android:textSize="@dimen/text_16" />
+
+                <RadioButton
+                    android:id="@+id/rb_amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/discount_kind_amount"
+                    android:textSize="@dimen/text_16" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_value"
+                android:text="@string/discount_value" />
+
+            <EditText
+                android:id="@+id/edt_value"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10" />
+
+            <LinearLayout
+                android:id="@+id/group_max_amount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Widget.GoodPhone.FormLabel"
+                    android:labelFor="@id/edt_max_amount"
+                    android:text="@string/discount_max_amount" />
+
+                <EditText
+                    android:id="@+id/edt_max_amount"
+                    style="@style/Widget.GoodPhone.FormField"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="10" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_min_subtotal"
+                android:text="@string/discount_min_subtotal" />
+
+            <EditText
+                android:id="@+id/edt_min_subtotal"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="10" />
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_starts_on"
+                android:text="@string/discount_starts_on" />
+
+            <EditText
+                android:id="@+id/edt_starts_on"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="date"
+                android:maxLength="10" />
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_ends_on"
+                android:text="@string/discount_ends_on" />
+
+            <EditText
+                android:id="@+id/edt_ends_on"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="date"
+                android:maxLength="10" />
+
+            <TextView
+                style="@style/Widget.GoodPhone.FormLabel"
+                android:labelFor="@id/edt_max_uses"
+                android:text="@string/discount_max_uses" />
+
+            <EditText
+                android:id="@+id/edt_max_uses"
+                style="@style/Widget.GoodPhone.FormField"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="7" />
+
+            <Button
+                android:id="@+id/btn_save_discount"
+                style="@style/Widget.GoodPhone.FormButton"
+                android:text="@string/discount_save" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

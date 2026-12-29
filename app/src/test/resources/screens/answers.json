@@ -1092,5 +1092,41 @@
   ],
   "totalQuantity": 2,
   "subtotal": 36980000
+ },
+ "GET admin/discounts": {
+  "items": [
+   {
+    "code": "TET2027",
+    "kind": "percent",
+    "value": 10,
+    "maxAmount": 500000,
+    "minSubtotal": 3000000,
+    "startsOn": "2027-01-20",
+    "endsOn": "2027-02-10",
+    "maxUses": 100,
+    "isActive": true,
+    "timesUsed": 3,
+    "createdAt": "2026-12-29T16:45:00.000Z"
+   },
+   {
+    "code": "FREESHIP",
+    "kind": "amount",
+    "value": 30000,
+    "maxAmount": null,
+    "minSubtotal": 0,
+    "startsOn": null,
+    "endsOn": null,
+    "maxUses": null,
+    "isActive": false,
+    "timesUsed": 0,
+    "createdAt": "2026-12-29T16:45:00.000Z"
+   }
+  ],
+  "pagination": {
+   "page": 1,
+   "limit": 20,
+   "total": 2,
+   "totalPages": 1
+  }
  }
 }
