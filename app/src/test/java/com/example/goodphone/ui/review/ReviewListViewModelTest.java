@@ -20,7 +20,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 public class ReviewListViewModelTest {
-    private static final String REVIEW = "{\"id\":\"r1\",\"rating\":4,\"comment\":null,"
+    private static final String REVIEW = "{\"id\":\"r1\",\"rating\":4,\"comment\":\"\","
             + "\"authorName\":\"An N.\",\"createdAt\":\"2026-12-29T16:45:00.000Z\","
             + "\"updatedAt\":\"2026-12-29T16:45:00.000Z\"}";
 
@@ -37,6 +37,7 @@ public class ReviewListViewModelTest {
         assertEquals("/api/v1/products/p1/reviews?page=1&limit=20", backend.request().getPath());
         Review review = list.items().getValue().data.get(0);
         assertEquals(4, review.rating);
+        assertFalse(review.hasComment());
         assertFalse(review.isEdited());
         assertFalse(list.mine().getValue().canReview);
         assertEquals(1, backend.server.getRequestCount());

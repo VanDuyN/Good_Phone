@@ -8,11 +8,15 @@ import java.util.Objects;
 public class Review {
     public String id;
     public int rating;
-    /** Null when the customer only gave stars. */
+    /** Empty when the customer only gave stars. */
     public String comment;
     public String authorName;
     public String createdAt;
     public String updatedAt;
+
+    public boolean hasComment() {
+        return comment != null && !comment.isEmpty();
+    }
 
     public boolean isEdited() {
         return !Objects.equals(createdAt, updatedAt);
