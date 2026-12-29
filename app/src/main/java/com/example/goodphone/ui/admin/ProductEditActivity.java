@@ -2,10 +2,7 @@ package com.example.goodphone.ui.admin;
 
 import android.net.Uri;
 import android.os.Bundle;
-import android.text.InputFilter;
 import android.view.View;
-import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -17,10 +14,8 @@ import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.bumptech.glide.Glide;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
-import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.databinding.ActivityProductEditBinding;
 import com.example.goodphone.domain.ProductForm;
 import com.example.goodphone.ui.common.BusyDialog;
@@ -33,9 +28,10 @@ import dagger.hilt.android.AndroidEntryPoint;
 /** Adds a product, or changes one when started with an id. */
 @AndroidEntryPoint
 public class ProductEditActivity extends AppCompatActivity {
-    private ActivityProductEditBinding binding;
     private static final String STATE_FILLED = "filled";
 
+    private ActivityProductEditBinding binding;
+    private ProductFields fields;
     private ProductEditViewModel viewModel;
     private BusyDialog busy;
     /** The form is filled in from the server once; after that it belongs to the user. */
@@ -47,6 +43,7 @@ public class ProductEditActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = ActivityProductEditBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+        fields = new ProductFields(binding);
         filled = savedInstanceState != null && savedInstanceState.getBoolean(STATE_FILLED);
         viewModel = new ViewModelProvider(this).get(ProductEditViewModel.class);
         busy = new BusyDialog(this, R.string.product_saving);
@@ -56,10 +53,6 @@ public class ProductEditActivity extends AppCompatActivity {
         if (viewModel.isEditing()) {
             binding.tvProductEditTitle.setText(R.string.product_edit);
             binding.btnSave.setText(R.string.save);
-        }
-        for (EditText field : specFields()) {
-            field.setFilters(new InputFilter[]{
-                    new InputFilter.LengthFilter(ProductForm.SPEC_MAX)});
         }
         binding.btnClose.setOnClickListener(view -> finish());
         binding.btnSave.setOnClickListener(view -> save());
@@ -82,7 +75,7 @@ public class ProductEditActivity extends AppCompatActivity {
         viewModel.newStock().observe(this, event -> {
             Integer stock = event.take();
             if (stock != null) {
-                fill(binding.edtAddQuantityProduct, String.valueOf(stock));
+                fields.showStock(stock);
             }
         });
         viewModel.done().observe(this, done -> {
@@ -100,8 +93,7 @@ public class ProductEditActivity extends AppCompatActivity {
 
     private void show(UiState<Product> loaded) {
         StateView state = binding.productEditState;
-        binding.addProductFragment
-                .setVisibility(loaded.data == null ? View.GONE : View.VISIBLE);
+        binding.addProductFragment.setVisibility(loaded.data == null ? View.GONE : View.VISIBLE);
         if (loaded.isLoading()) {
             state.showLoading();
         } else if (loaded.error != null) {
@@ -109,12 +101,11 @@ public class ProductEditActivity extends AppCompatActivity {
         } else {
             state.hide();
             if (viewModel.image() == null) {
-                ProductImages.load(binding.btnAddImageProduct,
-                        loaded.data.imageUrl);
+                ProductImages.load(binding.btnAddImageProduct, loaded.data.imageUrl);
             }
             if (!filled) {
                 filled = true;
-                fill(loaded.data);
+                fields.show(loaded.data);
             }
         }
     }
@@ -136,121 +127,17 @@ public class ProductEditActivity extends AppCompatActivity {
     }
 
     private void preview(byte[] jpeg) {
-        ImageView button = binding.btnAddImageProduct;
-        Glide.with(this).load(jpeg).into(button);
+        ProductImages.load(binding.btnAddImageProduct, jpeg);
     }
 
     private void save() {
-        ProductForm form = new ProductForm(typed(binding.edtAddNameProduct),
-                typed(binding.edtAddProductionCompanyProduct),
-                typed(binding.edtAddPriceProduct), typed(binding.edtAddQuantityProduct));
-        switch (form.check()) {
-            case NAME:
-                reject(binding.edtAddNameProduct, R.string.product_name_invalid);
-                break;
-            case BRAND:
-                reject(binding.edtAddProductionCompanyProduct, R.string.product_brand_invalid);
-                break;
-            case PRICE:
-                reject(binding.edtAddPriceProduct, R.string.product_price_invalid);
-                break;
-            case STOCK:
-                reject(binding.edtAddQuantityProduct, R.string.product_stock_invalid);
-                break;
-            default:
-                viewModel.save(form.toInput(specs()));
+        ProductForm form = fields.form();
+        ProductForm.Problem problem = form.check();
+        if (problem == ProductForm.Problem.NONE) {
+            viewModel.save(form.toInput(fields.specs()));
+        } else {
+            fields.reject(problem);
         }
-    }
-
-    private EditText[] specFields() {
-        return new EditText[]{
-                binding.edtAddScreenSizeProduct,
-                binding.edtAddScreenTechnologyProduct,
-                binding.edtAddScreenFeatureProduct,
-                binding.edtAddRearCameraProduct,
-                binding.edtAddVideoRearCameraProduct,
-                binding.edtAddFrontCameraProduct,
-                binding.edtAddVideoFrontCameraProduct,
-                binding.edtAddChipsetProduct,
-                binding.edtAddRamProduct,
-                binding.edtAddRomProduct,
-                binding.edtAddPinProduct,
-                binding.edtAddChargerProduct,
-                binding.edtAddOperatingSystemProduct,
-                binding.edtAddNetworkSupportProduct,
-                binding.edtAddWifiProduct,
-                binding.edtAddBluetoothProduct,
-                binding.edtAddGPSProduct,
-                binding.edtAddWaterproofProduct,
-                binding.edtAddAudioTechnologyProduct
-        };
-    }
-
-    private void reject(EditText field, @StringRes int message) {
-        field.setError(getString(message));
-        field.requestFocus();
-    }
-
-    private ProductSpecs specs() {
-        ProductSpecs specs = new ProductSpecs();
-        specs.screenSize = typed(binding.edtAddScreenSizeProduct);
-        specs.screenTechnology = typed(binding.edtAddScreenTechnologyProduct);
-        specs.screenFeature = typed(binding.edtAddScreenFeatureProduct);
-        specs.rearCamera = typed(binding.edtAddRearCameraProduct);
-        specs.rearVideo = typed(binding.edtAddVideoRearCameraProduct);
-        specs.frontCamera = typed(binding.edtAddFrontCameraProduct);
-        specs.frontVideo = typed(binding.edtAddVideoFrontCameraProduct);
-        specs.chipset = typed(binding.edtAddChipsetProduct);
-        specs.ram = typed(binding.edtAddRamProduct);
-        specs.rom = typed(binding.edtAddRomProduct);
-        specs.battery = typed(binding.edtAddPinProduct);
-        specs.charger = typed(binding.edtAddChargerProduct);
-        specs.operatingSystem = typed(binding.edtAddOperatingSystemProduct);
-        specs.network = typed(binding.edtAddNetworkSupportProduct);
-        specs.wifi = typed(binding.edtAddWifiProduct);
-        specs.bluetooth = typed(binding.edtAddBluetoothProduct);
-        specs.gps = typed(binding.edtAddGPSProduct);
-        specs.waterproof = typed(binding.edtAddWaterproofProduct);
-        specs.audio = typed(binding.edtAddAudioTechnologyProduct);
-        return specs;
-    }
-
-    private void fill(Product product) {
-        fill(binding.edtAddNameProduct, product.name);
-        fill(binding.edtAddProductionCompanyProduct, product.brand);
-        fill(binding.edtAddPriceProduct, String.valueOf(product.price));
-        fill(binding.edtAddQuantityProduct, String.valueOf(product.stock));
-        ProductSpecs specs = product.specs;
-        if (specs == null) {
-            return;
-        }
-        fill(binding.edtAddScreenSizeProduct, specs.screenSize);
-        fill(binding.edtAddScreenTechnologyProduct, specs.screenTechnology);
-        fill(binding.edtAddScreenFeatureProduct, specs.screenFeature);
-        fill(binding.edtAddRearCameraProduct, specs.rearCamera);
-        fill(binding.edtAddVideoRearCameraProduct, specs.rearVideo);
-        fill(binding.edtAddFrontCameraProduct, specs.frontCamera);
-        fill(binding.edtAddVideoFrontCameraProduct, specs.frontVideo);
-        fill(binding.edtAddChipsetProduct, specs.chipset);
-        fill(binding.edtAddRamProduct, specs.ram);
-        fill(binding.edtAddRomProduct, specs.rom);
-        fill(binding.edtAddPinProduct, specs.battery);
-        fill(binding.edtAddChargerProduct, specs.charger);
-        fill(binding.edtAddOperatingSystemProduct, specs.operatingSystem);
-        fill(binding.edtAddNetworkSupportProduct, specs.network);
-        fill(binding.edtAddWifiProduct, specs.wifi);
-        fill(binding.edtAddBluetoothProduct, specs.bluetooth);
-        fill(binding.edtAddGPSProduct, specs.gps);
-        fill(binding.edtAddWaterproofProduct, specs.waterproof);
-        fill(binding.edtAddAudioTechnologyProduct, specs.audio);
-    }
-
-    private void fill(EditText field, String value) {
-        field.setText(value);
-    }
-
-    private String typed(EditText field) {
-        return field.getText().toString().trim();
     }
 
     private void toast(@StringRes int text) {

@@ -2,7 +2,6 @@ package com.example.goodphone.ui.product;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -102,28 +101,24 @@ public class ProductDetailActivity extends AppCompatActivity {
     private void bind(Product shown) {
         ProductImages.load(binding.imgMain, shown.imageUrl);
         binding.imgMain.setContentDescription(shown.name);
-        set(binding.nameProductDetail, shown.name);
-        set(binding.priceDetail, Money.format(shown.price));
-        set(binding.numRatingDetail, shown.rating > 0
+        binding.nameProductDetail.setText(shown.name);
+        binding.priceDetail.setText(Money.format(shown.price));
+        binding.numRatingDetail.setText(shown.rating > 0
                 ? getString(R.string.rating_out_of_five, shown.rating)
                 : getString(R.string.not_rated));
-        set(binding.tvQuantity, shown.isInStock()
+        binding.tvQuantity.setText(shown.isInStock()
                 ? getString(R.string.stock_left, shown.stock) : getString(R.string.out_of_stock));
         ProductSpecs specs = specsOf(shown);
-        set(binding.tvScreenSize, SpecsDialog.orDash(specs.screenSize));
-        set(binding.tvScreenTechnology, SpecsDialog.orDash(specs.screenTechnology));
-        set(binding.tvScreenFeature, SpecsDialog.orDash(specs.screenFeature));
-        set(binding.tvRearCamera, SpecsDialog.orDash(specs.rearCamera));
-        set(binding.tvFrontCamera, SpecsDialog.orDash(specs.frontCamera));
-        set(binding.tvRom, SpecsDialog.orDash(specs.rom));
-        set(binding.tvChipset, SpecsDialog.orDash(specs.chipset));
+        binding.tvScreenSize.setText(SpecsDialog.orDash(specs.screenSize));
+        binding.tvScreenTechnology.setText(SpecsDialog.orDash(specs.screenTechnology));
+        binding.tvScreenFeature.setText(SpecsDialog.orDash(specs.screenFeature));
+        binding.tvRearCamera.setText(SpecsDialog.orDash(specs.rearCamera));
+        binding.tvFrontCamera.setText(SpecsDialog.orDash(specs.frontCamera));
+        binding.tvRom.setText(SpecsDialog.orDash(specs.rom));
+        binding.tvChipset.setText(SpecsDialog.orDash(specs.chipset));
     }
 
     private static ProductSpecs specsOf(Product product) {
         return product.specs == null ? new ProductSpecs() : product.specs;
-    }
-
-    private void set(TextView view, String text) {
-        view.setText(text);
     }
 }
