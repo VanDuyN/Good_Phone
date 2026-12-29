@@ -7,6 +7,7 @@ import androidx.lifecycle.SavedStateHandle;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.repo.AdminOrderRepository;
+import com.example.goodphone.data.repo.OrderFilter;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.order.OrderListViewModel;
 
@@ -22,12 +23,14 @@ public class AdminOrdersViewModel extends OrderListViewModel {
 
     private final AdminOrderRepository orders;
     private final SavedStateHandle args;
+    private OrderFilter filter;
 
     @Inject
     public AdminOrdersViewModel(@NonNull AdminOrderRepository orders,
                                 @NonNull SavedStateHandle args) {
         this.orders = orders;
         this.args = args;
+        this.filter = new OrderFilter(args.get(ARG_CUSTOMER));
     }
 
     /** Null when the screen shows everybody's orders. */
@@ -36,9 +39,18 @@ public class AdminOrdersViewModel extends OrderListViewModel {
         return args.get(ARG_CUSTOMER_NAME);
     }
 
+    public OrderFilter filter() {
+        return filter;
+    }
+
+    public void filter(@NonNull OrderFilter wanted) {
+        filter = wanted;
+        reload();
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Order>> callback) {
-        orders.list(group(), text(), args.get(ARG_CUSTOMER), page, callback);
+        orders.list(group(), text(), filter, page, callback);
     }
 
     @Override

@@ -42,6 +42,7 @@ import com.example.goodphone.data.repo.CartRepository;
 import com.example.goodphone.data.repo.CustomerRepository;
 import com.example.goodphone.data.repo.DiscountRepository;
 import com.example.goodphone.data.repo.FavouriteRepository;
+import com.example.goodphone.data.repo.OrderFilter;
 import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.repo.ProductQuery;
@@ -61,6 +62,7 @@ import org.junit.Test;
 
 import java.util.Base64;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Consumer;
 
@@ -229,7 +231,7 @@ public class BackendContractTest {
 
         App staff = admin();
         Order seen = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
-                OrderGroup.ACTIVE, placed.code, null, 1, done)).items.get(0);
+                OrderGroup.ACTIVE, placed.code, new OrderFilter(null), 1, done)).items.get(0);
         for (String expected : new String[]{"confirmed", "shipping", "delivered"}) {
             assertTrue(seen.allows(Order.ACTION_ADVANCE));
             Order before = seen;
@@ -470,8 +472,18 @@ public class BackendContractTest {
                 staff.customers.list(email, true, 1, done)).items.get(0);
         assertEquals(email, found.email);
         assertEquals(1, found.orderCount);
+        List<Order> theirs = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
+                OrderGroup.COMPLETED, "", new OrderFilter(found.id), 1, done)).items;
+        assertEquals(1, theirs.size());
+        String code = theirs.get(0).code;
         assertEquals(1, ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
-                OrderGroup.COMPLETED, "", found.id, 1, done)).pagination.total);
+                OrderGroup.COMPLETED, code, new OrderFilter(null)
+                        .withSort(OrderFilter.Sort.HIGHEST_TOTAL)
+                        .withPeriod(OrderFilter.Period.TODAY)
+                        .withBuyer(OrderFilter.Buyer.WITH_ACCOUNT), 1, done)).pagination.total);
+        assertEquals(0, ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
+                OrderGroup.COMPLETED, code, new OrderFilter(null)
+                        .withBuyer(OrderFilter.Buyer.GUEST), 1, done)).pagination.total);
 
         assertTrue(ok((ResultCallback<Customer> done) ->
                 staff.customers.setBlocked(found.id, true, done)).isBlocked);

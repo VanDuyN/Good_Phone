@@ -5,7 +5,6 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
-import androidx.appcompat.app.AlertDialog;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.repo.ProductQuery;
@@ -68,19 +67,10 @@ public final class ProductFilterBar {
 
     private <T> void choose(@StringRes int title, List<T> choices, T chosen,
                             Function<T, Integer> label, Function<T, ProductQuery> pick) {
-        Context context = views.getRoot().getContext();
-        CharSequence[] labels = new CharSequence[choices.size()];
-        for (int i = 0; i < labels.length; i++) {
-            labels[i] = context.getText(label.apply(choices.get(i)));
-        }
-        new AlertDialog.Builder(context)
-                .setTitle(title)
-                .setSingleChoiceItems(labels, choices.indexOf(chosen), (dialog, index) -> {
-                    dialog.dismiss();
-                    list.filter(pick.apply(choices.get(index)));
-                    showChosen();
-                })
-                .show();
+        Choices.ask(views.getRoot().getContext(), title, choices, chosen, label, choice -> {
+            list.filter(pick.apply(choice));
+            showChosen();
+        });
     }
 
     private void showChosen() {

@@ -24,17 +24,14 @@ public class AdminOrderRepository {
         this.api = api;
     }
 
-    /** Everybody's orders, or those of one customer. */
     public void list(@NonNull OrderGroup group, @Nullable String text,
-                     @Nullable String customerId, int page,
+                     @NonNull OrderFilter filter, int page,
                      @NonNull ResultCallback<Page<Order>> callback) {
         Map<String, String> parameters = OrderRepository.parameters(group, page);
         if (text != null && !text.trim().isEmpty()) {
             parameters.put("q", text.trim());
         }
-        if (customerId != null) {
-            parameters.put("customer", customerId);
-        }
+        filter.addTo(parameters, System.currentTimeMillis());
         ApiCall.enqueue(api.adminOrders(parameters), callback);
     }
 
