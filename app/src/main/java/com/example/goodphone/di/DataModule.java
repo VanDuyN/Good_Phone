@@ -35,6 +35,6 @@ final class DataModule {
     @Singleton
     static ApiService api(SessionManager sessions) {
         return ApiClient.create(
-                ApiBaseUrl.require(BuildConfig.API_BASE_URL, BuildConfig.DEBUG), sessions);
+                ApiBaseUrl.require(BuildConfig.API_BASE_URL, BuildConfig.ALLOW_HTTP), sessions);
     }
 }
