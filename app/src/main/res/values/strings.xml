@@ -493,4 +493,12 @@
     <string name="review_reply_deleted">Đã xóa câu trả lời</string>
     <string name="reviews_unanswered">Chỉ đánh giá chưa trả lời</string>
     <string name="reviews_all_answered">Không còn đánh giá nào chờ trả lời</string>
+
+    <!-- Correcting where an order goes -->
+    <string name="delivery_edit">Sửa thông tin giao hàng</string>
+    <string name="delivery_change">Sửa</string>
+    <string name="delivery_recipient">Người nhận</string>
+    <string name="delivery_note">Ghi chú (nếu có)</string>
+    <string name="delivery_saving">Đang lưu…</string>
+    <string name="delivery_saved">Đã sửa thông tin giao hàng</string>
 </resources>

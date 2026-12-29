@@ -17,13 +17,13 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - See the price before a sale, struck through
 - Use a discount code at checkout
 - Keep a cart, order from it or with "buy now", with an account or as a guest
-- Follow an order, cancel it while it is pending, confirm that it arrived, and review the phone
+- Follow an order, correct its recipient or address or cancel it while it is pending, confirm that it arrived, and review the phone
 
 **Staff**
 
 - Add, edit, hide and delete products and their photos, and put a product on sale
 - Create discount codes, see how often they were used, and turn them off and on
-- Move orders to the next step, or cancel them with a reason
+- Move orders to the next step, correct where they go, or cancel them with a reason
 - Answer reviews, starting with those that still wait for a reply
 - Look up customers, see the orders of each one, block an account
 - See revenue, orders per status and products that are running out

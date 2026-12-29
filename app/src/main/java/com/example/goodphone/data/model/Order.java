@@ -10,6 +10,7 @@ public class Order {
     public static final String ACTION_CANCEL = "cancel";
     public static final String ACTION_CONFIRM_RECEIVED = "confirm_received";
     public static final String ACTION_ADVANCE = "advance";
+    public static final String ACTION_CHANGE_DELIVERY = "change_delivery";
 
     public String id;
     public String code;

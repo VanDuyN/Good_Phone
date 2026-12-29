@@ -1,6 +1,7 @@
 package com.example.goodphone.ui.order;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertSame;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -63,6 +64,26 @@ public class OrderDetailViewModelTest {
         args.set(OrderDetailViewModel.ARG_PHONE, "0912345678");
 
         assertEquals(AppError.NOT_FOUND, open().order().getValue().error.code);
+    }
+
+    @Test
+    public void aRefreshThatFailsKeepsTheOrderOnTheScreen() {
+        Order order = new Order();
+        doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(1).onSuccess(order);
+            return null;
+        }).doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(1)
+                    .onError(new AppError(0, AppError.NETWORK, null));
+            return null;
+        }).when(orders).get(eq("o1"), any());
+        args.set(OrderDetailViewModel.ARG_ID, "o1");
+        OrderDetailViewModel viewModel = open();
+
+        viewModel.refresh();
+
+        assertSame(order, viewModel.order().getValue().data);
+        assertNotNull(viewModel.message().getValue());
     }
 
     private OrderDetailViewModel open() {

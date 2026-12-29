@@ -4,13 +4,14 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
-import androidx.lifecycle.ViewModel;
 
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.ui.common.ErrorMessages;
+import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -18,7 +19,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import javax.inject.Inject;
 
 @HiltViewModel
-public class OrderDetailViewModel extends ViewModel {
+public class OrderDetailViewModel extends SubmitViewModel {
     public static final String ARG_ID = "id";
     public static final String ARG_STAFF = "staff";
     public static final String ARG_CODE = "code";
@@ -58,12 +59,35 @@ public class OrderDetailViewModel extends ViewModel {
         });
     }
 
+    /** Asks again without hiding what is on the screen, which stays if there is no answer. */
+    public void refresh() {
+        UiState<Order> shown = order.getValue();
+        if (shown == null || shown.data == null) {
+            return;
+        }
+        fetch(new ResultCallback<Order>() {
+            @Override
+            public void onSuccess(Order result) {
+                order.setValue(UiState.of(result));
+            }
+
+            @Override
+            public void onError(@NonNull AppError error) {
+                show(ErrorMessages.of(error));
+            }
+        });
+    }
+
+    public boolean isStaff() {
+        return Boolean.TRUE.equals(args.get(ARG_STAFF));
+    }
+
     /** The customer's own order, the staff's view of it, or a guest's lookup by code and phone. */
     private void fetch(@NonNull ResultCallback<Order> callback) {
         String id = args.get(ARG_ID);
         if (id == null) {
             orders.lookup(args.get(ARG_CODE), args.get(ARG_PHONE), callback);
-        } else if (Boolean.TRUE.equals(args.get(ARG_STAFF))) {
+        } else if (isStaff()) {
             adminOrders.get(id, callback);
         } else {
             orders.get(id, callback);

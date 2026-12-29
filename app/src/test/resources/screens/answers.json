@@ -598,7 +598,7 @@
   "id": "8c894bb9-a8c7-4c17-88f1-d2975aa05b19",
   "code": "GP-HJ2HW45R",
   "isGuest": false,
-  "status": "completed",
+  "status": "pending",
   "cancelledBy": null,
   "cancelReason": null,
   "recipientName": "Nguyễn Văn An",
@@ -609,15 +609,17 @@
   "total": 43510000,
   "payment": {
    "method": "cod",
-   "status": "paid",
+   "status": "unpaid",
    "reference": null
   },
-  "allowedActions": [],
+  "allowedActions": [
+   "change_delivery"
+  ],
   "createdAt": "2026-12-29T20:26:40.140Z",
-  "confirmedAt": "2026-12-29T20:26:40.161Z",
-  "shippedAt": "2026-12-29T20:26:40.181Z",
-  "deliveredAt": "2026-12-29T20:26:40.188Z",
-  "completedAt": "2026-12-29T20:26:40.198Z",
+  "confirmedAt": null,
+  "shippedAt": null,
+  "deliveredAt": null,
+  "completedAt": null,
   "cancelledAt": null,
   "shippingAddress": {
    "street": "12 Lê Lợi",

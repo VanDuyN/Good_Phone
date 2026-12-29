@@ -1,8 +1,10 @@
 package com.example.goodphone.domain;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.model.Address;
+import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.OrderRequest;
 
 /** What the customer typed on the payment screen. */
@@ -62,5 +64,17 @@ public final class CheckoutForm {
         order.saveAddress = saveAddress ? true : null;
         order.expectedTotal = expectedTotal;
         return order;
+    }
+
+    /** Corrects an order that was placed before. The city is not on the form, so it stays. */
+    @NonNull
+    public Delivery toDelivery(@Nullable String city) {
+        Delivery delivery = new Delivery();
+        delivery.recipientName = name;
+        delivery.phone = phone;
+        delivery.shippingAddress = Address.of(street, ward, district);
+        delivery.shippingAddress.city = city;
+        delivery.note = note;
+        return delivery;
     }
 }

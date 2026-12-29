@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Requests;
@@ -48,5 +49,11 @@ public class AdminOrderRepository {
 
     public void cancel(String id, String reason, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.adminCancelOrder(id, new Requests.Reason(reason)), callback);
+    }
+
+    /** Possible until the parcel leaves the shop. */
+    public void changeDelivery(String id, @NonNull Delivery delivery,
+                               @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.adminChangeDelivery(id, delivery), callback);
     }
 }

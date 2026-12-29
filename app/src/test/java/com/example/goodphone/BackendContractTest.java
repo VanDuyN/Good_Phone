@@ -217,6 +217,14 @@ public class BackendContractTest {
         assertEquals(AppError.IDEMPOTENCY_KEY_REUSED, reused.code);
         assertEquals(placed.code, reused.detail("code"));
 
+        assertTrue(placed.allows(Order.ACTION_CHANGE_DELIVERY));
+        Order moved = ok(done -> customer.orders.changeDelivery(
+                placed.id, other.toDelivery(placed.shippingAddress.city), done));
+        assertEquals("Khác", moved.recipientName);
+        assertEquals("S", moved.shippingAddress.street);
+        assertEquals(placed.shippingAddress.city, moved.shippingAddress.city);
+        assertEquals("", moved.note == null ? "" : moved.note);
+
         App staff = admin();
         Order seen = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
                 OrderGroup.ACTIVE, placed.code, null, 1, done)).items.get(0);
@@ -294,6 +302,11 @@ public class BackendContractTest {
                 guest.orders.list(OrderGroup.ACTIVE, 1, done)).isSignInRequired());
 
         App staff = admin();
+        CheckoutForm corrected = new CheckoutForm("Khác", "0912345679", "D", "W", "S", "N");
+        Order moved = ok(done -> staff.adminOrders.changeDelivery(
+                placed.id, corrected.toDelivery(null), done));
+        assertEquals("0912345679", moved.phone);
+        assertEquals("N", moved.note);
         assertEquals("cancelled", ok((ResultCallback<Order> done) ->
                 staff.adminOrders.cancel(placed.id, REASON, done)).status);
         assertEquals(product.stock,

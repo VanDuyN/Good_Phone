@@ -12,14 +12,16 @@ import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.result.AppError;
-
-import java.util.Arrays;
+import com.example.goodphone.domain.CheckoutForm;
 
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.RecordedRequest;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
+
+import java.util.Arrays;
 
 public class OrderRepositoryTest {
     private static final String ORDER = "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\","
@@ -104,6 +106,21 @@ public class OrderRepositoryTest {
         RecordedRequest sent = backend.request();
         assertEquals("POST /api/v1/orders/lookup HTTP/1.1", sent.getRequestLine());
         assertEquals("{\"code\":\"GP-1\",\"phone\":\"0912345678\"}", sent.getBody().readUtf8());
+    }
+
+    @Test
+    public void anEmptyNoteIsSentSoThatItIsCleared() throws Exception {
+        backend.signIn("customer");
+        backend.answer(200, ORDER);
+
+        orders.changeDelivery("o1", new CheckoutForm("An", "0912345678", "D", "W", "S", "")
+                .toDelivery(null), callback);
+
+        RecordedRequest sent = backend.request();
+        assertEquals("PATCH /api/v1/orders/o1/delivery HTTP/1.1", sent.getRequestLine());
+        assertEquals("{\"recipientName\":\"An\",\"phone\":\"0912345678\",\"shippingAddress\":"
+                        + "{\"street\":\"S\",\"ward\":\"W\",\"district\":\"D\"},\"note\":\"\"}",
+                sent.getBody().readUtf8());
     }
 
     @Test

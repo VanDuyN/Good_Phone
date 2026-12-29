@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
@@ -53,6 +54,12 @@ public class OrderRepository {
 
     public void cancel(String id, String reason, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.cancelOrder(id, new Requests.Reason(reason)), callback);
+    }
+
+    /** Possible until the shop confirms the order. */
+    public void changeDelivery(String id, @NonNull Delivery delivery,
+                               @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.changeDelivery(id, delivery), callback);
     }
 
     public void confirmReceived(String id, @NonNull ResultCallback<Order> callback) {
