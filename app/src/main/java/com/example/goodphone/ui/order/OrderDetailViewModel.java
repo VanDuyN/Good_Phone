@@ -5,15 +5,15 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.UiState;
 
 public class OrderDetailViewModel extends ViewModel {
     /** Where the order comes from: the customer's list, the staff list or a guest lookup. */
     public interface Loader {
-        void load(@NonNull ApiCallback<Order> callback);
+        void load(@NonNull ResultCallback<Order> callback);
     }
 
     private final Loader loader;
@@ -30,14 +30,14 @@ public class OrderDetailViewModel extends ViewModel {
 
     public void load() {
         order.setValue(UiState.loading());
-        loader.load(new ApiCallback<Order>() {
+        loader.load(new ResultCallback<Order>() {
             @Override
             public void onSuccess(Order result) {
                 order.setValue(UiState.of(result));
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 order.setValue(UiState.failed(error));
             }
         });

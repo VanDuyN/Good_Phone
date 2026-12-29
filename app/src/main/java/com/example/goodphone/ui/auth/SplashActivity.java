@@ -10,9 +10,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 
 public class SplashActivity extends AppCompatActivity {
     /** The logo animation takes one second. */
@@ -42,13 +42,13 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private static void refreshAccount(AppContainer app) {
-        app.auth.refreshProfile(new ApiCallback<User>() {
+        app.auth.refreshProfile(new ResultCallback<User>() {
             @Override
             public void onSuccess(User user) {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 // An ended session is handled for the whole app by SessionExpiryHandler.
             }
         });

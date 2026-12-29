@@ -8,10 +8,10 @@ import static org.junit.Assert.assertTrue;
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.repo.AuthRepository;
+import com.example.goodphone.data.result.AppError;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -53,7 +53,7 @@ public class SignInViewModelsTest {
 
     @Test
     public void refusedLoginShowsTheReasonAndCanBeRepeated() {
-        backend.answerError(401, ApiError.INVALID_CREDENTIALS);
+        backend.answerError(401, AppError.INVALID_CREDENTIALS);
         login.login("an@example.com", "password");
         assertNull(login.signedIn().getValue());
         assertEquals(R.string.error_invalid_credentials, (int) login.message().getValue().take());
@@ -73,7 +73,7 @@ public class SignInViewModelsTest {
 
     @Test
     public void takenEmailIsReported() {
-        backend.answerError(409, ApiError.EMAIL_TAKEN);
+        backend.answerError(409, AppError.EMAIL_TAKEN);
         register.register(form());
         assertNull(register.registered().getValue());
         assertEquals(R.string.error_email_taken, (int) register.message().getValue().take());

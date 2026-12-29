@@ -7,13 +7,13 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.AuthRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.Event;
@@ -53,14 +53,14 @@ public class ProfileViewModel extends SubmitViewModel {
     }
 
     public void load() {
-        auth.refreshProfile(new ApiCallback<User>() {
+        auth.refreshProfile(new ResultCallback<User>() {
             @Override
             public void onSuccess(User fresh) {
                 user.setValue(fresh);
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
             }
         });
@@ -68,7 +68,7 @@ public class ProfileViewModel extends SubmitViewModel {
     }
 
     private void loadAddress() {
-        addresses.getDefault(new ApiCallback<Address>() {
+        addresses.getDefault(new ResultCallback<Address>() {
             @Override
             public void onSuccess(Address result) {
                 addressLoaded = true;
@@ -76,7 +76,7 @@ public class ProfileViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
             }
         });
@@ -106,7 +106,7 @@ public class ProfileViewModel extends SubmitViewModel {
         if (!begin()) {
             return;
         }
-        auth.updateProfile(changes, new ApiCallback<User>() {
+        auth.updateProfile(changes, new ResultCallback<User>() {
             @Override
             public void onSuccess(User updated) {
                 user.setValue(updated);
@@ -118,7 +118,7 @@ public class ProfileViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
             }
         });
@@ -127,7 +127,7 @@ public class ProfileViewModel extends SubmitViewModel {
     private void saveAddress(Address newAddress) {
         Address current = address.getValue();
         addresses.saveDefault(current == null ? null : current.id, newAddress,
-                new ApiCallback<Address>() {
+                new ResultCallback<Address>() {
                     @Override
                     public void onSuccess(Address result) {
                         address.setValue(result);
@@ -135,7 +135,7 @@ public class ProfileViewModel extends SubmitViewModel {
                     }
 
                     @Override
-                    public void onError(@NonNull ApiError error) {
+                    public void onError(@NonNull AppError error) {
                         fail(error);
                     }
                 });

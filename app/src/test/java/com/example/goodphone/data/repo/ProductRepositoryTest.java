@@ -5,7 +5,6 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.HomeSections;
@@ -13,15 +12,15 @@ import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
-
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
+import com.example.goodphone.data.result.AppError;
 
 import java.nio.charset.StandardCharsets;
 
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.RecordedRequest;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
 
 public class ProductRepositoryTest {
     private static final String SUMMARY = "{\"id\":\"p1\",\"name\":\"iPhone 15\",\"brand\":\"iPhone\","
@@ -89,10 +88,10 @@ public class ProductRepositoryTest {
 
     @Test
     public void missingProductIsNotFound() {
-        backend.answerError(404, ApiError.NOT_FOUND);
+        backend.answerError(404, AppError.NOT_FOUND);
         RecordingCallback<Product> callback = new RecordingCallback<>();
         products.get("gone", callback);
-        assertTrue(callback.error.is(ApiError.NOT_FOUND));
+        assertTrue(callback.error.is(AppError.NOT_FOUND));
     }
 
     @Test

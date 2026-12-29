@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiError;
+import com.example.goodphone.data.result.AppError;
 
 /** Fills the place of a list while it loads, when it is empty, and when it could not be loaded. */
 public class StateView extends LinearLayout {
@@ -46,7 +46,7 @@ public class StateView extends LinearLayout {
         show(false, text, actionLabel, run);
     }
 
-    public void showError(@NonNull ApiError error, @NonNull Runnable retry) {
+    public void showError(@NonNull AppError error, @NonNull Runnable retry) {
         show(false, ErrorMessages.of(error), R.string.retry, retry);
     }
 

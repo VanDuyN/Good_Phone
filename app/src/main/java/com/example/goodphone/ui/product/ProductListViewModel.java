@@ -3,11 +3,11 @@ package com.example.goodphone.ui.product;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.goodphone.data.api.ApiCallback;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.PagedViewModel;
 
 /** Products filtered by brand and text. Also used by the admin product screen. */
@@ -41,7 +41,7 @@ public class ProductListViewModel extends PagedViewModel<ProductSummary> {
     }
 
     @Override
-    protected void fetch(int page, @NonNull ApiCallback<Page<ProductSummary>> callback) {
+    protected void fetch(int page, @NonNull ResultCallback<Page<ProductSummary>> callback) {
         products.list(query, page, callback);
     }
 }

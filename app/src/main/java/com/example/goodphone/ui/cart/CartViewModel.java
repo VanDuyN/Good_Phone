@@ -5,11 +5,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
 import com.example.goodphone.data.repo.CartRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.CartSelection;
 import com.example.goodphone.domain.QuantityRules;
 import com.example.goodphone.ui.common.ErrorMessages;
@@ -40,14 +40,14 @@ public class CartViewModel extends SubmitViewModel {
         if (current() == null) {
             cart.setValue(UiState.loading());
         }
-        repository.get(new ApiCallback<Cart>() {
+        repository.get(new ResultCallback<Cart>() {
             @Override
             public void onSuccess(Cart result) {
                 publish(result);
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 if (current() == null) {
                     cart.setValue(UiState.failed(error));
                 } else {
@@ -111,7 +111,7 @@ public class CartViewModel extends SubmitViewModel {
         cart.setValue(UiState.of(result));
     }
 
-    private final class Change implements ApiCallback<Cart> {
+    private final class Change implements ResultCallback<Cart> {
         @Override
         public void onSuccess(Cart result) {
             finish();
@@ -119,9 +119,9 @@ public class CartViewModel extends SubmitViewModel {
         }
 
         @Override
-        public void onError(@NonNull ApiError error) {
+        public void onError(@NonNull AppError error) {
             fail(error);
-            if (!error.is(ApiError.NETWORK)) {
+            if (!error.is(AppError.NETWORK)) {
                 // The cart on the screen is out of date.
                 load();
             }

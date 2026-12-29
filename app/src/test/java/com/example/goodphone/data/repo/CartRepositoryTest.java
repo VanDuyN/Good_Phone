@@ -4,16 +4,15 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Cart;
+import com.example.goodphone.data.result.AppError;
 
+import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
-
-import okhttp3.mockwebserver.RecordedRequest;
 
 public class CartRepositoryTest {
     private static final String CART = "{\"items\":[{\"product\":{\"id\":\"p1\",\"name\":\"A\","
@@ -62,7 +61,7 @@ public class CartRepositoryTest {
         backend.answer(409, "{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"x\","
                 + "\"details\":[{\"field\":\"p1\",\"message\":\"1 left\"}]}}");
         cart.setQuantity("p1", 9, callback);
-        assertTrue(callback.error.is(ApiError.INSUFFICIENT_STOCK));
+        assertTrue(callback.error.is(AppError.INSUFFICIENT_STOCK));
         assertTrue(callback.error.concerns("p1"));
         assertFalse(callback.error.concerns("p2"));
     }

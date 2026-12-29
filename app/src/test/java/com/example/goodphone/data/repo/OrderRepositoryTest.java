@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Address;
@@ -12,15 +11,15 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Quote;
-
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
+import com.example.goodphone.data.result.AppError;
 
 import java.util.Arrays;
 
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.RecordedRequest;
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
 
 public class OrderRepositoryTest {
     private static final String ORDER = "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\","
@@ -77,9 +76,9 @@ public class OrderRepositoryTest {
 
     @Test
     public void changedTotalIsReported() {
-        backend.answerError(409, ApiError.TOTAL_CHANGED);
+        backend.answerError(409, AppError.TOTAL_CHANGED);
         orders.place(OrderRequest.buyNow("p1", 1), "k1", callback);
-        assertTrue(callback.error.is(ApiError.TOTAL_CHANGED));
+        assertTrue(callback.error.is(AppError.TOTAL_CHANGED));
     }
 
     @Test

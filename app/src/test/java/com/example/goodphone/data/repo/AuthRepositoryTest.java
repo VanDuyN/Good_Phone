@@ -5,17 +5,16 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.data.result.AppError;
 
+import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
-
-import okhttp3.mockwebserver.RecordedRequest;
 
 public class AuthRepositoryTest {
     @Rule
@@ -52,9 +51,9 @@ public class AuthRepositoryTest {
 
     @Test
     public void failedLoginLeavesTheUserSignedOut() {
-        backend.answerError(401, ApiError.INVALID_CREDENTIALS);
+        backend.answerError(401, AppError.INVALID_CREDENTIALS);
         auth.login("a@example.com", "password", callback);
-        assertTrue(callback.error.is(ApiError.INVALID_CREDENTIALS));
+        assertTrue(callback.error.is(AppError.INVALID_CREDENTIALS));
         assertFalse(backend.sessions.isSignedIn());
     }
 

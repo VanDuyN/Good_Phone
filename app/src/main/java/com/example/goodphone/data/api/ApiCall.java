@@ -2,6 +2,9 @@ package com.example.goodphone.data.api;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
+
 import java.io.IOException;
 
 import okhttp3.ResponseBody;
@@ -14,14 +17,14 @@ public final class ApiCall {
     private ApiCall() {
     }
 
-    public static <T> void enqueue(@NonNull Call<T> call, @NonNull ApiCallback<T> callback) {
+    public static <T> void enqueue(@NonNull Call<T> call, @NonNull ResultCallback<T> callback) {
         call.enqueue(new Callback<T>() {
             @Override
             public void onResponse(@NonNull Call<T> call, @NonNull Response<T> response) {
                 if (response.isSuccessful()) {
                     boolean noContent = response.code() == 204;
                     if (response.body() == null && !noContent) {
-                        callback.onError(ApiError.unexpected(response.code()));
+                        callback.onError(AppError.unexpected(response.code()));
                     } else {
                         callback.onSuccess(response.body());
                     }
@@ -36,17 +39,17 @@ public final class ApiCall {
                     return;
                 }
                 callback.onError(error instanceof IOException
-                        ? ApiError.network()
-                        : ApiError.unexpected(0));
+                        ? AppError.network()
+                        : AppError.unexpected(0));
             }
         });
     }
 
-    public static ApiError errorOf(@NonNull Response<?> response) {
+    public static AppError errorOf(@NonNull Response<?> response) {
         try (ResponseBody body = response.errorBody()) {
-            return ApiError.parse(response.code(), body == null ? null : body.string());
+            return ApiErrorParser.parse(response.code(), body == null ? null : body.string());
         } catch (IOException e) {
-            return ApiError.network();
+            return AppError.network();
         }
     }
 }
