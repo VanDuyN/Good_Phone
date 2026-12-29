@@ -6,13 +6,15 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.ui.common.BusyDialog;
-import com.example.goodphone.ui.common.ViewModels;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class LoginActivity extends AppCompatActivity {
     private BusyDialog busyDialog;
 
@@ -21,8 +23,7 @@ public class LoginActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.log_in);
         busyDialog = new BusyDialog(this, R.string.signing_in);
-        LoginViewModel viewModel = ViewModels.get(this, LoginViewModel.class,
-                () -> new LoginViewModel(AppContainer.of(this).auth));
+        LoginViewModel viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
 
         EditText email = findViewById(R.id.edtEmailLogin);
         EditText password = findViewById(R.id.edtPassLogin);

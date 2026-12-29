@@ -9,23 +9,24 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
-import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
 import com.example.goodphone.domain.Money;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
 import com.example.goodphone.ui.home.HomeActivity;
 
+import dagger.hilt.android.AndroidEntryPoint;
 
+@AndroidEntryPoint
 public class CartActivity extends AppCompatActivity implements CartAdapter.Listener {
     private CartViewModel viewModel;
     private CartAdapter adapter;
@@ -38,8 +39,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cart);
-        viewModel = ViewModels.get(this, CartViewModel.class,
-                () -> new CartViewModel(AppContainer.of(this).cart));
+        viewModel = new ViewModelProvider(this).get(CartViewModel.class);
         state = findViewById(R.id.cart_state);
         selectAll = findViewById(R.id.checkbox_Select_All);
         order = findViewById(R.id.btn_Oder_Cart);

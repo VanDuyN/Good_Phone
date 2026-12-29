@@ -3,24 +3,39 @@ package com.example.goodphone.ui.order;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 
 import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.repo.AdminOrderRepository;
+import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.UiState;
 
-public class OrderDetailViewModel extends ViewModel {
-    /** Where the order comes from: the customer's list, the staff list or a guest lookup. */
-    public interface Loader {
-        void load(@NonNull ResultCallback<Order> callback);
-    }
+import dagger.hilt.android.lifecycle.HiltViewModel;
 
-    private final Loader loader;
+import javax.inject.Inject;
+
+@HiltViewModel
+public class OrderDetailViewModel extends ViewModel {
+    static final String ARG_ID = "id";
+    static final String ARG_STAFF = "staff";
+    static final String ARG_CODE = "code";
+    static final String ARG_PHONE = "phone";
+
+    private final OrderRepository orders;
+    private final AdminOrderRepository adminOrders;
+    private final SavedStateHandle args;
     private final MutableLiveData<UiState<Order>> order = new MutableLiveData<>();
 
-    public OrderDetailViewModel(@NonNull Loader loader) {
-        this.loader = loader;
+    @Inject
+    public OrderDetailViewModel(@NonNull OrderRepository orders,
+                                @NonNull AdminOrderRepository adminOrders,
+                                @NonNull SavedStateHandle args) {
+        this.orders = orders;
+        this.adminOrders = adminOrders;
+        this.args = args;
         load();
     }
 
@@ -30,7 +45,7 @@ public class OrderDetailViewModel extends ViewModel {
 
     public void load() {
         order.setValue(UiState.loading());
-        loader.load(new ResultCallback<Order>() {
+        fetch(new ResultCallback<Order>() {
             @Override
             public void onSuccess(Order result) {
                 order.setValue(UiState.of(result));
@@ -41,5 +56,17 @@ public class OrderDetailViewModel extends ViewModel {
                 order.setValue(UiState.failed(error));
             }
         });
+    }
+
+    /** The customer's own order, the staff's view of it, or a guest's lookup by code and phone. */
+    private void fetch(@NonNull ResultCallback<Order> callback) {
+        String id = args.get(ARG_ID);
+        if (id == null) {
+            orders.lookup(args.get(ARG_CODE), args.get(ARG_PHONE), callback);
+        } else if (Boolean.TRUE.equals(args.get(ARG_STAFF))) {
+            adminOrders.get(id, callback);
+        } else {
+            orders.get(id, callback);
+        }
     }
 }

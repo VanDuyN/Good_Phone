@@ -7,10 +7,10 @@ import android.view.View;
 import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductQuery;
@@ -18,15 +18,17 @@ import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
 import com.example.goodphone.ui.product.ProductAdapter;
 import com.example.goodphone.ui.product.ProductListActivity;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
 /** Start screen of the shop: one horizontal section per brand. */
+@AndroidEntryPoint
 public class HomeActivity extends AppCompatActivity {
     private static final int ROWS = 2;
 
@@ -42,8 +44,7 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.customer_home);
         state = findViewById(R.id.home_state);
         content = findViewById(R.id.home_content);
-        viewModel = ViewModels.get(this, HomeViewModel.class,
-                () -> new HomeViewModel(AppContainer.of(this).products));
+        viewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
         // The keys are the ones the server uses for sections and brand filters.
         bindSection(ProductQuery.ALL, R.id.recycleView_home_All, R.id.btnViewAllProduct);
@@ -67,7 +68,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onStart() {
         super.onStart();
         findViewById(R.id.btn_Login).setVisibility(
-                AppContainer.of(this).sessions.isSignedIn() ? View.GONE : View.VISIBLE);
+                viewModel.isSignedIn() ? View.GONE : View.VISIBLE);
         if (started) {
             viewModel.load();
         }

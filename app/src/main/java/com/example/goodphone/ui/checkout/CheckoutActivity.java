@@ -14,14 +14,13 @@ import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Order;
-import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.domain.CheckoutForm;
@@ -31,18 +30,16 @@ import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
 import com.example.goodphone.ui.home.HomeActivity;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /** Delivery details and price of an order, for one product or for the ticked cart lines. */
+@AndroidEntryPoint
 public class CheckoutActivity extends AppCompatActivity {
-    private static final String EXTRA_PRODUCT = "product";
-    private static final String EXTRA_QUANTITY = "quantity";
-    private static final String EXTRA_CART_PRODUCTS = "cartProducts";
-
     private CheckoutViewModel viewModel;
     private StateView state;
     private View content;
@@ -53,22 +50,19 @@ public class CheckoutActivity extends AppCompatActivity {
     public static Intent buyNow(@NonNull Context context, @NonNull String productId,
                                 int quantity) {
         return new Intent(context, CheckoutActivity.class)
-                .putExtra(EXTRA_PRODUCT, productId).putExtra(EXTRA_QUANTITY, quantity);
+                .putExtra(CheckoutViewModel.ARG_PRODUCT, productId).putExtra(CheckoutViewModel.ARG_QUANTITY, quantity);
     }
 
     public static Intent fromCart(@NonNull Context context, @NonNull List<String> productIds) {
         return new Intent(context, CheckoutActivity.class)
-                .putStringArrayListExtra(EXTRA_CART_PRODUCTS, new ArrayList<>(productIds));
+                .putStringArrayListExtra(CheckoutViewModel.ARG_CART_PRODUCTS, new ArrayList<>(productIds));
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_payment);
-        AppContainer app = AppContainer.of(this);
-        boolean signedIn = app.sessions.isSignedIn();
-        viewModel = ViewModels.get(this, CheckoutViewModel.class, () ->
-                new CheckoutViewModel(app.orders, app.addresses, signedIn, selection()));
+        viewModel = new ViewModelProvider(this).get(CheckoutViewModel.class);
         state = findViewById(R.id.checkout_state);
         content = findViewById(R.id.checkout_content);
         order = findViewById(R.id.btn_Oder_Payment);
@@ -78,8 +72,8 @@ public class CheckoutActivity extends AppCompatActivity {
         list.setLayoutManager(new LinearLayoutManager(this));
         findViewById(R.id.ic_back).setOnClickListener(view -> finish());
         order.setOnClickListener(view -> confirm());
-        if (savedInstanceState == null && signedIn) {
-            User user = app.sessions.user();
+        User user = viewModel.customer();
+        if (savedInstanceState == null && user != null) {
             field(R.id.edt_Name_Payment).setText(user.fullName());
             field(R.id.edt_PhoneNumber_Payment).setText(user.phone);
         }
@@ -95,13 +89,6 @@ public class CheckoutActivity extends AppCompatActivity {
                 Toast.makeText(this, text, Toast.LENGTH_LONG).show();
             }
         });
-    }
-
-    private OrderRequest selection() {
-        List<String> cartProducts = getIntent().getStringArrayListExtra(EXTRA_CART_PRODUCTS);
-        return cartProducts != null ? OrderRequest.fromCart(cartProducts)
-                : OrderRequest.buyNow(getIntent().getStringExtra(EXTRA_PRODUCT),
-                        getIntent().getIntExtra(EXTRA_QUANTITY, 1));
     }
 
     private void show(UiState<Quote> loaded, RecyclerView list) {

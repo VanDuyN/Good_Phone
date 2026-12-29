@@ -19,9 +19,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductSpecs;
@@ -30,11 +30,12 @@ import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 /** Adds a product, or changes one when started with an id. */
+@AndroidEntryPoint
 public class ProductEditActivity extends AppCompatActivity {
-    private static final String EXTRA_ID = "id";
     private static final String STATE_FILLED = "filled";
     private static final int[] SPEC_FIELDS = {
             R.id.edt_Add_Screen_Size_Product,
@@ -69,7 +70,7 @@ public class ProductEditActivity extends AppCompatActivity {
     }
 
     public static Intent edit(@NonNull Context context, @NonNull String productId) {
-        return create(context).putExtra(EXTRA_ID, productId);
+        return create(context).putExtra(ProductEditViewModel.ARG_ID, productId);
     }
 
     @Override
@@ -77,14 +78,12 @@ public class ProductEditActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_product_edit);
         filled = savedInstanceState != null && savedInstanceState.getBoolean(STATE_FILLED);
-        String id = getIntent().getStringExtra(EXTRA_ID);
-        viewModel = ViewModels.get(this, ProductEditViewModel.class,
-                () -> new ProductEditViewModel(AppContainer.of(this).products, id));
+        viewModel = new ViewModelProvider(this).get(ProductEditViewModel.class);
         busy = new BusyDialog(this, R.string.product_saving);
         picker = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(),
                 this::readPhoto);
 
-        if (id != null) {
+        if (viewModel.isEditing()) {
             ((TextView) findViewById(R.id.tv_product_edit_title)).setText(R.string.product_edit);
             ((TextView) findViewById(R.id.btn_Save)).setText(R.string.save);
         }

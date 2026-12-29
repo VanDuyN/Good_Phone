@@ -9,60 +9,44 @@ import android.widget.TextView;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 /** Everything about one order, read only. */
+@AndroidEntryPoint
 public class OrderDetailActivity extends AppCompatActivity {
-    private static final String EXTRA_ID = "id";
-    private static final String EXTRA_STAFF = "staff";
-    private static final String EXTRA_CODE = "code";
-    private static final String EXTRA_PHONE = "phone";
-
     private OrderDetailViewModel viewModel;
 
     public static Intent of(@NonNull Context context, @NonNull String id, boolean staff) {
         return new Intent(context, OrderDetailActivity.class)
-                .putExtra(EXTRA_ID, id).putExtra(EXTRA_STAFF, staff);
+                .putExtra(OrderDetailViewModel.ARG_ID, id).putExtra(OrderDetailViewModel.ARG_STAFF, staff);
     }
 
     public static Intent lookup(@NonNull Context context, @NonNull String code,
                                 @NonNull String phone) {
         return new Intent(context, OrderDetailActivity.class)
-                .putExtra(EXTRA_CODE, code).putExtra(EXTRA_PHONE, phone);
+                .putExtra(OrderDetailViewModel.ARG_CODE, code).putExtra(OrderDetailViewModel.ARG_PHONE, phone);
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_order_detail);
-        viewModel = ViewModels.get(this, OrderDetailViewModel.class,
-                () -> new OrderDetailViewModel(loader()));
+        viewModel = new ViewModelProvider(this).get(OrderDetailViewModel.class);
         RecyclerView list = findViewById(R.id.list_product);
         list.setLayoutManager(new LinearLayoutManager(this));
         findViewById(R.id.btnExit).setOnClickListener(view -> finish());
         viewModel.order().observe(this, this::show);
-    }
-
-    private OrderDetailViewModel.Loader loader() {
-        AppContainer app = AppContainer.of(this);
-        String id = getIntent().getStringExtra(EXTRA_ID);
-        if (id == null) {
-            return callback -> app.orders.lookup(getIntent().getStringExtra(EXTRA_CODE),
-                    getIntent().getStringExtra(EXTRA_PHONE), callback);
-        }
-        return getIntent().getBooleanExtra(EXTRA_STAFF, false)
-                ? callback -> app.adminOrders.get(id, callback)
-                : callback -> app.orders.get(id, callback);
     }
 
     private void show(UiState<Order> loaded) {

@@ -5,15 +5,17 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
-import com.example.goodphone.ui.common.ViewModels;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class RegisterActivity extends AppCompatActivity {
     private BusyDialog busyDialog;
 
@@ -22,8 +24,7 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.register);
         busyDialog = new BusyDialog(this, R.string.registering);
-        RegisterViewModel viewModel = ViewModels.get(this, RegisterViewModel.class,
-                () -> new RegisterViewModel(AppContainer.of(this).auth));
+        RegisterViewModel viewModel = new ViewModelProvider(this).get(RegisterViewModel.class);
 
         findViewById(R.id.btnRegister).setOnClickListener(view -> {
             Requests.Register form = readForm();

@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,7 +23,6 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
 
 import java.util.List;
 
@@ -39,7 +39,7 @@ public abstract class OrderListActivity extends AppCompatActivity
     protected abstract int screen();
 
     @NonNull
-    protected abstract OrderSource source();
+    protected abstract Class<? extends OrderListViewModel> viewModelType();
 
     protected abstract boolean isStaff();
 
@@ -50,8 +50,7 @@ public abstract class OrderListActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(screen());
-        viewModel = ViewModels.get(this, OrderListViewModel.class,
-                () -> new OrderListViewModel(source()));
+        viewModel = new ViewModelProvider(this).get(viewModelType());
         state = findViewById(R.id.order_state);
         busy = new BusyDialog(this, R.string.loading);
         adapter = new OrderAdapter(isStaff() ? R.layout.item_order_admin : R.layout.item_order,

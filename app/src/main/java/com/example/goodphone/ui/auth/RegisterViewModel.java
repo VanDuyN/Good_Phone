@@ -15,10 +15,16 @@ import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
+@HiltViewModel
 public class RegisterViewModel extends SubmitViewModel {
     private final AuthRepository auth;
     private final MutableLiveData<Event<User>> registered = new MutableLiveData<>();
 
+    @Inject
     public RegisterViewModel(@NonNull AuthRepository auth) {
         this.auth = auth;
     }

@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
@@ -15,9 +16,17 @@ import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
 /** Creates or changes one product; the picture is sent in a second request. */
+@HiltViewModel
 public class ProductEditViewModel extends SubmitViewModel {
+    static final String ARG_ID = "id";
+
     private final ProductRepository products;
+    private final boolean editing;
     private final MutableLiveData<UiState<Product>> product = new MutableLiveData<>();
     private final MutableLiveData<Boolean> done = new MutableLiveData<>(false);
     private final MutableLiveData<Event<Integer>> newStock = new MutableLiveData<>();
@@ -27,12 +36,20 @@ public class ProductEditViewModel extends SubmitViewModel {
     private Integer knownStock;
     private byte[] image;
 
-    public ProductEditViewModel(@NonNull ProductRepository products, @Nullable String id) {
+    @Inject
+    public ProductEditViewModel(@NonNull ProductRepository products,
+                                @NonNull SavedStateHandle args) {
         this.products = products;
-        this.id = id;
+        this.id = args.get(ARG_ID);
+        editing = id != null;
         if (id != null) {
             load();
         }
+    }
+
+    /** False when the screen was opened to add a product. */
+    public boolean isEditing() {
+        return editing;
     }
 
     /** Never sent for a new product. */

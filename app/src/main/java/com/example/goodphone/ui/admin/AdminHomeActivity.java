@@ -5,13 +5,16 @@ import android.os.Bundle;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.profile.ProfileActivity;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class AdminHomeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +34,7 @@ public class AdminHomeActivity extends AppCompatActivity {
     }
 
     private void logout() {
-        AppContainer.of(this).auth.logout();
+        new ViewModelProvider(this).get(AdminHomeViewModel.class).logout();
         startActivity(new Intent(this, LoginActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
     }

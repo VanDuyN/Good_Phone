@@ -8,10 +8,13 @@ import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.result.ResultCallback;
 
+import javax.inject.Inject;
+
 /** The customer's cart. It lives on the server; every change answers with the whole new cart. */
 public class CartRepository {
     private final ApiService api;
 
+    @Inject
     public CartRepository(@NonNull ApiService api) {
         this.api = api;
     }

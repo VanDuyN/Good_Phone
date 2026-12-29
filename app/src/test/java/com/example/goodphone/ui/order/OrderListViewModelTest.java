@@ -21,12 +21,12 @@ public class OrderListViewModelTest {
     @Rule
     public final ApiServerRule backend = new ApiServerRule();
 
-    private OrderListViewModel orders;
+    private CustomerOrdersViewModel orders;
 
     @Before
     public void setUp() throws Exception {
         backend.signIn("customer");
-        orders = new OrderListViewModel(OrderSource.ofCustomer(new OrderRepository(backend.api)));
+        orders = new CustomerOrdersViewModel(new OrderRepository(backend.api), backend.sessions);
         backend.answer(200, page(order("o1", "GP-1")));
         orders.refresh();
         assertTrue(backend.request().getPath().contains("group=active"));

@@ -7,7 +7,6 @@ import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.domain.Validators;
@@ -15,7 +14,10 @@ import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.StateView;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
 /** The customer's orders. Guests look an order up by its code and phone number instead. */
+@AndroidEntryPoint
 public class OrdersActivity extends OrderListActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +32,7 @@ public class OrdersActivity extends OrderListActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        if (AppContainer.of(this).sessions.isSignedIn()) {
+        if (((CustomerOrdersViewModel) viewModel).isSignedIn()) {
             viewModel.refresh();
         } else {
             ((StateView) findViewById(R.id.order_state)).showEmpty(
@@ -66,8 +68,8 @@ public class OrdersActivity extends OrderListActivity {
 
     @NonNull
     @Override
-    protected OrderSource source() {
-        return OrderSource.ofCustomer(AppContainer.of(this).orders);
+    protected Class<CustomerOrdersViewModel> viewModelType() {
+        return CustomerOrdersViewModel.class;
     }
 
     @Override

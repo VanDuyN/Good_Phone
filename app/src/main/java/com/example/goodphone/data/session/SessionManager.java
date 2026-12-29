@@ -8,12 +8,16 @@ import com.example.goodphone.data.model.User;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 /**
  * Who is signed in. Safe to use from any thread.
  *
  * <p>The role held here only decides which screens to offer. The server checks it again on every
  * request.
  */
+@Singleton
 public final class SessionManager {
 
     /** Told when a sign-in ends without the user asking for it. May run on any thread. */
@@ -26,6 +30,7 @@ public final class SessionManager {
     private Session session;
     private boolean loaded;
 
+    @Inject
     public SessionManager(@NonNull SessionStore store) {
         this.store = store;
     }

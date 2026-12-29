@@ -10,7 +10,13 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.product.ProductListViewModel;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
+@HiltViewModel
 public class AdminProductsViewModel extends ProductListViewModel {
+    @Inject
     public AdminProductsViewModel(@NonNull ProductRepository products) {
         super(products, new ProductQuery(null, null, ProductQuery.Sort.NEWEST));
     }

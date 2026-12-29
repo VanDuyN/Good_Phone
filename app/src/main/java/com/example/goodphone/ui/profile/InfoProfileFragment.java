@@ -9,8 +9,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
@@ -19,6 +19,9 @@ import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.auth.StartScreen;
 import com.example.goodphone.ui.common.Dialogs;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class InfoProfileFragment extends Fragment {
     private ProfileViewModel viewModel;
 
@@ -28,7 +31,7 @@ public class InfoProfileFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        viewModel = ProfileActivity.viewModel((AppCompatActivity) requireActivity());
+        viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         viewModel.user().observe(getViewLifecycleOwner(), user -> showUser(view, user));
         viewModel.address().observe(getViewLifecycleOwner(), address -> showAddress(view, address));
     }

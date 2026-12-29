@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
@@ -13,11 +14,10 @@ import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.domain.ProductForm;
 
+import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
-
-import okhttp3.mockwebserver.RecordedRequest;
 
 public class ProductEditViewModelTest {
     @Rule
@@ -79,7 +79,9 @@ public class ProductEditViewModelTest {
     }
 
     private ProductEditViewModel open(String id) {
-        return new ProductEditViewModel(new ProductRepository(backend.api), id);
+        SavedStateHandle args = new SavedStateHandle();
+        args.set(ProductEditViewModel.ARG_ID, id);
+        return new ProductEditViewModel(new ProductRepository(backend.api), args);
     }
 
     private ProductEditViewModel openLoaded(int stock) throws Exception {

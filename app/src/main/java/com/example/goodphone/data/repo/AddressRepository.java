@@ -10,10 +10,13 @@ import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 
+import javax.inject.Inject;
+
 /** Delivery address. The app's screens work with one address: the account's default. */
 public class AddressRepository {
     private final ApiService api;
 
+    @Inject
     public AddressRepository(@NonNull ApiService api) {
         this.api = api;
     }
