@@ -34,7 +34,7 @@
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical">
 
             <LinearLayout
@@ -65,7 +65,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/product_name" />
 
                         <EditText
@@ -85,7 +85,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/product_brand" />
 
                         <EditText
@@ -107,7 +107,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/product_price" />
 
                         <EditText
@@ -128,7 +128,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/product_stock" />
 
                         <EditText
@@ -149,7 +149,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/product_image" />
 
                         <LinearLayout
@@ -200,7 +200,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_screen_size" />
 
                         <EditText
@@ -220,7 +220,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_screen_technology" />
 
                         <EditText
@@ -240,7 +240,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_screen_feature" />
 
                         <EditText
@@ -284,7 +284,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_rear_camera" />
 
                         <EditText
@@ -304,7 +304,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_rear_video" />
 
                         <EditText
@@ -349,7 +349,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_front_camera" />
 
                         <EditText
@@ -369,7 +369,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_front_video" />
 
                         <EditText
@@ -412,7 +412,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_chipset" />
 
                         <EditText
@@ -457,7 +457,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_ram" />
 
                         <EditText
@@ -466,7 +466,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:hint="@string/product_field_hint"
@@ -480,7 +480,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_rom" />
 
                         <EditText
@@ -525,7 +525,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_battery" />
 
                         <EditText
@@ -545,7 +545,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_charger" />
 
                         <EditText
@@ -589,7 +589,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_operating_system" />
 
                         <EditText
@@ -610,7 +610,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_network" />
 
                         <EditText
@@ -633,7 +633,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_wifi" />
 
                         <EditText
@@ -653,7 +653,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_bluetooth" />
 
                         <EditText
@@ -674,7 +674,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_gps" />
 
                         <EditText
@@ -718,7 +718,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_waterproof" />
 
                         <EditText
@@ -738,7 +738,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingLeft="3dp"
+                            android:paddingStart="3dp"
                             android:text="@string/specs_audio" />
 
                         <EditText

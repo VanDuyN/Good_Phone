@@ -151,7 +151,7 @@
                 android:id="@+id/img_Logout"
                 android:layout_width="35dp"
                 android:layout_height="30dp"
-                android:layout_marginRight="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_gravity="end"
                 android:background="@drawable/ic_log_out" />
 

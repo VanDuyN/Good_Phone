@@ -24,9 +24,10 @@
             android:text="@string/orders_title"
             android:textColor="@color/black"
             android:textFontWeight="600"
+            tools:targetApi="p"
             android:textSize="27dp" />
         <ImageView
-            android:layout_marginRight="10dp"
+            android:layout_marginEnd="10dp"
             android:id="@+id/btn_order_lookup"
             android:contentDescription="@string/order_lookup_title"
             android:layout_alignParentEnd="true"
@@ -49,7 +50,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginRight="2dp">
+            android:layout_marginEnd="2dp">
             <TextView
                 android:id="@+id/tv_Waiting_for_delivery"
                 android:layout_width="match_parent"
@@ -70,7 +71,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginRight="2dp">
+            android:layout_marginEnd="2dp">
             <TextView
                 android:id="@+id/tv_delivered"
                 android:layout_width="match_parent"

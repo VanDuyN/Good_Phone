@@ -27,15 +27,16 @@
                 android:layout_height="wrap_content"
                 android:text="@string/admin_products"
                 android:textSize="27dp"
-                android:layout_marginLeft="30dp"
+                android:layout_marginStart="30dp"
                 android:textColor="@color/black_700"
                 android:textFontWeight="600"
+                tools:targetApi="p"
                 android:layout_gravity="center"/>
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="end"
-                android:layout_marginRight="15dp"
+                android:layout_marginEnd="15dp"
                 android:layout_gravity="center_vertical">
                 <Button
                     android:id="@+id/btnRefresh"
