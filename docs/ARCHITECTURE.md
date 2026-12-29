@@ -4,7 +4,7 @@ Native Android in Java, one Gradle module, MVVM over a REST backend, packaged by
 and by feature inside `ui`. The server owns every total, stock level and permission; the app shows
 them and never recomputes them.
 
-The code is moving to this document branch by branch; [ROADMAP.md](ROADMAP.md) says what is done.
+What is done and what is still missing is listed in [ROADMAP.md](ROADMAP.md).
 
 ## Layers
 

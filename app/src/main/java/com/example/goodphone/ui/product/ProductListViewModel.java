@@ -49,8 +49,12 @@ public class ProductListViewModel extends PagedViewModel<ProductSummary> {
         apply(query.withSort(sort));
     }
 
+    public void showInStockOnly(boolean only) {
+        apply(query.withInStockOnly(only));
+    }
+
     private void apply(ProductQuery changed) {
-        if (!changed.text.equals(query.text) || changed.sort != query.sort) {
+        if (!changed.equals(query)) {
             query = changed;
             reload();
         }

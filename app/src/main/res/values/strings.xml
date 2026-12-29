@@ -276,4 +276,16 @@
     <string name="profile_edit">Sửa thông tin</string>
     <string name="cart_select_item">Chọn %1$s để đặt hàng</string>
     <string name="product_delete_item">Xóa %1$s</string>
+
+    <!-- Searching and sorting products -->
+    <string name="search_hint">Tìm kiếm</string>
+    <string name="sort_title">Sắp xếp theo</string>
+    <string name="sort_by">Sắp xếp: %1$s ▾</string>
+    <string name="sort_newest">Mới nhất</string>
+    <string name="sort_best_selling">Bán chạy</string>
+    <string name="sort_price_asc">Giá thấp đến cao</string>
+    <string name="sort_price_desc">Giá cao đến thấp</string>
+    <string name="sort_name">Tên A–Z</string>
+    <string name="sort_stock_asc">Tồn kho ít nhất</string>
+    <string name="filter_in_stock">Còn hàng</string>
 </resources>
