@@ -45,6 +45,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Test repository, ViewModel và quy tắc | Trước đó chỉ có một bài mẫu | xong `test/view-models` |
 | Test hợp đồng với backend thật | App và API dễ lệch nhau | xong (`test/backend-contract`) |
 | Test màn hình trên thiết bị | Bố cục và điều hướng chưa được bấm thử | chưa làm: cần máy ảo; kế hoạch: Espresso cho đăng nhập, giỏ, thanh toán |
+| Contract test cho yêu thích, đánh giá, khách hàng, số liệu, quên mật khẩu, xóa tài khoản | Backend đổi thì biết ngay ứng dụng còn khớp không | xong (`test/contract-new-features`) |
 
 ## Hiệu năng
 
@@ -68,6 +69,8 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
+| Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | chưa làm |
+| Số đánh giá theo từng mức sao, lọc theo sao | Danh sách dài thì khó tìm đánh giá xấu | chưa làm |
 
 ## Tài liệu
 
