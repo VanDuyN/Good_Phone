@@ -27,7 +27,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Material Components | CardView riêng lẻ, chưa có theme Material | xong `refactor/material-theme` |
 | `ListAdapter` cho mọi danh sách | Ba adapter còn vẽ lại cả danh sách | xong, `refactor/list-adapter` |
 | Flavour `dev` và `prod` | Bản thử và bản thật cần cài song song, địa chỉ riêng | xong `build/dev-prod-flavours` |
-| AGP 9, Gradle 9 | Hilt từ 2.59 trở đi cần AGP 9 | chưa làm: đổi lớn, nên làm riêng sau khi có test màn hình |
+| AGP 9, Gradle 9 | Hilt từ 2.59 trở đi cần AGP 9 | chưa làm: đổi lớn, nên làm riêng; test màn hình giờ đã có để đỡ lưng |
 
 ## Bảo mật
 
@@ -44,7 +44,8 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 |---|---|---|
 | Test repository, ViewModel và quy tắc | Trước đó chỉ có một bài mẫu | xong `test/view-models` |
 | Test hợp đồng với backend thật | App và API dễ lệch nhau | xong (`test/backend-contract`) |
-| Test màn hình trên thiết bị | Bố cục và điều hướng chưa được bấm thử | chưa làm: cần máy ảo; kế hoạch: Espresso cho đăng nhập, giỏ, thanh toán |
+| Chạy mọi màn hình trên JVM bằng Robolectric | Lỗi bố cục và lỗi mở màn hình không ai thấy | xong `test/screens` |
+| Test màn hình trên thiết bị | Robolectric không thay được máy thật: bàn phím, cử chỉ, phần cứng | chưa làm: cần máy ảo; kế hoạch: chạy lại `ScreenFlowTest` bằng Espresso |
 | Contract test cho yêu thích, đánh giá, khách hàng, số liệu, quên mật khẩu, xóa tài khoản | Backend đổi thì biết ngay ứng dụng còn khớp không | xong (`test/contract-new-features`) |
 
 ## Hiệu năng

@@ -15,10 +15,14 @@
         android:text="@string/profile_info"
         android:textColor="@color/black_800"
         android:background="@color/green_light" />
-<LinearLayout
+<ScrollView
     android:layout_below="@+id/tv_Your_Profile"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:fillViewport="true">
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical">
     <TableLayout
         android:layout_width="match_parent"
@@ -162,19 +166,19 @@
         android:textSize="@dimen/text_18"
         android:textStyle="bold" />
 
-    <RelativeLayout
+    <Space
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="center_horizontal"
-        android:paddingBottom="@dimen/space_20">
+        android:layout_height="0dp"
+        android:layout_weight="1" />
         <LinearLayout
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/space_20"
             android:background="@drawable/line_grey_light"
             android:id="@+id/btn_LogOut_Profile"
             android:padding="@dimen/space_10"
             android:gravity="center"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true">
+            android:layout_height="wrap_content">
             <ImageView
                 android:id="@+id/img_Logout"
                 android:layout_width="35dp"
@@ -194,8 +198,7 @@
                 android:textSize="@dimen/text_18"
                 android:textStyle="bold" />
         </LinearLayout>
-
-    </RelativeLayout>
 </LinearLayout>
+</ScrollView>
 
 </RelativeLayout>

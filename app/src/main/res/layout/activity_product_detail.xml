@@ -349,7 +349,8 @@
             <TextView
                 android:id="@+id/tv_Detail"
                 android:layout_width="match_parent"
-                android:layout_height="35dp"
+                android:layout_height="wrap_content"
+                android:minHeight="35dp"
                 android:background="@drawable/line_grey_light"
                 android:gravity="center_horizontal"
                 android:padding="@dimen/space_8"

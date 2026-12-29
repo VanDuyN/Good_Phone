@@ -72,8 +72,14 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(ItemProductBinding.inflate(
-                LayoutInflater.from(parent.getContext()), parent, false));
+        ItemProductBinding binding = ItemProductBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false);
+        RecyclerView.LayoutManager layout = ((RecyclerView) parent).getLayoutManager();
+        if (layout != null && layout.canScrollVertically()) {
+            // In a grid the column sets the width; a fixed one runs off narrow phones.
+            binding.getRoot().getLayoutParams().width = ViewGroup.LayoutParams.MATCH_PARENT;
+        }
+        return new Holder(binding);
     }
 
     @Override
