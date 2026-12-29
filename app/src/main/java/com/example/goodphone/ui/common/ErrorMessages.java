@@ -44,6 +44,8 @@ public final class ErrorMessages {
                 return R.string.error_discount_not_valid;
             case AppError.DISCOUNT_BELOW_MINIMUM:
                 return R.string.error_discount_below_minimum;
+            case AppError.DISCOUNT_EXISTS:
+                return R.string.error_discount_exists;
             case AppError.INVALID_STATUS_CHANGE:
                 return R.string.error_invalid_status_change;
             case AppError.STOCK_CHANGED:

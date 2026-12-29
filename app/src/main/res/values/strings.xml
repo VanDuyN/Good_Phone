@@ -404,4 +404,42 @@
     <string name="order_discount">Mã giảm giá %1$s</string>
     <string name="error_discount_not_valid">Mã giảm giá không đúng, đã hết hạn hoặc hết lượt dùng</string>
     <string name="error_discount_below_minimum">Tiền hàng chưa đủ mức tối thiểu của mã giảm giá này</string>
+
+    <!-- Discount codes for staff -->
+    <string name="admin_discounts">Mã giảm giá</string>
+    <string name="discounts_empty">Chưa có mã giảm giá nào</string>
+    <string name="discount_add">Thêm mã giảm giá</string>
+    <string name="discount_save">Tạo mã</string>
+    <string name="discount_saving">Đang tạo mã…</string>
+    <string name="discount_created">Đã tạo mã giảm giá</string>
+    <string name="discount_kind_percent">Giảm theo phần trăm</string>
+    <string name="discount_kind_amount">Giảm một số tiền</string>
+    <string name="discount_value">Mức giảm (phần trăm hoặc đồng)</string>
+    <string name="discount_max_amount">Giảm nhiều nhất, đồng (nếu có)</string>
+    <string name="discount_min_subtotal">Tiền hàng ít nhất, đồng (nếu có)</string>
+    <string name="discount_starts_on">Từ ngày, ngày/tháng/năm (nếu có)</string>
+    <string name="discount_ends_on">Đến hết ngày, ngày/tháng/năm (nếu có)</string>
+    <string name="discount_max_uses">Số lượt dùng (nếu có)</string>
+    <string name="discount_code_stopped">%1$s (đang tắt)</string>
+    <string name="discount_percent_off">Giảm %1$d%%</string>
+    <string name="discount_percent_off_most">Giảm %1$d%%, nhiều nhất %2$s</string>
+    <string name="discount_amount_off">Giảm %1$s</string>
+    <string name="discount_minimum">Tiền hàng từ %1$s</string>
+    <string name="discount_from">Từ ngày %1$s</string>
+    <string name="discount_until">Đến hết ngày %1$s</string>
+    <string name="discount_between">Từ %1$s đến hết %2$s</string>
+    <string name="discount_used">Đã dùng: %1$d</string>
+    <string name="discount_used_of">Đã dùng: %1$d/%2$d</string>
+    <string name="discount_stop">Tắt</string>
+    <string name="discount_start">Bật</string>
+    <string name="discount_stopped">Đã tắt mã giảm giá</string>
+    <string name="discount_started">Đã bật mã giảm giá</string>
+    <string name="discount_invalid_code">Mã gồm 3–20 chữ không dấu, số hoặc dấu gạch</string>
+    <string name="discount_invalid_value">Mức giảm phải từ 1 đến 100 phần trăm, hoặc từ 1 đến 1 tỷ đồng</string>
+    <string name="discount_invalid_max_amount">Mức giảm nhiều nhất không hợp lệ</string>
+    <string name="discount_invalid_min_subtotal">Tiền hàng ít nhất không hợp lệ</string>
+    <string name="discount_invalid_start">Ngày bắt đầu không đúng, ví dụ 20/01/2027</string>
+    <string name="discount_invalid_end">Ngày kết thúc không đúng hoặc trước ngày bắt đầu</string>
+    <string name="discount_invalid_uses">Số lượt dùng phải từ 1 đến 1.000.000</string>
+    <string name="error_discount_exists">Mã giảm giá này đã có</string>
 </resources>

@@ -36,6 +36,13 @@ public final class Timestamps {
         }
     }
 
+    /** Turns yyyy-MM-dd into dd/MM/yyyy; anything else comes back unchanged. */
+    @NonNull
+    public static String day(@NonNull String day) {
+        String shortDay = shortDay(day);
+        return shortDay.equals(day) ? day : shortDay + "/" + day.substring(0, 4);
+    }
+
     /** Turns yyyy-MM-dd into dd/MM; anything else comes back unchanged. */
     @NonNull
     public static String shortDay(@NonNull String day) {

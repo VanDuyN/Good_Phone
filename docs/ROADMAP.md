@@ -70,7 +70,8 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Giá trước khi giảm trên thẻ, trang sản phẩm và form của admin | API đã có, app chưa hiện nên khách không biết máy đang giảm giá | xong `feat/sale-price` |
 | Mã giảm giá khi đặt hàng | API đã có, khách chưa có chỗ nhập mã | xong `feat/discount-codes` |
-| Quản lý mã giảm giá cho admin | Không có màn hình thì phải gọi API bằng tay để tạo mã | đang làm |
+| Quản lý mã giảm giá cho admin | Không có màn hình thì phải gọi API bằng tay để tạo mã | xong `feat/admin-discounts`: danh sách, tạo mã, tắt và bật |
+| Sửa hạn mức của mã giảm giá đã tạo | API cho sửa ngày, số lượt, mức tối thiểu | chưa làm: tạm thời tắt mã cũ rồi tạo mã mới; cách làm là mở lại form với mã và mức giảm bị khóa |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
 | Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | xong (`feat/product-gallery`) |

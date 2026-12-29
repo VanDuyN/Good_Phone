@@ -1,4 +1,7 @@
 package com.example.goodphone;
+import com.example.goodphone.data.model.Discount;
+import com.example.goodphone.domain.DiscountForm;
+import com.example.goodphone.data.repo.DiscountRepository;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -86,6 +89,7 @@ public class BackendContractTest {
         final ReviewRepository reviews = new ReviewRepository(api);
         final FavouriteRepository favourites = new FavouriteRepository(api);
         final CustomerRepository customers = new CustomerRepository(api);
+        final DiscountRepository discounts = new DiscountRepository(api);
         final StatsRepository stats = new StatsRepository(api);
 
         App signIn(String email, String password) {
@@ -218,6 +222,46 @@ public class BackendContractTest {
                         customer.orders.confirmReceived(placed.id, done)).status);
         assertEquals(placed.id, ok((ResultCallback<Page<Order>> done) ->
                 customer.orders.list(OrderGroup.COMPLETED, 1, done)).items.get(0).id);
+    }
+
+    @Test
+    public void discountCodes() {
+        App staff = admin();
+        DiscountForm form = new DiscountForm();
+        form.code = "c-" + UUID.randomUUID().toString().substring(0, 8);
+        form.value = "1000";
+        form.maxUses = "1";
+        form.startsOn = "01/01/2026";
+        assertEquals(DiscountForm.Problem.NONE, form.check());
+        Discount made = ok((ResultCallback<Discount> done) ->
+                staff.discounts.create(form.toInput(), done));
+        assertEquals(form.code.toUpperCase(java.util.Locale.ROOT), made.code);
+        assertEquals("2026-01-01", made.startsOn);
+        assertTrue(made.isActive);
+        assertEquals(AppError.DISCOUNT_EXISTS, error((ResultCallback<Discount> done) ->
+                staff.discounts.create(form.toInput(), done)).code);
+        assertEquals(made.code, ok((ResultCallback<Page<Discount>> done) ->
+                staff.discounts.list(1, done)).items.get(0).code);
+
+        App guest = new App();
+        OrderRequest selection = OrderRequest.buyNow(guest.productInStock().id, 1);
+        long before = ok((ResultCallback<Quote> done) ->
+                guest.orders.quote(selection, done)).total;
+        selection.discountCode = form.code;
+        ok((ResultCallback<Discount> done) ->
+                staff.discounts.setActive(made.code, false, done));
+        assertEquals(AppError.DISCOUNT_NOT_VALID, error((ResultCallback<Quote> done) ->
+                guest.orders.quote(selection, done)).code);
+        ok((ResultCallback<Discount> done) -> staff.discounts.setActive(made.code, true, done));
+        Quote quote = ok(done -> guest.orders.quote(selection, done));
+        assertEquals(1000, quote.discount);
+        assertEquals(before - 1000, quote.total);
+        Order placed = ok(done -> guest.orders.place(
+                FORM.toOrder(selection, quote.total, false), UUID.randomUUID().toString(), done));
+        assertEquals(made.code, placed.discountCode);
+        assertEquals(quote.total, placed.total);
+        assertEquals(AppError.DISCOUNT_NOT_VALID, error((ResultCallback<Quote> done) ->
+                guest.orders.quote(selection, done)).code);
     }
 
     @Test

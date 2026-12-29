@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.admin.DiscountListActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <Button
+        android:id="@+id/btn_add_discount"
+        style="@style/Widget.GoodPhone.FormButton"
+        android:layout_marginStart="@dimen/space_15"
+        android:layout_marginTop="@dimen/space_15"
+        android:layout_marginEnd="@dimen/space_15"
+        android:layout_marginBottom="@dimen/space_5"
+        android:text="@string/discount_add" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/discount_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/discount_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</LinearLayout>
