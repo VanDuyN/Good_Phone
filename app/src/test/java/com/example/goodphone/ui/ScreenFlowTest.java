@@ -23,6 +23,8 @@ import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.DiscountEditActivity;
 import com.example.goodphone.ui.admin.DiscountEditViewModel;
+import com.example.goodphone.ui.admin.ProductEditActivity;
+import com.example.goodphone.ui.admin.ProductEditViewModel;
 import com.example.goodphone.ui.admin.ProductHistoryActivity;
 import com.example.goodphone.ui.admin.ProductHistoryViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
@@ -247,6 +249,21 @@ public class ScreenFlowTest {
         tap(R.id.btn_save_discount);
         assertSent("PATCH admin/discounts/TET2027", "\"maxUses\":200");
         assertTrue(screen.get().isFinishing());
+    }
+
+    @Test
+    public void aHiddenProductHasNoReviewsToOpen() {
+        backend.signIn("admin");
+        JsonObject product = JsonParser.parseString(backend.answerTo("GET admin/products/*"))
+                .getAsJsonObject();
+        for (boolean hidden : new boolean[]{false, true}) {
+            product.addProperty("isHidden", hidden);
+            backend.answer("GET admin/products/*", product.toString());
+            open(new Intent(app(), ProductEditActivity.class)
+                    .putExtra(ProductEditViewModel.ARG_ID, "p1"));
+            assertEquals(hidden ? View.GONE : View.VISIBLE,
+                    screen.get().findViewById(R.id.btn_reviews).getVisibility());
+        }
     }
 
     @Test
