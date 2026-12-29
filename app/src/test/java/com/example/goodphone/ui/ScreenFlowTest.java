@@ -1,0 +1,223 @@
+package com.example.goodphone.ui;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Intent;
+import android.os.Looper;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.goodphone.R;
+import com.example.goodphone.ui.admin.AdminOrdersActivity;
+import com.example.goodphone.ui.auth.LoginActivity;
+import com.example.goodphone.ui.cart.CartActivity;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
+import com.example.goodphone.ui.checkout.CheckoutViewModel;
+import com.example.goodphone.ui.home.HomeActivity;
+import com.example.goodphone.ui.product.ProductDetailActivity;
+import com.example.goodphone.ui.product.ProductDetailViewModel;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
+import dagger.hilt.android.testing.HiltAndroidRule;
+import dagger.hilt.android.testing.HiltAndroidTest;
+
+import java.util.List;
+import java.util.stream.Collectors;
+
+import org.junit.After;
+import org.junit.Rule;
+import org.junit.Test;
+import org.junit.rules.RuleChain;
+import org.junit.runner.RunWith;
+import org.robolectric.Robolectric;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.Shadows;
+import org.robolectric.android.controller.ActivityController;
+import org.robolectric.shadows.ShadowDialog;
+
+/** What a person does on a screen, from the tap to the request the backend gets. */
+@HiltAndroidTest
+@RunWith(RobolectricTestRunner.class)
+public class ScreenFlowTest {
+    private static final String ID = "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a";
+
+    private final FakeBackend backend = new FakeBackend();
+    @Rule
+    public final RuleChain rules =
+            RuleChain.outerRule(backend).around(new HiltAndroidRule(this));
+    private ActivityController<? extends Activity> screen;
+
+    @After
+    public void close() {
+        if (screen != null) {
+            screen.close();
+        }
+    }
+
+    @Test
+    public void signingInOpensTheShop() {
+        backend.answer("POST auth/login", session());
+        open(new Intent(app(), LoginActivity.class));
+        type(R.id.edtEmailLogin, "an@example.com");
+        type(R.id.edtPassLogin, "correct horse 1");
+        tap(R.id.btnLogin);
+
+        assertSent("POST auth/login", "an@example.com");
+        assertEquals(HomeActivity.class.getName(), nextScreen());
+        assertNotNull(backend.store.stored);
+    }
+
+    @Test
+    public void refusedSignInStaysOnTheForm() {
+        backend.refuse("POST auth/login", "INVALID_CREDENTIALS");
+        open(new Intent(app(), LoginActivity.class));
+        type(R.id.edtEmailLogin, "an@example.com");
+        type(R.id.edtPassLogin, "wrong horse 1");
+        tap(R.id.btnLogin);
+
+        assertSent("POST auth/login", "an@example.com");
+        assertNull(nextScreen());
+        assertFalse(screen.get().isFinishing());
+        assertNull(backend.store.stored);
+    }
+
+    @Test
+    public void addsTheChosenQuantityToTheCart() {
+        backend.signIn("customer");
+        open(new Intent(app(), ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, ID));
+        tap(R.id.btn_Add_Cart);
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        tap(dialog.findViewById(R.id.btn_Add_Quantity));
+        tap(dialog.findViewById(R.id.btn_Add_Quantity_Cart_Product));
+
+        assertSent("POST cart/items", "\"quantity\":2");
+    }
+
+    @Test
+    public void asksBeforeRemovingFromTheCart() {
+        backend.signIn("customer");
+        open(new Intent(app(), CartActivity.class));
+        tap(row(R.id.rcv_Cart, 0).findViewById(R.id.btn_Delete_Product_Cart));
+        assertTrue(sent("DELETE cart/items/*").isEmpty());
+
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        assertEquals(1, sent("DELETE cart/items/*").size());
+    }
+
+    @Test
+    public void checksOutTheTickedLines() {
+        backend.signIn("customer");
+        open(new Intent(app(), CartActivity.class));
+        tap(R.id.btn_Oder_Cart);
+        assertNull("nothing is ticked yet", nextScreen());
+
+        tap(row(R.id.rcv_Cart, 0).findViewById(R.id.radio_item_cart));
+        tap(R.id.btn_Oder_Cart);
+        assertEquals(CheckoutActivity.class.getName(), nextScreen());
+    }
+
+    @Test
+    public void placesAnOrderOnceItIsConfirmed() {
+        backend.signIn("customer");
+        backend.answer("POST orders", backend.answerTo("GET orders/*"));
+        open(new Intent(app(), CheckoutActivity.class)
+                .putExtra(CheckoutViewModel.ARG_PRODUCT, ID)
+                .putExtra(CheckoutViewModel.ARG_QUANTITY, 1));
+        tap(R.id.btn_Oder_Payment);
+        assertTrue(sent("POST orders ").isEmpty());
+
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        assertEquals(1, sent("POST orders ").size());
+        TextView code = ShadowDialog.getLatestDialog().findViewById(R.id.tv_idOther);
+        assertEquals("GP-HJ2HW45R", code.getText().toString());
+    }
+
+    @Test
+    public void staffMustGiveAReasonToCancel() {
+        backend.signIn("admin");
+        open(new Intent(app(), AdminOrdersActivity.class));
+        tap(row(R.id.order_list, 0).findViewById(R.id.btn_order_cancel));
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        tap(dialog.findViewById(R.id.btn_Confirm));
+        assertTrue(sent("POST admin/orders/*/cancel").isEmpty());
+
+        ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
+        tap(dialog.findViewById(R.id.btn_Confirm));
+        assertSent("POST admin/orders/*/cancel", "Khách đổi ý");
+    }
+
+    private static android.app.Application app() {
+        return RuntimeEnvironment.getApplication();
+    }
+
+    private String session() {
+        JsonObject session = new JsonObject();
+        session.add("user", JsonParser.parseString(backend.answerTo("GET me")));
+        session.addProperty("accessToken", "access");
+        session.addProperty("refreshToken", "refresh");
+        session.addProperty("expiresIn", 900);
+        return session.toString();
+    }
+
+    @SuppressWarnings("unchecked")
+    private void open(Intent intent) {
+        try {
+            Class<? extends Activity> type = (Class<? extends Activity>)
+                    Class.forName(intent.getComponent().getClassName());
+            screen = Robolectric.buildActivity(type, intent).setup();
+        } catch (ClassNotFoundException e) {
+            throw new AssertionError(e);
+        }
+        idle();
+    }
+
+    private void type(int field, String text) {
+        ((TextView) screen.get().findViewById(field)).setText(text);
+    }
+
+    private void tap(int view) {
+        tap(screen.get().findViewById(view));
+    }
+
+    private static void tap(View view) {
+        assertTrue("cannot be tapped", view.isShown() && view.isEnabled());
+        view.performClick();
+        idle();
+    }
+
+    private View row(int list, int position) {
+        return ((RecyclerView) screen.get().findViewById(list)).getChildAt(position);
+    }
+
+    private String nextScreen() {
+        Intent next = Shadows.shadowOf(screen.get()).getNextStartedActivity();
+        return next == null ? null : next.getComponent().getClassName();
+    }
+
+    private List<String> sent(String route) {
+        return backend.requests().stream()
+                .filter(request -> request.startsWith(route)).collect(Collectors.toList());
+    }
+
+    private void assertSent(String route, String body) {
+        List<String> sent = sent(route);
+        assertEquals(backend.requests().toString(), 1, sent.size());
+        assertTrue(sent.get(0), sent.get(0).contains(body));
+    }
+
+    private static void idle() {
+        Shadows.shadowOf(Looper.getMainLooper()).idle();
+    }
+}

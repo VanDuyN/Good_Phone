@@ -54,7 +54,7 @@ line that calls a repository. Rules that need no data access are plain classes i
 | Images | Glide behind `ProductImages` | One place for placeholder, error image and base address |
 | Lists | `ListAdapter` with `DiffUtil`, `PagedViewModel` | The backend pages by number, so a small base class is enough |
 | Views | ViewBinding | A missing or mistyped view is a compile error |
-| Tests | JUnit, MockWebServer, Mockito, ArchUnit | Repositories run against real HTTP; ArchUnit checks this document |
+| Tests | JUnit, MockWebServer, Mockito, ArchUnit, Robolectric | Repositories run against real HTTP; ArchUnit checks this document; Robolectric opens every screen on the JVM and saves pictures to `app/build/screens` |
 
 ## Các kiến trúc đã xét
 
