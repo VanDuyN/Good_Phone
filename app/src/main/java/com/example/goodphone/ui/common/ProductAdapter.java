@@ -1,4 +1,4 @@
-package com.example.goodphone.ui.product;
+package com.example.goodphone.ui.common;
 
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -12,7 +12,6 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.databinding.ItemProductBinding;
 import com.example.goodphone.domain.Money;
-import com.example.goodphone.ui.common.ProductImages;
 
 /** Product cards, used by the home sections and by the product list. */
 public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.Holder> {

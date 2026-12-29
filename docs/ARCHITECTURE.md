@@ -19,18 +19,21 @@ ui  ──▶  domain  ──▶  data.model
 | Package | Holds | May use |
 |---|---|---|
 | `ui.<feature>` | Activities, Fragments, adapters and ViewModels of one feature | `ui.common`, `domain`, `data.repo`, `data.model`, `data.result` |
-| `diagnostics` | `AppLog` and `CrashHandler` | nothing |
-| `ui.common` | What at least two features share: state view, dialogs, navigator, paging | same |
+| `ui.common` | What at least two features share: state view, dialogs, navigator, paging | same as a feature |
 | `domain` | Rules without Android: validation, formatting, quantities | `data.model` |
 | `data.repo` | One repository per area of the backend; the only entrance to data | everything in `data` |
 | `data.api` | Retrofit service, interceptors, parsing of error bodies | `data.model`, `data.result`, `data.session` |
 | `data.session` | The signed-in account and its encrypted tokens | `data.model` |
 | `data.model` | Plain classes that mirror the JSON | nothing |
+| `diagnostics` | `AppLog` and `CrashHandler`, open to every package | nothing |
 | `data.result` | `ResultCallback` and `AppError`, the outcome of a repository call | nothing |
 | `di` | Hilt modules | everything |
 
 A feature opens another feature's screens only through `Navigator`. A class that one feature uses
-lives in that feature, not in `ui.common`.
+lives in that feature, not in `ui.common`. One exception: the staff lists in `ui.admin` extend the
+customer lists of `ui.order` and `ui.product`.
+
+`ArchitectureTest` checks these rules on every test run.
 
 There is no layer of use-case classes. Google's guide calls the domain layer optional and warns that
 forcing every call through it adds complexity for little benefit; here most use cases would be one

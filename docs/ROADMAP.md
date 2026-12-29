@@ -15,7 +15,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Một lớp `Navigator` | `new Intent` nằm rải rác, tên extra lặp lại | xong (`refactor/navigator`) |
 | ViewBinding | `findViewById` sai id chỉ lộ ra khi chạy | xong, `refactor/view-binding` |
 | Chia nhỏ màn hình lớn | `ProductEditActivity`, `CheckoutActivity` ôm nhiều việc | xong: `refactor/split-form-screens` |
-| Kiểm tra quy tắc tự động (ArchUnit, lint baseline) | Quy tắc phải tự báo khi bị phá | chưa làm: sau khi mã đạt quy tắc |
+| Kiểm tra quy tắc tự động (ArchUnit, lint baseline) | Quy tắc phải tự báo khi bị phá | xong `test/architecture-rules` |
 
 ## Thư viện nền
 
