@@ -60,6 +60,12 @@ public class ProductListViewModel extends PagedViewModel<ProductSummary> {
         }
     }
 
+    @NonNull
+    @Override
+    protected String keyOf(@NonNull ProductSummary product) {
+        return product.id;
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<ProductSummary>> callback) {
         products.list(query, page, callback);

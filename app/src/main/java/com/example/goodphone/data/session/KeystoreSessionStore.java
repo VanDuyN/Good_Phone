@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
+import java.security.ProviderException;
 
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
@@ -26,7 +27,8 @@ import javax.crypto.spec.GCMParameterSpec;
 
 /**
  * Keeps the session in preferences, encrypted with an AES-GCM key that never leaves the Android
- * Keystore. If the key is lost or the data does not decrypt, the user simply signs in again.
+ * Keystore. If the key is lost, the data does not decrypt or the Keystore itself
+ * fails, the user simply signs in again.
  */
 public final class KeystoreSessionStore implements SessionStore {
     private static final String TAG = "SessionStore";
@@ -60,7 +62,7 @@ public final class KeystoreSessionStore implements SessionStore {
             byte[] json = cipher.doFinal(Base64.decode(data, Base64.NO_WRAP));
             return gson.fromJson(new String(json, StandardCharsets.UTF_8), Session.class);
         } catch (GeneralSecurityException | IOException | JsonParseException
-                 | IllegalArgumentException e) {
+                 | IllegalArgumentException | ProviderException e) {
             AppLog.warn(TAG, "Stored session is not readable, signing out", null);
             clear();
             return null;
@@ -77,7 +79,7 @@ public final class KeystoreSessionStore implements SessionStore {
                     .putString(PREF_IV, Base64.encodeToString(cipher.getIV(), Base64.NO_WRAP))
                     .putString(PREF_DATA, Base64.encodeToString(data, Base64.NO_WRAP))
                     .apply();
-        } catch (GeneralSecurityException | IOException e) {
+        } catch (GeneralSecurityException | IOException | ProviderException e) {
             // Never fall back to plain text: the session then lasts until the app is closed.
             AppLog.warn(TAG, "Session could not be stored", e);
             clear();

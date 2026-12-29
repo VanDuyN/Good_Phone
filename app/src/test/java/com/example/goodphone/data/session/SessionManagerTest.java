@@ -51,10 +51,22 @@ public class SessionManagerTest {
         SessionManager sessions = new SessionManager(store);
         sessions.start(ApiServerRule.session("a", "r"));
         User user = new User();
+        user.id = store.stored.user.id;
         user.role = User.ROLE_ADMIN;
         sessions.updateUser(user);
         assertTrue(sessions.isAdmin());
         assertEquals("a", store.stored.accessToken);
         assertEquals("r", store.stored.refreshToken);
+    }
+
+    @Test
+    public void aLateAnswerAboutAnotherAccountIsIgnored() {
+        SessionManager sessions = new SessionManager(store);
+        sessions.start(ApiServerRule.session("a", "r"));
+        User other = new User();
+        other.id = "someone-else";
+        other.role = User.ROLE_ADMIN;
+        sessions.updateUser(other);
+        assertFalse(sessions.isAdmin());
     }
 }

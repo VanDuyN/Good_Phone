@@ -95,6 +95,12 @@ public class ReviewListViewModel extends PagedViewModel<Review> {
         }
     }
 
+    @NonNull
+    @Override
+    protected String keyOf(@NonNull Review review) {
+        return review.id;
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Review>> callback) {
         reviews.list(productId, stars, page, new ResultCallback<ReviewPage>() {

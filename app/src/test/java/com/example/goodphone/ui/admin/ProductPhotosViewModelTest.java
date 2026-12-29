@@ -64,6 +64,16 @@ public class ProductPhotosViewModelTest {
         assertEquals(1, screen.photos().getValue().data.size());
     }
 
+    @Test
+    public void aDeletedPhotoIsGoneEvenWhenReadingAgainFails() {
+        backend.answer(200, ONE);
+        ProductPhotosViewModel screen = open();
+        backend.answerNoContent();
+        backend.answerError(500, "INTERNAL_ERROR");
+        screen.delete(screen.photos().getValue().data.get(0));
+        assertTrue(screen.photos().getValue().data.isEmpty());
+    }
+
     private ProductPhotosViewModel open() {
         return new ProductPhotosViewModel(new ProductRepository(backend.api),
                 new SavedStateHandle(Collections.singletonMap(ProductPhotosViewModel.ARG_ID, "p1")));

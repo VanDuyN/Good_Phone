@@ -9,6 +9,7 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.session.SessionManager;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import okhttp3.Interceptor;
 import okhttp3.Request;
@@ -59,7 +60,7 @@ public final class AuthInterceptor implements Interceptor {
             return response;
         }
 
-        String newToken = renew(usedToken);
+        String newToken = renew(session);
         if (newToken == null) {
             return response;
         }
@@ -67,12 +68,16 @@ public final class AuthInterceptor implements Interceptor {
         return chain.proceed(withToken(request, newToken));
     }
 
-    /** Returns a token that differs from the expired one, or null when the sign-in is over. */
+    /**
+     * Returns a token that differs from the expired one, or null when the sign-in is over. A
+     * request of one account is never repeated with the token of another.
+     */
     @Nullable
-    private String renew(String expiredToken) throws IOException {
+    private String renew(Session expired) throws IOException {
+        String expiredToken = expired.accessToken;
         synchronized (refreshLock) {
             Session session = sessions.current();
-            if (session == null) {
+            if (session == null || !Objects.equals(session.user.id, expired.user.id)) {
                 return null;
             }
             if (!session.accessToken.equals(expiredToken)) {

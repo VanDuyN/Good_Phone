@@ -42,6 +42,12 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
         }
     }
 
+    @NonNull
+    @Override
+    protected String keyOf(@NonNull Customer customer) {
+        return customer.id;
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Customer>> callback) {
         customers.list(text, topSpendingFirst, page, callback);

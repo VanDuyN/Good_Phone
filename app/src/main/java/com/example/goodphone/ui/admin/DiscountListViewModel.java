@@ -44,6 +44,12 @@ public class DiscountListViewModel extends PagedViewModel<Discount> {
         });
     }
 
+    @NonNull
+    @Override
+    protected String keyOf(@NonNull Discount discount) {
+        return discount.code;
+    }
+
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Discount>> callback) {
         discounts.list(page, callback);
