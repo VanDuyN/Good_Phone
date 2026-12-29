@@ -33,6 +33,7 @@ public class CheckoutViewModel extends SubmitViewModel {
     static final String ARG_PRODUCT = "product";
     static final String ARG_QUANTITY = "quantity";
     static final String ARG_CART_PRODUCTS = "cartProducts";
+    private static final String STATE_ATTEMPT = "attempt";
 
     private final OrderRepository orders;
     private final OrderRequest selection;
@@ -42,7 +43,7 @@ public class CheckoutViewModel extends SubmitViewModel {
     private final MutableLiveData<Order> placed = new MutableLiveData<>();
     private final MutableLiveData<String> earlierOrder = new MutableLiveData<>();
     /** The same for every try from this screen, so a repeated request cannot order twice. */
-    private final String attempt = UUID.randomUUID().toString();
+    private final String attempt;
     /** True once the server has said that the account has no address. */
     private boolean firstAddress;
 
@@ -51,11 +52,22 @@ public class CheckoutViewModel extends SubmitViewModel {
                              @NonNull SessionManager sessions, @NonNull SavedStateHandle args) {
         this.orders = orders;
         this.selection = selection(args);
+        this.attempt = attempt(args);
         this.customer = sessions.user();
         loadQuote();
         if (customer != null) {
             loadAddress(addresses);
         }
+    }
+
+    /** Kept when the system stops the app, so trying again cannot place a second order. */
+    private static String attempt(@NonNull SavedStateHandle args) {
+        String attempt = args.get(STATE_ATTEMPT);
+        if (attempt == null) {
+            attempt = UUID.randomUUID().toString();
+            args.set(STATE_ATTEMPT, attempt);
+        }
+        return attempt;
     }
 
     private static OrderRequest selection(@NonNull SavedStateHandle args) {

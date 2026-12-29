@@ -19,6 +19,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 public class CheckoutViewModelTest {
+    private final SavedStateHandle args = new SavedStateHandle();
     private static final CheckoutForm FORM =
             new CheckoutForm("An", "0900000000", "D", "W", "S", "");
     private static final String ORDER = "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\","
@@ -58,6 +59,21 @@ public class CheckoutViewModelTest {
         backend.answer(201, ORDER);
         checkout.place(FORM);
         assertNotNull(first);
+        assertEquals(first, backend.request().getHeader("Idempotency-Key"));
+    }
+
+    @Test
+    public void aRestoredScreenKeepsTheKeyOfItsFirstTry() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answerError(500, "INTERNAL_ERROR");
+        checkout.place(FORM);
+        String first = backend.request().getHeader("Idempotency-Key");
+
+        backend.answer(200, quote(31000, true));
+        CheckoutViewModel restored = create();
+        backend.request();
+        backend.answer(201, ORDER);
+        restored.place(FORM);
         assertEquals(first, backend.request().getHeader("Idempotency-Key"));
     }
 
@@ -116,9 +132,12 @@ public class CheckoutViewModelTest {
         if (signedIn) {
             backend.signIn("customer");
         }
-        SavedStateHandle args = new SavedStateHandle();
         args.set(CheckoutViewModel.ARG_PRODUCT, "p1");
         args.set(CheckoutViewModel.ARG_QUANTITY, 1);
+        return create();
+    }
+
+    private CheckoutViewModel create() {
         return new CheckoutViewModel(new OrderRepository(backend.api),
                 new AddressRepository(backend.api), backend.sessions, args);
     }
