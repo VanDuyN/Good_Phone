@@ -1,0 +1,82 @@
+package com.example.goodphone.ui.order;
+
+import android.app.Dialog;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+
+import androidx.annotation.NonNull;
+
+import com.example.goodphone.AppContainer;
+import com.example.goodphone.R;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.domain.Validators;
+import com.example.goodphone.ui.common.BottomBarFragment;
+import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.StateView;
+
+/** The customer's orders. Guests look an order up by its code and phone number instead. */
+public class OrdersActivity extends OrderListActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        findViewById(R.id.btn_order_lookup).setOnClickListener(view -> lookUp());
+        if (savedInstanceState == null) {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.navigation_bar, new BottomBarFragment()).commit();
+        }
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (AppContainer.of(this).sessions.isSignedIn()) {
+            viewModel.refresh();
+        } else {
+            ((StateView) findViewById(R.id.order_state)).showEmpty(
+                    R.string.orders_guest, R.string.order_lookup_title, this::lookUp);
+            findViewById(R.id.linearLayout).setVisibility(View.GONE);
+        }
+    }
+
+    private void lookUp() {
+        Dialog dialog = Dialogs.create(this, R.layout.dialog_order_lookup);
+        EditText code = dialog.findViewById(R.id.edt_lookup_code);
+        EditText phone = dialog.findViewById(R.id.edt_lookup_phone);
+        dialog.findViewById(R.id.btn_lookup_close).setOnClickListener(view -> dialog.dismiss());
+        dialog.findViewById(R.id.btn_lookup).setOnClickListener(view -> {
+            String typedCode = code.getText().toString().trim();
+            String typedPhone = phone.getText().toString().trim();
+            if (typedCode.isEmpty()) {
+                code.setError(getString(R.string.order_lookup_code_missing));
+            } else if (!Validators.isPhone(typedPhone)) {
+                phone.setError(getString(R.string.invalid_phone));
+            } else {
+                dialog.dismiss();
+                startActivity(OrderDetailActivity.lookup(this, typedCode, typedPhone));
+            }
+        });
+        dialog.show();
+    }
+
+    @Override
+    protected int screen() {
+        return R.layout.activity_orders;
+    }
+
+    @NonNull
+    @Override
+    protected OrderSource source() {
+        return OrderSource.ofCustomer(AppContainer.of(this).orders);
+    }
+
+    @Override
+    protected boolean isStaff() {
+        return false;
+    }
+
+    @Override
+    protected int proceedDetail(@NonNull Order order) {
+        return R.string.order_received_detail;
+    }
+}

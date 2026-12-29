@@ -6,13 +6,14 @@
     android:layout_height="match_parent"
     android:background="@color/black_200"
     android:id="@+id/adminOder"
-    tools:context=".admin.Admin_Order">
+    tools:context=".ui.admin.AdminOrdersActivity">
     <LinearLayout
         android:id="@+id/titleOrder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <ImageView
             android:id="@+id/ic_back"
+            android:contentDescription="@string/back"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_margin="18dp"
@@ -26,11 +27,21 @@
             android:textColor="@color/black_700"
             android:textFontWeight="600"/>
     </LinearLayout>
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/search_view_order"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@id/titleOrder"
+        android:background="@drawable/shape_search"
+        app:iconifiedByDefault="false"
+        app:queryBackground="@null"
+        app:queryHint="@string/orders_search_hint" />
+
     <LinearLayout
         android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/titleOrder"
+        android:layout_below="@id/search_view_order"
         android:orientation="horizontal">
         <LinearLayout
             android:id="@+id/btn_Waiting_for_delivery"
@@ -95,10 +106,21 @@
                 android:background="@color/black_800"/>
         </LinearLayout>
     </LinearLayout>
-    <RelativeLayout
-        android:layout_marginTop="2dp"
-        android:id="@+id/fragmnet_Admin_Other"
-        android:layout_below="@+id/linearLayout"
+    <FrameLayout
+        android:id="@+id/order_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:layout_below="@+id/linearLayout">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/order_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.goodphone.ui.common.StateView
+            android:id="@+id/order_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
 </RelativeLayout>

@@ -14,7 +14,7 @@ import androidx.fragment.app.Fragment;
 import com.example.goodphone.AppContainer;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.home.HomeActivity;
-import com.example.goodphone.Orders;
+import com.example.goodphone.ui.order.OrdersActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
@@ -29,7 +29,7 @@ public class BottomBarFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         bind(view, R.id.btnBar_Home, HomeActivity.class, false);
         bind(view, R.id.btnBar_Cart, CartActivity.class, true);
-        bind(view, R.id.btnBar_Convert, Orders.class, true);
+        bind(view, R.id.btnBar_Convert, OrdersActivity.class, true);
         bind(view, R.id.btnBar_Profile, ProfileActivity.class, false);
     }
 

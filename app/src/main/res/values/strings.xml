@@ -80,4 +80,41 @@
     <string name="checkout_confirm_title">Đặt hàng</string>
     <string name="checkout_confirm_detail">Xác nhận đặt đơn hàng này?</string>
     <string name="checkout_guest_hint">Lưu lại mã đơn và số điện thoại này để tra cứu đơn hàng.</string>
+
+    <!-- Orders -->
+    <string name="order_pending">Chờ xác nhận</string>
+    <string name="order_confirmed">Chờ giao hàng</string>
+    <string name="order_shipping">Đang giao hàng</string>
+    <string name="order_delivered">Đã giao cho khách</string>
+    <string name="order_completed">Thành công</string>
+    <string name="order_cancelled_by_customer">Khách hàng hủy</string>
+    <string name="order_cancelled_by_admin">Quản lý hủy</string>
+    <string name="order_unknown">Chưa rõ</string>
+    <string name="order_status_line">Trạng thái: %1$s</string>
+    <string name="order_code_line">Mã đơn hàng: %1$s</string>
+    <string name="order_date_line">Ngày đặt: %1$s</string>
+    <string name="order_date_none">Chưa có</string>
+    <string name="order_note_line">Ghi chú: %1$s</string>
+    <string name="order_cancelled">Đã hủy đơn hàng</string>
+    <string name="order_updated">Đã cập nhật đơn hàng</string>
+    <string name="order_cancel_detail">Bạn có chắc là muốn hủy đơn hàng này không?</string>
+    <string name="order_proceed_title">Xác nhận</string>
+    <string name="order_received_detail">Bạn đã nhận được hàng của đơn này?</string>
+    <string name="orders_empty">Chưa có đơn hàng nào</string>
+    <string name="orders_not_found">Không tìm thấy đơn hàng phù hợp</string>
+    <string name="orders_guest">Đăng nhập để xem các đơn đã đặt. Nếu đặt hàng không cần tài khoản, bạn có thể tra cứu bằng mã đơn hàng và số điện thoại.</string>
+    <string name="order_lookup_title">Tra cứu đơn hàng</string>
+    <string name="order_lookup_code">Mã đơn hàng (GP-…)</string>
+    <string name="order_lookup_phone">Số điện thoại đã đặt hàng</string>
+    <string name="order_lookup_code_missing">Nhập mã đơn hàng</string>
+    <string name="order_lookup_close">Đóng</string>
+    <string name="order_lookup_action">Tra cứu</string>
+    <string name="order_guest_line">%1$s (khách không tài khoản)</string>
+    <string name="order_code_label">Mã đơn hàng</string>
+    <string name="order_action_ship">Giao hàng</string>
+    <string name="order_action_deliver">Xác nhận giao</string>
+    <string name="order_confirm_detail">Xác nhận đơn hàng này?</string>
+    <string name="order_ship_detail">Chuyển đơn hàng này sang đang giao?</string>
+    <string name="order_deliver_detail">Xác nhận đã giao đơn hàng này cho khách?</string>
+    <string name="orders_search_hint">Mã đơn, tên hoặc số điện thoại</string>
 </resources>
