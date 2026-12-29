@@ -32,6 +32,8 @@ public class InfoProfileFragment extends Fragment {
         FragmentInfoProfileBinding binding = FragmentInfoProfileBinding.bind(view);
         binding.btnAccountSecurity.setOnClickListener(
                 button -> Navigator.openAccountSecurity(requireContext()));
+        binding.btnFavourites.setOnClickListener(
+                button -> Navigator.openFavourites(requireContext()));
         viewModel.user().observe(getViewLifecycleOwner(), user -> showUser(binding, user));
         viewModel.address().observe(getViewLifecycleOwner(), address ->
                 binding.tvAddressProfile.setText(address == null ? "" : address.singleLine()));
@@ -40,6 +42,7 @@ public class InfoProfileFragment extends Fragment {
     private void showUser(FragmentInfoProfileBinding binding, @Nullable User user) {
         LinearLayout sessionButton = binding.btnLogOutProfile;
         binding.btnAccountSecurity.setVisibility(user == null ? View.GONE : View.VISIBLE);
+        binding.btnFavourites.setVisibility(user == null ? View.GONE : View.VISIBLE);
         if (user == null) {
             binding.imgLogout.setVisibility(View.GONE);
             binding.tvLogout.setText(R.string.sign_in);

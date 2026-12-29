@@ -324,4 +324,10 @@
     <string name="reset_done">Đã đặt mật khẩu mới. Vui lòng đăng nhập.</string>
     <string name="error_mail_unavailable">Hiện chưa gửi được email. Vui lòng thử lại sau.</string>
     <string name="error_invalid_reset_code">Mã không đúng hoặc đã hết hạn</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">Sản phẩm yêu thích</string>
+    <string name="favourites_empty">Bạn chưa có sản phẩm yêu thích nào. Bấm hình trái tim ở một sản phẩm để lưu lại.</string>
+    <string name="favourite_add">Thêm vào yêu thích</string>
+    <string name="favourite_remove">Bỏ khỏi yêu thích</string>
 </resources>

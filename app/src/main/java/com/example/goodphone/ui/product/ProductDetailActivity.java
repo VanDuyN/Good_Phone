@@ -13,6 +13,8 @@ import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.databinding.ActivityProductDetailBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Favourites;
+import com.example.goodphone.ui.common.FavouritesViewModel;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.UiState;
@@ -42,6 +44,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.btnBuyNow.setOnClickListener(view -> buyNow());
         binding.tvDetail.setOnClickListener(view ->
                 SpecsDialog.show(this, specsOf(product)));
+        bindHeart(getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
 
         viewModel.product().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -59,6 +62,13 @@ public class ProductDetailActivity extends AppCompatActivity {
             viewModel.load();
         }
         started = true;
+    }
+
+    private void bindHeart(String productId) {
+        FavouritesViewModel hearts = Favourites.bind(this);
+        hearts.ids().observe(this, ids ->
+                Favourites.show(binding.btnFavourite, ids.contains(productId)));
+        binding.btnFavourite.setOnClickListener(view -> hearts.toggle(productId));
     }
 
     private void addToCart() {

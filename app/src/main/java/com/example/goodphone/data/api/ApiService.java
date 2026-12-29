@@ -8,6 +8,7 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductIds;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.model.Quote;
@@ -129,6 +130,18 @@ public interface ApiService {
 
     @POST("orders/lookup")
     Call<Order> lookupOrder(@Body Requests.Lookup body);
+
+    @GET("me/favourites")
+    Call<Page<ProductSummary>> favourites(@Query("page") int page, @Query("limit") int limit);
+
+    @GET("me/favourites/ids")
+    Call<ProductIds> favouriteIds();
+
+    @PUT("me/favourites/{productId}")
+    Call<Void> addFavourite(@Path("productId") String productId);
+
+    @DELETE("me/favourites/{productId}")
+    Call<Void> removeFavourite(@Path("productId") String productId);
 
     @GET("orders")
     Call<Page<Order>> orders(@QueryMap Map<String, String> query);
