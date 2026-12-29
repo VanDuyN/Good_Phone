@@ -104,6 +104,18 @@ public class AuthRepository {
                 });
     }
 
+    /** Has a reset code mailed. Succeeds for an unknown address too, and never says which. */
+    public void requestPasswordReset(String email, @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.requestPasswordReset(new Requests.Email(email)), callback);
+    }
+
+    /** Sets a new password with the mailed code. Does not sign in. */
+    public void resetPassword(String email, String code, String newPassword,
+                              @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.confirmPasswordReset(
+                new Requests.PasswordReset(email, code, newPassword)), callback);
+    }
+
     /** Deletes the account for good and signs out. */
     public void deleteAccount(String password, @NonNull ResultCallback<Void> callback) {
         ApiCall.enqueue(api.deleteAccount(new Requests.Password(password)),

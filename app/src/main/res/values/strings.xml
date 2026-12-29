@@ -308,4 +308,20 @@
     <string name="account_keep">Giữ lại tài khoản</string>
     <string name="account_deleted">Đã xóa tài khoản</string>
     <string name="error_orders_in_progress">Bạn còn đơn hàng chưa hoàn tất. Hãy chờ đơn hoàn tất hoặc hủy đơn trước.</string>
+
+    <!-- Password reset -->
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="reset_title">Đặt lại mật khẩu</string>
+    <string name="reset_explained">Nhập email của tài khoản. Chúng tôi sẽ gửi một mã gồm 8 chữ số để đặt mật khẩu mới.</string>
+    <string name="reset_email">Email</string>
+    <string name="reset_send_code">Gửi mã</string>
+    <string name="reset_code_sent">Nếu %1$s có tài khoản, mã đã được gửi tới địa chỉ này. Mã dùng được trong 15 phút.</string>
+    <string name="reset_code">Mã trong email</string>
+    <string name="reset_set_password">Đặt mật khẩu mới</string>
+    <string name="reset_start_again">Gửi lại mã hoặc đổi email</string>
+    <string name="reset_working">Đang xử lý, vui lòng chờ</string>
+    <string name="reset_code_format">Mã gồm 8 chữ số</string>
+    <string name="reset_done">Đã đặt mật khẩu mới. Vui lòng đăng nhập.</string>
+    <string name="error_mail_unavailable">Hiện chưa gửi được email. Vui lòng thử lại sau.</string>
+    <string name="error_invalid_reset_code">Mã không đúng hoặc đã hết hạn</string>
 </resources>

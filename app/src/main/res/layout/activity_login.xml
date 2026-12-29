@@ -125,6 +125,16 @@
             android:autofillHints="password"
             android:minHeight="35dp" />
 
+        <TextView
+            android:id="@+id/forgot_password"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:minHeight="48dp"
+            android:text="@string/forgot_password"
+            android:textColor="@color/black" />
+
 
     </LinearLayout>
 
