@@ -19,9 +19,12 @@
             android:layout_margin="@dimen/space_18"
             android:src="@drawable/ic_back_left" />
         <TextView
+            android:id="@+id/tv_orders_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
+            android:ellipsize="end"
+            android:maxLines="1"
             android:text="@string/orders_all"
             android:textSize="@dimen/text_27"
             android:textColor="@color/black_700"

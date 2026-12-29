@@ -5,16 +5,20 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.AuthRepository;
+import com.example.goodphone.data.repo.CustomerRepository;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 
+import okhttp3.HttpUrl;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -59,7 +63,8 @@ public class AdminListViewModelsTest {
     @Test
     public void staffActionsUseTheStaffRoutes() throws Exception {
         AdminOrdersViewModel orders =
-                new AdminOrdersViewModel(new AdminOrderRepository(backend.api));
+                new AdminOrdersViewModel(new AdminOrderRepository(backend.api),
+                        new SavedStateHandle());
         backend.answer(200, "{\"items\":[{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\"}],"
                 + "\"pagination\":{\"page\":1,\"limit\":20,\"total\":1,\"totalPages\":1}}");
         orders.refresh();
@@ -76,6 +81,46 @@ public class AdminListViewModelsTest {
         backend.answer(200, NOTHING);
         orders.cancel(order, "Hết hàng");
         assertEquals("/api/v1/admin/orders/o1/cancel", backend.request().getPath());
+    }
+
+    @Test
+    public void theOrdersOfOneCustomerAreAskedFor() throws Exception {
+        SavedStateHandle args = new SavedStateHandle();
+        args.set(AdminOrdersViewModel.ARG_CUSTOMER, "c1");
+        args.set(AdminOrdersViewModel.ARG_CUSTOMER_NAME, "Nguyễn An");
+        AdminOrdersViewModel orders =
+                new AdminOrdersViewModel(new AdminOrderRepository(backend.api), args);
+        backend.answer(200, NOTHING);
+        orders.refresh();
+
+        assertEquals("c1", backend.request().getRequestUrl().queryParameter("customer"));
+        assertEquals("Nguyễn An", orders.customerName());
+    }
+
+    @Test
+    public void customersAreSearchedAndSorted() throws Exception {
+        backend.answer(200, "{\"items\":[{\"id\":\"c1\",\"email\":\"a@example.com\","
+                + "\"firstName\":\"An\",\"lastName\":\"Nguyen\",\"orderCount\":4,"
+                + "\"totalSpent\":12020000}],"
+                + "\"pagination\":{\"page\":1,\"limit\":20,\"total\":1,\"totalPages\":1}}");
+        CustomerListViewModel customers =
+                new CustomerListViewModel(new CustomerRepository(backend.api));
+        assertEquals("newest", backend.request().getRequestUrl().queryParameter("sort"));
+        Customer customer = customers.items().getValue().data.get(0);
+        assertEquals("Nguyen An", customer.fullName());
+        assertEquals(12_020_000L, customer.totalSpent);
+
+        backend.answer(200, NOTHING);
+        customers.search(" an ");
+        assertEquals("an", backend.request().getRequestUrl().queryParameter("q"));
+        customers.search("an");
+
+        backend.answer(200, NOTHING);
+        customers.putTopSpendingFirst(true);
+        HttpUrl url = backend.request().getRequestUrl();
+        assertEquals("top_spending", url.queryParameter("sort"));
+        assertEquals("an", url.queryParameter("q"));
+        assertEquals(3, backend.server.getRequestCount());
     }
 
     @Test

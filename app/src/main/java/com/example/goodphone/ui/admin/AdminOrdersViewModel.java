@@ -1,6 +1,8 @@
 package com.example.goodphone.ui.admin;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
@@ -12,19 +14,31 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 
 import javax.inject.Inject;
 
-/** Every customer's orders, with a search. */
+/** Every customer's orders, or those of one, with a search. */
 @HiltViewModel
 public class AdminOrdersViewModel extends OrderListViewModel {
+    public static final String ARG_CUSTOMER = "customer_id";
+    public static final String ARG_CUSTOMER_NAME = "customer_name";
+
     private final AdminOrderRepository orders;
+    private final SavedStateHandle args;
 
     @Inject
-    public AdminOrdersViewModel(@NonNull AdminOrderRepository orders) {
+    public AdminOrdersViewModel(@NonNull AdminOrderRepository orders,
+                                @NonNull SavedStateHandle args) {
         this.orders = orders;
+        this.args = args;
+    }
+
+    /** Null when the screen shows everybody's orders. */
+    @Nullable
+    public String customerName() {
+        return args.get(ARG_CUSTOMER_NAME);
     }
 
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Order>> callback) {
-        orders.list(group(), text(), page, callback);
+        orders.list(group(), text(), args.get(ARG_CUSTOMER), page, callback);
     }
 
     @Override

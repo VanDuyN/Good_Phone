@@ -2,6 +2,7 @@ package com.example.goodphone.data.api;
 
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Cart;
+import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.MyReview;
@@ -175,6 +176,9 @@ public interface ApiService {
     Call<Order> confirmReceived(@Path("id") String id);
 
     // Admin orders
+
+    @GET("admin/customers")
+    Call<Page<Customer>> customers(@QueryMap Map<String, String> query);
 
     @GET("admin/orders")
     Call<Page<Order>> adminOrders(@QueryMap Map<String, String> query);

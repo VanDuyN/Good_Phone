@@ -126,7 +126,7 @@ public class OrderRepositoryTest {
         backend.signIn("admin");
         backend.answer(200, "{\"items\":[],\"pagination\":{\"page\":1,\"totalPages\":0}}");
 
-        new AdminOrderRepository(backend.api).list(OrderGroup.ACTIVE, " GP-1 ", 1,
+        new AdminOrderRepository(backend.api).list(OrderGroup.ACTIVE, " GP-1 ", null, 1,
                 new RecordingCallback<>());
 
         HttpUrl url = backend.request().getRequestUrl();

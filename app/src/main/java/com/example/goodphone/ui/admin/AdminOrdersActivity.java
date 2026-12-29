@@ -23,6 +23,10 @@ public class AdminOrdersActivity extends OrderListActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         binding.icBack.setOnClickListener(view -> finish());
+        String customer = ((AdminOrdersViewModel) viewModel).customerName();
+        if (customer != null) {
+            binding.tvOrdersTitle.setText(getString(R.string.customer_orders_title, customer));
+        }
         SearchInput.bind(binding.searchViewOrder, viewModel::search);
     }
 

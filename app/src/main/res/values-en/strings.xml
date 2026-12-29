@@ -38,7 +38,6 @@
     <string name="logout_detail">Are you sure you want to sign out?</string>
     <string name="role_admin">Manager</string>
     <string name="role_customer">Customer</string>
-    <string name="customers_not_available">Customer management is not available yet</string>
     <string name="address_not_loaded">Your current address could not be loaded. Please try saving again.</string>
     <string name="invalid_email">This is not a valid email address</string>
     <string name="invalid_password">The password must be 8 to 50 characters long</string>
@@ -334,4 +333,14 @@
     <string name="review_delete_detail">Delete the review by %1$s?</string>
     <string name="review_delete_mine">Delete your review?</string>
     <string name="review_edited">%1$s (edited)</string>
+
+    <!-- Customers -->
+    <string name="customers_empty">No customers yet</string>
+    <string name="customers_not_found">No customers found</string>
+    <string name="customers_search_hint">Name, email or phone number</string>
+    <string name="customers_top_spending">Top spending first</string>
+    <string name="customer_orders">Orders: %1$d</string>
+    <string name="customer_spent">Spent: %1$s</string>
+    <string name="customer_since">Customer since %1$s</string>
+    <string name="customer_orders_title">Orders of %1$s</string>
 </resources>

@@ -10,7 +10,9 @@ import androidx.annotation.Nullable;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.ui.admin.AdminHomeActivity;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
+import com.example.goodphone.ui.admin.AdminOrdersViewModel;
 import com.example.goodphone.ui.admin.AdminProductsActivity;
+import com.example.goodphone.ui.admin.CustomerListActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
@@ -176,6 +178,17 @@ public final class Navigator {
 
     public static void openAdminOrders(@NonNull Context from) {
         from.startActivity(intent(from, AdminOrdersActivity.class));
+    }
+
+    public static void openCustomers(@NonNull Context from) {
+        from.startActivity(intent(from, CustomerListActivity.class));
+    }
+
+    public static void openCustomerOrders(@NonNull Context from, @NonNull String customerId,
+                                          @NonNull String customerName) {
+        from.startActivity(intent(from, AdminOrdersActivity.class)
+                .putExtra(AdminOrdersViewModel.ARG_CUSTOMER, customerId)
+                .putExtra(AdminOrdersViewModel.ARG_CUSTOMER_NAME, customerName));
     }
 
     public static void addProduct(@NonNull Context from) {
