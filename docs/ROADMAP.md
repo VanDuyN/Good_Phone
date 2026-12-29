@@ -77,7 +77,8 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 
 | Mục | Vì sao | Trạng thái |
 |---|---|---|
-| README, hướng dẫn cài đặt, xử lý sự cố, CHANGELOG | Người mới không tự chạy được | chưa làm |
+| README, hướng dẫn cài đặt, xử lý sự cố, CHANGELOG | Người mới không tự chạy được | xong `docs/readme-setup-changelog` |
+| Ảnh chụp màn hình cho README | Người xem repo muốn thấy ứng dụng | chưa làm: chụp trên máy thật hoặc máy ảo với backend đã seed, đặt vào `docs/images` |
 
 ## Vận hành
 
