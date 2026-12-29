@@ -46,6 +46,8 @@ public class CheckoutActivity extends AppCompatActivity {
         binding.rcvPayment.setAdapter(lines);
         binding.icBack.setOnClickListener(view -> finish());
         binding.btnOderPayment.setOnClickListener(view -> confirm());
+        binding.btnDiscount.setOnClickListener(view -> viewModel.useDiscount(
+                binding.edtDiscount.isEnabled() ? binding.edtDiscount.getText().toString() : ""));
         User user = viewModel.customer();
         if (savedInstanceState == null && user != null) {
             fields.show(user);
@@ -76,10 +78,23 @@ public class CheckoutActivity extends AppCompatActivity {
             binding.checkoutState.hide();
             lines.submitList(quote.items);
             binding.tvSumPriceProductPayment.setText(Money.format(quote.subtotal));
+            showDiscount(quote);
             binding.tvShippingFeePayment.setText(Money.format(quote.shippingFee));
             binding.tvSumPricePayment.setText(Money.format(quote.total));
         }
         binding.pricePayment.setText(quote == null ? "—" : Money.format(quote.total));
+    }
+
+    /** A code that is in use can only be taken off, so the field always tells what is applied. */
+    private void showDiscount(Quote quote) {
+        boolean used = quote.discountCode != null;
+        if (used) {
+            binding.edtDiscount.setText(quote.discountCode);
+        }
+        binding.edtDiscount.setEnabled(!used);
+        binding.btnDiscount.setText(used ? R.string.discount_remove : R.string.discount_apply);
+        binding.rowDiscount.setVisibility(used ? View.VISIBLE : View.GONE);
+        binding.tvDiscount.setText(Money.format(-quote.discount));
     }
 
     private void confirm() {

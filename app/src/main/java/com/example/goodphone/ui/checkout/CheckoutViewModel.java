@@ -17,6 +17,7 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.CheckoutForm;
+import com.example.goodphone.ui.common.ErrorMessages;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
@@ -34,8 +35,10 @@ public class CheckoutViewModel extends SubmitViewModel {
     public static final String ARG_QUANTITY = "quantity";
     public static final String ARG_CART_PRODUCTS = "cartProducts";
     private static final String STATE_ATTEMPT = "attempt";
+    private static final String STATE_DISCOUNT = "discount";
 
     private final OrderRepository orders;
+    private final SavedStateHandle args;
     private final OrderRequest selection;
     private final User customer;
     private final MutableLiveData<UiState<Quote>> quote = new MutableLiveData<>();
@@ -51,7 +54,9 @@ public class CheckoutViewModel extends SubmitViewModel {
     public CheckoutViewModel(@NonNull OrderRepository orders, @NonNull AddressRepository addresses,
                              @NonNull SessionManager sessions, @NonNull SavedStateHandle args) {
         this.orders = orders;
+        this.args = args;
         this.selection = selection(args);
+        this.selection.discountCode = args.get(STATE_DISCOUNT);
         this.attempt = attempt(args);
         this.customer = sessions.user();
         loadQuote();
@@ -107,6 +112,26 @@ public class CheckoutViewModel extends SubmitViewModel {
         return earlierOrder;
     }
 
+    /** Asks for the price with this code; an empty one takes the code off again. */
+    public void useDiscount(@NonNull String typed) {
+        String code = typed.trim();
+        if (Boolean.TRUE.equals(busy().getValue())
+                || code.isEmpty() && selection.discountCode == null) {
+            return;
+        }
+        setDiscount(code.isEmpty() ? null : code);
+        loadQuote();
+    }
+
+    private void setDiscount(@Nullable String code) {
+        selection.discountCode = code;
+        args.set(STATE_DISCOUNT, code);
+    }
+
+    private static boolean refusesDiscount(AppError error) {
+        return error.is(AppError.DISCOUNT_NOT_VALID) || error.is(AppError.DISCOUNT_BELOW_MINIMUM);
+    }
+
     public void loadQuote() {
         quote.setValue(UiState.loading());
         orders.quote(selection, new ResultCallback<Quote>() {
@@ -117,6 +142,12 @@ public class CheckoutViewModel extends SubmitViewModel {
 
             @Override
             public void onError(@NonNull AppError error) {
+                if (selection.discountCode != null && refusesDiscount(error)) {
+                    setDiscount(null);
+                    show(ErrorMessages.of(error));
+                    loadQuote();
+                    return;
+                }
                 quote.setValue(UiState.failed(error));
             }
         });
@@ -169,7 +200,11 @@ public class CheckoutViewModel extends SubmitViewModel {
                             return;
                         }
                         fail(error);
-                        if (error.is(AppError.TOTAL_CHANGED)
+                        if (refusesDiscount(error)) {
+                            setDiscount(null);
+                        }
+                        if (refusesDiscount(error)
+                                || error.is(AppError.TOTAL_CHANGED)
                                 || error.is(AppError.INSUFFICIENT_STOCK)
                                 || error.is(AppError.PRODUCT_UNAVAILABLE)
                                 || error.is(AppError.CART_ITEM_MISSING)) {

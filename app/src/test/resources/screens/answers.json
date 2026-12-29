@@ -602,7 +602,7 @@
   "itemCount": 2,
   "subtotal": 43980000,
   "shippingFee": 30000,
-  "total": 44010000,
+  "total": 43510000,
   "payment": {
    "method": "cod",
    "status": "paid",
@@ -631,7 +631,9 @@
     "quantity": 2,
     "lineTotal": 43980000
    }
-  ]
+  ],
+  "discountCode": "TET2027",
+  "discount": 500000
  },
  "POST orders/quote": {
   "items": [
@@ -655,7 +657,9 @@
   ],
   "subtotal": 21990000,
   "shippingFee": 30000,
-  "total": 22020000
+  "total": 21520000,
+  "discountCode": "TET2027",
+  "discount": 500000
  },
  "GET admin/stats": {
   "ordersByStatus": {
@@ -978,7 +982,7 @@
   "itemCount": 2,
   "subtotal": 43980000,
   "shippingFee": 30000,
-  "total": 44010000,
+  "total": 43510000,
   "payment": {
    "method": "cod",
    "status": "paid",
@@ -1046,7 +1050,9 @@
     "by": "customer",
     "name": "Demo Customer"
    }
-  ]
+  ],
+  "discountCode": "TET2027",
+  "discount": 500000
  },
  "POST cart/items": {
   "items": [

@@ -64,6 +64,9 @@ public class OrderDetailActivity extends AppCompatActivity {
         optional(binding.tvOrderNote, binding.tvOrderNote, order.note == null ? null
                 : getString(R.string.order_note_line, order.note));
         binding.tvSumPrice.setText(Money.format(order.subtotal));
+        optional(binding.rowDiscount, binding.tvDiscountLabel, order.discountCode == null ? null
+                : getString(R.string.order_discount, order.discountCode));
+        binding.tvDiscount.setText(Money.format(-order.discount));
         binding.tvPriceShipping.setText(Money.format(order.shippingFee));
         binding.tvSumMoney.setText(Money.format(order.total));
         optional(binding.relativeLayoutReason, binding.tvReason, order.cancelReason);

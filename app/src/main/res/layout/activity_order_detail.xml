@@ -193,6 +193,20 @@
                     />
             </TableRow>
             <TableRow
+                android:id="@+id/row_discount"
+                android:paddingStart="@dimen/space_5"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/tv_discount_label"
+                    android:layout_width="0dp"
+                    android:layout_weight="0.5" />
+                <TextView
+                    android:id="@+id/tv_discount"
+                    android:layout_weight="0.5"
+                    android:layout_width="0dp"
+                    android:gravity="end" />
+            </TableRow>
+            <TableRow
                 android:paddingStart="@dimen/space_5">
                 <TextView
 

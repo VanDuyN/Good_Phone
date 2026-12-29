@@ -9,6 +9,8 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ScrollView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.ui.admin.*;
@@ -133,6 +135,7 @@ public class ScreenSmokeTest {
         try (ActivityController<? extends Activity> screen = open()) {
             save(screen.get(), "full");
             assertLooksRight(screen.get());
+            saveBottom(screen.get());
             screen.recreate();
             idle();
             assertLooksRight(screen.get());
@@ -207,6 +210,32 @@ public class ScreenSmokeTest {
 
     private static void idle() {
         Shadows.shadowOf(Looper.getMainLooper()).idle();
+    }
+
+    /** The part of a long form that is below the first screen. */
+    private void saveBottom(Activity activity) {
+        ViewGroup content = activity.findViewById(android.R.id.content);
+        ScrollView page = findScrollView(content);
+        if (page != null && page.canScrollVertically(1)) {
+            page.scrollTo(0, page.getChildAt(0).getHeight());
+            idle();
+            save(activity, "bottom");
+        }
+    }
+
+    private static ScrollView findScrollView(ViewGroup parent) {
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            if (child instanceof ScrollView && child.isShown()) {
+                return (ScrollView) child;
+            }
+            ScrollView inside = child instanceof ViewGroup
+                    ? findScrollView((ViewGroup) child) : null;
+            if (inside != null) {
+                return inside;
+            }
+        }
+        return null;
     }
 
     /** Pictures for a person to look at, in build/screens. */

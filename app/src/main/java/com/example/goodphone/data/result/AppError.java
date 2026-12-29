@@ -27,6 +27,8 @@ public final class AppError {
     public static final String PRODUCT_UNAVAILABLE = "PRODUCT_UNAVAILABLE";
     public static final String CART_ITEM_MISSING = "CART_ITEM_MISSING";
     public static final String TOTAL_CHANGED = "TOTAL_CHANGED";
+    public static final String DISCOUNT_NOT_VALID = "DISCOUNT_NOT_VALID";
+    public static final String DISCOUNT_BELOW_MINIMUM = "DISCOUNT_BELOW_MINIMUM";
     public static final String STOCK_CHANGED = "STOCK_CHANGED";
     public static final String TOO_MANY_PHOTOS = "TOO_MANY_PHOTOS";
     public static final String NOT_PURCHASED = "NOT_PURCHASED";

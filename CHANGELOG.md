@@ -17,6 +17,7 @@ Newest first. The app has not been released under a version number since the reb
 - Password reset by mail, change of password, deletion of the account
 - Favourites, reviews with stars, several photos per product, sorting
 - The price before a sale, set by staff and shown struck through
+- Discount codes at checkout and on the order
 - Orders without an account, and looking one up by code and phone number
 - For staff: customers and their orders, sales figures, product photos, sign-out
 - English, next to Vietnamese
