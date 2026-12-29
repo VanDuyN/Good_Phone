@@ -87,6 +87,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Lịch sử từng bước của đơn cho quản lý | Không biết ai đã xác nhận, ai đã hủy | xong `feat/order-history` |
 | Chọn phiên bản của cùng một máy (128 GB, 256 GB…) | Mỗi dung lượng là một sản phẩm rời, khách phải quay ra tìm lại | xong `feat/phone-versions` |
 | Báo khi máy hết hàng có lại | Khách gặp máy hết hàng chỉ biết quay lại xem; API đã có | xong `feat/stock-alerts`: email chỉ được gửi khi máy chủ có cấu hình mail |
+| Lọc đơn theo ngày, loại khách, sắp xếp cho quản lý | Danh sách dài lên thì chỉ tìm được bằng mã hoặc tên | xong `feat/order-filters` |
 
 ## Tài liệu
 

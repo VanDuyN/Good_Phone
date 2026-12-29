@@ -15,6 +15,7 @@ import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.AuthRepository;
 import com.example.goodphone.data.repo.CustomerRepository;
+import com.example.goodphone.data.repo.OrderFilter;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 
@@ -96,6 +97,12 @@ public class AdminListViewModelsTest {
 
         assertEquals("c1", backend.request().getRequestUrl().queryParameter("customer"));
         assertEquals("Nguyễn An", orders.customerName());
+
+        backend.answer(200, NOTHING);
+        orders.filter(orders.filter().withSort(OrderFilter.Sort.OLDEST));
+        HttpUrl sorted = backend.request().getRequestUrl();
+        assertEquals("oldest", sorted.queryParameter("sort"));
+        assertEquals("c1", sorted.queryParameter("customer"));
     }
 
     @Test

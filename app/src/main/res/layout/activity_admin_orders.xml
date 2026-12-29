@@ -111,11 +111,18 @@
                 android:background="@color/black_800" />
         </LinearLayout>
     </LinearLayout>
+    <include
+        android:id="@+id/order_filters"
+        layout="@layout/view_order_filters"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/linearLayout" />
+
     <FrameLayout
         android:id="@+id/order_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/linearLayout">
+        android:layout_below="@id/order_filters">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/order_list"

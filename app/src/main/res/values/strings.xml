@@ -528,4 +528,19 @@
     <string name="stock_alert_set">Cửa hàng sẽ gửi email khi máy có hàng lại</string>
     <string name="stock_alert_removed">Đã tắt báo có hàng</string>
     <string name="error_in_stock">Máy vừa có hàng lại, bạn đặt được ngay</string>
+
+    <!-- Filters of the staff order list -->
+    <string name="sort_oldest">Cũ nhất</string>
+    <string name="sort_highest_total">Tổng tiền cao nhất</string>
+    <string name="order_period_title">Đặt trong khoảng</string>
+    <string name="order_period">Thời gian: %1$s ▾</string>
+    <string name="period_all">Tất cả</string>
+    <string name="period_today">Hôm nay</string>
+    <string name="period_7_days">7 ngày qua</string>
+    <string name="period_30_days">30 ngày qua</string>
+    <string name="order_buyer_title">Người đặt</string>
+    <string name="order_buyer">Khách: %1$s ▾</string>
+    <string name="buyer_anyone">Tất cả</string>
+    <string name="buyer_with_account">Có tài khoản</string>
+    <string name="buyer_guest">Không tài khoản</string>
 </resources>

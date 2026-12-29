@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/space_15"
+    android:paddingEnd="@dimen/space_15">
+
+    <TextView
+        android:id="@+id/btn_order_sort"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:textColor="@color/black_800"
+        android:textSize="@dimen/text_15"
+        tools:text="Sắp xếp: Mới nhất" />
+
+    <TextView
+        android:id="@+id/btn_period"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/space_10"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:textColor="@color/black_800"
+        android:textSize="@dimen/text_15"
+        tools:text="Thời gian: Tất cả" />
+
+    <TextView
+        android:id="@+id/btn_buyer"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/space_10"
+        android:layout_weight="1"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:textColor="@color/black_800"
+        android:textSize="@dimen/text_15"
+        tools:text="Khách: Tất cả" />
+</LinearLayout>

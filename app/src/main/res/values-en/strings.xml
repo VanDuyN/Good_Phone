@@ -516,4 +516,19 @@
     <string name="stock_alert_set">The shop will email you when it is back in stock</string>
     <string name="stock_alert_removed">You will not be told</string>
     <string name="error_in_stock">It is back in stock, you can order it now</string>
+
+    <!-- Filters of the staff order list -->
+    <string name="sort_oldest">Oldest</string>
+    <string name="sort_highest_total">Highest total</string>
+    <string name="order_period_title">Placed within</string>
+    <string name="order_period">Time: %1$s ▾</string>
+    <string name="period_all">All</string>
+    <string name="period_today">Today</string>
+    <string name="period_7_days">Last 7 days</string>
+    <string name="period_30_days">Last 30 days</string>
+    <string name="order_buyer_title">Placed by</string>
+    <string name="order_buyer">Buyer: %1$s ▾</string>
+    <string name="buyer_anyone">Anyone</string>
+    <string name="buyer_with_account">With an account</string>
+    <string name="buyer_guest">Guests</string>
 </resources>
