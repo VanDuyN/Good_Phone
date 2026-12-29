@@ -3,9 +3,11 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
-// Where the backend runs. The default is the host machine as the Android emulator sees it.
-// Override with -Pgoodphone.apiBaseUrl=https://example.com/ or in ~/.gradle/gradle.properties.
-def apiBaseUrl = providers.gradleProperty('goodphone.apiBaseUrl').getOrElse('http://10.0.2.2:4000/')
+// Where the backend runs: -Pgoodphone.apiBaseUrl=https://example.com/ or the same line in
+// ~/.gradle/gradle.properties. Debug builds default to the host machine as the Android emulator
+// sees it. Release builds have no default and must use https.
+def apiBaseUrl = providers.gradleProperty('goodphone.apiBaseUrl').getOrElse('')
+def debugApiBaseUrl = apiBaseUrl ?: 'http://10.0.2.2:4000/'
 
 android {
     namespace 'com.example.goodphone'
@@ -17,8 +19,6 @@ android {
         targetSdk 36
         versionCode 1
         versionName "1.0"
-
-        buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
     }
 
     buildFeatures {
@@ -26,7 +26,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField 'String', 'API_BASE_URL', "\"${debugApiBaseUrl}\""
+        }
         release {
+            buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
@@ -36,6 +40,20 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+// Unit tests and lint of the release variant still run without an address; packaging does not.
+def checkReleaseApiBaseUrl = tasks.register('checkReleaseApiBaseUrl') {
+    def url = apiBaseUrl
+    doLast {
+        if (!url.startsWith('https://') || !url.endsWith('/')) {
+            throw new GradleException("A release build needs the backend address: " +
+                    "-Pgoodphone.apiBaseUrl=https://your-server/ (https, ending in '/'), got '${url}'")
+        }
+    }
+}
+tasks.matching { it.name in ['packageRelease', 'packageReleaseBundle'] }.configureEach {
+    dependsOn checkReleaseApiBaseUrl
 }
 
 dependencies {
