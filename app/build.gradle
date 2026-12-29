@@ -3,6 +3,10 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+// Where the backend runs. The default is the host machine as the Android emulator sees it.
+// Override with -Pgoodphone.apiBaseUrl=https://example.com/ or in ~/.gradle/gradle.properties.
+def apiBaseUrl = providers.gradleProperty('goodphone.apiBaseUrl').getOrElse('http://10.0.2.2:4000/')
+
 android {
     namespace 'com.example.goodphone'
     compileSdk 36
@@ -13,6 +17,12 @@ android {
         targetSdk 36
         versionCode 1
         versionName "1.0"
+
+        buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     buildTypes {
@@ -32,7 +42,13 @@ dependencies {
     implementation libs.androidx.appcompat
     implementation libs.androidx.cardview
     implementation libs.androidx.constraintlayout
+    implementation libs.androidx.lifecycle.livedata
+    implementation libs.androidx.lifecycle.viewmodel
     implementation libs.androidx.recyclerview
+
+    implementation libs.okhttp
+    implementation libs.retrofit
+    implementation libs.retrofit.gson
 
     implementation platform(libs.firebase.bom)
     implementation libs.firebase.auth
@@ -41,5 +57,7 @@ dependencies {
 
     implementation libs.glide
 
+    testImplementation libs.androidx.arch.core.testing
     testImplementation libs.junit
+    testImplementation libs.okhttp.mockwebserver
 }
