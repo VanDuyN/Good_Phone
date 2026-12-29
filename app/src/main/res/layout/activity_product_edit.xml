@@ -20,7 +20,7 @@
         android:layout_height="0dp"
         android:padding="5dp"
         android:gravity="center_horizontal"
-        android:text="Thêm sản phẩm"
+        android:text="@string/product_add_title"
         android:textStyle="bold"
         android:textColor="@color/white"
         android:textSize="27dp"
@@ -47,7 +47,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Thông tin cơ bản"
+                    android:text="@string/product_basic_info"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -66,7 +66,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Tên sản phẩm" />
+                            android:text="@string/product_name" />
 
                         <EditText
                             android:id="@+id/edt_Add_Name_Product"
@@ -74,7 +74,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -86,7 +86,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Hãng" />
+                            android:text="@string/product_brand" />
 
                         <EditText
                             android:id="@+id/edt_Add_Production_Company_Product"
@@ -94,7 +94,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -108,7 +108,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Giá" />
+                            android:text="@string/product_price" />
 
                         <EditText
                             android:id="@+id/edt_Add_Price_Product"
@@ -117,7 +117,7 @@
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
                             android:inputType="number"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -129,7 +129,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Số lượng" />
+                            android:text="@string/product_stock" />
 
                         <EditText
                             android:id="@+id/edt_Add_Quantity_Product"
@@ -137,7 +137,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:inputType="number"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
@@ -150,7 +150,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Ảnh" />
+                            android:text="@string/product_image" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -182,7 +182,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Màn hình"
+                    android:text="@string/specs_screen"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -201,7 +201,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Kích thước màn hình" />
+                            android:text="@string/specs_screen_size" />
 
                         <EditText
                             android:id="@+id/edt_Add_Screen_Size_Product"
@@ -209,7 +209,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -221,7 +221,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Công nghệ màn hình" />
+                            android:text="@string/specs_screen_technology" />
 
                         <EditText
                             android:id="@+id/edt_Add_Screen_Technology_Product"
@@ -229,7 +229,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -241,7 +241,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Tính năng màn hình" />
+                            android:text="@string/specs_screen_feature" />
 
                         <EditText
                             android:id="@+id/edt_Add_Screen_Feature_Product"
@@ -249,7 +249,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -266,7 +266,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Camera sau"
+                    android:text="@string/specs_rear_camera"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -285,7 +285,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Camera sau" />
+                            android:text="@string/specs_rear_camera" />
 
                         <EditText
                             android:id="@+id/edt_Add_Rear_Camera_Product"
@@ -293,7 +293,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -305,7 +305,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Quay video" />
+                            android:text="@string/specs_rear_video" />
 
                         <EditText
                             android:id="@+id/edt_Add_Video_Rear_Camera_Product"
@@ -313,7 +313,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -331,7 +331,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Camera trước"
+                    android:text="@string/specs_front_camera"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -350,7 +350,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Camera trước" />
+                            android:text="@string/specs_front_camera" />
 
                         <EditText
                             android:id="@+id/edt_Add_Front_Camera_Product"
@@ -358,7 +358,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -370,7 +370,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Quay video trước" />
+                            android:text="@string/specs_front_video" />
 
                         <EditText
                             android:id="@+id/edt_Add_Video_Front_Camera_Product"
@@ -378,7 +378,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -396,7 +396,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Vi xử lý &amp; đồ họa"
+                    android:text="@string/specs_processor"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -413,7 +413,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Chipset" />
+                            android:text="@string/specs_chipset" />
 
                         <EditText
                             android:id="@+id/edt_Add_Chipset_Product"
@@ -421,7 +421,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -439,7 +439,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="RAM &amp; Lưu trữ"
+                    android:text="@string/specs_memory"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -458,7 +458,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Dung Lượng\nRAM" />
+                            android:text="@string/specs_ram" />
 
                         <EditText
                             android:id="@+id/edt_Add_Ram_Product"
@@ -469,7 +469,7 @@
                             android:paddingLeft="3dp"
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -481,7 +481,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Bộ nhớ trong" />
+                            android:text="@string/specs_rom" />
 
                         <EditText
                             android:id="@+id/edt_Add_Rom_Product"
@@ -489,7 +489,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -507,7 +507,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Pin &amp; Công nghệ sạc"
+                    android:text="@string/specs_battery_charging"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -526,7 +526,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Pin" />
+                            android:text="@string/specs_battery" />
 
                         <EditText
                             android:id="@+id/edt_Add_Pin_Product"
@@ -534,7 +534,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -546,7 +546,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Công nghệ sạc" />
+                            android:text="@string/specs_charger" />
 
                         <EditText
                             android:id="@+id/edt_Add_Charger_Product"
@@ -554,7 +554,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -571,7 +571,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Giao tiếp &amp; Kết nối"
+                    android:text="@string/specs_connectivity"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -590,7 +590,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Hệ điều hành" />
+                            android:text="@string/specs_operating_system" />
 
                         <EditText
                             android:id="@+id/edt_Add_Operating_System_Product"
@@ -598,7 +598,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -611,7 +611,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Hỗ trợ mạng" />
+                            android:text="@string/specs_network" />
 
                         <EditText
                             android:id="@+id/edt_Add_Network_Support_Product"
@@ -620,7 +620,7 @@
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
 
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -634,7 +634,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Wifi" />
+                            android:text="@string/specs_wifi" />
 
                         <EditText
                             android:id="@+id/edt_Add_Wifi_Product"
@@ -642,7 +642,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -654,7 +654,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Bluetooth" />
+                            android:text="@string/specs_bluetooth" />
 
                         <EditText
                             android:id="@+id/edt_Add_Bluetooth_Product"
@@ -662,7 +662,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -675,7 +675,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="GPS" />
+                            android:text="@string/specs_gps" />
 
                         <EditText
                             android:id="@+id/edt_Add_GPS_Product"
@@ -683,7 +683,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -700,7 +700,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="8dp"
-                    android:text="Thông tin khác"
+                    android:text="@string/specs_other"
                     android:textColor="@color/black_700"
                     android:textSize="20dp"
                     android:textStyle="bold" />
@@ -719,7 +719,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Chỉ số kháng nước, bụi" />
+                            android:text="@string/specs_waterproof" />
 
                         <EditText
                             android:id="@+id/edt_Add_Waterproof_Product"
@@ -727,7 +727,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -739,7 +739,7 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:paddingLeft="3dp"
-                            android:text="Công nghệ âm thanh" />
+                            android:text="@string/specs_audio" />
 
                         <EditText
                             android:id="@+id/edt_Add_Audio_Technology_Product"
@@ -747,7 +747,7 @@
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:hint="Nhập..."
+                            android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -768,7 +768,7 @@
             android:layout_width="0dp"
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
-            android:text="Đóng"
+            android:text="@string/close"
             android:textSize="23dp"
             android:textAllCaps="false"/>
         <Button
@@ -778,7 +778,7 @@
             android:layout_width="0dp"
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
-            android:text="Thêm"
+            android:text="@string/product_add"
             android:textSize="23dp"
             android:textAllCaps="false"/>
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_line_green"
@@ -13,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="27dp"
-            android:text="Xác nhận"
+            android:text="@string/confirm"
             android:textStyle="bold"
             android:textAlignment="center"
             android:padding="5dp"
@@ -26,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/tv_Title_Confirm"
             android:padding="10dp"
-            android:text="Xác nhận cái gì zay?"
+            tools:text="Xác nhận cái gì zay?"
             android:textColor="@color/black_800"
             android:textSize="20dp" />
 
@@ -41,7 +42,7 @@
             android:layout_marginEnd="2dp"
             android:layout_marginBottom="2dp"
             android:background="@drawable/line_grey_light"
-            android:hint="Nhập lý do"
+            android:hint="@string/cancel_reason_hint"
             android:padding="4dp"
             android:textSize="20dp" />
 
@@ -60,7 +61,7 @@
             android:layout_marginRight="3dp"
             android:layout_weight="1"
             android:gravity="center"
-            android:text="Từ chối"
+            android:text="@string/decline"
             android:textSize="20dp"
             android:textColor="@color/green_dark"
             android:textAllCaps="false"
@@ -72,7 +73,7 @@
             android:layout_height="50dp"
             android:layout_weight="1"
             android:textSize="20dp"
-            android:text="Xác nhận"
+            android:text="@string/confirm"
             android:textColor="@color/white"
             android:textAllCaps="false"
             android:backgroundTint="@color/green_dark"

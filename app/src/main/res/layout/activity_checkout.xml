@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginLeft="20dp"
-            android:text="Đặt hàng"
+            android:text="@string/checkout_action"
             android:textSize="27dp"
             android:textColor="@color/black_700"
             android:textFontWeight="600"/>
@@ -59,7 +59,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:text="Thông tin khách hàng"
+                    android:text="@string/checkout_customer_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
                     android:textSize="18dp" />
@@ -78,7 +78,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Họ và tên (bắt buộc)"
+                        android:hint="@string/checkout_name_hint"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />
 
@@ -89,7 +89,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Số điện thoại (bắt buộc)"
+                        android:hint="@string/checkout_phone_hint"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />\
                 </LinearLayout>
@@ -110,7 +110,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:text="Thông tin giao hàng"
+                    android:text="@string/checkout_delivery_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
                     android:textSize="18dp" />
@@ -127,7 +127,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:text="TP. Hồ Chí Minh"
+                        android:text="@string/delivery_city"
                         android:textSize="18dp"
                         android:padding="5dp"
                         android:textColor="@color/black" />
@@ -138,7 +138,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Quận/Huyện"
+                        android:hint="@string/address_district"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />
 
@@ -148,7 +148,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Xã/Phường"
+                        android:hint="@string/address_ward"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />
                     <EditText
@@ -157,7 +157,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Số nhà"
+                        android:hint="@string/address_street"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />
 
@@ -167,7 +167,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="10dp"
                         android:background="@null"
-                        android:hint="Ghi chú khác (Nếu có)"
+                        android:hint="@string/checkout_note_hint"
                         android:padding="5dp"
                         android:textColorHint="@color/black_500" />
                 </LinearLayout>
@@ -189,7 +189,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:text="Thông tin sản phẩm"
+                    android:text="@string/product_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
                     android:textSize="18dp" />
@@ -211,7 +211,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="5dp"
-                    android:text="Chi tiết thanh toán"
+                    android:text="@string/checkout_payment_details"
                     android:textColor="@color/black_800"
                     android:textAllCaps="true"
                     android:textSize="18dp" />
@@ -225,7 +225,7 @@
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
-                            android:text="Tổng tiền hàng"/>
+                            android:text="@string/order_items_total"/>
                         <TextView
                             android:id="@+id/tv_SumPrice_Product_Payment"
                             android:layout_weight="0.3"
@@ -238,7 +238,7 @@
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
-                            android:text="Phí vận chuyển"/>
+                            android:text="@string/shipping_fee"/>
                         <TextView
                             android:id="@+id/tv_ShippingFee_Payment"
                             android:layout_weight="0.3"
@@ -251,7 +251,7 @@
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
-                            android:text="Tổng tiền"
+                            android:text="@string/checkout_total"
                             android:textSize="17dp"
                             android:textColor="@color/black_800"/>
                         <TextView
@@ -259,7 +259,7 @@
                             android:layout_weight="0.3"
                             android:layout_width="0dp"
                             android:gravity="end"
-                            android:text="--"
+                            tools:text="--"
                             android:textSize="17dp"
                             android:textColor="@color/green_dark"/>
                     </TableRow>
@@ -291,7 +291,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tổng thanh toán"
+                android:text="@string/checkout_total_due"
                 android:textFontWeight="600"
                 android:textColor="@color/black_700"
                 android:textSize="18dp"/>
@@ -305,7 +305,7 @@
                     android:textFontWeight="700"
                     android:textSize="20dp"
                     android:textColor="@color/green_dark"
-                    android:text="0 ₫"/>
+                    tools:text="0 ₫"/>
 
             </RelativeLayout>
         </LinearLayout>
@@ -320,7 +320,7 @@
                 android:padding="10dp"
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
-                android:text="Đặt hàng"
+                android:text="@string/checkout_action"
                 android:textSize="20dp"
                 android:textColor="@color/white"
                 android:textAllCaps="false"/>

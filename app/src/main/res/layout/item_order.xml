@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="2dp"
@@ -45,7 +46,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="17dp"
-                android:text="--"
+                tools:text="--"
                 android:textColor="@color/black_700"
                 android:textSize="14dp"
                 android:maxLines="1"
@@ -57,7 +58,7 @@
                 android:textFontWeight="700"
                 android:textSize="14dp"
                 android:textColor="@color/black_700"
-                android:text="--"/>
+                tools:text="--"/>
 
         </LinearLayout>
 
@@ -80,14 +81,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toRightOf="@id/tv_order_item_count"
-            android:text="sản phẩm"
+            android:text="@string/order_items_unit"
             android:textSize="13dp"/>
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toLeftOf="@id/tv_order_total"
-            android:text="Thành tiền: "
+            android:text="@string/order_amount_due_inline"
             android:textSize="16dp"
             android:textStyle="bold"
             android:textColor="@color/black_800"/>
@@ -96,7 +97,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:text="--"
+            tools:text="--"
             android:textSize="16dp"
             android:textColor="@color/green_dark"            />
     </RelativeLayout>
@@ -112,7 +113,7 @@
             android:layout_height="35dp"
             android:layout_marginRight="5dp"
             android:background="@drawable/line_grey_light"
-            android:text="Xem chi tiết"
+            android:text="@string/order_details"
             android:textColor="@color/black_600"
             android:textAllCaps="false"/>
         <Button
@@ -124,7 +125,7 @@
             android:layout_marginRight="5dp"
             android:layout_alignParentEnd="true"
             android:background="@drawable/bg_line_green"
-            android:text="Huỷ đơn"
+            android:text="@string/order_cancel"
             android:textAllCaps="false"
             android:textColor="@color/green_dark"/>
         <Button
@@ -134,7 +135,7 @@
             android:layout_height="35dp"
             android:layout_marginLeft="5dp"
             android:background="@drawable/bg_line_green"
-            android:text="Đã nhận"
+            android:text="@string/order_received"
             android:textColor="@color/green_dark"
             android:textAllCaps="false"/>
     </LinearLayout>

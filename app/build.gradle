@@ -26,6 +26,11 @@ android {
         viewBinding true
     }
 
+    androidResources {
+        // Offers the languages of res/values* in the system's per-app language settings.
+        generateLocaleConfig true
+    }
+
     buildTypes {
         debug {
             buildConfigField 'String', 'API_BASE_URL', "\"${debugApiBaseUrl}\""

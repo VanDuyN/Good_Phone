@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">GoodPhone</string>
+    <string name="app_name" translatable="false">GoodPhone</string>
 
     <!-- Shared states and actions -->
     <string name="loading">Đang tải</string>
@@ -141,4 +141,130 @@
     <string name="error_stock_changed">Tồn kho vừa thay đổi vì có khách đặt mua. Vui lòng kiểm tra lại số lượng rồi lưu.</string>
     <string name="error_not_purchased">Chỉ khách đã nhận hàng mới đánh giá được sản phẩm này</string>
     <string name="error_too_many_requests">Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.</string>
+
+    <!-- Labels of the screens -->
+    <string name="checkout_note_hint">Ghi chú khác (Nếu có)</string>
+    <string name="checkout_name_hint">Họ và tên (bắt buộc)</string>
+    <string name="checkout_phone_hint">Số điện thoại (bắt buộc)</string>
+    <string name="quantity_hint">Nhập</string>
+    <string name="sign_in_email_hint">Nhập email của bạn</string>
+    <string name="sign_in_password_hint">Nhập mật khẩu của bạn</string>
+    <string name="cancel_reason_hint">Nhập lý do</string>
+    <string name="product_field_hint">Nhập...</string>
+    <string name="address_district">Quận/Huyện</string>
+    <string name="address_street">Số nhà</string>
+    <string name="address_ward">Xã/Phường</string>
+    <string name="address_city">Tỉnh/Thành Phố</string>
+    <string name="address">Địa chỉ</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="last_name">Họ</string>
+    <string name="first_name">Tên</string>
+    <string name="phone_number">Số điện thoại</string>
+    <string name="register_phone">Số Điện Thoại</string>
+    <string name="sign_in_no_account">"Bạn chưa có tài khoản ? "</string>
+    <string name="sign_in_register_now">"Đăng ký ngay "</string>
+    <string name="register_have_account">"Bạn đã có tài khoản ? "</string>
+    <string name="register_sign_in_now">"Đăng nhập ngay "</string>
+    <string name="register">Đăng ký</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="close">Đóng</string>
+    <string name="exit">Thoát</string>
+    <string name="decline">Từ chối</string>
+    <string name="edit">Chỉnh sửa</string>
+    <string name="profile_role">Phân loại</string>
+    <string name="profile_info">Thông tin cá nhân</string>
+    <string name="admin_profile">Hồ sơ của bạn</string>
+    <string name="admin_sections">Danh mục quản lý</string>
+    <string name="admin_deliveries">Quản lý giao hàng</string>
+    <string name="admin_customers">Quản lý khách hàng</string>
+    <string name="admin_products">Quản lý sản phẩm</string>
+    <string name="home_all">Tất cả</string>
+    <string name="home_other">Khác</string>
+    <string name="home_see_all">Xem tất cả &gt;&gt;</string>
+    <string name="product_warranty">Bảo hành 18 tháng tại trung tâm bảo hành Chính hãng. 1 đổi 1 trong 30 ngày nếu có lỗi phần cứng từ nhà sản xuất.</string>
+    <string name="product_buy_now">MUA NGAY</string>
+    <string name="product_add_to_cart">Thêm vào giỏ</string>
+    <string name="product_info">Thông tin sản phẩm</string>
+    <string name="product_basic_info">Thông tin cơ bản</string>
+    <string name="product_name">Tên sản phẩm</string>
+    <string name="product_brand">Hãng</string>
+    <string name="product_price">Giá</string>
+    <string name="product_stock">Số lượng</string>
+    <string name="product_image">Ảnh</string>
+    <string name="product_add">Thêm</string>
+    <string name="specs_title">Thông số kỹ thuật</string>
+    <string name="specs_open">Xem cấu hình chi tiết</string>
+    <string name="specs_screen">Màn hình</string>
+    <string name="specs_screen_size">Kích thước màn hình</string>
+    <string name="specs_screen_technology">Công nghệ màn hình</string>
+    <string name="specs_screen_feature">Tính năng màn hình</string>
+    <string name="specs_rear_camera">Camera sau</string>
+    <string name="specs_front_camera">Camera trước</string>
+    <string name="specs_rear_video">Quay video</string>
+    <string name="specs_front_video">Quay video trước</string>
+    <string name="specs_processor">Vi xử lý &amp; đồ họa</string>
+    <string name="specs_chipset">Chipset</string>
+    <string name="specs_memory">RAM &amp; Lưu trữ</string>
+    <string name="specs_ram">Dung Lượng\nRAM</string>
+    <string name="specs_rom">Bộ nhớ trong</string>
+    <string name="specs_battery_charging">Pin &amp; Công nghệ sạc</string>
+    <string name="specs_battery">Pin</string>
+    <string name="specs_charger">Công nghệ sạc</string>
+    <string name="specs_connectivity">Giao tiếp &amp; Kết nối</string>
+    <string name="specs_operating_system">Hệ điều hành</string>
+    <string name="specs_network">Hỗ trợ mạng</string>
+    <string name="specs_wifi">Wifi</string>
+    <string name="specs_bluetooth">Bluetooth</string>
+    <string name="specs_gps">GPS</string>
+    <string name="specs_other">Thông tin khác</string>
+    <string name="specs_waterproof">Chỉ số kháng nước, bụi</string>
+    <string name="specs_audio">Công nghệ âm thanh</string>
+    <string name="cart_title">Giỏ hàng của bạn</string>
+    <string name="cart_select_all">Chọn tất cả</string>
+    <string name="cart_subtotal">Tạm tính</string>
+    <string name="checkout_action">Đặt hàng</string>
+    <string name="checkout_delivery_info">Thông tin giao hàng</string>
+    <string name="checkout_customer_info">Thông tin khách hàng</string>
+    <string name="checkout_payment_details">Chi tiết thanh toán</string>
+    <string name="checkout_total_due">Tổng thanh toán</string>
+    <string name="checkout_total">Tổng tiền</string>
+    <string name="shipping_fee">Phí vận chuyển</string>
+    <string name="order_items_total">Tổng tiền hàng</string>
+    <string name="order_shipping_total">Tổng tiền phí vận chuyển</string>
+    <string name="order_amount_due">Thành tiền</string>
+    <string name="order_amount_due_inline">"Thành tiền: "</string>
+    <string name="order_status_label">"Trạng thái: "</string>
+    <string name="order_items_unit">sản phẩm</string>
+    <string name="order_cancel_reason">Lý do hủy</string>
+    <string name="order_cancel">Huỷ đơn</string>
+    <string name="order_received">Đã nhận</string>
+    <string name="order_details">Xem chi tiết</string>
+    <string name="order_placed_at">Thời gian đặt hàng</string>
+    <string name="order_confirmed_at">Thời gian xác nhận</string>
+    <string name="order_received_at">Thời gian nhận hàng</string>
+    <string name="order_delivery_address">Địa chỉ nhận hàng</string>
+    <string name="order_recipient">Tên người nhận</string>
+    <string name="order_placed_title">Đặt hàng thành công!</string>
+    <string name="order_placed_total">Tổng tiền đơn hàng</string>
+    <string name="order_placed_continue">Tiếp tục mua hàng</string>
+    <string name="orders_title">Đơn hàng đã đặt</string>
+    <string name="orders_all">Tất cả đơn hàng</string>
+    <string name="orders_tab_undelivered">Chưa giao</string>
+    <string name="orders_tab_shipping">Chờ giao hàng</string>
+    <string name="orders_tab_delivered">Đã giao hàng</string>
+    <string name="orders_tab_delivered_staff">Đã giao</string>
+    <string name="orders_tab_cancelled">Đã hủy</string>
+    <string name="delivery_city">TP. Hồ Chí Minh</string>
+
+    <!-- The same in every language -->
+    <string name="symbol_plus" translatable="false">+</string>
+    <string name="symbol_minus" translatable="false">-</string>
+    <string name="symbol_times" translatable="false">x</string>
+    <string name="symbol_separator" translatable="false">\u007C</string>
+    <string name="quantity_initial" translatable="false">1</string>
+    <string name="brand_iphone" translatable="false">IPhone</string>
+    <string name="brand_samsung" translatable="false">SamSung</string>
+    <string name="brand_oppo" translatable="false">OPPO</string>
+    <string name="brand_xiaomi" translatable="false">Xiaomi</string>
 </resources>

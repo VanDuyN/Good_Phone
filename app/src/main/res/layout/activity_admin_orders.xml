@@ -22,7 +22,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:text="Tất cả đơn hàng"
+            android:text="@string/orders_all"
             android:textSize="27dp"
             android:textColor="@color/black_700"
             android:textFontWeight="600"/>
@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:gravity="center"
-                android:text="Chưa giao"
+                android:text="@string/orders_tab_undelivered"
                 android:textSize="18dp"
                 android:textColor="@color/green_dark"/>
             <View
@@ -76,7 +76,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:gravity="center"
-                android:text="Đã giao"
+                android:text="@string/orders_tab_delivered_staff"
                 android:textSize="18dp"
                 android:textColor="@color/black_800"/>
             <View
@@ -96,7 +96,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:gravity="center"
-                android:text="Đã hủy"
+                android:text="@string/orders_tab_cancelled"
                 android:textSize="18dp"
                 android:textColor="@color/black_800"/>
             <View
