@@ -360,4 +360,16 @@
 
     <!-- Admin tile -->
     <string name="admin_stats">Sales figures</string>
+
+    <!-- Product photos -->
+    <string name="photos_title">Product photos</string>
+    <string name="photos_add">Add a photo</string>
+    <string name="photos_empty">No photos besides the main one</string>
+    <string name="photos_added">Photo added</string>
+    <string name="photos_deleted">Photo deleted</string>
+    <string name="photos_delete">Delete photo</string>
+    <string name="photos_delete_detail">Customers will no longer see this photo.</string>
+    <string name="photos_position">%1$d/%2$d</string>
+    <string name="photos_description">photo %1$d/%2$d</string>
+    <string name="error_too_many_photos">This product already has as many photos as allowed</string>
 </resources>

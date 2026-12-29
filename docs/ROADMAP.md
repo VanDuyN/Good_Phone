@@ -69,7 +69,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
-| Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | chưa làm |
+| Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | xong (`feat/product-gallery`) |
 | Số đánh giá theo từng mức sao, lọc theo sao | Danh sách dài thì khó tìm đánh giá xấu | chưa làm |
 
 ## Tài liệu

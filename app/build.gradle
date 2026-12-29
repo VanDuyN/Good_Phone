@@ -113,6 +113,7 @@ dependencies {
     implementation libs.androidx.lifecycle.viewmodel
     implementation libs.androidx.lifecycle.viewmodel.savedstate
     implementation libs.androidx.recyclerview
+    implementation libs.androidx.viewpager2
     implementation libs.material
 
     implementation libs.hilt.android

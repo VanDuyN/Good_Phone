@@ -52,9 +52,22 @@ public class ProductRepository {
 
     public void uploadImage(String id, @NonNull byte[] image, @NonNull String mimeType,
                             @NonNull ResultCallback<Product> callback) {
-        RequestBody body = RequestBody.create(image, MediaType.parse(mimeType));
-        ApiCall.enqueue(api.uploadProductImage(id,
-                MultipartBody.Part.createFormData("image", "image", body)), callback);
+        ApiCall.enqueue(api.uploadProductImage(id, part(image, mimeType)), callback);
+    }
+
+    /** Adds a photo besides the main one. */
+    public void addPhoto(String id, @NonNull byte[] image, @NonNull String mimeType,
+                         @NonNull ResultCallback<Product> callback) {
+        ApiCall.enqueue(api.addProductPhoto(id, part(image, mimeType)), callback);
+    }
+
+    public void deletePhoto(String id, String photoId, @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.deleteProductPhoto(id, photoId), callback);
+    }
+
+    private static MultipartBody.Part part(byte[] image, String mimeType) {
+        return MultipartBody.Part.createFormData(
+                "image", "image", RequestBody.create(image, MediaType.parse(mimeType)));
     }
 
     public void delete(String id, @NonNull ResultCallback<Void> callback) {
