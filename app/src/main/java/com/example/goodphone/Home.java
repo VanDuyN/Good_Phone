@@ -26,7 +26,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.goodphone.adapter.Product_adapter;
-import com.example.goodphone.fragment.Navigation_Bar;
+import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.model.List_Product;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -95,7 +95,7 @@ public class Home extends AppCompatActivity {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent i = new Intent(Home.this, LogIn.class);
+                Intent i = new Intent(Home.this, com.example.goodphone.ui.auth.LoginActivity.class);
                 startActivity(i);
             }
         });
@@ -244,7 +244,7 @@ public class Home extends AppCompatActivity {
                 });
     }
     public void fragmentHome(){
-        Fragment bottomBar = new Navigation_Bar();
+        Fragment bottomBar = new BottomBarFragment();
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         fragmentTransaction.replace(R.id.nevigation_bar, bottomBar);
         fragmentTransaction.commit();

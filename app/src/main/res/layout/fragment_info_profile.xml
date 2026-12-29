@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    tools:context=".fragment.Info_Profile">
+    tools:context=".ui.profile.InfoProfileFragment">
     <TextView
         android:id="@+id/tv_Your_Profile"
         android:layout_width="match_parent"

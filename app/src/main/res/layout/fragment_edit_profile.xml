@@ -3,7 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".fragment.Edit_Profile">
+    tools:context=".ui.profile.EditProfileFragment">
     <TextView
         android:id="@+id/tv_Your_Profile"
         android:layout_width="match_parent"

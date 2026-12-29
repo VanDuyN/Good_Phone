@@ -29,7 +29,7 @@ import com.example.goodphone.adapter.Product_adapter;
 import com.example.goodphone.dialog.Dialog_Other;
 import com.example.goodphone.dialog.Dialog_Quantity_Product;
 import com.example.goodphone.dialog.Dialog_Specifications;
-import com.example.goodphone.fragment.Navigation_Bar;
+import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.model.List_Product;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -174,7 +174,7 @@ public class DetailProduct extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 dialog.dismiss();
-                Intent i = new Intent(DetailProduct.this, LogIn.class);
+                Intent i = new Intent(DetailProduct.this, com.example.goodphone.ui.auth.LoginActivity.class);
                 startActivity(i);
             }
         });

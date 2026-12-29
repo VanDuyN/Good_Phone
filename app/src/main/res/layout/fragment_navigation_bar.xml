@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:background="@color/green_light"
     android:id="@+id/fragment_navigationBar"
-    tools:context=".fragment.Navigation_Bar"
+    tools:context=".ui.common.BottomBarFragment"
     android:gravity="center"
     android:orientation="horizontal">
     <LinearLayout

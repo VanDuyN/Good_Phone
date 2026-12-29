@@ -4,6 +4,7 @@ import android.app.Application;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.ui.common.SessionExpiryHandler;
 import com.example.goodphone.ui.common.SystemBarInsets;
 
 public class GoodPhoneApp extends Application {
@@ -14,6 +15,7 @@ public class GoodPhoneApp extends Application {
         super.onCreate();
         container = new AppContainer(this);
         SystemBarInsets.applyToAllActivities(this);
+        SessionExpiryHandler.install(this, container.sessions);
     }
 
     @NonNull

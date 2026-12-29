@@ -22,7 +22,7 @@ import android.widget.Toast;
 
 import com.example.goodphone.adapter.Cart_Adapter;
 import com.example.goodphone.adapter.Product_adapter;
-import com.example.goodphone.fragment.Navigation_Bar;
+import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.model.List_Product;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnFailureListener;
@@ -192,7 +192,7 @@ public class Cart extends AppCompatActivity {
         fragmentTransactionBar.add(R.id.navigation_bar, bottomBar).commit();
     }
     public void init(){
-        bottomBar = new Navigation_Bar();
+        bottomBar = new BottomBarFragment();
         recyclerView = findViewById(R.id.rcv_Cart);
         listPut = new ArrayList<>();
         arrProduct= new ArrayList<>();
