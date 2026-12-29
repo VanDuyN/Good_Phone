@@ -1,6 +1,7 @@
 package com.example.goodphone.ui.order;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.StringRes;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
@@ -16,6 +17,8 @@ import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import java.util.function.Consumer;
 
 import javax.inject.Inject;
 
@@ -79,25 +82,53 @@ public class OrderDetailViewModel extends SubmitViewModel {
         });
     }
 
+    public void requestReturn(@NonNull String reason) {
+        change(R.string.return_requested, done -> orders.requestReturn(id(), reason, done));
+    }
+
+    public void acceptReturn() {
+        change(R.string.return_accepted, done -> adminOrders.acceptReturn(id(), done));
+    }
+
+    public void rejectReturn(@NonNull String reason) {
+        change(R.string.return_rejected, done -> adminOrders.rejectReturn(id(), reason, done));
+    }
+
+    public void refundReturn(boolean restock) {
+        change(R.string.return_refunded, done -> adminOrders.refundReturn(id(), restock, done));
+    }
+
     /** Only for an order that a guest looked up; the lists have their own way to cancel. */
     public void cancelAsGuest(@NonNull String reason) {
+        change(R.string.order_cancelled, done -> orders.cancelAsGuest(
+                args.get(ARG_CODE), args.get(ARG_PHONE), reason, done));
+    }
+
+    private void change(@StringRes int done, @NonNull Consumer<ResultCallback<Order>> request) {
         if (!begin()) {
             return;
         }
-        orders.cancelAsGuest(args.get(ARG_CODE), args.get(ARG_PHONE), reason,
-                new ResultCallback<Order>() {
-                    @Override
-                    public void onSuccess(Order result) {
-                        finish();
-                        order.setValue(UiState.of(result));
-                        show(R.string.order_cancelled);
-                    }
+        request.accept(new ResultCallback<Order>() {
+            @Override
+            public void onSuccess(Order result) {
+                finish();
+                order.setValue(UiState.of(result));
+                show(done);
+            }
 
-                    @Override
-                    public void onError(@NonNull AppError error) {
-                        fail(error);
-                    }
-                });
+            @Override
+            public void onError(@NonNull AppError error) {
+                fail(error);
+                if (error.is(AppError.RETURN_NOT_POSSIBLE)
+                        || error.is(AppError.INVALID_STATUS_CHANGE)) {
+                    refresh();
+                }
+            }
+        });
+    }
+
+    private String id() {
+        return args.get(ARG_ID);
     }
 
     public boolean isStaff() {

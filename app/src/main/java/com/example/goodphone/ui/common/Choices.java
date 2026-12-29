@@ -3,6 +3,7 @@ package com.example.goodphone.ui.common;
 import android.content.Context;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 
@@ -10,13 +11,13 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-/** A dialog with one of a few choices ticked. A tap picks another and closes it. */
+/** A dialog with a few choices, one of them ticked or none. A tap picks one and closes it. */
 public final class Choices {
     private Choices() {
     }
 
     public static <T> void ask(@NonNull Context context, @StringRes int title,
-                               @NonNull List<T> choices, @NonNull T chosen,
+                               @NonNull List<T> choices, @Nullable T chosen,
                                @NonNull Function<T, Integer> label, @NonNull Consumer<T> pick) {
         CharSequence[] labels = new CharSequence[choices.size()];
         for (int i = 0; i < labels.length; i++) {

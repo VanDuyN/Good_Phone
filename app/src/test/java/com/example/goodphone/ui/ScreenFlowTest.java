@@ -14,6 +14,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
@@ -23,6 +24,8 @@ import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.home.HomeActivity;
+import com.example.goodphone.ui.order.OrderDetailActivity;
+import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 
@@ -219,6 +222,30 @@ public class ScreenFlowTest {
         ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertSent("POST admin/orders/*/cancel", "Khách đổi ý");
+    }
+
+    @Test
+    public void staffRefundAReturnAndKeepThePhonesAside() {
+        backend.signIn("admin");
+        JsonObject order = JsonParser.parseString(backend.answerTo("GET admin/orders/*"))
+                .getAsJsonObject();
+        order.add("return", JsonParser.parseString("{\"status\":\"accepted\","
+                + "\"reason\":\"Màn hình nhấp nháy\",\"requestedAt\":\"2026-12-30T01:00:00.000Z\","
+                + "\"decidedAt\":\"2026-12-30T02:00:00.000Z\"}"));
+        order.add("allowedActions", JsonParser.parseString("[\"refund_return\"]"));
+        backend.answer("GET admin/orders/*", order.toString());
+        backend.answer("POST admin/orders/*/return/refund", order.toString());
+        open(new Intent(app(), OrderDetailActivity.class)
+                .putExtra(OrderDetailViewModel.ARG_ID, order.get("id").getAsString())
+                .putExtra(OrderDetailViewModel.ARG_STAFF, true));
+
+        tap(R.id.btn_refund_return);
+        AlertDialog choice = (AlertDialog) ShadowDialog.getLatestDialog();
+        choice.getListView().performItemClick(null, 1, 1);
+        idle();
+        assertTrue(sent("POST admin/orders/*/return").isEmpty());
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        assertSent("POST admin/orders/*/return/refund", "\"restock\":false");
     }
 
     private static android.app.Application app() {

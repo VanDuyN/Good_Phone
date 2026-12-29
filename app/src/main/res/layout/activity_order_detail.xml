@@ -311,13 +311,20 @@
                 android:lineSpacingMultiplier="1.2" />
         </LinearLayout>
 
+        <include
+            android:id="@+id/order_return"
+            layout="@layout/view_order_return"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/order_history" />
+
         <LinearLayout
             android:id="@+id/ln_rating"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/space_5"
             android:gravity="end"
-            android:layout_below="@id/order_history">
+            android:layout_below="@id/order_return">
 
             <Button
                 android:id="@+id/btn_cancel_order"

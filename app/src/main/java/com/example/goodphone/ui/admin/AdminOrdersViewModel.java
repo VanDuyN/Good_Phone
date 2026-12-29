@@ -8,6 +8,7 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.OrderFilter;
+import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.order.OrderListViewModel;
 
@@ -20,6 +21,7 @@ import javax.inject.Inject;
 public class AdminOrdersViewModel extends OrderListViewModel {
     public static final String ARG_CUSTOMER = "customer_id";
     public static final String ARG_CUSTOMER_NAME = "customer_name";
+    public static final String ARG_RETURN = "return_status";
 
     private final AdminOrderRepository orders;
     private final SavedStateHandle args;
@@ -28,9 +30,12 @@ public class AdminOrdersViewModel extends OrderListViewModel {
     @Inject
     public AdminOrdersViewModel(@NonNull AdminOrderRepository orders,
                                 @NonNull SavedStateHandle args) {
+        // Only orders that arrived can be sent back.
+        super(args.contains(ARG_RETURN) ? OrderGroup.COMPLETED : OrderGroup.ACTIVE);
         this.orders = orders;
         this.args = args;
-        this.filter = new OrderFilter(args.get(ARG_CUSTOMER));
+        this.filter = new OrderFilter(args.get(ARG_CUSTOMER))
+                .withReturn(args.get(ARG_RETURN));
     }
 
     /** Null when the screen shows everybody's orders. */

@@ -1,5 +1,7 @@
 package com.example.goodphone.data.model;
 
+import com.google.gson.annotations.SerializedName;
+
 import java.util.List;
 
 /**
@@ -13,6 +15,11 @@ public class Order {
     public static final String ACTION_CONFIRM_RECEIVED = "confirm_received";
     public static final String ACTION_ADVANCE = "advance";
     public static final String ACTION_CHANGE_DELIVERY = "change_delivery";
+
+    public static final String ACTION_REQUEST_RETURN = "request_return";
+    public static final String ACTION_ACCEPT_RETURN = "accept_return";
+    public static final String ACTION_REJECT_RETURN = "reject_return";
+    public static final String ACTION_REFUND_RETURN = "refund_return";
 
     public String id;
     public String code;
@@ -48,6 +55,10 @@ public class Order {
     /** The last correction of the delivery details, or null; staff only. */
     public DeliveryChange deliveryChange;
 
+    /** How far sending the order back is, or null when nobody asked for it. */
+    @SerializedName("return")
+    public Return returned;
+
     /** The server decides what may be done with an order; the app only shows it. */
     public boolean allows(String action) {
         return allowedActions != null && allowedActions.contains(action);
@@ -65,6 +76,17 @@ public class Order {
         /** customer, guest, admin, or null when the server did it or nobody wrote it down. */
         public String by;
         public String name;
+    }
+
+    public static class Return {
+        /** requested, accepted, rejected or refunded. */
+        public String status;
+        public String reason;
+        /** Why the shop said no. */
+        public String answer;
+        public String requestedAt;
+        public String decidedAt;
+        public String refundedAt;
     }
 
     public static class DeliveryChange {

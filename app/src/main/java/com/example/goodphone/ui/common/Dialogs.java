@@ -100,9 +100,15 @@ public final class Dialogs {
     /** Asks for the reason of a cancellation. */
     public static void cancelReason(@NonNull Context context, @StringRes int detail,
                                     @NonNull ReasonListener listener) {
+        reason(context, R.string.cancel_order_title, detail, listener);
+    }
+
+    /** Asks for a reason, in the length that the server wants. */
+    public static void reason(@NonNull Context context, @StringRes int title,
+                              @StringRes int detail, @NonNull ReasonListener listener) {
         Dialog dialog = create(context);
         DialogConfirmBinding views = setContent(dialog, DialogConfirmBinding::inflate);
-        views.tvTitleConfirm.setText(R.string.cancel_order_title);
+        views.tvTitleConfirm.setText(title);
         views.tvDetailConfirm.setText(detail);
         views.edtConfirm.setVisibility(View.VISIBLE);
         views.btnConfirm.setOnClickListener(view -> {

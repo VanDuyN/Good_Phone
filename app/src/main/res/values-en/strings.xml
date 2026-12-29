@@ -491,7 +491,6 @@
     <string name="delivery_saved">Delivery details changed</string>
 
     <!-- Cancelling an order without an account -->
-    <string name="order_cancelling">Cancelling the order…</string>
 
     <!-- Steps of an order, for staff -->
     <string name="order_history">Order history</string>
@@ -531,4 +530,32 @@
     <string name="buyer_anyone">Anyone</string>
     <string name="buyer_with_account">With an account</string>
     <string name="buyer_guest">Guests</string>
+
+    <!-- Returns -->
+    <string name="return_title">Returns</string>
+    <string name="return_request">Ask for a return</string>
+    <string name="return_request_detail">You can ask once per order, and the whole order goes back. Please tell the shop why.</string>
+    <string name="return_accept">Accept return</string>
+    <string name="return_accept_detail">The customer will send the phones back. Come back here to note the refund once you have them and paid the money back.</string>
+    <string name="return_reject">Refuse</string>
+    <string name="return_reject_detail">The customer will read this reason.</string>
+    <string name="return_refund">Money paid back</string>
+    <string name="return_restock_title">Can the returned phones be sold again?</string>
+    <string name="return_restock_yes">Yes, put them back in stock</string>
+    <string name="return_restock_no">No, keep them aside</string>
+    <string name="return_refund_restock_detail">Note that the phones are back and the money was returned, and put the phones back in stock? The app does not move any money.</string>
+    <string name="return_refund_detail">Note that the phones are back and the money was returned? The app does not move any money.</string>
+    <string name="return_requested">Return request sent</string>
+    <string name="return_accepted">Return accepted</string>
+    <string name="return_rejected">Return refused</string>
+    <string name="return_refunded">Refund noted</string>
+    <string name="return_status_requested">Return requested</string>
+    <string name="return_status_accepted">Waiting for the phones</string>
+    <string name="return_status_rejected">Return refused</string>
+    <string name="return_status_refunded">Returned and refunded</string>
+    <string name="return_reason">Reason: %1$s</string>
+    <string name="error_return_not_possible">This order can no longer be returned</string>
+    <string name="stats_returns_requested">Returns waiting for an answer</string>
+    <string name="stats_returns_accepted">Returns waiting for a refund</string>
+    <string name="order_updating">Updating the order…</string>
 </resources>

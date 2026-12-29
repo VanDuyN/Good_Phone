@@ -6,7 +6,7 @@
     <string name="retry">Thử lại</string>
     <string name="confirm">Xác nhận</string>
     <string name="cancel_order_title">Hủy đơn hàng</string>
-    <string name="cancel_reason_invalid">Lý do hủy cần từ 10 đến 500 ký tự</string>
+    <string name="cancel_reason_invalid">Lý do cần từ 10 đến 500 ký tự</string>
 
     <!-- Server and connection errors -->
     <string name="error_network">Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.</string>
@@ -503,7 +503,6 @@
     <string name="delivery_saved">Đã sửa thông tin giao hàng</string>
 
     <!-- Cancelling an order without an account -->
-    <string name="order_cancelling">Đang hủy đơn hàng…</string>
 
     <!-- Steps of an order, for staff -->
     <string name="order_history">Lịch sử đơn hàng</string>
@@ -543,4 +542,32 @@
     <string name="buyer_anyone">Tất cả</string>
     <string name="buyer_with_account">Có tài khoản</string>
     <string name="buyer_guest">Không tài khoản</string>
+
+    <!-- Returns -->
+    <string name="return_title">Trả hàng</string>
+    <string name="return_request">Yêu cầu trả hàng</string>
+    <string name="return_request_detail">Mỗi đơn chỉ gửi yêu cầu được một lần và trả lại cả đơn. Bạn cho cửa hàng biết lý do nhé.</string>
+    <string name="return_accept">Nhận trả hàng</string>
+    <string name="return_accept_detail">Khách sẽ gửi máy về. Khi đã nhận máy và trả tiền, bạn quay lại đây để ghi nhận hoàn tiền.</string>
+    <string name="return_reject">Từ chối</string>
+    <string name="return_reject_detail">Khách sẽ đọc được lý do này.</string>
+    <string name="return_refund">Đã hoàn tiền</string>
+    <string name="return_restock_title">Máy trả về còn bán được không?</string>
+    <string name="return_restock_yes">Còn bán được, nhập lại kho</string>
+    <string name="return_restock_no">Không, để riêng</string>
+    <string name="return_refund_restock_detail">Ghi nhận đã nhận máy và đã trả tiền cho khách, đồng thời nhập máy lại kho? Ứng dụng không tự chuyển tiền.</string>
+    <string name="return_refund_detail">Ghi nhận đã nhận máy và đã trả tiền cho khách? Ứng dụng không tự chuyển tiền.</string>
+    <string name="return_requested">Đã gửi yêu cầu trả hàng</string>
+    <string name="return_accepted">Đã nhận yêu cầu trả hàng</string>
+    <string name="return_rejected">Đã từ chối trả hàng</string>
+    <string name="return_refunded">Đã ghi nhận hoàn tiền</string>
+    <string name="return_status_requested">Yêu cầu trả hàng</string>
+    <string name="return_status_accepted">Chờ khách gửi máy về</string>
+    <string name="return_status_rejected">Không nhận trả hàng</string>
+    <string name="return_status_refunded">Đã trả hàng, hoàn tiền</string>
+    <string name="return_reason">Lý do: %1$s</string>
+    <string name="error_return_not_possible">Đơn này không trả lại được nữa</string>
+    <string name="stats_returns_requested">Yêu cầu trả hàng chờ trả lời</string>
+    <string name="stats_returns_accepted">Trả hàng chờ hoàn tiền</string>
+    <string name="order_updating">Đang cập nhật đơn hàng…</string>
 </resources>

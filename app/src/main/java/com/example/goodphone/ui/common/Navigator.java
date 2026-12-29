@@ -225,6 +225,12 @@ public final class Navigator {
                 .putExtra(AdminOrdersViewModel.ARG_CUSTOMER_NAME, customerName));
     }
 
+    /** Orders whose return is at one step. */
+    public static void openReturns(@NonNull Context from, @NonNull String returnStatus) {
+        from.startActivity(intent(from, AdminOrdersActivity.class)
+                .putExtra(AdminOrdersViewModel.ARG_RETURN, returnStatus));
+    }
+
     public static void openAllReviews(@NonNull Context from) {
         from.startActivity(intent(from, StaffReviewsActivity.class));
     }

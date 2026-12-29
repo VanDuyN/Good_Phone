@@ -7,12 +7,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.SavedStateHandle;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.OrderRepository;
@@ -102,6 +104,28 @@ public class OrderDetailViewModelTest {
         assertSame(cancelled, viewModel.order().getValue().data);
         assertEquals(false, viewModel.busy().getValue());
         assertNotNull(viewModel.message().getValue());
+    }
+
+    @Test
+    public void aReturnThatIsNoLongerPossibleLoadsTheOrderAgain() {
+        args.set(OrderDetailViewModel.ARG_ID, "o1");
+        doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(1).onSuccess(new Order());
+            return null;
+        }).when(orders).get(eq("o1"), any());
+        doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(2)
+                    .onError(new AppError(409, AppError.RETURN_NOT_POSSIBLE, null));
+            return null;
+        }).when(orders).requestReturn(eq("o1"), eq("Màn hình nhấp nháy"), any());
+
+        OrderDetailViewModel viewModel = open();
+        viewModel.requestReturn("Màn hình nhấp nháy");
+
+        assertEquals(R.string.error_return_not_possible,
+                (int) viewModel.message().getValue().take());
+        assertEquals(false, viewModel.busy().getValue());
+        verify(orders, times(2)).get(eq("o1"), any());
     }
 
     private OrderDetailViewModel open() {

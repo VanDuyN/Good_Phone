@@ -29,6 +29,9 @@ public class AdminOrdersActivity extends OrderListActivity {
         if (customer != null) {
             binding.tvOrdersTitle.setText(getString(R.string.customer_orders_title, customer));
         }
+        if (orders.filter().returnStatus != null) {
+            binding.tvOrdersTitle.setText(R.string.return_title);
+        }
         SearchInput.bind(binding.searchViewOrder, viewModel::search);
     }
 

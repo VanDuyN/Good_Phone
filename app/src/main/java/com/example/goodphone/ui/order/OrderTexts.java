@@ -21,7 +21,25 @@ public final class OrderTexts {
 
     @StringRes
     public static int status(@NonNull Order order) {
-        return status(order.status, order.cancelledBy);
+        return order.returned == null ? status(order.status, order.cancelledBy)
+                : returned(order.returned.status);
+    }
+
+    /** A return is the last thing that happens to an order, so it stands for its status. */
+    @StringRes
+    private static int returned(String status) {
+        switch (status) {
+            case "requested":
+                return R.string.return_status_requested;
+            case "accepted":
+                return R.string.return_status_accepted;
+            case "rejected":
+                return R.string.return_status_rejected;
+            case "refunded":
+                return R.string.return_status_refunded;
+            default:
+                return R.string.order_unknown;
+        }
     }
 
     @StringRes

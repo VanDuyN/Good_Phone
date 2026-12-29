@@ -69,6 +69,11 @@ public class OrderRepository {
         ApiCall.enqueue(api.changeDelivery(id, delivery), callback);
     }
 
+    /** Asks to send the whole order back. The shop answers later. */
+    public void requestReturn(String id, String reason, @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.requestReturn(id, new Requests.Reason(reason)), callback);
+    }
+
     public void confirmReceived(String id, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.confirmReceived(id), callback);
     }
