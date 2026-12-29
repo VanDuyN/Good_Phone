@@ -42,6 +42,7 @@ Newest first. The app has not been released under a version number since the reb
 
 ### Fixed
 
+- The order code can be copied from the message after an order; a guest needs it to find the order again
 - Phone numbers that begin with 055 are accepted
 - The reviews of a hidden product open for staff instead of ending in an error
 - A late answer for one account no longer changes the sign-in of another, and lists no longer
