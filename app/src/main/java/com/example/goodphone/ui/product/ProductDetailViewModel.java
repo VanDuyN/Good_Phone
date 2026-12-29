@@ -23,7 +23,7 @@ import javax.inject.Inject;
 
 @HiltViewModel
 public class ProductDetailViewModel extends SubmitViewModel {
-    static final String ARG_ID = "id";
+    public static final String ARG_ID = "id";
 
     private final ProductRepository products;
     private final CartRepository cart;

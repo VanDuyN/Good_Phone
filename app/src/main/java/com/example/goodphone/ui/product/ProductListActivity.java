@@ -1,12 +1,9 @@
 package com.example.goodphone.ui.product;
 
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.lifecycle.ViewModelProvider;
@@ -16,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
@@ -29,18 +27,11 @@ import java.util.List;
 public class ProductListActivity extends AppCompatActivity {
     private static final int COLUMNS = 2;
 
-    private final ProductAdapter adapter = new ProductAdapter();
+    private final ProductAdapter adapter = new ProductAdapter(
+            product -> Navigator.openProduct(this, product.id));
     private ProductListViewModel viewModel;
     private RecyclerView list;
     private StateView state;
-
-    public static Intent forBrand(@NonNull Context context, @NonNull String brand) {
-        return new Intent(context, ProductListActivity.class).putExtra(ProductListViewModel.ARG_BRAND, brand);
-    }
-
-    public static Intent forSearch(@NonNull Context context, @NonNull String text) {
-        return new Intent(context, ProductListActivity.class).putExtra(ProductListViewModel.ARG_SEARCH, text);
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -2,7 +2,6 @@ package com.example.goodphone.ui.common;
 
 import android.app.Activity;
 import android.app.Application;
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,10 +10,8 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.session.SessionManager;
-import com.example.goodphone.ui.auth.LoginActivity;
 
 /**
  * Sends the user to the sign-in screen when the server ends the session, whichever screen is
@@ -49,10 +46,7 @@ public final class SessionExpiryHandler
         }
         pending = false;
         Toast.makeText(visible, R.string.error_session_expired, Toast.LENGTH_LONG).show();
-        visible.startActivities(new Intent[]{
-                new Intent(visible, HomeActivity.class)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
-                new Intent(visible, LoginActivity.class)});
+        Navigator.startAtLoginOverHome(visible);
     }
 
     @Override

@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
+import com.example.goodphone.ui.common.Navigator;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -27,7 +28,7 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.motion_layout);
 
         SplashViewModel viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
-        handler.postDelayed(() -> StartScreen.open(this, viewModel.user()), SHOWN_FOR_MS);
+        handler.postDelayed(() -> Navigator.start(this, viewModel.user()), SHOWN_FOR_MS);
     }
 
     @Override

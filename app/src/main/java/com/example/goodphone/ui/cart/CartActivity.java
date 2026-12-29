@@ -1,6 +1,5 @@
 package com.example.goodphone.ui.cart;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -17,12 +16,11 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
 import com.example.goodphone.domain.Money;
-import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.home.HomeActivity;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -92,8 +90,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
     }
 
     private void goShopping() {
-        startActivity(new Intent(this, HomeActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        Navigator.backToHome(this);
         finish();
     }
 
@@ -102,7 +99,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
             Toast.makeText(this, R.string.cart_nothing_selected, Toast.LENGTH_SHORT).show();
             return;
         }
-        startActivity(CheckoutActivity.fromCart(this, viewModel.selection().productIds()));
+        Navigator.checkOutCart(this, viewModel.selection().productIds());
     }
 
     @Override

@@ -1,8 +1,6 @@
 package com.example.goodphone.ui.checkout;
 
 import android.app.Dialog;
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -11,7 +9,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -28,14 +25,11 @@ import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.home.HomeActivity;
 
 import dagger.hilt.android.AndroidEntryPoint;
-
-import java.util.ArrayList;
-import java.util.List;
 
 /** Delivery details and price of an order, for one product or for the ticked cart lines. */
 @AndroidEntryPoint
@@ -46,17 +40,6 @@ public class CheckoutActivity extends AppCompatActivity {
     private Button order;
     private BusyDialog busy;
     private Dialog success;
-
-    public static Intent buyNow(@NonNull Context context, @NonNull String productId,
-                                int quantity) {
-        return new Intent(context, CheckoutActivity.class)
-                .putExtra(CheckoutViewModel.ARG_PRODUCT, productId).putExtra(CheckoutViewModel.ARG_QUANTITY, quantity);
-    }
-
-    public static Intent fromCart(@NonNull Context context, @NonNull List<String> productIds) {
-        return new Intent(context, CheckoutActivity.class)
-                .putStringArrayListExtra(CheckoutViewModel.ARG_CART_PRODUCTS, new ArrayList<>(productIds));
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -186,8 +169,7 @@ public class CheckoutActivity extends AppCompatActivity {
     }
 
     private void goHome() {
-        startActivity(new Intent(this, HomeActivity.class)
-                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        Navigator.backToHome(this);
         finish();
     }
 

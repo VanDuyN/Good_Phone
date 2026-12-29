@@ -1,14 +1,11 @@
 package com.example.goodphone.ui.product;
 
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -16,9 +13,8 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.domain.Money;
-import com.example.goodphone.ui.auth.LoginActivity;
-import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
@@ -32,10 +28,6 @@ public class ProductDetailActivity extends AppCompatActivity {
     private View content;
     private Product product;
     private boolean started;
-
-    public static Intent intent(@NonNull Context context, @NonNull String productId) {
-        return new Intent(context, ProductDetailActivity.class).putExtra(ProductDetailViewModel.ARG_ID, productId);
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,7 +69,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         if (!viewModel.isSignedIn()) {
             Dialogs.confirm(this, R.string.sign_in_required_title,
                     R.string.sign_in_required_detail, R.string.sign_in,
-                    () -> startActivity(new Intent(this, LoginActivity.class)));
+                    () -> Navigator.openLogin(this));
             return;
         }
         askQuantity(R.string.quantity_to_add, R.string.add_now, viewModel::addToCart);
@@ -85,7 +77,7 @@ public class ProductDetailActivity extends AppCompatActivity {
 
     private void buyNow() {
         askQuantity(R.string.quantity_to_buy, R.string.buy_now, quantity ->
-                startActivity(CheckoutActivity.buyNow(this, product.id, quantity)));
+                Navigator.buyNow(this, product.id, quantity));
     }
 
     private void askQuantity(int title, int action, QuantityDialog.Listener listener) {

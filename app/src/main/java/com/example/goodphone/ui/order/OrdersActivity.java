@@ -12,6 +12,7 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -55,7 +56,7 @@ public class OrdersActivity extends OrderListActivity {
                 phone.setError(getString(R.string.invalid_phone));
             } else {
                 dialog.dismiss();
-                startActivity(OrderDetailActivity.lookup(this, typedCode, typedPhone));
+                Navigator.lookUpOrder(this, typedCode, typedPhone);
             }
         });
         dialog.show();

@@ -37,8 +37,16 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
                 }
             };
 
-    public ProductAdapter() {
+    /** Told when a product is tapped. */
+    public interface Listener {
+        void onOpen(@NonNull ProductSummary product);
+    }
+
+    private final Listener listener;
+
+    public ProductAdapter(@NonNull Listener listener) {
         super(DIFF);
+        this.listener = listener;
     }
 
     @NonNull
@@ -53,7 +61,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
         holder.bind(getItem(position));
     }
 
-    static class Holder extends RecyclerView.ViewHolder {
+    class Holder extends RecyclerView.ViewHolder {
         private final ImageView image;
         private final TextView name;
         private final TextView price;
@@ -76,8 +84,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
             sold.setText(itemView.getResources().getString(R.string.sold_count, product.sold));
             image.setContentDescription(product.name);
             ProductImages.load(image, product.imageUrl);
-            itemView.setOnClickListener(view -> view.getContext().startActivity(
-                    ProductDetailActivity.intent(view.getContext(), product.id)));
+            itemView.setOnClickListener(view -> listener.onOpen(product));
         }
     }
 }

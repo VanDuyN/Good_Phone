@@ -1,13 +1,10 @@
 package com.example.goodphone.ui.order;
 
-import android.content.Context;
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.IdRes;
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -26,17 +23,6 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class OrderDetailActivity extends AppCompatActivity {
     private OrderDetailViewModel viewModel;
-
-    public static Intent of(@NonNull Context context, @NonNull String id, boolean staff) {
-        return new Intent(context, OrderDetailActivity.class)
-                .putExtra(OrderDetailViewModel.ARG_ID, id).putExtra(OrderDetailViewModel.ARG_STAFF, staff);
-    }
-
-    public static Intent lookup(@NonNull Context context, @NonNull String code,
-                                @NonNull String phone) {
-        return new Intent(context, OrderDetailActivity.class)
-                .putExtra(OrderDetailViewModel.ARG_CODE, code).putExtra(OrderDetailViewModel.ARG_PHONE, phone);
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

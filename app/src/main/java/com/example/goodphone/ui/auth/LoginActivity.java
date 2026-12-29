@@ -1,6 +1,5 @@
 package com.example.goodphone.ui.auth;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -11,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.ui.common.BusyDialog;
+import com.example.goodphone.ui.common.Navigator;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -30,7 +30,7 @@ public class LoginActivity extends AppCompatActivity {
         findViewById(R.id.btnLogin).setOnClickListener(view ->
                 viewModel.login(email.getText().toString(), password.getText().toString()));
         findViewById(R.id.RegisterNow).setOnClickListener(view ->
-                startActivity(new Intent(this, RegisterActivity.class)));
+                Navigator.openRegister(this));
 
         viewModel.busy().observe(this, busyDialog::show);
         viewModel.message().observe(this, event -> {
@@ -42,7 +42,7 @@ public class LoginActivity extends AppCompatActivity {
         viewModel.signedIn().observe(this, event -> {
             User user = event.take();
             if (user != null) {
-                StartScreen.open(this, user);
+                Navigator.start(this, user);
             }
         });
     }
