@@ -5,17 +5,18 @@ import androidx.annotation.NonNull;
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.result.ResultCallback;
 
-import javax.inject.Inject;
-
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+
+import javax.inject.Inject;
 
 /** Catalogue, and its upkeep by an admin. */
 public class ProductRepository {
@@ -39,6 +40,11 @@ public class ProductRepository {
 
     public void get(String id, @NonNull ResultCallback<Product> callback) {
         ApiCall.enqueue(api.product(id), callback);
+    }
+
+    /** Phones in stock that resemble this one: the same brand first, then the nearest price. */
+    public void related(String id, @NonNull ResultCallback<ItemList<ProductSummary>> callback) {
+        ApiCall.enqueue(api.relatedProducts(id), callback);
     }
 
     public void create(@NonNull ProductInput input, @NonNull ResultCallback<Product> callback) {

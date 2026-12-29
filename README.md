@@ -12,6 +12,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 
 - Register, sign in, edit the profile, change or reset the password, delete the account
 - Browse by brand, search by name, sort by price or date, keep favourites
+- See phones similar to the one on screen
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
 - See the price before a sale, struck through
 - Use a discount code at checkout

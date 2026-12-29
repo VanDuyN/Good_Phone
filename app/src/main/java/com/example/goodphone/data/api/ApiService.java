@@ -24,9 +24,8 @@ import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 
-import java.util.Map;
-
 import okhttp3.MultipartBody;
+
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
@@ -40,6 +39,8 @@ import retrofit2.http.Part;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
+
+import java.util.Map;
 
 /** Every backend route the app uses. The contract is docs/API.md in the backend repository. */
 public interface ApiService {
@@ -86,6 +87,9 @@ public interface ApiService {
 
     @GET("products/{id}")
     Call<Product> product(@Path("id") String id);
+
+    @GET("products/{id}/related")
+    Call<ItemList<ProductSummary>> relatedProducts(@Path("id") String id);
 
     @POST("admin/products")
     Call<Product> createProduct(@Body ProductInput body);

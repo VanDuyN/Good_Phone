@@ -17,6 +17,7 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.FavouritesViewModel;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.SalePrice;
 import com.example.goodphone.ui.common.UiState;
 
@@ -54,7 +55,9 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.tvDetail.setOnClickListener(view ->
                 SpecsDialog.show(this, specsOf(product)));
         binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this, product.id));
-        bindHeart(getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
+        FavouritesViewModel hearts = Favourites.bind(this);
+        bindHeart(hearts, getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
+        bindRelated(hearts);
 
         viewModel.product().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -74,8 +77,21 @@ public class ProductDetailActivity extends AppCompatActivity {
         started = true;
     }
 
-    private void bindHeart(String productId) {
-        FavouritesViewModel hearts = Favourites.bind(this);
+    private void bindRelated(FavouritesViewModel hearts) {
+        ProductAdapter related =
+                new ProductAdapter(other -> Navigator.openProduct(this, other.id));
+        related.setHeartListener(hearts::toggle);
+        hearts.ids().observe(this, related::showFavourites);
+        binding.relatedList.setAdapter(related);
+        new ViewModelProvider(this).get(RelatedProductsViewModel.class).items()
+                .observe(this, items -> {
+                    binding.relatedSection.setVisibility(
+                            items.isEmpty() ? View.GONE : View.VISIBLE);
+                    related.submitList(items);
+                });
+    }
+
+    private void bindHeart(FavouritesViewModel hearts, String productId) {
         hearts.ids().observe(this, ids ->
                 Favourites.show(binding.btnFavourite, ids.contains(productId)));
         binding.btnFavourite.setOnClickListener(view -> hearts.toggle(productId));
