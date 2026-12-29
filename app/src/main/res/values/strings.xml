@@ -61,4 +61,16 @@
     <string name="add_now">Thêm ngay</string>
     <string name="buy_now">Mua ngay</string>
     <string name="added_to_cart">Đã thêm vào giỏ hàng</string>
+
+    <!-- Cart -->
+    <string name="cart_empty">Giỏ hàng của bạn đang trống</string>
+    <string name="cart_empty_action">Xem sản phẩm</string>
+    <string name="cart_nothing_selected">Chọn ít nhất một sản phẩm để đặt hàng</string>
+    <string name="cart_only_left">Chỉ còn %1$d sản phẩm</string>
+    <string name="cart_remove_title">Xóa sản phẩm</string>
+    <string name="cart_remove_detail">Xóa %1$s khỏi giỏ hàng?</string>
+    <string name="cart_remove">Xóa khỏi giỏ hàng</string>
+    <string name="quantity_increase">Tăng số lượng</string>
+    <string name="quantity_decrease">Giảm số lượng</string>
+    <string name="back">Quay lại</string>
 </resources>
