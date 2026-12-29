@@ -17,15 +17,15 @@
             android:contentDescription="@string/back"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:layout_margin="18dp"
+            android:layout_margin="@dimen/space_18"
             android:src="@drawable/ic_back_left" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
-            android:layout_marginStart="20dp"
+            android:layout_marginStart="@dimen/space_20"
             android:text="@string/checkout_action"
-            android:textSize="27sp"
+            android:textSize="@dimen/text_27"
             android:textColor="@color/black_700"
             android:textFontWeight="600"
             tools:targetApi="p" />
@@ -50,20 +50,20 @@
                 android:id="@+id/info_Customer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginStart="@dimen/space_10"
+                android:layout_marginTop="@dimen/space_10"
+                android:layout_marginEnd="@dimen/space_10"
+                android:layout_marginBottom="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="@dimen/space_5"
                     android:text="@string/checkout_customer_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/text_18" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -71,16 +71,16 @@
                     android:background="@drawable/line_grey_light"
                     android:backgroundTint="@color/white"
                     android:orientation="vertical"
-                    android:padding="5dp">
+                    android:padding="@dimen/space_5">
 
                     <EditText
                         android:id="@+id/edt_Name_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/checkout_name_hint"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:inputType="textPersonName|textCapWords"
                         android:autofillHints="personName" />
@@ -90,10 +90,10 @@
                         android:id="@+id/edt_PhoneNumber_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/checkout_phone_hint"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:autofillHints="phoneNumber" />
                 </LinearLayout>
@@ -104,46 +104,46 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/info_Customer"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginStart="@dimen/space_10"
+                android:layout_marginTop="@dimen/space_10"
+                android:layout_marginEnd="@dimen/space_10"
+                android:layout_marginBottom="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="@dimen/space_5"
                     android:text="@string/checkout_delivery_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/text_18" />
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/line_grey_light"
                     android:backgroundTint="@color/white"
                     android:orientation="vertical"
-                    android:padding="5dp">
+                    android:padding="@dimen/space_5">
                     <TextView
                         android:id="@+id/tv_City_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:text="@string/delivery_city"
-                        android:textSize="18sp"
-                        android:padding="5dp"
+                        android:textSize="@dimen/text_18"
+                        android:padding="@dimen/space_5"
                         android:textColor="@color/black" />
 
                     <EditText
                         android:id="@+id/edt_District_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/address_district"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:inputType="textPostalAddress|textCapWords"
                         android:autofillHints="addressRegion" />
@@ -152,10 +152,10 @@
                         android:id="@+id/edt_Wards_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/address_ward"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:inputType="textPostalAddress|textCapWords"
                         android:autofillHints="addressLocality" />
@@ -164,10 +164,10 @@
                         tools:ignore="TextFields"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/address_street"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:inputType="textPostalAddress|textCapWords"
                         android:autofillHints="streetAddress" />
@@ -176,10 +176,10 @@
                         android:id="@+id/edt_NoteAddress_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="@dimen/space_10"
                         android:background="@null"
                         android:hint="@string/checkout_note_hint"
-                        android:padding="5dp"
+                        android:padding="@dimen/space_5"
                         android:textColorHint="@color/black_500"
                         android:inputType="textMultiLine|textCapSentences"
                         android:importantForAutofill="no" />
@@ -191,21 +191,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/info_Address"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginStart="@dimen/space_10"
+                android:layout_marginTop="@dimen/space_10"
+                android:layout_marginEnd="@dimen/space_10"
+                android:layout_marginBottom="@dimen/space_10"
                 android:orientation="vertical"
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="@dimen/space_5"
                     android:text="@string/product_info"
                     android:textAllCaps="true"
                     android:textColor="@color/black_800"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/text_18" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rcv_Payment"
@@ -217,24 +217,24 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:padding="10dp"
+                android:padding="@dimen/space_10"
                 android:orientation="vertical"
                 android:layout_below="@id/info_Product_Payment">
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="@dimen/space_5"
                     android:text="@string/checkout_payment_details"
                     android:textColor="@color/black_800"
                     android:textAllCaps="true"
-                    android:textSize="18sp" />
+                    android:textSize="@dimen/text_18" />
                 <TableLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/line_grey_light"
                     android:backgroundTint="@color/white">
                     <TableRow
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
@@ -247,7 +247,7 @@
                             />
                     </TableRow>
                     <TableRow
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
@@ -260,12 +260,12 @@
                             />
                     </TableRow>
                     <TableRow
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
                         <TextView
                             android:layout_width="0dp"
                             android:layout_weight="0.7"
                             android:text="@string/checkout_total"
-                            android:textSize="17sp"
+                            android:textSize="@dimen/text_17"
                             android:textColor="@color/black_800" />
                         <TextView
                             android:id="@+id/tvSumPrice_Payment"
@@ -273,7 +273,7 @@
                             android:layout_width="0dp"
                             android:gravity="end"
                             tools:text="--"
-                            android:textSize="17sp"
+                            android:textSize="@dimen/text_17"
                             android:textColor="@color/green_dark" />
                     </TableRow>
                 </TableLayout>
@@ -296,7 +296,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"
-        android:padding="13dp">
+        android:padding="@dimen/space_13">
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -308,7 +308,7 @@
                 android:textFontWeight="600"
                 tools:targetApi="p"
                 android:textColor="@color/black_700"
-                android:textSize="18sp" />
+                android:textSize="@dimen/text_18" />
             <RelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content">
@@ -318,7 +318,7 @@
                     android:layout_height="wrap_content"
                     android:textFontWeight="700"
                     tools:targetApi="p"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textColor="@color/green_dark"
                     tools:text="0 ₫" />
 
@@ -332,11 +332,11 @@
                 android:id="@+id/btn_Oder_Payment"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:padding="10dp"
+                android:padding="@dimen/space_10"
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
                 android:text="@string/checkout_action"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:textColor="@color/white"
                 android:textAllCaps="false" />
         </LinearLayout>

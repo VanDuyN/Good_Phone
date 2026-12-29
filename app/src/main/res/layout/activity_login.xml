@@ -46,8 +46,8 @@
         android:id="@+id/linearLayout2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginStart="@dimen/space_32"
+        android:layout_marginEnd="@dimen/space_30"
         android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -59,9 +59,9 @@
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="50dp"
+            android:layout_marginBottom="@dimen/space_50"
             android:text="@string/sign_in"
-            android:textSize="50sp"
+            android:textSize="@dimen/text_50"
             android:textColor="@color/black_800"
             android:textStyle="bold"
             tools:ignore="MissingConstraints"
@@ -71,10 +71,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/space_10"
             android:text="@string/email"
             android:textColor="@color/black_800"
-            android:textSize="17sp"
+            android:textSize="@dimen/text_17"
             android:textStyle="normal"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="20dp"
@@ -84,12 +84,12 @@
             android:id="@+id/edtEmailLogin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/space_10"
             android:background="@drawable/bg_line_green"
             android:hint="@string/sign_in_email_hint"
             android:textColorHint="@color/black_400"
-            android:textSize="13sp"
-            android:padding="5dp"
+            android:textSize="@dimen/text_13"
+            android:padding="@dimen/space_5"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="35dp"
             tools:layout_editor_absoluteY="438dp"
@@ -100,10 +100,10 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/space_10"
             android:text="@string/password"
             android:textColor="@color/black_800"
-            android:textSize="17sp"
+            android:textSize="@dimen/text_17"
             android:textStyle="normal"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="20dp"
@@ -116,8 +116,8 @@
             android:background="@drawable/bg_line_green"
             android:hint="@string/sign_in_password_hint"
             android:textColorHint="@color/black_400"
-            android:textSize="13sp"
-            android:padding="5dp"
+            android:textSize="@dimen/text_13"
+            android:padding="@dimen/space_5"
             android:inputType="textPassword"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="0dp"
@@ -132,14 +132,14 @@
         android:id="@+id/linearLayout3"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="@dimen/space_20"
         android:gravity="bottom|end"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="200dp"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
+            android:layout_marginBottom="@dimen/space_10"
             android:gravity="bottom|start"
             android:orientation="vertical">
 
@@ -149,7 +149,7 @@
                 android:text="@string/sign_in_no_account"
                 android:textColor="@color/black"
 
-                android:textSize="10sp" />
+                android:textSize="@dimen/text_10" />
 
             <TextView
                 android:id="@+id/register_now"
@@ -165,11 +165,11 @@
             android:id="@+id/btnLogin"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="10dp"
+            android:layout_marginEnd="@dimen/space_10"
             android:background="@drawable/bg_line_black"
             android:text="@string/sign_in"
             android:backgroundTint="@color/white"
             android:textColor="@color/green_dark"
-            android:textSize="22sp" />
+            android:textSize="@dimen/text_22" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -18,12 +18,12 @@
         android:layout_width="match_parent"
         android:layout_weight="0.05"
         android:layout_height="0dp"
-        android:padding="5dp"
+        android:padding="@dimen/space_5"
         android:gravity="center_horizontal"
         android:text="@string/product_add_title"
         android:textStyle="bold"
         android:textColor="@color/white"
-        android:textSize="27sp"
+        android:textSize="@dimen/text_27"
         android:background="@drawable/shape_green_dark_radiustop"
         android:backgroundTint="@color/green_dark" />
 
@@ -40,16 +40,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/product_basic_info"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -58,14 +58,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/product_name"
                             android:labelFor="@id/edt_Add_Name_Product" />
 
@@ -74,21 +74,21 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="text|textCapWords"
                             android:importantForAutofill="no" />
                     </TableRow>
 
-                    <TableRow android:layout_marginBottom="3dp">
+                    <TableRow android:layout_marginBottom="@dimen/space_3">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/product_brand"
                             android:labelFor="@id/edt_Add_Production_Company_Product" />
 
@@ -97,23 +97,23 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="text|textCapWords"
                             android:importantForAutofill="no" />
                     </TableRow>
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiusbottom">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/product_price"
                             android:labelFor="@id/edt_Add_Price_Product" />
 
@@ -122,21 +122,21 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:inputType="number"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:importantForAutofill="no" />
                     </TableRow>
 
-                    <TableRow android:layout_marginBottom="3dp">
+                    <TableRow android:layout_marginBottom="@dimen/space_3">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/product_stock"
                             android:labelFor="@id/edt_Add_Quantity_Product" />
 
@@ -145,11 +145,11 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:inputType="number"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:importantForAutofill="no" />
                     </TableRow>
 
@@ -159,7 +159,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/product_image" />
 
                         <LinearLayout
@@ -172,7 +172,7 @@
                                 android:contentDescription="@string/product_image_pick"
                                 android:layout_width="50dp"
                                 android:layout_height="50dp"
-                                android:layout_margin="1dp"
+                                android:layout_margin="@dimen/space_1"
                                 android:scaleType="fitCenter"
                                 android:backgroundTint="@color/green_light"
                                 android:background="@color/green_light"
@@ -185,16 +185,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_screen"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -203,14 +203,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_screen_size"
                             android:labelFor="@id/edt_Add_Screen_Size_Product" />
 
@@ -220,21 +220,21 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
 
-                    <TableRow android:layout_marginBottom="3dp">
+                    <TableRow android:layout_marginBottom="@dimen/space_3">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_screen_technology"
                             android:labelFor="@id/edt_Add_Screen_Technology_Product" />
 
@@ -243,10 +243,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -257,7 +257,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_screen_feature"
                             android:labelFor="@id/edt_Add_Screen_Feature_Product" />
 
@@ -266,10 +266,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -279,16 +279,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_rear_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -297,14 +297,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_rear_camera"
                             android:labelFor="@id/edt_Add_Rear_Camera_Product" />
 
@@ -313,10 +313,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -327,7 +327,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_rear_video"
                             android:labelFor="@id/edt_Add_Video_Rear_Camera_Product" />
 
@@ -336,10 +336,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -350,16 +350,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_front_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -368,14 +368,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_front_camera"
                             android:labelFor="@id/edt_Add_Front_Camera_Product" />
 
@@ -384,10 +384,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -398,7 +398,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_front_video"
                             android:labelFor="@id/edt_Add_Video_Front_Camera_Product" />
 
@@ -407,10 +407,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -421,16 +421,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_processor"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -444,7 +444,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_chipset"
                             android:labelFor="@id/edt_Add_Chipset_Product" />
 
@@ -453,10 +453,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -467,16 +467,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_memory"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -485,14 +485,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_ram"
                             android:labelFor="@id/edt_Add_Ram_Product" />
 
@@ -502,12 +502,12 @@
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:paddingStart="3dp"
-                            android:paddingTop="8dp"
-                            android:paddingBottom="8dp"
+                            android:paddingStart="@dimen/space_3"
+                            android:paddingTop="@dimen/space_8"
+                            android:paddingBottom="@dimen/space_8"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -518,7 +518,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_rom"
                             android:labelFor="@id/edt_Add_Rom_Product" />
 
@@ -527,10 +527,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -541,16 +541,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_battery_charging"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -559,14 +559,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_battery"
                             android:labelFor="@id/edt_Add_Pin_Product" />
 
@@ -575,10 +575,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -589,7 +589,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_charger"
                             android:labelFor="@id/edt_Add_Charger_Product" />
 
@@ -598,10 +598,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -611,16 +611,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_connectivity"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -629,14 +629,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_operating_system"
                             android:labelFor="@id/edt_Add_Operating_System_Product" />
 
@@ -645,22 +645,22 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
 
-                    <TableRow android:layout_marginBottom="3dp">
+                    <TableRow android:layout_marginBottom="@dimen/space_3">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_network"
                             android:labelFor="@id/edt_Add_Network_Support_Product" />
 
@@ -669,24 +669,24 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
 
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_wifi"
                             android:labelFor="@id/edt_Add_Wifi_Product" />
 
@@ -695,21 +695,21 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
 
-                    <TableRow android:layout_marginBottom="3dp">
+                    <TableRow android:layout_marginBottom="@dimen/space_3">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_bluetooth"
                             android:labelFor="@id/edt_Add_Bluetooth_Product" />
 
@@ -718,10 +718,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -733,7 +733,7 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_gps"
                             android:labelFor="@id/edt_Add_GPS_Product" />
 
@@ -742,10 +742,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -755,16 +755,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_other"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -773,14 +773,14 @@
                     android:background="@drawable/line_grey_light">
 
                     <TableRow
-                        android:layout_marginBottom="3dp"
+                        android:layout_marginBottom="@dimen/space_3"
                         android:background="@drawable/shape_green_light_radiustop">
 
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_waterproof"
                             android:labelFor="@id/edt_Add_Waterproof_Product" />
 
@@ -789,10 +789,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -803,7 +803,7 @@
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
-                            android:paddingStart="3dp"
+                            android:paddingStart="@dimen/space_3"
                             android:text="@string/specs_audio"
                             android:labelFor="@id/edt_Add_Audio_Technology_Product" />
 
@@ -812,10 +812,10 @@
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
-                            android:padding="3dp"
+                            android:padding="@dimen/space_3"
                             android:hint="@string/product_field_hint"
                             android:textColor="@color/black_600"
-                            android:textSize="13.5sp"
+                            android:textSize="@dimen/text_13_5"
                             android:inputType="textMultiLine|textCapSentences"
                             android:importantForAutofill="no" />
                     </TableRow>
@@ -837,7 +837,7 @@
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
             android:text="@string/close"
-            android:textSize="23sp"
+            android:textSize="@dimen/text_23"
             android:textAllCaps="false" />
         <Button
             android:background="@drawable/shape_green_dark_radiusbottom"
@@ -847,7 +847,7 @@
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
             android:text="@string/product_add"
-            android:textSize="23sp"
+            android:textSize="@dimen/text_23"
             android:textAllCaps="false" />
 
     </LinearLayout>

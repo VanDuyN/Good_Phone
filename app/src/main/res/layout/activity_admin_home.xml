@@ -15,9 +15,9 @@
     <GridLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="80dp"
-        android:layout_marginEnd="25dp"
+        android:layout_marginStart="@dimen/space_24"
+        android:layout_marginTop="@dimen/space_80"
+        android:layout_marginEnd="@dimen/space_25"
         android:columnCount="2"
         android:rowCount="4">
 
@@ -28,7 +28,7 @@
             android:layout_rowWeight="1"
             android:layout_column="0"
             android:layout_columnWeight="1"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_12"
             app:cardCornerRadius="15dp"
             app:cardElevation="12dp">
 
@@ -52,7 +52,7 @@
                     android:layout_gravity="center_horizontal"
                     android:text="@string/admin_products"
                     android:textColor="@color/black"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_18"
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -64,7 +64,7 @@
             android:layout_rowWeight="1"
             android:layout_column="1"
             android:layout_columnWeight="1"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_12"
             app:cardCornerRadius="15dp"
             app:cardElevation="12dp">
 
@@ -78,7 +78,7 @@
                 <ImageView
                     android:layout_width="90dp"
                     android:layout_height="90dp"
-                    android:layout_marginStart="5dp"
+                    android:layout_marginStart="@dimen/space_5"
                     android:layout_gravity="center_horizontal"
                     android:src="@drawable/img_user_mng"
                     android:contentDescription="@null" />
@@ -89,7 +89,7 @@
                     android:gravity="center_horizontal"
                     android:text="@string/admin_customers"
                     android:textColor="@color/black"
-                    android:textSize="17sp"
+                    android:textSize="@dimen/text_17"
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -101,7 +101,7 @@
             android:layout_rowWeight="1"
             android:layout_column="0"
             android:layout_columnWeight="1"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_12"
             app:cardCornerRadius="15dp"
             app:cardElevation="12dp">
 
@@ -125,7 +125,7 @@
                     android:layout_gravity="center_horizontal"
                     android:text="@string/admin_deliveries"
                     android:textColor="@color/black"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_18"
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -137,7 +137,7 @@
             android:layout_rowWeight="1"
             android:layout_column="1"
             android:layout_columnWeight="1"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_12"
             app:cardCornerRadius="15dp"
             app:cardElevation="12dp">
 
@@ -161,7 +161,7 @@
                     android:layout_gravity="center_horizontal"
                     android:text="@string/admin_profile"
                     android:textColor="@color/black"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_18"
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -172,7 +172,7 @@
             android:layout_rowWeight="1"
             android:layout_column="0"
             android:layout_columnWeight="1"
-            android:layout_margin="12dp"
+            android:layout_margin="@dimen/space_12"
             app:cardCornerRadius="15dp"
             app:cardElevation="12dp">
 
@@ -196,7 +196,7 @@
                     android:layout_gravity="center_horizontal"
                     android:text="@string/logout"
                     android:textColor="@color/black"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/text_18"
                     android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -206,9 +206,9 @@
         android:layout_height="wrap_content"
         android:text="@string/admin_sections"
         android:textColor="@color/white"
-        android:textSize="36sp"
+        android:textSize="@dimen/text_36"
         android:textStyle="bold"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="30dp"
+        android:layout_marginTop="@dimen/space_30"
         />
 </RelativeLayout>

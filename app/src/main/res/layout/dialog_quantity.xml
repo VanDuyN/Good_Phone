@@ -6,16 +6,16 @@
     android:background="@drawable/line_grey_light"
     android:backgroundTint="@color/white"
     android:layout_height="wrap_content"
-    android:padding="10dp">
+    android:padding="@dimen/space_10">
 
     <TextView
         android:id="@+id/tvDialogQuantity"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="5dp"
+        android:padding="@dimen/space_5"
         android:text="@string/quantity_to_add"
         android:textColor="@color/black"
-        android:textSize="18sp"
+        android:textSize="@dimen/text_18"
         tools:ignore="MissingConstraints" />
 
     <LinearLayout
@@ -30,7 +30,7 @@
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
             android:padding="0dp"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_20"
             android:textColor="@color/white"
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
@@ -41,11 +41,11 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:background="@drawable/bg_line_green"
-            android:padding="4dp"
+            android:padding="@dimen/space_4"
             android:inputType="number"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_20"
             android:text="@string/quantity_initial"
-            android:layout_margin="5dp"
+            android:layout_margin="@dimen/space_5"
             android:hint="@string/quantity_hint"
             android:textColorHint="@color/black_400"
             android:importantForAutofill="no" />
@@ -54,7 +54,7 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_20"
             android:textColor="@color/white"
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
@@ -67,12 +67,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
-        android:padding="5dp"
+        android:padding="@dimen/space_5"
         android:backgroundTint="@color/green_dark"
         android:background="@drawable/bg_line_green"
         android:text="@string/add_now"
         android:textColor="@color/white"
-        android:textSize="20sp"
+        android:textSize="@dimen/text_20"
         android:textAllCaps="false" />
 
 </LinearLayout>
