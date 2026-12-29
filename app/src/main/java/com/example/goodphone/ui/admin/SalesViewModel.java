@@ -1,16 +1,20 @@
 package com.example.goodphone.ui.admin;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.SalesReport;
 import com.example.goodphone.data.model.Stats;
+import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.StatsRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.SalesPeriod;
+import com.example.goodphone.ui.common.Event;
+import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.lifecycle.HiltViewModel;
@@ -22,14 +26,20 @@ import javax.inject.Inject;
 
 /** A sales report for the chosen period. */
 @HiltViewModel
-public class SalesViewModel extends ViewModel {
+public class SalesViewModel extends SubmitViewModel {
     private final StatsRepository repository;
+    private final AdminOrderRepository orders;
     private final MutableLiveData<UiState<SalesReport>> report = new MutableLiveData<>();
+    private final MutableLiveData<Event<String>> fileReady = new MutableLiveData<>();
     private SalesPeriod period = SalesPeriod.THIS_MONTH;
+    /** Waits here while the user chooses where to save it. */
+    private byte[] file;
 
     @Inject
-    public SalesViewModel(@NonNull StatsRepository repository) {
+    public SalesViewModel(@NonNull StatsRepository repository,
+                          @NonNull AdminOrderRepository orders) {
         this.repository = repository;
+        this.orders = orders;
         load();
     }
 
@@ -68,6 +78,46 @@ public class SalesViewModel extends ViewModel {
                 }
             }
         });
+    }
+
+    /** The name to suggest for a file of orders that has arrived and can be saved. */
+    public LiveData<Event<String>> fileReady() {
+        return fileReady;
+    }
+
+    /** Fetches the orders placed in the period, whatever became of them. */
+    public void export() {
+        if (!begin()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        String from = period.from(now);
+        String to = period.to(now);
+        orders.export(from, to, new ResultCallback<byte[]>() {
+            @Override
+            public void onSuccess(byte[] result) {
+                finish();
+                file = result;
+                fileReady.setValue(new Event<>("orders-" + from + "-" + to + ".csv"));
+            }
+
+            @Override
+            public void onError(@NonNull AppError error) {
+                fail(error);
+            }
+        });
+    }
+
+    /** Hands the file over once; null when the system stopped the app in the meantime. */
+    @Nullable
+    public byte[] takeFile() {
+        byte[] taken = file;
+        file = null;
+        return taken;
+    }
+
+    public void saved(boolean complete) {
+        show(complete ? R.string.export_saved : R.string.export_failed);
     }
 
     /** Adds the days up per month, named by the first day that the report has of it. */

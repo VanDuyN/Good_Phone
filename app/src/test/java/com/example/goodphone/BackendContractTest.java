@@ -63,6 +63,7 @@ import com.example.goodphone.domain.SalesPeriod;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
@@ -616,8 +617,14 @@ public class BackendContractTest {
             if (period == SalesPeriod.THIS_MONTH) {
                 assertTrue(report.orders >= 1);
                 assertFalse(report.topProducts.isEmpty());
+                byte[] file = ok((ResultCallback<byte[]> done) ->
+                        staff.adminOrders.export(period.from(now), period.to(now), done));
+                String csv = new String(file, StandardCharsets.UTF_8);
+                assertTrue(csv, csv.split("\n").length > 1);
             }
         }
+        assertEquals(AppError.FORBIDDEN, error((ResultCallback<byte[]> done) ->
+                customer.adminOrders.export("2026-01-01", "2026-01-02", done)).code);
     }
 
     @Test

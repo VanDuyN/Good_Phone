@@ -1,8 +1,13 @@
 package com.example.goodphone.ui.admin;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -14,6 +19,7 @@ import com.example.goodphone.databinding.ActivitySalesBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.SalesPeriod;
 import com.example.goodphone.domain.Timestamps;
+import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Choices;
 import com.example.goodphone.ui.common.UiState;
 
@@ -27,6 +33,7 @@ import java.util.List;
 public class SalesActivity extends AppCompatActivity {
     private ActivitySalesBinding binding;
     private SalesViewModel viewModel;
+    private BusyDialog busy;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,7 +47,42 @@ public class SalesActivity extends AppCompatActivity {
         binding.btnPeriod.setOnClickListener(view -> Choices.ask(this, R.string.sales_period,
                 Arrays.asList(SalesPeriod.values()), viewModel.period(), SalesActivity::label,
                 viewModel::choose));
+        ActivityResultLauncher<String> place = registerForActivityResult(
+                new ActivityResultContracts.CreateDocument("text/csv"), this::save);
+        busy = new BusyDialog(this, R.string.export_loading);
+        binding.btnExport.setOnClickListener(view -> viewModel.export());
         viewModel.report().observe(this, this::show);
+        viewModel.busy().observe(this, busy::show);
+        viewModel.fileReady().observe(this, event -> {
+            String name = event.take();
+            if (name != null) {
+                place.launch(name);
+            }
+        });
+        viewModel.message().observe(this, event -> {
+            Integer text = event.take();
+            if (text != null) {
+                Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    private void save(@Nullable Uri place) {
+        byte[] file = viewModel.takeFile();
+        if (place == null) {
+            return;
+        }
+        if (file == null) {
+            viewModel.saved(false);
+        } else {
+            SavedFile.write(this, place, file, viewModel::saved);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        busy.dismiss();
+        super.onDestroy();
     }
 
     private void show(UiState<SalesReport> loaded) {

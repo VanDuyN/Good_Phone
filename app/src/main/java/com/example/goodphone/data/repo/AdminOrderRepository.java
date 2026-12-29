@@ -9,8 +9,12 @@ import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 
+import okhttp3.ResponseBody;
+
+import java.io.IOException;
 import java.util.Map;
 
 import javax.inject.Inject;
@@ -33,6 +37,30 @@ public class AdminOrderRepository {
         }
         filter.addTo(parameters, System.currentTimeMillis());
         ApiCall.enqueue(api.adminOrders(parameters), callback);
+    }
+
+    /** The orders placed from one day to another, as the bytes of a CSV file. */
+    public void export(@NonNull String from, @NonNull String to,
+                       @NonNull ResultCallback<byte[]> callback) {
+        ApiCall.enqueue(api.exportOrders(from, to), new ResultCallback<ResponseBody>() {
+            @Override
+            public void onSuccess(ResponseBody result) {
+                byte[] file;
+                // Retrofit has read the whole answer by now, so this does not wait for the network.
+                try (ResponseBody body = result) {
+                    file = body.bytes();
+                } catch (IOException e) {
+                    callback.onError(AppError.network());
+                    return;
+                }
+                callback.onSuccess(file);
+            }
+
+            @Override
+            public void onError(@NonNull AppError error) {
+                callback.onError(error);
+            }
+        });
     }
 
     public void get(String id, @NonNull ResultCallback<Order> callback) {

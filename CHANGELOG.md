@@ -24,6 +24,7 @@ Newest first. The app has not been released under a version number since the reb
 - Orders without an account: looking one up by code and phone number, and cancelling it
 - Changing the limits of a discount code, and codes that each account can use once
 - Change history of a product for staff
+- Saving the orders of a period as a CSV file, for staff
 - Pulling a list down loads it again
 - Sorting phones by their reviews, and a list of blocked customers only
 - Sales report per month, 90 days or year, with the best sellers

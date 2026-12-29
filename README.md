@@ -29,7 +29,8 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Move orders to the next step, correct where they go, or cancel them with a reason
 - Answer reviews, starting with those that still wait for a reply
 - Filter orders by day and by kind of customer, sort them by age or total
-- See the sales of a month, 90 days or a year, and the best sellers
+- See the sales of a month, 90 days or a year, and the best sellers, and save the orders placed in
+  that time as a CSV file
 - Answer requests to send an order back and note the refund, which is paid outside the app
 - See who took each step of an order, and when
 - Look up customers, see the orders of each one, block an account

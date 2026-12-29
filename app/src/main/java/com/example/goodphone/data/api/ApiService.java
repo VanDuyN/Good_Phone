@@ -29,6 +29,7 @@ import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 
 import okhttp3.MultipartBody;
+import okhttp3.ResponseBody;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -239,6 +240,10 @@ public interface ApiService {
     Call<Order> requestReturn(@Path("id") String id, @Body Requests.Reason body);
 
     // Admin orders
+
+    /** A CSV file of the orders placed on these days, both yyyy-MM-dd and included. */
+    @GET("admin/orders/export")
+    Call<ResponseBody> exportOrders(@Query("from") String from, @Query("to") String to);
 
     /** Both days are yyyy-MM-dd and count; at most 366 of them. */
     @GET("admin/stats/sales")
