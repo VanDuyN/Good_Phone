@@ -164,6 +164,9 @@ public interface ApiService {
     @POST("orders/lookup")
     Call<Order> lookupOrder(@Body Requests.Lookup body);
 
+    @POST("orders/lookup/cancel")
+    Call<Order> cancelByLookup(@Body Requests.LookupCancel body);
+
     @GET("products/{id}/reviews")
     Call<ReviewPage> reviews(@Path("id") String productId, @Query("rating") Integer stars,
                              @Query("page") int page, @Query("limit") int limit);

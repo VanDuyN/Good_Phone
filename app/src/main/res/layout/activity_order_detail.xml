@@ -295,6 +295,18 @@
             android:layout_below="@id/relativeLayout_Reason">
 
             <Button
+                android:id="@+id/btn_cancel_order"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_line_green"
+                android:minWidth="120dp"
+                android:text="@string/order_cancel"
+                android:textAllCaps="false"
+                android:textColor="@color/green_dark"
+                android:textSize="@dimen/text_16"
+                android:visibility="gone" />
+
+            <Button
                 android:id="@+id/btnExit"
                 android:layout_width="150dp"
                 android:layout_height="40dp"

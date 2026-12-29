@@ -5,6 +5,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.SavedStateHandle;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.OrderRepository;
@@ -76,6 +77,27 @@ public class OrderDetailViewModel extends SubmitViewModel {
                 show(ErrorMessages.of(error));
             }
         });
+    }
+
+    /** Only for an order that a guest looked up; the lists have their own way to cancel. */
+    public void cancelAsGuest(@NonNull String reason) {
+        if (!begin()) {
+            return;
+        }
+        orders.cancelAsGuest(args.get(ARG_CODE), args.get(ARG_PHONE), reason,
+                new ResultCallback<Order>() {
+                    @Override
+                    public void onSuccess(Order result) {
+                        finish();
+                        order.setValue(UiState.of(result));
+                        show(R.string.order_cancelled);
+                    }
+
+                    @Override
+                    public void onError(@NonNull AppError error) {
+                        fail(error);
+                    }
+                });
     }
 
     public boolean isStaff() {

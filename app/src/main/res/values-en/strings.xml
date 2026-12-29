@@ -489,4 +489,7 @@
     <string name="delivery_note">Note (optional)</string>
     <string name="delivery_saving">Saving…</string>
     <string name="delivery_saved">Delivery details changed</string>
+
+    <!-- Cancelling an order without an account -->
+    <string name="order_cancelling">Cancelling the order…</string>
 </resources>

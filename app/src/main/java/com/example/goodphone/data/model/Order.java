@@ -8,6 +8,8 @@ import java.util.List;
  */
 public class Order {
     public static final String ACTION_CANCEL = "cancel";
+    /** What a guest may do, who has the code and the phone number instead of an account. */
+    public static final String ACTION_CANCEL_BY_LOOKUP = "cancel_by_lookup";
     public static final String ACTION_CONFIRM_RECEIVED = "confirm_received";
     public static final String ACTION_ADVANCE = "advance";
     public static final String ACTION_CHANGE_DELIVERY = "change_delivery";

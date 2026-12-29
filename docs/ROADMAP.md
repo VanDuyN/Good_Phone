@@ -83,6 +83,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Số đánh giá theo từng mức sao, lọc theo sao | Danh sách dài thì khó tìm đánh giá xấu | xong (`feat/review-stars`) |
 | Trả lời đánh giá, danh sách đánh giá chờ trả lời | Khách chê mà cửa hàng không có chỗ đáp; admin phải mở từng sản phẩm mới thấy đánh giá mới | xong `feat/review-replies` |
 | Sửa người nhận, địa chỉ, ghi chú sau khi đặt | Gõ sai số nhà là phải hủy đơn rồi đặt lại | xong `feat/correct-delivery` |
+| Khách không có tài khoản tự hủy đơn | Chỉ còn cách gọi cho cửa hàng, dù đơn chưa xác nhận | xong `feat/guest-cancel` |
 
 ## Tài liệu
 

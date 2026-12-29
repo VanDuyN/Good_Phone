@@ -14,6 +14,8 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.databinding.ActivityOrderDetailBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
+import com.example.goodphone.ui.common.BusyDialog;
+import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
@@ -26,6 +28,7 @@ public class OrderDetailActivity extends AppCompatActivity {
     private final OrderItemAdapter items = new OrderItemAdapter();
     private ActivityOrderDetailBinding binding;
     private OrderDetailViewModel viewModel;
+    private BusyDialog busyDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +39,10 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding.listProduct.setLayoutManager(new LinearLayoutManager(this));
         binding.listProduct.setAdapter(items);
         binding.btnExit.setOnClickListener(view -> finish());
+        binding.btnCancelOrder.setOnClickListener(view -> Dialogs.cancelReason(this,
+                R.string.order_cancel_detail, viewModel::cancelAsGuest));
+        busyDialog = new BusyDialog(this, R.string.order_cancelling);
+        viewModel.busy().observe(this, busyDialog::show);
         viewModel.order().observe(this, this::show);
         viewModel.message().observe(this, event -> {
             Integer text = event.take();
@@ -43,6 +50,12 @@ public class OrderDetailActivity extends AppCompatActivity {
                 Toast.makeText(this, text, Toast.LENGTH_LONG).show();
             }
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        busyDialog.dismiss();
+        super.onDestroy();
     }
 
     /** Back from the delivery form, or from another app after a while. */
@@ -78,6 +91,8 @@ public class OrderDetailActivity extends AppCompatActivity {
                 ? "" : order.shippingAddress.singleLine());
         optional(binding.tvOrderNote, binding.tvOrderNote, order.note == null ? null
                 : getString(R.string.order_note_line, order.note));
+        binding.btnCancelOrder.setVisibility(
+                order.allows(Order.ACTION_CANCEL_BY_LOOKUP) ? View.VISIBLE : View.GONE);
         binding.btnChangeDelivery.setVisibility(
                 order.allows(Order.ACTION_CHANGE_DELIVERY) ? View.VISIBLE : View.GONE);
         binding.btnChangeDelivery.setOnClickListener(view ->

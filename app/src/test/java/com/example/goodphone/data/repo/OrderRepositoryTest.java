@@ -14,6 +14,9 @@ import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.domain.CheckoutForm;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.RecordedRequest;
 
@@ -121,6 +124,18 @@ public class OrderRepositoryTest {
         assertEquals("{\"recipientName\":\"An\",\"phone\":\"0912345678\",\"shippingAddress\":"
                         + "{\"street\":\"S\",\"ward\":\"W\",\"district\":\"D\"},\"note\":\"\"}",
                 sent.getBody().readUtf8());
+    }
+
+    @Test
+    public void guestCancelsByCodeAndPhone() throws Exception {
+        backend.answer(200, ORDER);
+        orders.cancelAsGuest("GP-1", "0912345678", "Changed my mind", callback);
+        RecordedRequest sent = backend.request();
+        assertEquals("POST /api/v1/orders/lookup/cancel HTTP/1.1", sent.getRequestLine());
+        JsonObject body = JsonParser.parseString(sent.getBody().readUtf8()).getAsJsonObject();
+        assertEquals("GP-1", body.get("code").getAsString());
+        assertEquals("0912345678", body.get("phone").getAsString());
+        assertEquals("Changed my mind", body.get("reason").getAsString());
     }
 
     @Test
