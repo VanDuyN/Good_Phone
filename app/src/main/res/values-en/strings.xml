@@ -64,7 +64,7 @@
     <string name="cart_empty">Your cart is empty</string>
     <string name="cart_empty_action">Browse products</string>
     <string name="cart_nothing_selected">Select at least one product to order</string>
-    <string name="cart_only_left" tools:ignore="PluralsCandidate">Only %1$d left</string>
+    <string name="cart_only_left" tools:ignore="PluralsCandidate">Only Stock: %1$d</string>
     <string name="cart_remove_title">Remove product</string>
     <string name="cart_remove_detail">Remove %1$s from your cart?</string>
     <string name="cart_remove">Remove from cart</string>
@@ -343,4 +343,21 @@
     <string name="customer_spent">Spent: %1$s</string>
     <string name="customer_since">Customer since %1$s</string>
     <string name="customer_orders_title">Orders of %1$s</string>
+
+    <!-- Sales figures -->
+    <string name="stats_title">Sales figures</string>
+    <string name="stats_today">Revenue today</string>
+    <string name="stats_month">Revenue this month</string>
+    <string name="stats_week">Last 7 days</string>
+    <string name="stats_orders">Orders by status</string>
+    <string name="stats_low_stock">Running low (%1$d)</string>
+    <string name="stats_low_stock_none">No product is running low</string>
+    <string name="stats_day_orders">Orders: %1$d</string>
+    <string name="stats_stock_left">Stock: %1$d</string>
+
+    <!-- Status row -->
+    <string name="stats_cancelled">Cancelled</string>
+
+    <!-- Admin tile -->
+    <string name="admin_stats">Sales figures</string>
 </resources>

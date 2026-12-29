@@ -355,4 +355,21 @@
     <string name="customer_spent">Đã mua: %1$s</string>
     <string name="customer_since">Khách từ %1$s</string>
     <string name="customer_orders_title">Đơn của %1$s</string>
+
+    <!-- Sales figures -->
+    <string name="stats_title">Số liệu bán hàng</string>
+    <string name="stats_today">Doanh thu hôm nay</string>
+    <string name="stats_month">Doanh thu tháng này</string>
+    <string name="stats_week">7 ngày qua</string>
+    <string name="stats_orders">Đơn hàng theo trạng thái</string>
+    <string name="stats_low_stock">Sắp hết hàng (%1$d)</string>
+    <string name="stats_low_stock_none">Không có sản phẩm nào sắp hết</string>
+    <string name="stats_day_orders">%1$d đơn</string>
+    <string name="stats_stock_left">Còn %1$d</string>
+
+    <!-- Status row -->
+    <string name="stats_cancelled">Đã hủy</string>
+
+    <!-- Admin tile -->
+    <string name="admin_stats">Số liệu</string>
 </resources>

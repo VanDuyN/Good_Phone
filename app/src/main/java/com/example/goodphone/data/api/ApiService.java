@@ -18,6 +18,7 @@ import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
 import com.example.goodphone.data.model.Session;
+import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 
 import java.util.Map;
@@ -176,6 +177,9 @@ public interface ApiService {
     Call<Order> confirmReceived(@Path("id") String id);
 
     // Admin orders
+
+    @GET("admin/stats")
+    Call<Stats> stats();
 
     @GET("admin/customers")
     Call<Page<Customer>> customers(@QueryMap Map<String, String> query);
