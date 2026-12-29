@@ -104,6 +104,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding.tvPriceShipping.setText(Money.format(order.shippingFee));
         binding.tvSumMoney.setText(Money.format(order.total));
         optional(binding.relativeLayoutReason, binding.tvReason, order.cancelReason);
+        optional(binding.orderHistory, binding.tvHistory, OrderTexts.history(this, order));
         if (order.items != null) {
             items.submitList(order.items);
         }

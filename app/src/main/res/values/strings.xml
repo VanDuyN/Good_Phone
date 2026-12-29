@@ -504,4 +504,13 @@
 
     <!-- Cancelling an order without an account -->
     <string name="order_cancelling">Đang hủy đơn hàng…</string>
+
+    <!-- Steps of an order, for staff -->
+    <string name="order_history">Lịch sử đơn hàng</string>
+    <string name="order_history_line">%1$s · %2$s</string>
+    <string name="order_history_by">%1$s · %2$s</string>
+    <string name="order_delivery_changed">Sửa thông tin giao hàng</string>
+    <string name="order_by_shop">Cửa hàng</string>
+    <string name="order_by_customer">Khách hàng</string>
+    <string name="order_by_guest">Khách không có tài khoản</string>
 </resources>

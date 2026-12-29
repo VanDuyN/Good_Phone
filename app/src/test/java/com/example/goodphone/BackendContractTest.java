@@ -306,6 +306,8 @@ public class BackendContractTest {
         Order moved = ok(done -> staff.adminOrders.changeDelivery(
                 placed.id, corrected.toDelivery(null), done));
         assertEquals("0912345679", moved.phone);
+        assertEquals("admin", moved.deliveryChange.by);
+        assertEquals("guest", moved.history.get(0).by);
         assertEquals("N", moved.note);
         assertEquals("cancelled", ok((ResultCallback<Order> done) ->
                 staff.adminOrders.cancel(placed.id, REASON, done)).status);
