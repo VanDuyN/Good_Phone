@@ -6,11 +6,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
@@ -52,7 +52,7 @@ public class ProductEditViewModel extends SubmitViewModel {
 
     public void load() {
         product.setValue(UiState.loading());
-        products.get(id, new ApiCallback<Product>() {
+        products.get(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 knownStock = result.stock;
@@ -60,7 +60,7 @@ public class ProductEditViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 product.setValue(UiState.failed(error));
             }
         });
@@ -80,7 +80,7 @@ public class ProductEditViewModel extends SubmitViewModel {
         if (!begin()) {
             return;
         }
-        ApiCallback<Product> saved = new ApiCallback<Product>() {
+        ResultCallback<Product> saved = new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 // If the picture fails, saving again must not create a second product.
@@ -94,9 +94,9 @@ public class ProductEditViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
-                if (error.is(ApiError.STOCK_CHANGED)) {
+                if (error.is(AppError.STOCK_CHANGED)) {
                     loadStock();
                 }
             }
@@ -114,7 +114,7 @@ public class ProductEditViewModel extends SubmitViewModel {
     }
 
     private void loadStock() {
-        products.get(id, new ApiCallback<Product>() {
+        products.get(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 knownStock = result.stock;
@@ -122,14 +122,14 @@ public class ProductEditViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 // Saving again reports the change again.
             }
         });
     }
 
     private void upload() {
-        products.uploadImage(id, image, "image/jpeg", new ApiCallback<Product>() {
+        products.uploadImage(id, image, "image/jpeg", new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 image = null;
@@ -137,7 +137,7 @@ public class ProductEditViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 finish();
                 show(R.string.product_image_not_saved);
             }

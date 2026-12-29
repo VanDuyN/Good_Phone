@@ -3,13 +3,13 @@ package com.example.goodphone.data.repo;
 import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.api.ApiCall;
-import com.example.goodphone.data.api.ApiCallback;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.result.ResultCallback;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -24,35 +24,35 @@ public class OrderRepository {
         this.api = api;
     }
 
-    public void quote(@NonNull OrderRequest request, @NonNull ApiCallback<Quote> callback) {
+    public void quote(@NonNull OrderRequest request, @NonNull ResultCallback<Quote> callback) {
         ApiCall.enqueue(api.quote(request.selectionOnly()), callback);
     }
 
     /** Repeating a request with the same key must not order twice, so retries reuse it. */
     public void place(@NonNull OrderRequest request, @NonNull String key,
-                      @NonNull ApiCallback<Order> callback) {
+                      @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.placeOrder(key, request), callback);
     }
 
     /** How a guest finds an order again. */
-    public void lookup(String code, String phone, @NonNull ApiCallback<Order> callback) {
+    public void lookup(String code, String phone, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.lookupOrder(new Requests.Lookup(code, phone)), callback);
     }
 
     public void list(@NonNull OrderGroup group, int page,
-                     @NonNull ApiCallback<Page<Order>> callback) {
+                     @NonNull ResultCallback<Page<Order>> callback) {
         ApiCall.enqueue(api.orders(parameters(group, page)), callback);
     }
 
-    public void get(String id, @NonNull ApiCallback<Order> callback) {
+    public void get(String id, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.order(id), callback);
     }
 
-    public void cancel(String id, String reason, @NonNull ApiCallback<Order> callback) {
+    public void cancel(String id, String reason, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.cancelOrder(id, new Requests.Reason(reason)), callback);
     }
 
-    public void confirmReceived(String id, @NonNull ApiCallback<Order> callback) {
+    public void confirmReceived(String id, @NonNull ResultCallback<Order> callback) {
         ApiCall.enqueue(api.confirmReceived(id), callback);
     }
 

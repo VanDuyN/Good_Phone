@@ -10,9 +10,7 @@ import androidx.annotation.NonNull;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
-
-import org.junit.Rule;
-import org.junit.Test;
+import com.example.goodphone.data.result.AppError;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -22,6 +20,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.RecordedRequest;
+import org.junit.Rule;
+import org.junit.Test;
 import retrofit2.Response;
 
 public class AuthInterceptorTest {
@@ -95,7 +95,7 @@ public class AuthInterceptorTest {
         RecordingCallback<Cart> callback = new RecordingCallback<>();
         ApiCall.enqueue(backend.api.cart(), callback);
 
-        assertEquals(ApiError.NETWORK, callback.error.code);
+        assertEquals(AppError.NETWORK, callback.error.code);
         assertNotNull(backend.sessions.current());
     }
 

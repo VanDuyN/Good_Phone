@@ -5,10 +5,10 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.UiState;
 
 public class HomeViewModel extends ViewModel {
@@ -34,7 +34,7 @@ public class HomeViewModel extends ViewModel {
         if (!isShown()) {
             sections.setValue(UiState.loading());
         }
-        products.home(new ApiCallback<HomeSections>() {
+        products.home(new ResultCallback<HomeSections>() {
             @Override
             public void onSuccess(HomeSections result) {
                 loading = false;
@@ -42,7 +42,7 @@ public class HomeViewModel extends ViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 loading = false;
                 if (!isShown()) {
                     sections.setValue(UiState.failed(error));

@@ -5,14 +5,14 @@ import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.OrderRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.CheckoutForm;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
@@ -68,21 +68,21 @@ public class CheckoutViewModel extends SubmitViewModel {
 
     public void loadQuote() {
         quote.setValue(UiState.loading());
-        orders.quote(selection, new ApiCallback<Quote>() {
+        orders.quote(selection, new ResultCallback<Quote>() {
             @Override
             public void onSuccess(Quote result) {
                 quote.setValue(UiState.of(result));
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 quote.setValue(UiState.failed(error));
             }
         });
     }
 
     private void loadAddress(AddressRepository addresses) {
-        addresses.getDefault(new ApiCallback<Address>() {
+        addresses.getDefault(new ResultCallback<Address>() {
             @Override
             public void onSuccess(@Nullable Address result) {
                 if (result == null) {
@@ -93,7 +93,7 @@ public class CheckoutViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 // The customer can still type the address.
             }
         });
@@ -112,7 +112,7 @@ public class CheckoutViewModel extends SubmitViewModel {
         }
         long total = quote.getValue().data.total;
         orders.place(form.toOrder(selection, total, signedIn && firstAddress), attempt,
-                new ApiCallback<Order>() {
+                new ResultCallback<Order>() {
                     @Override
                     public void onSuccess(Order result) {
                         finish();
@@ -120,18 +120,18 @@ public class CheckoutViewModel extends SubmitViewModel {
                     }
 
                     @Override
-                    public void onError(@NonNull ApiError error) {
+                    public void onError(@NonNull AppError error) {
                         String code = error.detail("code");
-                        if (error.is(ApiError.IDEMPOTENCY_KEY_REUSED) && code != null) {
+                        if (error.is(AppError.IDEMPOTENCY_KEY_REUSED) && code != null) {
                             finish();
                             earlierOrder.setValue(code);
                             return;
                         }
                         fail(error);
-                        if (error.is(ApiError.TOTAL_CHANGED)
-                                || error.is(ApiError.INSUFFICIENT_STOCK)
-                                || error.is(ApiError.PRODUCT_UNAVAILABLE)
-                                || error.is(ApiError.CART_ITEM_MISSING)) {
+                        if (error.is(AppError.TOTAL_CHANGED)
+                                || error.is(AppError.INSUFFICIENT_STOCK)
+                                || error.is(AppError.PRODUCT_UNAVAILABLE)
+                                || error.is(AppError.CART_ITEM_MISSING)) {
                             loadQuote();
                         }
                     }

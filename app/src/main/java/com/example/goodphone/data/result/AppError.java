@@ -1,16 +1,13 @@
-package com.example.goodphone.data.api;
+package com.example.goodphone.data.result;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-
-import com.google.gson.Gson;
-import com.google.gson.JsonParseException;
 
 import java.util.Collections;
 import java.util.List;
 
 /** The one error type the rest of the app sees, whatever went wrong. */
-public final class ApiError {
+public final class AppError {
     /** No answer from the server: offline, wrong address or timeout. Not a server code. */
     public static final String NETWORK = "NETWORK";
     /** The server answered with something the app cannot read. Not a server code. */
@@ -37,42 +34,24 @@ public final class ApiError {
     public static final String INVALID_STATUS_CHANGE = "INVALID_STATUS_CHANGE";
     public static final String FILE_TOO_LARGE = "FILE_TOO_LARGE";
 
-    private static final Gson GSON = new Gson();
-
     public final int status;
     @NonNull
     public final String code;
     @NonNull
     public final List<Detail> details;
 
-    public ApiError(int status, @NonNull String code, @Nullable List<Detail> details) {
+    public AppError(int status, @NonNull String code, @Nullable List<Detail> details) {
         this.status = status;
         this.code = code;
         this.details = details == null ? Collections.emptyList() : details;
     }
 
-    public static ApiError network() {
-        return new ApiError(0, NETWORK, null);
+    public static AppError network() {
+        return new AppError(0, NETWORK, null);
     }
 
-    public static ApiError unexpected(int status) {
-        return new ApiError(status, UNEXPECTED, null);
-    }
-
-    /** Reads the contract's error body; anything else becomes {@link #UNEXPECTED}. */
-    public static ApiError parse(int status, @Nullable String body) {
-        if (body == null || body.isEmpty()) {
-            return unexpected(status);
-        }
-        try {
-            Envelope envelope = GSON.fromJson(body, Envelope.class);
-            if (envelope != null && envelope.error != null && envelope.error.code != null) {
-                return new ApiError(status, envelope.error.code, envelope.error.details);
-            }
-        } catch (JsonParseException ignored) {
-            // For example an HTML page from a proxy.
-        }
-        return unexpected(status);
+    public static AppError unexpected(int status) {
+        return new AppError(status, UNEXPECTED, null);
     }
 
     public boolean is(String otherCode) {
@@ -108,20 +87,11 @@ public final class ApiError {
     @NonNull
     @Override
     public String toString() {
-        return "ApiError{" + status + " " + code + "}";
+        return "AppError{" + status + " " + code + "}";
     }
 
     public static final class Detail {
         public String field;
         public String message;
-    }
-
-    private static final class Envelope {
-        Body error;
-    }
-
-    private static final class Body {
-        String code;
-        List<Detail> details;
     }
 }

@@ -4,9 +4,9 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,7 +22,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
     private int request;
 
     /** Asks the server for one page; pages count from 1. */
-    protected abstract void fetch(int page, @NonNull ApiCallback<Page<T>> callback);
+    protected abstract void fetch(int page, @NonNull ResultCallback<Page<T>> callback);
 
     public final LiveData<UiState<List<T>>> items() {
         return items;
@@ -64,7 +64,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
         int number = ++request;
         loading = true;
         stalled = false;
-        fetch(wanted, new ApiCallback<Page<T>>() {
+        fetch(wanted, new ResultCallback<Page<T>>() {
             @Override
             public void onSuccess(Page<T> result) {
                 if (number != request) {
@@ -79,7 +79,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 if (number != request) {
                     return;
                 }

@@ -7,11 +7,11 @@ import androidx.annotation.Nullable;
 
 import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.OrderGroup;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.OrderStatus;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.order.OrderListActivity;
@@ -61,18 +61,18 @@ public class AdminOrdersActivity extends OrderListActivity {
         return new OrderSource() {
             @Override
             public void list(@NonNull OrderGroup group, @Nullable String text, int page,
-                             @NonNull ApiCallback<Page<Order>> callback) {
+                             @NonNull ResultCallback<Page<Order>> callback) {
                 orders.list(group, text, page, callback);
             }
 
             @Override
             public void cancel(@NonNull Order order, @NonNull String reason,
-                               @NonNull ApiCallback<Order> callback) {
+                               @NonNull ResultCallback<Order> callback) {
                 orders.cancel(order.id, reason, callback);
             }
 
             @Override
-            public void proceed(@NonNull Order order, @NonNull ApiCallback<Order> callback) {
+            public void proceed(@NonNull Order order, @NonNull ResultCallback<Order> callback) {
                 orders.advance(order, callback);
             }
         };

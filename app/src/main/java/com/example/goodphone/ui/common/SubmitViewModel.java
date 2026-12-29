@@ -6,7 +6,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import com.example.goodphone.data.api.ApiError;
+import com.example.goodphone.data.result.AppError;
 
 /** Base for screens that send something: one request at a time, and messages shown once. */
 public abstract class SubmitViewModel extends ViewModel {
@@ -35,7 +35,7 @@ public abstract class SubmitViewModel extends ViewModel {
         busy.setValue(false);
     }
 
-    protected final void fail(@NonNull ApiError error) {
+    protected final void fail(@NonNull AppError error) {
         finish();
         show(ErrorMessages.of(error));
     }

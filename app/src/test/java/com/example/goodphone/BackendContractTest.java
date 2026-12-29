@@ -8,8 +8,6 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
 
 import com.example.goodphone.data.MemorySessionStore;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.api.RecordingCallback;
@@ -35,17 +33,19 @@ import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.CheckoutForm;
 import com.example.goodphone.domain.ProductForm;
-
-import org.junit.Before;
-import org.junit.Test;
 
 import java.util.Base64;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.function.Consumer;
+
+import org.junit.Before;
+import org.junit.Test;
 
 /**
  * Drives the app's repositories against a real backend, to catch the two drifting apart.
@@ -74,7 +74,7 @@ public class BackendContractTest {
         final AdminOrderRepository adminOrders = new AdminOrderRepository(api);
 
         App signIn(String email, String password) {
-            ok((ApiCallback<User> done) -> auth.login(email, password, done));
+            ok((ResultCallback<User> done) -> auth.login(email, password, done));
             return this;
         }
 
@@ -86,7 +86,7 @@ public class BackendContractTest {
             form.lastName = "Nguyen";
             form.phone = "0912345678";
             assertEquals(email,
-                    ok((ApiCallback<User> done) -> auth.register(form, done)).email);
+                    ok((ResultCallback<User> done) -> auth.register(form, done)).email);
             return this;
         }
 
@@ -111,14 +111,14 @@ public class BackendContractTest {
     public void account() {
         App app = new App();
         String email = newEmail();
-        assertEquals(ApiError.INVALID_CREDENTIALS, error((ApiCallback<User> done) ->
+        assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<User> done) ->
                 app.auth.login(email, "not-there-123", done)).code);
         app.register(email);
 
         Requests.UpdateProfile changes = new Requests.UpdateProfile();
         changes.firstName = "Bình";
         assertEquals("Bình",
-                ok((ApiCallback<User> done) -> app.auth.updateProfile(changes, done)).firstName);
+                ok((ResultCallback<User> done) -> app.auth.updateProfile(changes, done)).firstName);
 
         assertNull(ok(app.addresses::getDefault));
         Address saved = ok(done -> app.addresses.saveDefault(null,
@@ -128,9 +128,9 @@ public class BackendContractTest {
         assertEquals(saved.id, moved.id);
         assertEquals("2 Kim Mã", ok(app.addresses::getDefault).street);
 
-        assertEquals(ApiError.INVALID_CREDENTIALS, error((ApiCallback<User> done) ->
+        assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<User> done) ->
                 app.auth.changePassword("wrong-Pass-123", "second-Pass-123", done)).code);
-        ok((ApiCallback<User> done) ->
+        ok((ResultCallback<User> done) ->
                 app.auth.changePassword("first-Pass-123", "second-Pass-123", done));
         assertEquals("Bình", ok(app.auth::refreshProfile).firstName);
         new App().signIn(email, "second-Pass-123");
@@ -148,26 +148,26 @@ public class BackendContractTest {
         Page<ProductSummary> found = ok(done -> guest.products.list(
                 new ProductQuery(product.name, null, ProductQuery.Sort.NEWEST), 1, done));
         assertTrue(found.pagination.total >= 1);
-        assertEquals(ApiError.NOT_FOUND,
-                error((ApiCallback<Product> done) -> guest.products.get("missing", done)).code);
+        assertEquals(AppError.NOT_FOUND,
+                error((ResultCallback<Product> done) -> guest.products.get("missing", done)).code);
     }
 
     @Test
     public void orderFromCartUntilReceived() {
         App customer = new App().register(newEmail());
         ProductSummary product = customer.productInStock();
-        ok((ApiCallback<Cart> done) -> customer.cart.add(product.id, 1, done));
+        ok((ResultCallback<Cart> done) -> customer.cart.add(product.id, 1, done));
         Cart cart = ok(done -> customer.cart.setQuantity(product.id, 2, done));
         CartLine line = cart.items.get(0);
         assertEquals(2 * product.price, line.lineTotal);
-        assertEquals(ApiError.QUANTITY_LIMIT, error((ApiCallback<Cart> done) ->
+        assertEquals(AppError.QUANTITY_LIMIT, error((ResultCallback<Cart> done) ->
                 customer.cart.add(product.id, 10, done)).code);
 
         OrderRequest selection = OrderRequest.fromCart(Collections.singletonList(product.id));
         Quote quote = ok(done -> customer.orders.quote(selection, done));
         assertTrue(quote.isOrderable());
         String key = UUID.randomUUID().toString();
-        assertEquals(ApiError.TOTAL_CHANGED, error((ApiCallback<Order> done) ->
+        assertEquals(AppError.TOTAL_CHANGED, error((ResultCallback<Order> done) ->
                 customer.orders.place(FORM.toOrder(selection, quote.total - 1, true), key, done))
                 .code);
         Order placed = ok(done -> customer.orders.place(
@@ -180,28 +180,28 @@ public class BackendContractTest {
                 FORM.toOrder(selection, quote.total, true), key, done));
         assertEquals(placed.id, repeated.id);
         CheckoutForm other = new CheckoutForm("Khác", "0912345678", "D", "W", "S", "");
-        ApiError reused = error((ApiCallback<Order> done) -> customer.orders.place(
+        AppError reused = error((ResultCallback<Order> done) -> customer.orders.place(
                 other.toOrder(selection, quote.total, true), key, done));
-        assertEquals(ApiError.IDEMPOTENCY_KEY_REUSED, reused.code);
+        assertEquals(AppError.IDEMPOTENCY_KEY_REUSED, reused.code);
         assertEquals(placed.code, reused.detail("code"));
 
         App staff = admin();
-        Order seen = ok((ApiCallback<Page<Order>> done) -> staff.adminOrders.list(
+        Order seen = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
                 OrderGroup.ACTIVE, placed.code, 1, done)).items.get(0);
         for (String expected : new String[]{"confirmed", "shipping", "delivered"}) {
             assertTrue(seen.allows(Order.ACTION_ADVANCE));
             Order before = seen;
             seen = ok(done -> staff.adminOrders.advance(before, done));
             assertEquals(expected, seen.status);
-            assertEquals(ApiError.INVALID_STATUS_CHANGE, error((ApiCallback<Order> done) ->
+            assertEquals(AppError.INVALID_STATUS_CHANGE, error((ResultCallback<Order> done) ->
                     staff.adminOrders.advance(before, done)).code);
         }
         Order arrived = ok(done -> customer.orders.get(placed.id, done));
         assertTrue(arrived.allows(Order.ACTION_CONFIRM_RECEIVED));
         assertEquals("completed",
-                ok((ApiCallback<Order> done) ->
+                ok((ResultCallback<Order> done) ->
                         customer.orders.confirmReceived(placed.id, done)).status);
-        assertEquals(placed.id, ok((ApiCallback<Page<Order>> done) ->
+        assertEquals(placed.id, ok((ResultCallback<Page<Order>> done) ->
                 customer.orders.list(OrderGroup.COMPLETED, 1, done)).items.get(0).id);
     }
 
@@ -216,16 +216,16 @@ public class BackendContractTest {
         assertTrue(placed.isGuest);
         Order found = ok(done -> guest.orders.lookup(placed.code, "0912345678", done));
         assertEquals(placed.code, found.code);
-        assertEquals(ApiError.NOT_FOUND, error((ApiCallback<Order> done) ->
+        assertEquals(AppError.NOT_FOUND, error((ResultCallback<Order> done) ->
                 guest.orders.lookup(placed.code, "0912345679", done)).code);
-        assertTrue(error((ApiCallback<Page<Order>> done) ->
+        assertTrue(error((ResultCallback<Page<Order>> done) ->
                 guest.orders.list(OrderGroup.ACTIVE, 1, done)).isSignInRequired());
 
         App staff = admin();
-        assertEquals("cancelled", ok((ApiCallback<Order> done) ->
+        assertEquals("cancelled", ok((ResultCallback<Order> done) ->
                 staff.adminOrders.cancel(placed.id, REASON, done)).status);
         assertEquals(product.stock,
-                ok((ApiCallback<Product> done) -> guest.products.get(product.id, done)).stock);
+                ok((ResultCallback<Product> done) -> guest.products.get(product.id, done)).stock);
     }
 
     @Test
@@ -236,12 +236,12 @@ public class BackendContractTest {
         Product created = ok(done -> staff.products.create(
                 input("Contract phone", "7", specs), done));
         assertEquals("8 GB", created.specs.ram);
-        assertNotNull(ok((ApiCallback<Product> done) ->
+        assertNotNull(ok((ResultCallback<Product> done) ->
                 staff.products.uploadImage(created.id, PNG, "image/png", done)).imageUrl);
 
         ProductInput stale = input("Contract phone 2", "9", specs);
         stale.expectedStock = 6;
-        assertEquals(ApiError.STOCK_CHANGED, error((ApiCallback<Product> done) ->
+        assertEquals(AppError.STOCK_CHANGED, error((ResultCallback<Product> done) ->
                 staff.products.update(created.id, stale, done)).code);
         ProductInput fresh = input("Contract phone 2", "9", specs);
         fresh.expectedStock = 7;
@@ -250,10 +250,10 @@ public class BackendContractTest {
         assertEquals(9, updated.stock);
 
         App customer = new App().register(newEmail());
-        assertEquals(ApiError.FORBIDDEN, error((ApiCallback<Void> done) ->
+        assertEquals(AppError.FORBIDDEN, error((ResultCallback<Void> done) ->
                 customer.products.delete(created.id, done)).code);
-        ok((ApiCallback<Void> done) -> staff.products.delete(created.id, done));
-        assertEquals(ApiError.NOT_FOUND, error((ApiCallback<Product> done) ->
+        ok((ResultCallback<Void> done) -> staff.products.delete(created.id, done));
+        assertEquals(AppError.NOT_FOUND, error((ResultCallback<Product> done) ->
                 staff.products.get(created.id, done)).code);
     }
 
@@ -269,7 +269,7 @@ public class BackendContractTest {
         return "contract-" + UUID.randomUUID() + "@goodphone.test";
     }
 
-    private static <T> T ok(Consumer<ApiCallback<T>> call) {
+    private static <T> T ok(Consumer<ResultCallback<T>> call) {
         RecordingCallback<T> done = new RecordingCallback<>();
         call.accept(done);
         assertNull(done.error == null ? null : done.error.code, done.error);
@@ -277,7 +277,7 @@ public class BackendContractTest {
         return done.result;
     }
 
-    private static <T> ApiError error(Consumer<ApiCallback<T>> call) {
+    private static <T> AppError error(Consumer<ResultCallback<T>> call) {
         RecordingCallback<T> done = new RecordingCallback<>();
         call.accept(done);
         assertNotNull("Expected an error", done.error);

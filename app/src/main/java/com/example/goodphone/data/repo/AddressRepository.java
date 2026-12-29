@@ -4,11 +4,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.api.ApiCall;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.ItemList;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 
 /** Delivery address. The app's screens work with one address: the account's default. */
 public class AddressRepository {
@@ -19,15 +19,15 @@ public class AddressRepository {
     }
 
     /** Succeeds with null when the account has no address yet. */
-    public void getDefault(@NonNull ApiCallback<Address> callback) {
-        ApiCall.enqueue(api.addresses(), new ApiCallback<ItemList<Address>>() {
+    public void getDefault(@NonNull ResultCallback<Address> callback) {
+        ApiCall.enqueue(api.addresses(), new ResultCallback<ItemList<Address>>() {
             @Override
             public void onSuccess(ItemList<Address> result) {
                 callback.onSuccess(defaultOf(result));
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 callback.onError(error);
             }
         });
@@ -35,7 +35,7 @@ public class AddressRepository {
 
     /** Edits the default address, or creates the first one when {@code id} is null. */
     public void saveDefault(@Nullable String id, @NonNull Address address,
-                            @NonNull ApiCallback<Address> callback) {
+                            @NonNull ResultCallback<Address> callback) {
         if (id == null) {
             ApiCall.enqueue(api.createAddress(address), callback);
         } else {

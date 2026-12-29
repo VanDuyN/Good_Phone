@@ -6,11 +6,11 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AuthRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
@@ -40,7 +40,7 @@ public class RegisterViewModel extends SubmitViewModel {
         if (!validate(form) || !begin()) {
             return;
         }
-        auth.register(form, new ApiCallback<User>() {
+        auth.register(form, new ResultCallback<User>() {
             @Override
             public void onSuccess(User user) {
                 finish();
@@ -48,7 +48,7 @@ public class RegisterViewModel extends SubmitViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
             }
         });

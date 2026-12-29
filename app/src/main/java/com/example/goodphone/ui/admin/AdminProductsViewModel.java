@@ -3,11 +3,11 @@ package com.example.goodphone.ui.admin;
 import androidx.annotation.NonNull;
 
 import com.example.goodphone.R;
-import com.example.goodphone.data.api.ApiCallback;
-import com.example.goodphone.data.api.ApiError;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.product.ProductListViewModel;
 
 public class AdminProductsViewModel extends ProductListViewModel {
@@ -19,7 +19,7 @@ public class AdminProductsViewModel extends ProductListViewModel {
         if (!begin()) {
             return;
         }
-        products.delete(product.id, new ApiCallback<Void>() {
+        products.delete(product.id, new ResultCallback<Void>() {
             @Override
             public void onSuccess(Void result) {
                 finish();
@@ -28,9 +28,9 @@ public class AdminProductsViewModel extends ProductListViewModel {
             }
 
             @Override
-            public void onError(@NonNull ApiError error) {
+            public void onError(@NonNull AppError error) {
                 fail(error);
-                if (error.is(ApiError.NOT_FOUND)) {
+                if (error.is(AppError.NOT_FOUND)) {
                     refresh();
                 }
             }

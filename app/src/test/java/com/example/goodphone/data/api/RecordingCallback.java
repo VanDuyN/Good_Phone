@@ -2,10 +2,13 @@ package com.example.goodphone.data.api;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.data.result.AppError;
+import com.example.goodphone.data.result.ResultCallback;
+
 /** Remembers how a call ended. */
-public class RecordingCallback<T> implements ApiCallback<T> {
+public class RecordingCallback<T> implements ResultCallback<T> {
     public T result;
-    public ApiError error;
+    public AppError error;
     public int calls;
 
     @Override
@@ -15,7 +18,7 @@ public class RecordingCallback<T> implements ApiCallback<T> {
     }
 
     @Override
-    public void onError(@NonNull ApiError value) {
+    public void onError(@NonNull AppError value) {
         error = value;
         calls++;
     }

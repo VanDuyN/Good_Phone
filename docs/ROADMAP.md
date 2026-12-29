@@ -9,7 +9,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 |---|---|---|
 | Tách `data`, `domain`, `ui/<tính năng>` | Màn hình cũ gọi thẳng Firebase, không kiểm thử được | xong (`refactor/networking-repository-layer` và các nhánh `feat/*-backend`) |
 | Tài liệu kiến trúc và bảng so sánh | Quy tắc không ghi ra thì không giữ được | xong (`docs/architecture`) |
-| `ui` không biết tới `data.api` (`AppError`, `ResultCallback`) | Đổi tầng mạng không được kéo theo màn hình | chưa làm: nhánh kế tiếp |
+| `ui` không biết tới `data.api` (`AppError`, `ResultCallback`) | Đổi tầng mạng không được kéo theo màn hình | xong (`refactor/result-boundary`) |
 | Hilt thay `AppContainer` | Mỗi ViewModel đang phải có hàm tạo viết tay trong Activity | chưa làm: sau ranh giới tầng |
 | ViewModel cho mọi màn hình, `SavedStateHandle` | Còn màn hình tự quyết định trong Activity; khóa chống đặt trùng mất khi hệ thống tắt app | chưa làm: cùng Hilt |
 | Một lớp `Navigator` | `new Intent` nằm rải rác, tên extra lặp lại | chưa làm |

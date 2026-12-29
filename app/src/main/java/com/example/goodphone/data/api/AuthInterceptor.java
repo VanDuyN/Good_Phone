@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Session;
+import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.session.SessionManager;
 
 import java.io.IOException;
@@ -48,13 +49,13 @@ public final class AuthInterceptor implements Interceptor {
             return response;
         }
 
-        String code = ApiError.parse(401, response.peekBody(MAX_ERROR_BODY).string()).code;
-        if (ApiError.UNAUTHORIZED.equals(code)) {
+        String code = ApiErrorParser.parse(401, response.peekBody(MAX_ERROR_BODY).string()).code;
+        if (AppError.UNAUTHORIZED.equals(code)) {
             // For example after the password was changed on another device.
             sessions.expire(usedToken);
             return response;
         }
-        if (!ApiError.TOKEN_EXPIRED.equals(code)) {
+        if (!AppError.TOKEN_EXPIRED.equals(code)) {
             return response;
         }
 
