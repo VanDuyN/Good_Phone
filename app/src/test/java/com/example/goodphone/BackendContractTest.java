@@ -29,6 +29,7 @@ import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
+import com.example.goodphone.data.model.ReviewPage;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
@@ -309,8 +310,10 @@ public class BackendContractTest {
                 customer.reviews.save(product, new ReviewInput(5, null), done));
         assertEquals(written.id, replaced.id);
         assertFalse(replaced.hasComment());
-        assertEquals(written.id, ok((ResultCallback<Page<Review>> done) ->
-                customer.reviews.list(product, 1, done)).items.get(0).id);
+        ReviewPage fiveStars = ok(done -> customer.reviews.list(product, 5, 1, done));
+        assertEquals(written.id, fiveStars.items.get(0).id);
+        assertEquals(fiveStars.pagination.total, fiveStars.count(5));
+        assertTrue(fiveStars.countAll() >= fiveStars.count(5));
 
         App staff = admin();
         ok((ResultCallback<Void> done) -> staff.reviews.delete(written.id, done));

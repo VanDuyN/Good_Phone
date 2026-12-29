@@ -384,4 +384,10 @@
     <string name="photos_position">%1$d/%2$d</string>
     <string name="photos_description">ảnh %1$d/%2$d</string>
     <string name="error_too_many_photos">Sản phẩm đã có đủ số ảnh cho phép</string>
+
+    <!-- Reviews per star -->
+    <string name="reviews_all">Tất cả đánh giá (%1$d)</string>
+    <string name="reviews_with_stars">%1$d★ (%2$d)</string>
+    <string name="reviews_filter">Lọc theo số sao</string>
+    <string name="reviews_empty_stars">Chưa có đánh giá nào với số sao này</string>
 </resources>

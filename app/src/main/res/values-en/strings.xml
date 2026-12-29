@@ -372,4 +372,10 @@
     <string name="photos_position">%1$d/%2$d</string>
     <string name="photos_description">photo %1$d/%2$d</string>
     <string name="error_too_many_photos">This product already has as many photos as allowed</string>
+
+    <!-- Reviews per star -->
+    <string name="reviews_all">All reviews (%1$d)</string>
+    <string name="reviews_with_stars">%1$d★ (%2$d)</string>
+    <string name="reviews_filter">Filter by stars</string>
+    <string name="reviews_empty_stars">No reviews with this many stars yet</string>
 </resources>

@@ -65,6 +65,24 @@ public class ReviewListViewModelTest {
     }
 
     @Test
+    public void reviewsAreCountedAndFilteredByStars() throws Exception {
+        String counts = ",\"ratingCounts\":{\"1\":0,\"2\":1,\"3\":0,\"4\":6,\"5\":12}}";
+        String body = page(REVIEW);
+        backend.answer(200, body.substring(0, body.length() - 1) + counts);
+        ReviewListViewModel list = open();
+        backend.request();
+        assertEquals(19, list.counts().getValue().countAll());
+
+        backend.answer(200, body.substring(0, body.length() - 1) + counts);
+        list.filter(4);
+        list.filter(4);
+        assertEquals("/api/v1/products/p1/reviews?rating=4&page=1&limit=20",
+                backend.request().getPath());
+        assertEquals(6, list.counts().getValue().count(4));
+        assertEquals(2, backend.server.getRequestCount());
+    }
+
+    @Test
     public void starsAreRequired() {
         backend.answer(200, page(""));
         ReviewListViewModel list = open();
