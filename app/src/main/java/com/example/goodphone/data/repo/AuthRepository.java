@@ -1,0 +1,123 @@
+package com.example.goodphone.data.repo;
+
+import androidx.annotation.NonNull;
+
+import com.example.goodphone.data.api.ApiCall;
+import com.example.goodphone.data.api.ApiCallback;
+import com.example.goodphone.data.api.ApiError;
+import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.Session;
+import com.example.goodphone.data.model.User;
+import com.example.goodphone.data.session.SessionManager;
+
+/** Sign-up, sign-in and the customer's own profile. */
+public class AuthRepository {
+    private final ApiService api;
+    private final SessionManager sessions;
+
+    public AuthRepository(@NonNull ApiService api, @NonNull SessionManager sessions) {
+        this.api = api;
+        this.sessions = sessions;
+    }
+
+    /** Creates the account and signs it in. */
+    public void register(@NonNull Requests.Register form, @NonNull ApiCallback<User> callback) {
+        ApiCall.enqueue(api.register(form), startSession(callback));
+    }
+
+    public void login(String email, String password, @NonNull ApiCallback<User> callback) {
+        ApiCall.enqueue(api.login(new Requests.Login(email, password)), startSession(callback));
+    }
+
+    /**
+     * Signs out on this device at once. The server is told as well, but a phone that is offline
+     * must still be able to sign out.
+     */
+    public void logout() {
+        Session session = sessions.current();
+        sessions.end();
+        if (session != null) {
+            ApiCall.enqueue(api.logout(new Requests.RefreshToken(session.refreshToken)),
+                    new ApiCallback<Void>() {
+                        @Override
+                        public void onSuccess(Void result) {
+                        }
+
+                        @Override
+                        public void onError(@NonNull ApiError error) {
+                        }
+                    });
+        }
+    }
+
+    /** Reads the account again, because its name or role may have changed on the server. */
+    public void refreshProfile(@NonNull ApiCallback<User> callback) {
+        ApiCall.enqueue(api.me(), storeUser(callback));
+    }
+
+    public void updateProfile(@NonNull Requests.UpdateProfile changes,
+                              @NonNull ApiCallback<User> callback) {
+        ApiCall.enqueue(api.updateMe(changes), storeUser(callback));
+    }
+
+    /**
+     * Changes the password. The server then ends every sign-in of the account, so this device
+     * signs in again with the new password.
+     */
+    public void changePassword(String currentPassword, String newPassword,
+                               @NonNull ApiCallback<User> callback) {
+        User user = sessions.user();
+        if (user == null) {
+            callback.onError(new ApiError(401, ApiError.UNAUTHORIZED, null));
+            return;
+        }
+        ApiCall.enqueue(api.changePassword(
+                new Requests.ChangePassword(currentPassword, newPassword)),
+                new ApiCallback<Void>() {
+                    @Override
+                    public void onSuccess(Void result) {
+                        login(user.email, newPassword, callback);
+                    }
+
+                    @Override
+                    public void onError(@NonNull ApiError error) {
+                        callback.onError(error);
+                    }
+                });
+    }
+
+    private ApiCallback<Session> startSession(ApiCallback<User> callback) {
+        return new ApiCallback<Session>() {
+            @Override
+            public void onSuccess(Session session) {
+                if (!session.isUsable()) {
+                    callback.onError(ApiError.unexpected(200));
+                    return;
+                }
+                sessions.start(session);
+                callback.onSuccess(session.user);
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                callback.onError(error);
+            }
+        };
+    }
+
+    private ApiCallback<User> storeUser(ApiCallback<User> callback) {
+        return new ApiCallback<User>() {
+            @Override
+            public void onSuccess(User user) {
+                sessions.updateUser(user);
+                callback.onSuccess(user);
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                callback.onError(error);
+            }
+        };
+    }
+}

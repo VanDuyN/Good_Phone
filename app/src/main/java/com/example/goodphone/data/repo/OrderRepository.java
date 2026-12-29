@@ -1,0 +1,64 @@
+package com.example.goodphone.data.repo;
+
+import androidx.annotation.NonNull;
+
+import com.example.goodphone.data.api.ApiCall;
+import com.example.goodphone.data.api.ApiCallback;
+import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.model.OrderRequest;
+import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.Quote;
+import com.example.goodphone.data.model.Requests;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/** Checkout and the customer's own orders. Prices, stock and totals come from the server. */
+public class OrderRepository {
+    static final int PAGE_SIZE = 20;
+
+    private final ApiService api;
+
+    public OrderRepository(@NonNull ApiService api) {
+        this.api = api;
+    }
+
+    public void quote(@NonNull OrderRequest request, @NonNull ApiCallback<Quote> callback) {
+        ApiCall.enqueue(api.quote(request.selectionOnly()), callback);
+    }
+
+    public void place(@NonNull OrderRequest request, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.placeOrder(request), callback);
+    }
+
+    /** How a guest finds an order again. */
+    public void lookup(String code, String phone, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.lookupOrder(new Requests.Lookup(code, phone)), callback);
+    }
+
+    public void list(@NonNull OrderGroup group, int page,
+                     @NonNull ApiCallback<Page<Order>> callback) {
+        ApiCall.enqueue(api.orders(parameters(group, page)), callback);
+    }
+
+    public void get(String id, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.order(id), callback);
+    }
+
+    public void cancel(String id, String reason, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.cancelOrder(id, new Requests.Reason(reason)), callback);
+    }
+
+    public void confirmReceived(String id, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.confirmReceived(id), callback);
+    }
+
+    static Map<String, String> parameters(OrderGroup group, int page) {
+        Map<String, String> parameters = new HashMap<>();
+        parameters.put("group", group.value);
+        parameters.put("page", String.valueOf(page));
+        parameters.put("limit", String.valueOf(PAGE_SIZE));
+        return parameters;
+    }
+}

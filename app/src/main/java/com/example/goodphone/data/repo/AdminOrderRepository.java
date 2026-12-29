@@ -1,0 +1,44 @@
+package com.example.goodphone.data.repo;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.example.goodphone.data.api.ApiCall;
+import com.example.goodphone.data.api.ApiCallback;
+import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.Requests;
+
+import java.util.Map;
+
+/** Orders of all customers and guests. The server refuses these routes to anyone but an admin. */
+public class AdminOrderRepository {
+    private final ApiService api;
+
+    public AdminOrderRepository(@NonNull ApiService api) {
+        this.api = api;
+    }
+
+    public void list(@NonNull OrderGroup group, @Nullable String text, int page,
+                     @NonNull ApiCallback<Page<Order>> callback) {
+        Map<String, String> parameters = OrderRepository.parameters(group, page);
+        if (text != null && !text.trim().isEmpty()) {
+            parameters.put("q", text.trim());
+        }
+        ApiCall.enqueue(api.adminOrders(parameters), callback);
+    }
+
+    public void get(String id, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.adminOrder(id), callback);
+    }
+
+    /** Moves the order one step on from the status that was on the screen. */
+    public void advance(@NonNull Order order, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.advanceOrder(order.id, new Requests.Advance(order.status)), callback);
+    }
+
+    public void cancel(String id, String reason, @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.adminCancelOrder(id, new Requests.Reason(reason)), callback);
+    }
+}
