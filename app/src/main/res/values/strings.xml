@@ -79,6 +79,9 @@
     <string name="checkout_note_invalid">Ghi chú tối đa 500 ký tự</string>
     <string name="checkout_confirm_title">Đặt hàng</string>
     <string name="checkout_confirm_detail">Xác nhận đặt đơn hàng này?</string>
+    <string name="checkout_earlier_title">Đơn hàng đã được đặt</string>
+    <string name="checkout_earlier_detail">Lần gửi trước đã thành công với mã đơn %1$s. Thông tin vừa sửa không được áp dụng.</string>
+    <string name="checkout_go_home">Về trang chủ</string>
     <string name="checkout_guest_hint">Lưu lại mã đơn và số điện thoại này để tra cứu đơn hàng.</string>
 
     <!-- Orders -->

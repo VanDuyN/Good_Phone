@@ -29,11 +29,15 @@ public class ApiServerRule extends ExternalResource {
     protected void before() throws Throwable {
         server = new MockWebServer();
         server.start();
-        OkHttpClient client = new OkHttpClient.Builder()
+        api = directApi(server.url("/").toString(), sessions);
+    }
+
+    /** A client whose calls finish before they return. */
+    public static ApiService directApi(String url, SessionManager sessions) {
+        return ApiClient.create(url, sessions, new OkHttpClient.Builder()
                 .dispatcher(new Dispatcher(new DirectExecutor()))
                 .readTimeout(5, TimeUnit.SECONDS)
-                .build();
-        api = ApiClient.create(server.url("/").toString(), sessions, client);
+                .build());
     }
 
     @Override

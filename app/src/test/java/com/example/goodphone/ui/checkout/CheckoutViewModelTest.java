@@ -63,6 +63,16 @@ public class CheckoutViewModelTest {
     }
 
     @Test
+    public void anEditedRetryReportsTheOrderThatExists() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answer(409, "{\"error\":{\"code\":\"IDEMPOTENCY_KEY_REUSED\",\"message\":\"\","
+                + "\"details\":[{\"field\":\"code\",\"message\":\"GP-1\"}]}}");
+        checkout.place(FORM);
+        assertEquals("GP-1", checkout.earlierOrder().getValue());
+        assertFalse(checkout.canPlace());
+    }
+
+    @Test
     public void aChangedTotalIsShownBeforeTheNextTry() throws Exception {
         CheckoutViewModel checkout = guest(quote(31000, true));
         backend.answerError(409, "TOTAL_CHANGED");

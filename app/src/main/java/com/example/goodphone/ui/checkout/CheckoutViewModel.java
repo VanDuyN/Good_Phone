@@ -27,6 +27,7 @@ public class CheckoutViewModel extends SubmitViewModel {
     private final MutableLiveData<UiState<Quote>> quote = new MutableLiveData<>();
     private final MutableLiveData<Address> savedAddress = new MutableLiveData<>();
     private final MutableLiveData<Order> placed = new MutableLiveData<>();
+    private final MutableLiveData<String> earlierOrder = new MutableLiveData<>();
     /** The same for every try from this screen, so a repeated request cannot order twice. */
     private final String attempt = UUID.randomUUID().toString();
     /** True once the server has said that the account has no address. */
@@ -55,6 +56,14 @@ public class CheckoutViewModel extends SubmitViewModel {
     /** The order, once it exists. */
     public LiveData<Order> placed() {
         return placed;
+    }
+
+    /**
+     * The code of the order an earlier try had placed after all, when its answer was lost and
+     * the customer then changed the form.
+     */
+    public LiveData<String> earlierOrder() {
+        return earlierOrder;
     }
 
     public void loadQuote() {
@@ -94,7 +103,7 @@ public class CheckoutViewModel extends SubmitViewModel {
     public boolean canPlace() {
         UiState<Quote> shown = quote.getValue();
         return shown != null && shown.data != null && shown.data.isOrderable()
-                && placed.getValue() == null;
+                && placed.getValue() == null && earlierOrder.getValue() == null;
     }
 
     public void place(@NonNull CheckoutForm form) {
@@ -112,6 +121,12 @@ public class CheckoutViewModel extends SubmitViewModel {
 
                     @Override
                     public void onError(@NonNull ApiError error) {
+                        String code = error.detail("code");
+                        if (error.is(ApiError.IDEMPOTENCY_KEY_REUSED) && code != null) {
+                            finish();
+                            earlierOrder.setValue(code);
+                            return;
+                        }
                         fail(error);
                         if (error.is(ApiError.TOTAL_CHANGED)
                                 || error.is(ApiError.INSUFFICIENT_STOCK)

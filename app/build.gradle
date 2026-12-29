@@ -35,6 +35,14 @@ android {
         }
     }
 
+    testOptions {
+        unitTests.all {
+            // BackendContractTest is skipped unless this names a running backend.
+            systemProperty 'goodphone.testServer',
+                    providers.gradleProperty('goodphone.testServer').getOrElse('')
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
