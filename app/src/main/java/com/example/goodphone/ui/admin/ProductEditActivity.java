@@ -19,6 +19,7 @@ import com.example.goodphone.data.model.Product;
 import com.example.goodphone.databinding.ActivityProductEditBinding;
 import com.example.goodphone.domain.ProductForm;
 import com.example.goodphone.ui.common.BusyDialog;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
@@ -53,6 +54,9 @@ public class ProductEditActivity extends AppCompatActivity {
         if (viewModel.isEditing()) {
             binding.tvProductEditTitle.setText(R.string.product_edit);
             binding.btnSave.setText(R.string.save);
+            binding.btnReviews.setVisibility(View.VISIBLE);
+            binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this,
+                    getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));
         }
         binding.btnClose.setOnClickListener(view -> finish());
         binding.btnSave.setOnClickListener(view -> save());

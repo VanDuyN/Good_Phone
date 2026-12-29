@@ -13,6 +13,8 @@ public class ProductSummary {
     public int stock;
     public int sold;
     public double rating;
+    /** How many reviews the rating comes from. */
+    public int ratingCount;
     /** Path below the server root, or null when the product has no image. */
     public String imageUrl;
 

@@ -60,7 +60,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Trạng thái đang tải, rỗng, lỗi | Màn hình cũ đứng im khi mất mạng | xong ở các danh sách (các nhánh `feat/*-backend`) |
 | Tiếng Anh | Chuỗi còn viết thẳng trong layout | xong: `refactor/string-resources` |
 | Yêu thích: trái tim trên thẻ sản phẩm trước đây chỉ là hình | Khách bấm mà không có gì xảy ra | xong (`feat/favourites`) |
-| Đánh giá sản phẩm | API đã có, app chưa dùng | chưa làm |
+| Đánh giá sản phẩm | API đã có, app chưa dùng | xong (`feat/reviews`) |
 | Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | xong `feat/account-security` |
 | Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Quản lý khách hàng, số liệu cho admin | API đã có | chưa làm |

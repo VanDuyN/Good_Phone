@@ -30,6 +30,8 @@ import com.example.goodphone.ui.product.ProductListActivity;
 import com.example.goodphone.ui.product.ProductListViewModel;
 import com.example.goodphone.ui.profile.AccountSecurityActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
+import com.example.goodphone.ui.review.ReviewListActivity;
+import com.example.goodphone.ui.review.ReviewListViewModel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -119,6 +121,11 @@ public final class Navigator {
     public static void openProduct(@NonNull Context from, @NonNull String productId) {
         from.startActivity(intent(from, ProductDetailActivity.class)
                 .putExtra(ProductDetailViewModel.ARG_ID, productId));
+    }
+
+    public static void openReviews(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, ReviewListActivity.class)
+                .putExtra(ReviewListViewModel.ARG_PRODUCT, productId));
     }
 
     public static void buyNow(@NonNull Context from, @NonNull String productId, int quantity) {

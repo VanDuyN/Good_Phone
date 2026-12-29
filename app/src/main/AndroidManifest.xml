@@ -59,6 +59,9 @@
             android:name=".ui.favourite.FavouriteListActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.review.ReviewListActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.home.HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />

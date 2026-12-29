@@ -318,4 +318,20 @@
     <string name="favourites_empty">You have no favourites yet. Tap the heart on a product to save it here.</string>
     <string name="favourite_add">Add to favourites</string>
     <string name="favourite_remove">Remove from favourites</string>
+
+    <!-- Reviews -->
+    <string name="reviews_title">Product reviews</string>
+    <string name="reviews_open">See reviews (%1$d)</string>
+    <string name="reviews_empty">No reviews for this product yet</string>
+    <string name="review_write">Write a review</string>
+    <string name="review_edit">Edit my review</string>
+    <string name="review_rating">Rating</string>
+    <string name="review_comment">Comment (optional)</string>
+    <string name="review_rating_missing">Choose 1 to 5 stars</string>
+    <string name="review_saved">Review saved</string>
+    <string name="review_deleted">Review deleted</string>
+    <string name="review_delete">Delete review</string>
+    <string name="review_delete_detail">Delete the review by %1$s?</string>
+    <string name="review_delete_mine">Delete your review?</string>
+    <string name="review_edited">%1$s (edited)</string>
 </resources>

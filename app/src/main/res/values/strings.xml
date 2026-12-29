@@ -330,4 +330,20 @@
     <string name="favourites_empty">Bạn chưa có sản phẩm yêu thích nào. Bấm hình trái tim ở một sản phẩm để lưu lại.</string>
     <string name="favourite_add">Thêm vào yêu thích</string>
     <string name="favourite_remove">Bỏ khỏi yêu thích</string>
+
+    <!-- Reviews -->
+    <string name="reviews_title">Đánh giá sản phẩm</string>
+    <string name="reviews_open">Xem đánh giá (%1$d)</string>
+    <string name="reviews_empty">Chưa có đánh giá nào cho sản phẩm này</string>
+    <string name="review_write">Viết đánh giá</string>
+    <string name="review_edit">Sửa đánh giá của tôi</string>
+    <string name="review_rating">Số sao</string>
+    <string name="review_comment">Nhận xét (không bắt buộc)</string>
+    <string name="review_rating_missing">Hãy chọn từ 1 đến 5 sao</string>
+    <string name="review_saved">Đã lưu đánh giá</string>
+    <string name="review_deleted">Đã xóa đánh giá</string>
+    <string name="review_delete">Xóa đánh giá</string>
+    <string name="review_delete_detail">Xóa đánh giá của %1$s?</string>
+    <string name="review_delete_mine">Xóa đánh giá của bạn?</string>
+    <string name="review_edited">%1$s (đã sửa)</string>
 </resources>
