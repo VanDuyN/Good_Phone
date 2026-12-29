@@ -7,7 +7,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
@@ -22,6 +21,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 /** Everything about one order, read only. */
 @AndroidEntryPoint
 public class OrderDetailActivity extends AppCompatActivity {
+    private final OrderItemAdapter items = new OrderItemAdapter();
     private ActivityOrderDetailBinding binding;
     private OrderDetailViewModel viewModel;
 
@@ -31,16 +31,15 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding = ActivityOrderDetailBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(OrderDetailViewModel.class);
-        RecyclerView list = binding.listProduct;
-        list.setLayoutManager(new LinearLayoutManager(this));
+        binding.listProduct.setLayoutManager(new LinearLayoutManager(this));
+        binding.listProduct.setAdapter(items);
         binding.btnExit.setOnClickListener(view -> finish());
         viewModel.order().observe(this, this::show);
     }
 
     private void show(UiState<Order> loaded) {
         StateView state = binding.orderState;
-        binding.orderContent
-                .setVisibility(loaded.data == null ? View.GONE : View.VISIBLE);
+        binding.orderContent.setVisibility(loaded.data == null ? View.GONE : View.VISIBLE);
         if (loaded.isLoading()) {
             state.showLoading();
         } else if (loaded.error != null) {
@@ -69,8 +68,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         text(binding.tvSumMoney, Money.format(order.total));
         optional(binding.relativeLayoutReason, binding.tvReason, order.cancelReason);
         if (order.items != null) {
-            binding.listProduct
-                    .setAdapter(new OrderItemAdapter(order.items));
+            items.submitList(order.items);
         }
     }
 

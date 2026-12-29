@@ -24,7 +24,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Gradle 8.11, AGP 8.10, SDK 36, version catalog | Bản cũ không còn được hỗ trợ | xong (`chore/gradle-agp-upgrade`) |
 | Bỏ Firebase | Quyền và tổng tiền phải do máy chủ quyết định | xong (`chore/remove-firebase`) |
 | Material Components | CardView riêng lẻ, chưa có theme Material | chưa làm: dùng theme Bridge để giữ vẻ ngoài |
-| `ListAdapter` cho mọi danh sách | Ba adapter còn vẽ lại cả danh sách | chưa làm |
+| `ListAdapter` cho mọi danh sách | Ba adapter còn vẽ lại cả danh sách | xong, `refactor/list-adapter` |
 | Flavour `dev` và `prod` | Bản thử và bản thật cần cài song song, địa chỉ riêng | chưa làm |
 | AGP 9, Gradle 9 | Hilt từ 2.59 trở đi cần AGP 9 | chưa làm: đổi lớn, nên làm riêng sau khi có test màn hình |
 

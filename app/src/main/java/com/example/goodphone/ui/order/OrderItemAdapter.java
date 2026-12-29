@@ -4,6 +4,8 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.data.model.OrderItem;
@@ -11,14 +13,23 @@ import com.example.goodphone.databinding.ItemCheckoutProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
-import java.util.List;
-
 /** The products of an order, at the binding.tvPriceProductPayment they were bought for. */
-class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
-    private final List<OrderItem> items;
+class OrderItemAdapter extends ListAdapter<OrderItem, OrderItemAdapter.Holder> {
+    private static final DiffUtil.ItemCallback<OrderItem> DIFF =
+            new DiffUtil.ItemCallback<OrderItem>() {
+                @Override
+                public boolean areItemsTheSame(@NonNull OrderItem one, @NonNull OrderItem other) {
+                    return one.productId.equals(other.productId);
+                }
 
-    OrderItemAdapter(@NonNull List<OrderItem> items) {
-        this.items = items;
+                @Override
+                public boolean areContentsTheSame(@NonNull OrderItem one, @NonNull OrderItem other) {
+                    return one.hasSameContent(other);
+                }
+            };
+
+    OrderItemAdapter() {
+        super(DIFF);
     }
 
     @NonNull
@@ -30,17 +41,12 @@ class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
-        OrderItem item = items.get(position);
+        OrderItem item = getItem(position);
         holder.binding.tvNameProductPayment.setText(item.name);
         holder.binding.tvPriceProductPayment.setText(Money.format(item.unitPrice));
         holder.binding.tvQuantityProductPayment.setText(String.valueOf(item.quantity));
         holder.binding.imgProductPayment.setContentDescription(item.name);
         ProductImages.load(holder.binding.imgProductPayment, item.imageUrl);
-    }
-
-    @Override
-    public int getItemCount() {
-        return items.size();
     }
 
     static class Holder extends RecyclerView.ViewHolder {

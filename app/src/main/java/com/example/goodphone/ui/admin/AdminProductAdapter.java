@@ -12,8 +12,6 @@ import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.databinding.ItemAdminProductBinding;
 import com.example.goodphone.ui.common.ProductImages;
 
-import java.util.Objects;
-
 class AdminProductAdapter extends ListAdapter<ProductSummary, AdminProductAdapter.Holder> {
     interface Listener {
         void onEdit(ProductSummary product);
@@ -32,8 +30,7 @@ class AdminProductAdapter extends ListAdapter<ProductSummary, AdminProductAdapte
                 @Override
                 public boolean areContentsTheSame(@NonNull ProductSummary one,
                                                   @NonNull ProductSummary other) {
-                    return one.name.equals(other.name)
-                            && Objects.equals(one.imageUrl, other.imageUrl);
+                    return one.hasSameContent(other);
                 }
             };
 
