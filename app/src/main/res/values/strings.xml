@@ -288,4 +288,24 @@
     <string name="sort_name">Tên A–Z</string>
     <string name="sort_stock_asc">Tồn kho ít nhất</string>
     <string name="filter_in_stock">Còn hàng</string>
+
+    <!-- Account security -->
+    <string name="account_security">Bảo mật tài khoản</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới</string>
+    <string name="password_repeat">Nhập lại mật khẩu mới</string>
+    <string name="password_change">Đổi mật khẩu</string>
+    <string name="password_changing">Đang cập nhật tài khoản, vui lòng chờ</string>
+    <string name="password_changed">Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.</string>
+    <string name="password_changed_sign_in">Đã đổi mật khẩu. Vui lòng đăng nhập lại.</string>
+    <string name="password_wrong">Mật khẩu hiện tại không đúng</string>
+    <string name="password_mismatch">Hai lần nhập mật khẩu mới không giống nhau</string>
+    <string name="password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
+    <string name="account_delete">Xóa tài khoản</string>
+    <string name="account_delete_explained">Xóa tài khoản sẽ xóa luôn giỏ hàng, địa chỉ, sản phẩm yêu thích và đánh giá của bạn. Không thể khôi phục.</string>
+    <string name="account_delete_password">Nhập mật khẩu để xác nhận</string>
+    <string name="account_delete_forever">Xóa vĩnh viễn</string>
+    <string name="account_keep">Giữ lại tài khoản</string>
+    <string name="account_deleted">Đã xóa tài khoản</string>
+    <string name="error_orders_in_progress">Bạn còn đơn hàng chưa hoàn tất. Hãy chờ đơn hoàn tất hoặc hủy đơn trước.</string>
 </resources>

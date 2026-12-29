@@ -276,4 +276,24 @@
     <string name="sort_name">Name A–Z</string>
     <string name="sort_stock_asc">Lowest stock</string>
     <string name="filter_in_stock">In stock</string>
+
+    <!-- Account security -->
+    <string name="account_security">Account security</string>
+    <string name="password_current">Current password</string>
+    <string name="password_new">New password</string>
+    <string name="password_repeat">Repeat the new password</string>
+    <string name="password_change">Change password</string>
+    <string name="password_changing">Updating your account, please wait</string>
+    <string name="password_changed">Password changed. Other devices have been signed out.</string>
+    <string name="password_changed_sign_in">Password changed. Please sign in again.</string>
+    <string name="password_wrong">The current password is not right</string>
+    <string name="password_mismatch">The two new passwords are not the same</string>
+    <string name="password_same">The new password must differ from the current one</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_explained">Deleting your account also deletes your cart, addresses, favourites and reviews. This cannot be undone.</string>
+    <string name="account_delete_password">Enter your password to confirm</string>
+    <string name="account_delete_forever">Delete for good</string>
+    <string name="account_keep">Keep my account</string>
+    <string name="account_deleted">Account deleted</string>
+    <string name="error_orders_in_progress">You still have an order in progress. Wait until it is finished, or cancel it first.</string>
 </resources>

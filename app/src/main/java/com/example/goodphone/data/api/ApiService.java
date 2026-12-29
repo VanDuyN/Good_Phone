@@ -58,6 +58,9 @@ public interface ApiService {
     @POST("me/password")
     Call<Void> changePassword(@Body Requests.ChangePassword body);
 
+    @POST("me/delete")
+    Call<Void> deleteAccount(@Body Requests.Password body);
+
     // Products
 
     @GET("products")

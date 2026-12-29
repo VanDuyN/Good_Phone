@@ -26,6 +26,7 @@ import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 import com.example.goodphone.ui.product.ProductListActivity;
 import com.example.goodphone.ui.product.ProductListViewModel;
+import com.example.goodphone.ui.profile.AccountSecurityActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
 
 import java.util.ArrayList;
@@ -146,6 +147,10 @@ public final class Navigator {
 
     public static void openProfile(@NonNull Context from) {
         from.startActivity(intent(from, ProfileActivity.class));
+    }
+
+    public static void openAccountSecurity(@NonNull Context from) {
+        from.startActivity(intent(from, AccountSecurityActivity.class));
     }
 
     public static void openAdminProducts(@NonNull Context from) {

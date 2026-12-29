@@ -46,6 +46,8 @@ public final class ErrorMessages {
                 return R.string.error_stock_changed;
             case AppError.NOT_PURCHASED:
                 return R.string.error_not_purchased;
+            case AppError.ORDERS_IN_PROGRESS:
+                return R.string.error_orders_in_progress;
             case AppError.TOO_MANY_REQUESTS:
                 return R.string.error_too_many_requests;
             case AppError.INVALID_UPLOAD:

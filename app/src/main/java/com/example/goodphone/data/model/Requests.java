@@ -47,6 +47,14 @@ public final class Requests {
         }
     }
 
+    public static class Password {
+        public final String password;
+
+        public Password(String password) {
+            this.password = password;
+        }
+    }
+
     public static class CartItem {
         public final String productId;
         public final int quantity;
