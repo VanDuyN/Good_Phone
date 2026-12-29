@@ -1,0 +1,81 @@
+# Lộ trình
+
+Những gì mã nguồn còn thiếu, vì sao quan trọng, và trạng thái: xong (tên nhánh), đang làm, hoặc
+chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính nhánh làm việc đó.
+
+## Kiến trúc
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Tách `data`, `domain`, `ui/<tính năng>` | Màn hình cũ gọi thẳng Firebase, không kiểm thử được | xong (`refactor/networking-repository-layer` và các nhánh `feat/*-backend`) |
+| Tài liệu kiến trúc và bảng so sánh | Quy tắc không ghi ra thì không giữ được | xong (`docs/architecture`) |
+| `ui` không biết tới `data.api` (`AppError`, `ResultCallback`) | Đổi tầng mạng không được kéo theo màn hình | chưa làm: nhánh kế tiếp |
+| Hilt thay `AppContainer` | Mỗi ViewModel đang phải có hàm tạo viết tay trong Activity | chưa làm: sau ranh giới tầng |
+| ViewModel cho mọi màn hình, `SavedStateHandle` | Còn màn hình tự quyết định trong Activity; khóa chống đặt trùng mất khi hệ thống tắt app | chưa làm: cùng Hilt |
+| Một lớp `Navigator` | `new Intent` nằm rải rác, tên extra lặp lại | chưa làm |
+| ViewBinding | `findViewById` sai id chỉ lộ ra khi chạy | chưa làm |
+| Chia nhỏ màn hình lớn | `ProductEditActivity`, `CheckoutActivity` ôm nhiều việc | chưa làm: sau ViewBinding |
+| Kiểm tra quy tắc tự động (ArchUnit, lint baseline) | Quy tắc phải tự báo khi bị phá | chưa làm: sau khi mã đạt quy tắc |
+
+## Thư viện nền
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Gradle 8.11, AGP 8.10, SDK 36, version catalog | Bản cũ không còn được hỗ trợ | xong (`chore/gradle-agp-upgrade`) |
+| Bỏ Firebase | Quyền và tổng tiền phải do máy chủ quyết định | xong (`chore/remove-firebase`) |
+| Material Components | CardView riêng lẻ, chưa có theme Material | chưa làm: dùng theme Bridge để giữ vẻ ngoài |
+| `ListAdapter` cho mọi danh sách | Ba adapter còn vẽ lại cả danh sách | chưa làm |
+| Flavour `dev` và `prod` | Bản thử và bản thật cần cài song song, địa chỉ riêng | chưa làm |
+| AGP 9, Gradle 9 | Hilt từ 2.59 trở đi cần AGP 9 | chưa làm: đổi lớn, nên làm riêng sau khi có test màn hình |
+
+## Bảo mật
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Token mã hóa bằng Keystore, không nằm trong bản sao lưu | Lộ token là lộ tài khoản | xong (`refactor/networking-repository-layer`) |
+| Bản release bắt buộc https | Tránh gửi mật khẩu dạng rõ | xong (`fix/release-transport-security`) |
+| Chặn log lộ token | Log mạng khi debug không được in header | chưa làm: cùng log mạng |
+| Khóa API Firebase cũ còn trong lịch sử git | Dự án Firebase cũ vẫn có thể bị gọi | chưa làm: chủ dự án phải khóa trong Google Cloud |
+
+## Kiểm thử
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Test repository, ViewModel và quy tắc | Trước đó chỉ có một bài mẫu | xong một phần: còn thiếu trang chủ, chi tiết sản phẩm, chi tiết đơn |
+| Test hợp đồng với backend thật | App và API dễ lệch nhau | xong (`test/backend-contract`) |
+| Test màn hình trên thiết bị | Bố cục và điều hướng chưa được bấm thử | chưa làm: cần máy ảo; kế hoạch: Espresso cho đăng nhập, giỏ, thanh toán |
+
+## Hiệu năng
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Phân trang danh sách | Bản cũ tải toàn bộ sản phẩm | xong (`feat/products-backend`) |
+| Rút gọn mã và tài nguyên bản release (R8) | APK nhỏ hơn, khó đọc ngược hơn | chưa làm |
+
+## Trải nghiệm
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| Trạng thái đang tải, rỗng, lỗi | Màn hình cũ đứng im khi mất mạng | xong ở các danh sách (các nhánh `feat/*-backend`) |
+| Tiếng Anh | Chuỗi còn viết thẳng trong layout | chưa làm |
+| Đánh giá sản phẩm, yêu thích | API đã có, app chưa dùng | chưa làm |
+| Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | chưa làm |
+| Sắp xếp danh sách | API đã có | chưa làm |
+| Quản lý khách hàng, số liệu cho admin | API đã có | chưa làm |
+| Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | chưa làm |
+| Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | chưa làm: cần dịch vụ gửi mail do chủ dự án chọn |
+| Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
+
+## Tài liệu
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| README, hướng dẫn cài đặt, xử lý sự cố, CHANGELOG | Người mới không tự chạy được | chưa làm |
+
+## Vận hành
+
+| Mục | Vì sao | Trạng thái |
+|---|---|---|
+| CI chạy build, lint, test | Lỗi phải lộ ra trước khi gộp | xong (`ci/build-lint-test`) |
+| Lớp ghi log và bộ bắt lỗi cuối | Lỗi ở máy khách hiện không để lại dấu vết | chưa làm |
+| Ký và phát hành bản release | Chưa có khóa ký | chưa làm: chủ dự án phải tạo và giữ keystore |
