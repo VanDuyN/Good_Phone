@@ -42,7 +42,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 
 | Mục | Vì sao | Trạng thái |
 |---|---|---|
-| Test repository, ViewModel và quy tắc | Trước đó chỉ có một bài mẫu | xong một phần: còn thiếu trang chủ, chi tiết sản phẩm, chi tiết đơn |
+| Test repository, ViewModel và quy tắc | Trước đó chỉ có một bài mẫu | xong `test/view-models` |
 | Test hợp đồng với backend thật | App và API dễ lệch nhau | xong (`test/backend-contract`) |
 | Test màn hình trên thiết bị | Bố cục và điều hướng chưa được bấm thử | chưa làm: cần máy ảo; kế hoạch: Espresso cho đăng nhập, giỏ, thanh toán |
 

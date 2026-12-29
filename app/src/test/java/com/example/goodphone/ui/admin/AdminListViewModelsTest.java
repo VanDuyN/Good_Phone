@@ -1,0 +1,102 @@
+package com.example.goodphone.ui.admin;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+
+import com.example.goodphone.R;
+import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.data.repo.AdminOrderRepository;
+import com.example.goodphone.data.repo.AuthRepository;
+import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.result.AppError;
+
+import org.junit.Before;
+import org.junit.Rule;
+import org.junit.Test;
+
+public class AdminListViewModelsTest {
+    private static final String NOTHING = "{\"items\":[],\"pagination\":"
+            + "{\"page\":1,\"limit\":20,\"total\":0,\"totalPages\":0}}";
+
+    @Rule
+    public final InstantTaskExecutorRule instant = new InstantTaskExecutorRule();
+    @Rule
+    public final ApiServerRule backend = new ApiServerRule();
+
+    @Before
+    public void setUp() {
+        backend.signIn("admin");
+    }
+
+    @Test
+    public void deletingAProductReloadsTheList() throws Exception {
+        AdminProductsViewModel products = products();
+        backend.answerNoContent();
+        backend.answer(200, NOTHING);
+        products.delete(product());
+
+        assertEquals("DELETE /api/v1/admin/products/p1 HTTP/1.1", backend.request().getRequestLine());
+        assertEquals((Integer) R.string.product_deleted, products.message().getValue().take());
+        assertTrue(products.items().getValue().data.isEmpty());
+    }
+
+    @Test
+    public void aProductSomebodyElseDeletedDisappears() throws Exception {
+        AdminProductsViewModel products = products();
+        backend.answerError(404, AppError.NOT_FOUND);
+        backend.answer(200, NOTHING);
+        products.delete(product());
+
+        assertTrue(products.items().getValue().data.isEmpty());
+        assertEquals(Boolean.FALSE, products.busy().getValue());
+    }
+
+    @Test
+    public void staffActionsUseTheStaffRoutes() throws Exception {
+        AdminOrdersViewModel orders =
+                new AdminOrdersViewModel(new AdminOrderRepository(backend.api));
+        backend.answer(200, "{\"items\":[{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\"}],"
+                + "\"pagination\":{\"page\":1,\"limit\":20,\"total\":1,\"totalPages\":1}}");
+        orders.refresh();
+        assertTrue(backend.request().getPath().startsWith("/api/v1/admin/orders?"));
+
+        Order order = orders.items().getValue().data.get(0);
+        backend.answer(200, "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"confirmed\"}");
+        backend.answer(200, NOTHING);
+        orders.proceed(order);
+        assertEquals("/api/v1/admin/orders/o1/advance", backend.request().getPath());
+        backend.request();
+
+        backend.answer(200, "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"cancelled\"}");
+        backend.answer(200, NOTHING);
+        orders.cancel(order, "Hết hàng");
+        assertEquals("/api/v1/admin/orders/o1/cancel", backend.request().getPath());
+    }
+
+    @Test
+    public void loggingOutEndsTheSession() {
+        backend.answerNoContent();
+        new AdminHomeViewModel(new AuthRepository(backend.api, backend.sessions)).logout();
+        assertFalse(backend.sessions.isSignedIn());
+    }
+
+    private AdminProductsViewModel products() throws Exception {
+        backend.answer(200, "{\"items\":[{\"id\":\"p1\",\"name\":\"Phone\"}],"
+                + "\"pagination\":{\"page\":1,\"limit\":20,\"total\":1,\"totalPages\":1}}");
+        AdminProductsViewModel products =
+                new AdminProductsViewModel(new ProductRepository(backend.api));
+        backend.request();
+        return products;
+    }
+
+    private static ProductSummary product() {
+        ProductSummary product = new ProductSummary();
+        product.id = "p1";
+        return product;
+    }
+}
