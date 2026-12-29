@@ -49,24 +49,25 @@
 
         </LinearLayout>
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_weight="0.15"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_gravity="center"
             android:gravity="end">
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:gravity="end">
                 <TextView
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:text="@string/symbol_times" />
                 <TextView
                     android:id="@+id/tv_Quantity_Product_Payment"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minWidth="20dp"
+                    android:minHeight="20dp"
                     android:layout_marginStart="@dimen/space_2"
                     android:layout_marginEnd="@dimen/space_2"
                     android:gravity="center"
