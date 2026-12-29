@@ -312,4 +312,10 @@
     <string name="reset_done">New password set. Please sign in.</string>
     <string name="error_mail_unavailable">Email cannot be sent right now. Please try again later.</string>
     <string name="error_invalid_reset_code">The code is wrong or has expired</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">Favourite products</string>
+    <string name="favourites_empty">You have no favourites yet. Tap the heart on a product to save it here.</string>
+    <string name="favourite_add">Add to favourites</string>
+    <string name="favourite_remove">Remove from favourites</string>
 </resources>

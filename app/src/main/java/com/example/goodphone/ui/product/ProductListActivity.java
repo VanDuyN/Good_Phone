@@ -14,6 +14,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery.Sort;
 import com.example.goodphone.databinding.ActivityProductListBinding;
+import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
@@ -23,6 +24,7 @@ import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+import java.util.Collections;
 import java.util.List;
 
 /** All products, one brand, or the result of a search. */
@@ -58,6 +60,7 @@ public class ProductListActivity extends AppCompatActivity {
         binding.recycleViewProduct.setLayoutManager(new GridLayoutManager(this, COLUMNS));
         binding.recycleViewProduct.setAdapter(adapter);
         binding.recycleViewProduct.addOnScrollListener(new LoadMoreListener(viewModel));
+        Favourites.bind(this, Collections.singleton(adapter));
     }
 
     private void bindSearch() {

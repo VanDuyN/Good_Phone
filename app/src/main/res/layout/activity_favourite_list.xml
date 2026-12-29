@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.favourite.FavouriteListActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/favourite_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/favourite_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</LinearLayout>

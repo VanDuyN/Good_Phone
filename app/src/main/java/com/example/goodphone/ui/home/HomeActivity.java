@@ -14,6 +14,7 @@ import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.databinding.ActivityHomeBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
+import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.UiState;
@@ -48,6 +49,7 @@ public class HomeActivity extends AppCompatActivity {
         bindSection("Samsung", binding.recycleViewHomeSamsung, binding.btnViewAllSamSung);
         bindSection("OPPO", binding.recycleViewHomeOPPO, binding.btnViewAllOPPO);
         bindSection("other", binding.recycleViewHomeOther, binding.btnViewAllOther);
+        Favourites.bind(this, adapters.values());
 
         binding.btnLogin.setOnClickListener(view ->
                 Navigator.openLogin(this));

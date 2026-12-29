@@ -19,6 +19,7 @@ import com.example.goodphone.ui.auth.RegisterActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
+import com.example.goodphone.ui.favourite.FavouriteListActivity;
 import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
@@ -156,6 +157,10 @@ public final class Navigator {
 
     public static void openAccountSecurity(@NonNull Context from) {
         from.startActivity(intent(from, AccountSecurityActivity.class));
+    }
+
+    public static void openFavourites(@NonNull Context from) {
+        from.startActivity(intent(from, FavouriteListActivity.class));
     }
 
     public static void openAdminProducts(@NonNull Context from) {
