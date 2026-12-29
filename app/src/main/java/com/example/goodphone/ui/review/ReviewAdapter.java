@@ -67,7 +67,7 @@ class ReviewAdapter extends ListAdapter<Review, ReviewAdapter.Holder> {
             binding.tvTime.setText(review.isEdited()
                     ? itemView.getResources().getString(R.string.review_edited, time) : time);
             binding.tvComment.setText(review.comment);
-            binding.tvComment.setVisibility(review.comment == null ? View.GONE : View.VISIBLE);
+            binding.tvComment.setVisibility(review.hasComment() ? View.VISIBLE : View.GONE);
             binding.btnDelete.setVisibility(staff ? View.VISIBLE : View.GONE);
             binding.btnDelete.setOnClickListener(view -> listener.onDelete(review));
         }
