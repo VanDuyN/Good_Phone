@@ -55,6 +55,7 @@ import com.example.goodphone.ui.profile.ProfileActivity;
 import com.example.goodphone.ui.review.*;
 import com.example.goodphone.ui.review.ReviewListActivity;
 import com.example.goodphone.ui.review.ReviewListViewModel;
+import com.example.goodphone.ui.review.StaffReviewsActivity;
 
 import dagger.hilt.android.testing.HiltAndroidRule;
 import dagger.hilt.android.testing.HiltAndroidTest;
@@ -108,6 +109,7 @@ public class ScreenSmokeTest {
                 screen(ProductEditActivity.class, "admin", ProductEditViewModel.ARG_ID, ID),
                 screen(ProductPhotosActivity.class, "admin", ProductPhotosViewModel.ARG_ID, ID),
                 screen(AdminOrdersActivity.class, "admin"),
+                screen(StaffReviewsActivity.class, "admin"),
                 screen(CustomerListActivity.class, "admin"),
                 screen(DiscountListActivity.class, "admin"),
                 screen(DiscountCreateActivity.class, "admin"),

@@ -8,7 +8,8 @@
     <RelativeLayout
         android:id="@+id/relativeLayout"
         android:layout_width="match_parent"
-        android:layout_height="200dp">
+        android:layout_height="wrap_content"
+        android:minHeight="200dp">
         <TextView
             android:id="@+id/tv_Title_Confirm"
             android:layout_width="match_parent"
@@ -46,6 +47,7 @@
             android:padding="@dimen/space_4"
             android:textSize="@dimen/text_20"
             android:inputType="textMultiLine|textCapSentences"
+            android:maxLines="6"
             android:importantForAutofill="no" />
 
     </RelativeLayout>

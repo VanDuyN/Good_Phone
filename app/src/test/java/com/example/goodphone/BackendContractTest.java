@@ -385,6 +385,14 @@ public class BackendContractTest {
         assertTrue(fiveStars.countAll() >= fiveStars.count(5));
 
         App staff = admin();
+        ok((ResultCallback<Review> done) -> staff.reviews.reply(written.id, "Cảm ơn bạn", done));
+        assertEquals("Cảm ơn bạn", ok((ResultCallback<ReviewPage> done) ->
+                customer.reviews.list(product, 5, 1, done)).items.get(0).replyText());
+        ok((ResultCallback<Void> done) -> staff.reviews.deleteReply(written.id, done));
+        Review waiting = ok((ResultCallback<Page<Review>> done) ->
+                staff.reviews.listAll(true, 1, done)).items.get(0);
+        assertEquals(written.id, waiting.id);
+        assertEquals(product, waiting.product.id);
         ok((ResultCallback<Void> done) -> staff.reviews.delete(written.id, done));
         assertNull(ok((ResultCallback<MyReview> done) ->
                 customer.reviews.mine(product, done)).review);

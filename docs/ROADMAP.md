@@ -81,6 +81,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
 | Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | xong (`feat/product-gallery`) |
 | Số đánh giá theo từng mức sao, lọc theo sao | Danh sách dài thì khó tìm đánh giá xấu | xong (`feat/review-stars`) |
+| Trả lời đánh giá, danh sách đánh giá chờ trả lời | Khách chê mà cửa hàng không có chỗ đáp; admin phải mở từng sản phẩm mới thấy đánh giá mới | xong `feat/review-replies` |
 
 ## Tài liệu
 

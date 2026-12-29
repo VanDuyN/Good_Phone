@@ -24,6 +24,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Add, edit, hide and delete products and their photos, and put a product on sale
 - Create discount codes, see how often they were used, and turn them off and on
 - Move orders to the next step, or cancel them with a reason
+- Answer reviews, starting with those that still wait for a reply
 - Look up customers, see the orders of each one, block an account
 - See revenue, orders per status and products that are running out
 

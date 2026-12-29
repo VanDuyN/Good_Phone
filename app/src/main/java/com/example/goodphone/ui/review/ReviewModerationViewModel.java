@@ -24,6 +24,20 @@ abstract class ReviewModerationViewModel extends PagedViewModel<Review> {
         }
     }
 
+    /** Answers in the name of the shop. An empty text takes back an earlier answer. */
+    public void reply(@NonNull Review review, @NonNull String text) {
+        String answer = text.trim();
+        if (answer.isEmpty() && review.reply == null) {
+            show(R.string.review_reply_missing);
+        } else if (begin()) {
+            if (answer.isEmpty()) {
+                reviews.deleteReply(review.id, changed(R.string.review_reply_deleted));
+            } else {
+                reviews.reply(review.id, answer, changed(R.string.review_reply_saved));
+            }
+        }
+    }
+
     @NonNull
     @Override
     protected String keyOf(@NonNull Review review) {

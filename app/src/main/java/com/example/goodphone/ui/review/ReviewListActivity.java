@@ -40,7 +40,7 @@ public class ReviewListActivity extends AppCompatActivity {
         binding = ActivityReviewListBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ReviewListViewModel.class);
-        adapter = new ReviewAdapter(viewModel.isStaff(), this::confirmDelete);
+        adapter = new ReviewAdapter(viewModel.isStaff(), new ReviewActions(this, viewModel));
         binding.titleBar.tvTitle.setText(R.string.reviews_title);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());
         binding.reviewList.setLayoutManager(new LinearLayoutManager(this));
@@ -108,12 +108,6 @@ public class ReviewListActivity extends AppCompatActivity {
                                 viewModel::deleteMine);
                     }
                 }));
-    }
-
-    private void confirmDelete(Review review) {
-        Dialogs.confirm(this, R.string.review_delete,
-                getString(R.string.review_delete_detail, review.authorName), R.string.confirm,
-                () -> viewModel.delete(review));
     }
 
     private void show(UiState<List<Review>> items) {

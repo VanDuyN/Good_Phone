@@ -17,6 +17,8 @@ import com.example.goodphone.domain.Timestamps;
 class ReviewAdapter extends ListAdapter<Review, ReviewAdapter.Holder> {
     interface Listener {
         void onDelete(@NonNull Review review);
+
+        void onReply(@NonNull Review review);
     }
 
     private static final DiffUtil.ItemCallback<Review> DIFF = new DiffUtil.ItemCallback<Review>() {
@@ -68,6 +70,15 @@ class ReviewAdapter extends ListAdapter<Review, ReviewAdapter.Holder> {
                     ? itemView.getResources().getString(R.string.review_edited, time) : time);
             binding.tvComment.setText(review.comment);
             binding.tvComment.setVisibility(review.hasComment() ? View.VISIBLE : View.GONE);
+            binding.tvProduct.setVisibility(review.product == null ? View.GONE : View.VISIBLE);
+            binding.tvProduct.setText(review.product == null ? null : review.product.name);
+            binding.tvReply.setVisibility(review.reply == null ? View.GONE : View.VISIBLE);
+            binding.tvReply.setText(itemView.getResources()
+                    .getString(R.string.review_reply_shown, review.replyText()));
+            binding.btnReply.setVisibility(staff ? View.VISIBLE : View.GONE);
+            binding.btnReply.setText(
+                    review.reply == null ? R.string.review_reply : R.string.review_reply_edit);
+            binding.btnReply.setOnClickListener(view -> listener.onReply(review));
             binding.btnDelete.setVisibility(staff ? View.VISIBLE : View.GONE);
             binding.btnDelete.setOnClickListener(view -> listener.onDelete(review));
         }

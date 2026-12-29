@@ -128,6 +128,14 @@ public final class Requests {
         }
     }
 
+    public static class Reply {
+        public final String text;
+
+        public Reply(String text) {
+            this.text = text;
+        }
+    }
+
     public static class Active {
         public final boolean isActive;
 

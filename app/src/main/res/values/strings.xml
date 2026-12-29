@@ -478,4 +478,19 @@
     <string name="product_hidden">%1$s (đang ẩn)</string>
     <string name="product_hide">Ẩn khỏi cửa hàng</string>
     <string name="filter_hidden">Chỉ máy đang ẩn</string>
+
+    <!-- Replies to reviews -->
+    <string name="admin_reviews">Đánh giá</string>
+    <string name="review_reply">Trả lời</string>
+    <string name="review_reply_edit">Sửa câu trả lời</string>
+    <string name="review_reply_shown">Cửa hàng trả lời: %1$s</string>
+    <string name="review_reply_title">Trả lời đánh giá</string>
+    <string name="review_reply_detail">Mọi khách xem sản phẩm đều đọc được câu trả lời này.</string>
+    <string name="review_reply_edit_detail">Để trống rồi xác nhận nếu muốn xóa câu trả lời.</string>
+    <string name="review_reply_hint">Nhập câu trả lời</string>
+    <string name="review_reply_missing">Vui lòng nhập câu trả lời</string>
+    <string name="review_reply_saved">Đã gửi câu trả lời</string>
+    <string name="review_reply_deleted">Đã xóa câu trả lời</string>
+    <string name="reviews_unanswered">Chỉ đánh giá chưa trả lời</string>
+    <string name="reviews_all_answered">Không còn đánh giá nào chờ trả lời</string>
 </resources>

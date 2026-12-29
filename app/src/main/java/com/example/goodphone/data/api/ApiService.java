@@ -176,6 +176,16 @@ public interface ApiService {
     @DELETE("products/{id}/reviews/me")
     Call<Void> deleteMyReview(@Path("id") String productId);
 
+    @GET("admin/reviews")
+    Call<Page<Review>> allReviews(@Query("answered") Boolean answered, @Query("page") int page,
+                                  @Query("limit") int limit);
+
+    @PUT("admin/reviews/{id}/reply")
+    Call<Review> replyToReview(@Path("id") String reviewId, @Body Requests.Reply reply);
+
+    @DELETE("admin/reviews/{id}/reply")
+    Call<Void> deleteReply(@Path("id") String reviewId);
+
     @DELETE("admin/reviews/{id}")
     Call<Void> deleteReview(@Path("id") String reviewId);
 
