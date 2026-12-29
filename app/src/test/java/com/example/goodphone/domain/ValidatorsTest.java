@@ -20,7 +20,8 @@ public class ValidatorsTest {
 
     @Test
     public void phone() {
-        for (String ok : new String[]{"0912345678", "84912345678", "+84912345678", "0321234567"}) {
+        for (String ok : new String[]{"0912345678", "84912345678", "+84912345678", "0321234567",
+                "0551234567"}) {
             assertTrue(ok, Validators.isPhone(ok));
         }
         for (String bad : new String[]{null, "", "912345678", "091234567", "09123456789",

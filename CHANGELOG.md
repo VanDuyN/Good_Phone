@@ -41,6 +41,7 @@ Newest first. The app has not been released under a version number since the reb
 
 ### Fixed
 
+- Phone numbers that begin with 055 are accepted
 - The edit screen of a hidden product no longer offers its reviews, which the server does not show
 - A late answer for one account no longer changes the sign-in of another, and lists no longer
   show an item twice when the page boundary moves
