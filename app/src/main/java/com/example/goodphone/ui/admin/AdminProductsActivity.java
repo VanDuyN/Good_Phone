@@ -17,6 +17,7 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductFilterBar;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.UiState;
 
@@ -43,6 +44,7 @@ public class AdminProductsActivity extends AppCompatActivity
         binding.rcvSanpham.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
         binding.rcvSanpham.setAdapter(adapter);
         binding.rcvSanpham.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
 
         binding.btnExitQLSP.setOnClickListener(view -> finish());
         binding.btnRefresh.setOnClickListener(view -> viewModel.reload());
@@ -74,7 +76,7 @@ public class AdminProductsActivity extends AppCompatActivity
 
     private void show(UiState<List<ProductSummary>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        binding.rcvSanpham.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
             binding.adminProductsState.showLoading();

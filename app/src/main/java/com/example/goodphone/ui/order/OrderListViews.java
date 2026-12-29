@@ -5,6 +5,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.databinding.ActivityAdminOrdersBinding;
@@ -30,12 +31,14 @@ public final class OrderListViews {
     }
 
     final View root;
+    final SwipeRefreshLayout refresh;
     final RecyclerView list;
     final StateView state;
     final Map<OrderGroup, Tab> tabs = new EnumMap<>(OrderGroup.class);
 
     public OrderListViews(@NonNull ActivityOrdersBinding views) {
         root = views.getRoot();
+        refresh = views.refresh;
         list = views.orderList;
         state = views.orderState;
         tabs.put(OrderGroup.ACTIVE, new Tab(views.btnWaitingForDelivery,
@@ -47,6 +50,7 @@ public final class OrderListViews {
 
     public OrderListViews(@NonNull ActivityAdminOrdersBinding views) {
         root = views.getRoot();
+        refresh = views.refresh;
         list = views.orderList;
         state = views.orderState;
         tabs.put(OrderGroup.ACTIVE, new Tab(views.btnWaitingForDelivery,

@@ -43,12 +43,18 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/relativeLayout" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycleView_product"
-        android:layout_below="@id/filters"
-        android:foregroundGravity="center"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/refresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        android:layout_height="match_parent"
+        android:layout_below="@id/filters">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recycleView_product"
+            android:foregroundGravity="center"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <com.example.goodphone.ui.common.StateView
         android:id="@+id/product_list_state"

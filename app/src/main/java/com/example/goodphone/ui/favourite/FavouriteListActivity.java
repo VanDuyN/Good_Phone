@@ -15,6 +15,7 @@ import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
+import com.example.goodphone.ui.common.PullToRefresh;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -47,6 +48,7 @@ public class FavouriteListActivity extends AppCompatActivity {
         binding.favouriteList.setLayoutManager(new GridLayoutManager(this, COLUMNS));
         binding.favouriteList.setAdapter(adapter);
         binding.favouriteList.addOnScrollListener(new LoadMoreListener(viewModel));
+        PullToRefresh.bind(this, binding.refresh, viewModel);
         Favourites.bind(this, Collections.singleton(adapter));
         viewModel.items().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -68,7 +70,7 @@ public class FavouriteListActivity extends AppCompatActivity {
 
     private void show(UiState<List<ProductSummary>> items) {
         boolean filled = items.data != null && !items.data.isEmpty();
-        binding.favouriteList.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.refresh.setVisibility(filled ? View.VISIBLE : View.GONE);
         if (items.isLoading()) {
             binding.favouriteState.showLoading();
         } else if (items.error != null) {

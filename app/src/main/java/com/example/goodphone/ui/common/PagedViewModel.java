@@ -16,6 +16,7 @@ import java.util.Set;
 /** A list that arrives page by page while the user scrolls. */
 public abstract class PagedViewModel<T> extends SubmitViewModel {
     private final MutableLiveData<UiState<List<T>>> items = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> pulled = new MutableLiveData<>(false);
     private int page;
     private boolean hasNext;
     private boolean loading;
@@ -32,6 +33,17 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
 
     public final LiveData<UiState<List<T>>> items() {
         return items;
+    }
+
+    /** Whether the user pulled the list down and the answer has not arrived yet. */
+    public final LiveData<Boolean> pulled() {
+        return pulled;
+    }
+
+    /** The user pulled the list down. */
+    public final void pull() {
+        pulled.setValue(true);
+        refresh();
     }
 
     /** Starts over with an empty screen. Use when the filter changes. */
@@ -92,6 +104,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
                     return;
                 }
                 loading = false;
+                pulled.setValue(false);
                 page = wanted;
                 hasNext = result.hasNext();
                 items.setValue(UiState.of(joined(before, result.items)));
@@ -103,6 +116,7 @@ public abstract class PagedViewModel<T> extends SubmitViewModel {
                     return;
                 }
                 loading = false;
+                pulled.setValue(false);
                 if (shown().isEmpty()) {
                     items.setValue(UiState.failed(error));
                 } else {
