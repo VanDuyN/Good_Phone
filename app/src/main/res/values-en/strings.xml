@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Shared states and actions -->
     <string name="loading">Loading</string>
@@ -65,7 +65,7 @@
     <string name="cart_empty">Your cart is empty</string>
     <string name="cart_empty_action">Browse products</string>
     <string name="cart_nothing_selected">Select at least one product to order</string>
-    <string name="cart_only_left">Only %1$d left</string>
+    <string name="cart_only_left" tools:ignore="PluralsCandidate">Only %1$d left</string>
     <string name="cart_remove_title">Remove product</string>
     <string name="cart_remove_detail">Remove %1$s from your cart?</string>
     <string name="cart_remove">Remove from cart</string>

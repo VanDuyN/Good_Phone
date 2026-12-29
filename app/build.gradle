@@ -54,6 +54,18 @@ android {
         }
     }
 
+    lint {
+        // Any issue that is not in the baseline fails the build. The baseline holds what is left
+        // of the original layouts; it may only get shorter.
+        baseline file('lint-baseline.xml')
+        warningsAsErrors true
+        // New library versions are checked by hand, not on every build.
+        disable 'GradleDependency', 'AndroidGradlePluginVersion', 'NewerVersionAvailable'
+        // Borderless dialog buttons would change the look; the symmetry check reports every
+        // intended one-sided padding.
+        disable 'ButtonStyle', 'RtlSymmetry'
+    }
+
     testOptions {
         unitTests.all {
             // BackendContractTest is skipped unless this names a running backend.
