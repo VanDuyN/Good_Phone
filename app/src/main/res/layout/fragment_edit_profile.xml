@@ -8,7 +8,7 @@
         android:id="@+id/tv_Your_Profile"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="23sp"
+        android:textSize="@dimen/text_23"
         android:gravity="center"
         android:text="@string/edit"
         android:textColor="@color/black_800"
@@ -21,18 +21,18 @@
         <TableLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:padding="2dp"
+            android:padding="@dimen/space_2"
             android:background="@drawable/line_grey_light">
 
             <TableRow
                 android:background="@drawable/shape_green_light_radiustop"
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:text="@string/last_name"
                     android:labelFor="@id/edt_LastName_edit_Profile" />
 
@@ -41,18 +41,18 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     tools:text="--"
                     android:inputType="textPersonName|textCapWords"
                     android:autofillHints="personFamilyName" />
             </TableRow>
-            <TableRow android:padding="5dp">
+            <TableRow android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:text="@string/first_name"
                     android:labelFor="@id/edt_FirstName_edit_Profile" />
 
@@ -61,8 +61,8 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     tools:text="--"
                     android:inputType="textPersonName|textCapWords"
                     android:autofillHints="personGivenName" />
@@ -70,33 +70,33 @@
 
             <TableRow
                 android:background="@color/green_light"
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/email"
-                    android:textSize="20sp" />
+                    android:textSize="@dimen/text_20" />
 
                 <TextView
                     android:id="@+id/tv_Email_edit_Profile"
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
+                    android:padding="@dimen/space_3"
                     android:textColor="@color/black"
                     tools:text="--"
-                    android:textSize="20sp" />
+                    android:textSize="@dimen/text_20" />
             </TableRow>
 
-            <TableRow android:padding="5dp">
+            <TableRow android:padding="@dimen/space_5">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:text="@string/phone_number"
                     android:labelFor="@id/edt_PhoneNumber_edit_Profile" />
 
@@ -105,8 +105,8 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     tools:text="--"
                     android:inputType="phone"
                     android:autofillHints="phoneNumber" />
@@ -114,22 +114,22 @@
 
             <TableRow
                 android:background="@color/green_light"
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/address"
-                    android:textSize="20sp" />
+                    android:textSize="@dimen/text_20" />
             </TableRow>
             <TableRow
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/address_city"
-                    android:textSize="20sp" />
+                    android:textSize="@dimen/text_20" />
 
                 <TextView
                     android:textColor="@color/black"
@@ -137,18 +137,18 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     android:text="@string/delivery_city" />
             </TableRow>
             <TableRow
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/address_district"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:labelFor="@id/edt_Address_District_Profile" />
 
                 <EditText
@@ -156,20 +156,20 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     android:text=""
                     android:inputType="textPostalAddress|textCapWords"
                     android:autofillHints="addressRegion" />
             </TableRow>
             <TableRow
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/address_ward"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:labelFor="@id/edt_Address_Wards_Profile" />
 
                 <EditText
@@ -177,20 +177,20 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     android:text=""
                     android:inputType="textPostalAddress|textCapWords"
                     android:autofillHints="addressLocality" />
             </TableRow>
             <TableRow
-                android:padding="5dp">
+                android:padding="@dimen/space_5">
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:text="@string/address_street"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:labelFor="@id/edt_Address_Number_Profile" />
 
                 <EditText
@@ -199,8 +199,8 @@
                     android:layout_width="0dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     android:text=""
                     android:inputType="textPostalAddress|textCapWords"
                     android:autofillHints="streetAddress" />
@@ -208,14 +208,14 @@
 
 
             <TableRow
-                android:padding="5dp"
+                android:padding="@dimen/space_5"
                 android:background="@color/green_light">
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:text="@string/profile_role" />
 
                 <TextView
@@ -224,8 +224,8 @@
                     android:layout_weight="1"
                     android:textColor="@color/black"
                     android:background="@drawable/bg_line_green"
-                    android:padding="3dp"
-                    android:textSize="20sp"
+                    android:padding="@dimen/space_3"
+                    android:textSize="@dimen/text_20"
                     tools:text="--" />
             </TableRow>
 
@@ -238,12 +238,12 @@
                 android:id="@+id/btn_Save_Profile"
                 android:layout_height="wrap_content"
                 android:layout_width="wrap_content"
-                android:layout_marginEnd="18dp"
+                android:layout_marginEnd="@dimen/space_18"
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
                 android:layout_alignParentEnd="true"
                 android:textColor="@color/white"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:textAllCaps="false"
                 android:text="@string/save" />
         </RelativeLayout>

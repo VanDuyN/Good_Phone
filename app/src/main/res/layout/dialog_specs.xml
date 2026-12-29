@@ -11,12 +11,12 @@
         android:layout_width="match_parent"
         android:layout_weight="0.055"
         android:layout_height="0dp"
-        android:padding="5dp"
+        android:padding="@dimen/space_5"
         android:gravity="center_horizontal"
         android:text="@string/specs_title"
         android:textStyle="bold"
         android:textColor="@color/white"
-        android:textSize="27sp"
+        android:textSize="@dimen/text_27"
         android:background="@drawable/shape_green_dark_radiustop"
         android:backgroundTint="@color/green_dark" />
 
@@ -34,16 +34,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_screen"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -53,7 +53,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -68,7 +68,7 @@
                             tools:text="6.1 inches" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -85,7 +85,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiusbottom"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -105,16 +105,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_rear_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -124,7 +124,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -139,7 +139,7 @@
                             tools:text="Camera chính góc rộng: 50 MP, 1/1.22\nCamera góc siêu rộng: 12 MP\nCamera Tele: 50 MP" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -160,16 +160,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_front_camera"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -179,7 +179,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -194,7 +194,7 @@
                             tools:text="20 MP" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -215,16 +215,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_processor"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -234,7 +234,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -255,16 +255,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_memory"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -274,7 +274,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -290,7 +290,7 @@
                             tools:text="5000 mAh" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -311,16 +311,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_battery_charging"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -330,7 +330,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -346,7 +346,7 @@
                             tools:text="12 GB" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -366,16 +366,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_connectivity"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -385,7 +385,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -401,7 +401,7 @@
                             tools:text="Android 13" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -419,7 +419,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -435,7 +435,7 @@
                             tools:text="Wifi 6" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -452,7 +452,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiusbottom"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -473,16 +473,16 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_margin="@dimen/space_10"
                 android:orientation="vertical">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="@dimen/space_8"
                     android:text="@string/specs_other"
                     android:textColor="@color/black_700"
-                    android:textSize="20sp"
+                    android:textSize="@dimen/text_20"
                     android:textStyle="bold" />
 
                 <TableLayout
@@ -492,7 +492,7 @@
 
                     <TableRow
                         android:background="@drawable/shape_green_light_radiustop"
-                        android:padding="5dp">
+                        android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -508,7 +508,7 @@
                             tools:text="IP68" />
                     </TableRow>
 
-                    <TableRow android:padding="5dp">
+                    <TableRow android:padding="@dimen/space_5">
 
                         <TextView
                             android:layout_width="0dp"
@@ -539,7 +539,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/close"
-            android:textSize="25sp"
+            android:textSize="@dimen/text_25"
             android:textAllCaps="false" />
     </LinearLayout>
 </LinearLayout>

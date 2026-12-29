@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_line_green"
-    android:layout_margin="5dp">
+    android:layout_margin="@dimen/space_5">
     <RelativeLayout
         android:id="@+id/relativeLayout"
         android:layout_width="match_parent"
@@ -12,11 +12,11 @@
             android:id="@+id/tv_lookup_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="27sp"
+            android:textSize="@dimen/text_27"
             android:text="@string/order_lookup_title"
             android:textStyle="bold"
             android:textAlignment="center"
-            android:padding="5dp"
+            android:padding="@dimen/space_5"
             android:textColor="@color/white"
             android:background="@drawable/shape_green_dark_radiustop" />
 
@@ -25,14 +25,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/tv_lookup_title"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginStart="@dimen/space_10"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/space_10"
             android:background="@drawable/line_grey_light"
             android:hint="@string/order_lookup_code"
             android:inputType="textCapCharacters"
-            android:padding="8dp"
-            android:textSize="18sp"
+            android:padding="@dimen/space_8"
+            android:textSize="@dimen/text_18"
             android:importantForAutofill="no" />
 
         <EditText
@@ -40,14 +40,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/edt_lookup_code"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
+            android:layout_marginStart="@dimen/space_10"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/space_10"
             android:background="@drawable/line_grey_light"
             android:hint="@string/order_lookup_phone"
             android:inputType="phone"
-            android:padding="8dp"
-            android:textSize="18sp"
+            android:padding="@dimen/space_8"
+            android:textSize="@dimen/text_18"
             android:autofillHints="phoneNumber" />
 
 
@@ -56,18 +56,18 @@
         android:layout_below="@+id/relativeLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingTop="2dp"
-        android:layout_margin="3dp"
+        android:paddingTop="@dimen/space_2"
+        android:layout_margin="@dimen/space_3"
         android:orientation="horizontal">
         <Button
             android:id="@+id/btn_lookup_close"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:layout_marginEnd="3dp"
+            android:layout_marginEnd="@dimen/space_3"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/order_lookup_close"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_20"
             android:textColor="@color/green_dark"
             android:textAllCaps="false"
             android:background="@drawable/bg_line_green" />
@@ -77,7 +77,7 @@
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="1"
-            android:textSize="20sp"
+            android:textSize="@dimen/text_20"
             android:text="@string/order_lookup_action"
             android:textColor="@color/white"
             android:textAllCaps="false"

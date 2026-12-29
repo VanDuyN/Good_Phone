@@ -19,15 +19,15 @@
                 android:contentDescription="@string/back"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_margin="15dp"
+                android:layout_margin="@dimen/space_15"
                 android:background="@drawable/ic_back" />
             <TextView
                 android:id="@+id/tvQlSP"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/admin_products"
-                android:textSize="27sp"
-                android:layout_marginStart="30dp"
+                android:textSize="@dimen/text_27"
+                android:layout_marginStart="@dimen/space_30"
                 android:textColor="@color/black_700"
                 android:textFontWeight="600"
                 tools:targetApi="p"
@@ -36,7 +36,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="end"
-                android:layout_marginEnd="15dp"
+                android:layout_marginEnd="@dimen/space_15"
                 android:layout_gravity="center_vertical">
                 <Button
                     android:id="@+id/btnRefresh"
@@ -64,11 +64,11 @@
             app:queryBackground="@null"
             app:iconifiedByDefault="false"
             android:background="@drawable/shape_search"
-            android:textSize="18sp" />
+            android:textSize="@dimen/text_18" />
         <androidx.recyclerview.widget.RecyclerView
             android:layout_below="@+id/search_view_admin"
             android:id="@+id/rcv_sanpham"
-            android:paddingBottom="80dp"
+            android:paddingBottom="@dimen/space_80"
             android:clipToPadding="false"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
@@ -87,11 +87,11 @@
             android:layout_height="70dp"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
-            android:layout_margin="10dp"
+            android:layout_margin="@dimen/space_10"
             android:background="@drawable/bg_motion"
             android:gravity="center"
             android:text="@string/symbol_plus"
             android:textColor="@color/white"
-            android:textSize="50sp" />
+            android:textSize="@dimen/text_50" />
     </RelativeLayout>
 </RelativeLayout>

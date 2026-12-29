@@ -16,6 +16,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | ViewBinding | `findViewById` sai id chỉ lộ ra khi chạy | xong, `refactor/view-binding` |
 | Chia nhỏ màn hình lớn | `ProductEditActivity`, `CheckoutActivity` ôm nhiều việc | xong: `refactor/split-form-screens` |
 | Kiểm tra quy tắc tự động (ArchUnit, lint baseline) | Quy tắc phải tự báo khi bị phá | xong `test/architecture-rules` |
+| Kích thước trong resources | Cỡ chữ, khoảng cách viết số thẳng trong từng layout | xong \`refactor/dimension-resources\` |
 
 ## Thư viện nền
 

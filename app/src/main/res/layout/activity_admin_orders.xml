@@ -16,14 +16,14 @@
             android:contentDescription="@string/back"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:layout_margin="18dp"
+            android:layout_margin="@dimen/space_18"
             android:src="@drawable/ic_back_left" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:text="@string/orders_all"
-            android:textSize="27sp"
+            android:textSize="@dimen/text_27"
             android:textColor="@color/black_700"
             android:textFontWeight="600"
             tools:targetApi="p" />
@@ -51,14 +51,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginEnd="2dp">
+            android:layout_marginEnd="@dimen/space_2">
             <TextView
                 android:id="@+id/tv_Waiting_for_delivery"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_undelivered"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_18"
                 android:textColor="@color/green_dark" />
             <View
                 android:id="@+id/v_Waiting_for_delivery"
@@ -72,14 +72,14 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginEnd="2dp">
+            android:layout_marginEnd="@dimen/space_2">
             <TextView
                 android:id="@+id/tv_delivered"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_delivered_staff"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_18"
                 android:textColor="@color/black_800" />
             <View
                 android:id="@+id/v_delivered"
@@ -99,7 +99,7 @@
                 android:layout_height="40dp"
                 android:gravity="center"
                 android:text="@string/orders_tab_cancelled"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_18"
                 android:textColor="@color/black_800" />
             <View
                 android:id="@+id/v_cancel"

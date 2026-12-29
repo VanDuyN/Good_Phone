@@ -9,8 +9,8 @@
         android:id="@+id/tv_Your_Profile"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textSize="23sp"
-        android:padding="5dp"
+        android:textSize="@dimen/text_23"
+        android:padding="@dimen/space_5"
         android:gravity="center"
         android:text="@string/profile_info"
         android:textColor="@color/black_800"
@@ -23,33 +23,33 @@
     <TableLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="5dp"
+        android:layout_margin="@dimen/space_5"
         android:background="@drawable/line_grey_light">
 
         <TableRow
             android:background="@drawable/shape_green_light_radiustop"
-            android:padding="5dp">
+            android:padding="@dimen/space_5">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="@string/last_name" />
 
             <TextView
                 android:id="@+id/tv_LastName_Profile"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="" />
         </TableRow>
-        <TableRow android:padding="5dp">
+        <TableRow android:padding="@dimen/space_5">
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="@string/first_name" />
 
             <TextView
@@ -57,77 +57,77 @@
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:text=""
-                android:textSize="20sp" />
+                android:textSize="@dimen/text_20" />
         </TableRow>
 
         <TableRow
             android:background="@color/green_light"
-            android:padding="5dp">
+            android:padding="@dimen/space_5">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:text="@string/email"
-                android:textSize="20sp" />
+                android:textSize="@dimen/text_20" />
 
             <TextView
                 android:id="@+id/tv_Email_Profile"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:text=""
-                android:textSize="20sp" />
+                android:textSize="@dimen/text_20" />
         </TableRow>
 
-        <TableRow android:padding="5dp">
+        <TableRow android:padding="@dimen/space_5">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="@string/phone_number" />
 
             <TextView
                 android:id="@+id/tv_PhoneNumber_Profile"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="" />
         </TableRow>
 
         <TableRow
             android:background="@color/green_light"
-            android:padding="5dp">
+            android:padding="@dimen/space_5">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:text="@string/address"
-                android:textSize="20sp" />
+                android:textSize="@dimen/text_20" />
 
             <TextView
                 android:id="@+id/tv_Address_Profile"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="" />
         </TableRow>
-        <TableRow android:padding="5dp">
+        <TableRow android:padding="@dimen/space_5">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="@string/profile_role" />
 
             <TextView
                 android:id="@+id/tv_Role_Profile"
                 android:layout_width="0dp"
                 android:layout_weight="1"
-                android:textSize="20sp"
+                android:textSize="@dimen/text_20"
                 android:text="" />
         </TableRow>
 
@@ -138,11 +138,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:gravity="center_horizontal"
-        android:paddingBottom="20dp">
+        android:paddingBottom="@dimen/space_20">
         <LinearLayout
             android:background="@drawable/line_grey_light"
             android:id="@+id/btn_LogOut_Profile"
-            android:padding="10dp"
+            android:padding="@dimen/space_10"
             android:gravity="center"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -151,7 +151,7 @@
                 android:id="@+id/img_Logout"
                 android:layout_width="35dp"
                 android:layout_height="30dp"
-                android:layout_marginEnd="2dp"
+                android:layout_marginEnd="@dimen/space_2"
                 android:layout_gravity="end"
                 android:background="@drawable/ic_log_out"
                 android:contentDescription="@null" />
@@ -163,7 +163,7 @@
                 android:gravity="bottom"
                 android:text="@string/logout"
                 android:textColor="@color/black_600"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_18"
                 android:textStyle="bold" />
         </LinearLayout>
 

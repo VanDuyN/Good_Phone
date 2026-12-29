@@ -14,20 +14,20 @@
         android:layout_height="wrap_content"
         android:accessibilityLiveRegion="polite"
         android:gravity="center"
-        android:paddingStart="32dp"
-        android:paddingEnd="32dp"
+        android:paddingStart="@dimen/space_32"
+        android:paddingEnd="@dimen/space_32"
         android:textColor="@color/black_700"
-        android:textSize="16sp" />
+        android:textSize="@dimen/text_16" />
 
     <Button
         android:id="@+id/state_action"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="@dimen/space_16"
         android:background="@drawable/bg_line_green"
-        android:paddingStart="24dp"
-        android:paddingEnd="24dp"
+        android:paddingStart="@dimen/space_24"
+        android:paddingEnd="@dimen/space_24"
         android:textAllCaps="false"
         android:textColor="@color/black_900"
-        android:textSize="16sp" />
+        android:textSize="@dimen/text_16" />
 </merge>

@@ -10,9 +10,9 @@
             android:id="@+id/relativeLayout_s"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="5dp"
+            android:layout_marginStart="@dimen/space_10"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/space_5"
             android:layout_alignParentStart="true">
             <androidx.appcompat.widget.SearchView
                 android:id="@+id/search_view_home"
@@ -26,7 +26,7 @@
                 app:queryBackground="@null"
                 app:iconifiedByDefault="false"
                 android:background="@drawable/shape_search"
-                android:textSize="18sp" />
+                android:textSize="@dimen/text_18" />
             <Button
                 android:background="@drawable/bg_line_black"
                 android:backgroundTint="@color/green_dark"
@@ -34,9 +34,9 @@
                 android:id="@+id/btn_Login"
                 android:layout_width="140dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
+                android:layout_marginStart="@dimen/space_2"
                 android:text="@string/sign_in"
-                android:textSize="19sp"
+                android:textSize="@dimen/text_19"
                 android:textAllCaps="false"
                 android:layout_alignParentEnd="true" />
         </RelativeLayout>
@@ -55,27 +55,27 @@
                 android:orientation="vertical">
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/home_all"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllProduct"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -86,33 +86,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/brand_iphone"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllIPhone"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -122,33 +122,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/brand_xiaomi"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllXiaomi"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -158,33 +158,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/brand_samsung"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllSamSung"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -194,33 +194,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/brand_oppo"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllOPPO"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -230,33 +230,33 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
                 <RelativeLayout
                     android:layout_width="match_parent"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="@dimen/space_10"
                     android:layout_height="wrap_content">
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
                         android:gravity="center|start"
-                        android:paddingStart="10dp"
+                        android:paddingStart="@dimen/space_10"
                         android:text="@string/home_other"
                         android:textColor="@color/black"
-                        android:textSize="20sp" />
+                        android:textSize="@dimen/text_20" />
                     <Button
                         android:id="@+id/btnViewAllOther"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:text="@string/home_see_all"
-                        android:textSize="17sp"
+                        android:textSize="@dimen/text_17"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingStart="5dp"
-                        android:paddingEnd="10dp"
+                        android:paddingStart="@dimen/space_5"
+                        android:paddingEnd="@dimen/space_10"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content" />
                 </RelativeLayout>
@@ -266,10 +266,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginStart="@dimen/space_5"
+                    android:layout_marginTop="@dimen/space_5"
+                    android:layout_marginEnd="@dimen/space_5"
+                    android:layout_marginBottom="@dimen/space_5" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
