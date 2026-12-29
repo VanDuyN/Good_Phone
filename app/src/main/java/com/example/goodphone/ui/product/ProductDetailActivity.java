@@ -17,6 +17,7 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.FavouritesViewModel;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.SalePrice;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -128,6 +129,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         showPosition(binding.photoPager.getCurrentItem());
         binding.nameProductDetail.setText(shown.name);
         binding.priceDetail.setText(Money.format(shown.price));
+        SalePrice.show(binding.tvOriginalPrice, shown);
         binding.numRatingDetail.setText(shown.rating > 0
                 ? getString(R.string.rating_out_of_five, shown.rating)
                 : getString(R.string.not_rated));

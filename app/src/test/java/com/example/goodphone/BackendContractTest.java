@@ -380,7 +380,7 @@ public class BackendContractTest {
     }
 
     private static ProductInput input(String name, String stock, ProductSpecs specs) {
-        return new ProductForm(name, "OPPO", "1000000", stock).toInput(specs);
+        return new ProductForm(name, "OPPO", "1000000", "1200000", stock).toInput(specs);
     }
 
     private static String newEmail() {

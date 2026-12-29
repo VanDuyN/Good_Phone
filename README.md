@@ -13,12 +13,13 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Register, sign in, edit the profile, change or reset the password, delete the account
 - Browse by brand, search by name, sort by price or date, keep favourites
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
+- See the price before a sale, struck through
 - Keep a cart, order from it or with "buy now", with an account or as a guest
 - Follow an order, cancel it while it is pending, confirm that it arrived, and review the phone
 
 **Staff**
 
-- Add, edit and delete products and their photos
+- Add, edit and delete products and their photos, and put a product on sale
 - Move orders to the next step, or cancel them with a reason
 - Look up customers and see the orders of each one
 - See revenue, orders per status and products that are running out

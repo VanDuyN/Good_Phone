@@ -78,6 +78,16 @@ public class ProductEditViewModelTest {
         assertTrue(edit.done().getValue());
     }
 
+    @Test
+    public void anEmptyPriceBeforeTheSaleEndsTheSale() throws Exception {
+        ProductEditViewModel edit = openLoaded(7);
+        backend.answer(200, product(7));
+        edit.save(input("7"));
+        String sent = backend.request().getBody().readUtf8();
+        assertTrue(sent, sent.contains("\"originalPrice\":null"));
+        assertFalse(sent, sent.contains("expectedStock"));
+    }
+
     private ProductEditViewModel open(String id) {
         SavedStateHandle args = new SavedStateHandle();
         args.set(ProductEditViewModel.ARG_ID, id);
@@ -92,7 +102,7 @@ public class ProductEditViewModelTest {
     }
 
     private static ProductInput input(String stock) {
-        return new ProductForm("Phone", "OPPO", "1000", stock).toInput(new ProductSpecs());
+        return new ProductForm("Phone", "OPPO", "1000", "", stock).toInput(new ProductSpecs());
     }
 
     private static String product(int stock) {

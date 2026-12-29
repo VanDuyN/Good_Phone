@@ -378,4 +378,9 @@
     <string name="reviews_with_stars">%1$d★ (%2$d)</string>
     <string name="reviews_filter">Filter by stars</string>
     <string name="reviews_empty_stars">No reviews with this many stars yet</string>
+
+    <!-- Sale price -->
+    <string name="price_before_sale">Price before the sale: %1$s</string>
+    <string name="product_original_price">Price before the sale (if any)</string>
+    <string name="product_original_price_invalid">The price before the sale must be higher than the price and at most 1 000 000 000</string>
 </resources>
