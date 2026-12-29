@@ -61,23 +61,24 @@ public class Search_Adapter extends RecyclerView.Adapter<Search_Adapter.SearchVi
 
     @Override
     public void onBindViewHolder(@NonNull Search_Adapter.SearchViewHolder holder, int position) {
-        double priceValue = arrProduct.get(position).price;
+        List_Product item = arrProduct.get(position);
+        double priceValue = item.price;
         Locale locale = new Locale("vi", "VN"); // Định dạng tiền tệ cho Việt Nam
         NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(locale);
         String formattedPrice = currencyFormat.format(priceValue);
         holder.price.setText(formattedPrice);
-        holder.sold.setText("Đã bán: "+String.valueOf(arrProduct.get(position).sold));
-        holder.txtNameProduct.setText(arrProduct.get(position).nameProduct);
-        holder.sumRating.setText(String.valueOf(arrProduct.get(position).sumRating));
+        holder.sold.setText("Đã bán: "+String.valueOf(item.sold));
+        holder.txtNameProduct.setText(item.nameProduct);
+        holder.sumRating.setText(String.valueOf(item.sumRating));
         holder.cardView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent i = new Intent(myContext, DetailProduct.class);
-                i.putExtra("id", arrProduct.get(position).id);
+                i.putExtra("id", arrProduct.get(holder.getBindingAdapterPosition()).id);
                 myContext.startActivity(i);
             }
         });
-        String url = arrProduct.get(position).url_img_product;
+        String url = item.url_img_product;
         Glide.with(myContext).load(url).fitCenter().into(holder.imgProduct);
     }
 
