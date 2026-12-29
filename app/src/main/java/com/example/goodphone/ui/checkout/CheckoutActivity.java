@@ -88,6 +88,7 @@ public class CheckoutActivity extends AppCompatActivity {
         viewModel.savedAddress().observe(this, this::fill);
         viewModel.busy().observe(this, busy::show);
         viewModel.placed().observe(this, this::showPlaced);
+        viewModel.earlierOrder().observe(this, this::showEarlierOrder);
         viewModel.message().observe(this, event -> {
             Integer text = event.take();
             if (text != null) {
@@ -183,12 +184,24 @@ public class CheckoutActivity extends AppCompatActivity {
         set(success, R.id.tvSumPrice, Money.format(placed.total));
         success.findViewById(R.id.guest_order_hint)
                 .setVisibility(placed.isGuest ? View.VISIBLE : View.GONE);
-        success.findViewById(R.id.btnContinue).setOnClickListener(view -> {
-            startActivity(new Intent(this, HomeActivity.class)
-                    .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
-            finish();
-        });
+        success.findViewById(R.id.btnContinue).setOnClickListener(view -> goHome());
         success.show();
+    }
+
+    /** An earlier try went through, although its answer never arrived. */
+    private void showEarlierOrder(String code) {
+        order.setEnabled(false);
+        success = Dialogs.confirm(this, R.string.checkout_earlier_title,
+                getString(R.string.checkout_earlier_detail, code), R.string.checkout_go_home,
+                this::goHome);
+        success.setCancelable(false);
+        success.findViewById(R.id.btn_Refuse).setVisibility(View.GONE);
+    }
+
+    private void goHome() {
+        startActivity(new Intent(this, HomeActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP));
+        finish();
     }
 
     private EditText field(@IdRes int id) {

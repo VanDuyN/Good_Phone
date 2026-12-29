@@ -32,6 +32,7 @@ public final class ApiError {
     public static final String TOTAL_CHANGED = "TOTAL_CHANGED";
     public static final String STOCK_CHANGED = "STOCK_CHANGED";
     public static final String NOT_PURCHASED = "NOT_PURCHASED";
+    public static final String IDEMPOTENCY_KEY_REUSED = "IDEMPOTENCY_KEY_REUSED";
     public static final String TOO_MANY_REQUESTS = "TOO_MANY_REQUESTS";
     public static final String INVALID_STATUS_CHANGE = "INVALID_STATUS_CHANGE";
     public static final String FILE_TOO_LARGE = "FILE_TOO_LARGE";
@@ -76,6 +77,17 @@ public final class ApiError {
 
     public boolean is(String otherCode) {
         return code.equals(otherCode);
+    }
+
+    /** What the server says about one field, or null. */
+    @Nullable
+    public String detail(@NonNull String field) {
+        for (Detail detail : details) {
+            if (field.equals(detail.field)) {
+                return detail.message;
+            }
+        }
+        return null;
     }
 
     /** True when the server named this field in a validation error. */
