@@ -19,7 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.List;
 
-/** Where staff answer the reviews of all products. */
+/** Where staff answer the reviews of all products, or of one that is hidden from the shop. */
 @AndroidEntryPoint
 public class StaffReviewsActivity extends AppCompatActivity {
     private ActivityStaffReviewsBinding binding;

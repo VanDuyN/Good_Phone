@@ -43,7 +43,7 @@ Newest first. The app has not been released under a version number since the reb
 ### Fixed
 
 - Phone numbers that begin with 055 are accepted
-- The edit screen of a hidden product no longer offers its reviews, which the server does not show
+- The reviews of a hidden product open for staff instead of ending in an error
 - A late answer for one account no longer changes the sign-in of another, and lists no longer
   show an item twice when the page boundary moves
 - Passwords were stored readable in the database, and the staff role was only checked on the phone.

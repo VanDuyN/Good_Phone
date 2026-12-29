@@ -61,8 +61,6 @@ public class ProductEditActivity extends AppCompatActivity {
             binding.btnHistory.setVisibility(View.VISIBLE);
             binding.btnHistory.setOnClickListener(view -> Navigator.openProductHistory(this,
                     getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));
-            binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this,
-                    getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));
         }
         binding.btnClose.setOnClickListener(view -> finish());
         binding.btnSave.setOnClickListener(view -> save());
@@ -110,8 +108,14 @@ public class ProductEditActivity extends AppCompatActivity {
             state.showError(loaded.error, viewModel::load);
         } else {
             state.hide();
-            // The server shows the reviews of a hidden product to nobody.
-            binding.btnReviews.setVisibility(loaded.data.isHidden ? View.GONE : View.VISIBLE);
+            binding.btnReviews.setVisibility(View.VISIBLE);
+            binding.btnReviews.setOnClickListener(view -> {
+                if (loaded.data.isHidden) {
+                    Navigator.openHiddenProductReviews(this, loaded.data.id);
+                } else {
+                    Navigator.openReviews(this, loaded.data.id);
+                }
+            });
             if (viewModel.image() == null) {
                 ProductImages.load(binding.btnAddImageProduct, loaded.data.imageUrl);
             }
