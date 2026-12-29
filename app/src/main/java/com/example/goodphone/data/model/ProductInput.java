@@ -6,5 +6,7 @@ public class ProductInput {
     public String brand;
     public Long price;
     public Integer stock;
+    /** On an edit: the stock the screen loaded, so that sales made since are not undone. */
+    public Integer expectedStock;
     public ProductSpecs specs;
 }

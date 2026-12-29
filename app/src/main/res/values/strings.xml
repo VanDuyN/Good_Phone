@@ -117,4 +117,25 @@
     <string name="order_ship_detail">Chuyển đơn hàng này sang đang giao?</string>
     <string name="order_deliver_detail">Xác nhận đã giao đơn hàng này cho khách?</string>
     <string name="orders_search_hint">Mã đơn, tên hoặc số điện thoại</string>
+
+    <!-- Administration -->
+    <string name="save">Lưu</string>
+    <string name="product_edit">Sửa sản phẩm</string>
+    <string name="product_saving">Đang lưu sản phẩm, vui lòng chờ</string>
+    <string name="product_saved">Đã lưu sản phẩm</string>
+    <string name="product_deleted">Đã xóa sản phẩm</string>
+    <string name="product_delete_title">Xóa sản phẩm</string>
+    <string name="product_delete_detail">Xóa %1$s khỏi cửa hàng?</string>
+    <string name="product_image_not_saved">Đã lưu thông tin nhưng chưa tải được ảnh lên. Bấm Lưu để thử lại.</string>
+    <string name="product_image_unreadable">Không đọc được ảnh này</string>
+    <string name="product_name_invalid">Tên sản phẩm cần từ 1 đến 150 ký tự</string>
+    <string name="product_brand_invalid">Hãng cần từ 1 đến 50 ký tự</string>
+    <string name="product_price_invalid">Giá cần từ 1 đến 1 000 000 000</string>
+    <string name="product_stock_invalid">Số lượng cần từ 0 đến 100 000</string>
+    <string name="product_add_title">Thêm sản phẩm</string>
+    <string name="refresh">Tải lại</string>
+    <string name="product_image_pick">Chọn ảnh sản phẩm</string>
+    <string name="error_stock_changed">Tồn kho vừa thay đổi vì có khách đặt mua. Vui lòng kiểm tra lại số lượng rồi lưu.</string>
+    <string name="error_not_purchased">Chỉ khách đã nhận hàng mới đánh giá được sản phẩm này</string>
+    <string name="error_too_many_requests">Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.</string>
 </resources>

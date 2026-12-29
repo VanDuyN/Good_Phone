@@ -30,6 +30,9 @@ public final class ApiError {
     public static final String PRODUCT_UNAVAILABLE = "PRODUCT_UNAVAILABLE";
     public static final String CART_ITEM_MISSING = "CART_ITEM_MISSING";
     public static final String TOTAL_CHANGED = "TOTAL_CHANGED";
+    public static final String STOCK_CHANGED = "STOCK_CHANGED";
+    public static final String NOT_PURCHASED = "NOT_PURCHASED";
+    public static final String TOO_MANY_REQUESTS = "TOO_MANY_REQUESTS";
     public static final String INVALID_STATUS_CHANGE = "INVALID_STATUS_CHANGE";
     public static final String FILE_TOO_LARGE = "FILE_TOO_LARGE";
 

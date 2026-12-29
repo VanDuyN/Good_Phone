@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".fragment.Edit_Product"
+    tools:context=".ui.admin.ProductEditActivity"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:layout_gravity="center_vertical"
-    android:backgroundTint="@color/white"
-    android:background="@drawable/bg_line_green"
-    android:orientation="vertical">
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/add_Product_Fragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_vertical"
+        android:background="@drawable/bg_line_green"
+        android:orientation="vertical">
     <TextView
+        android:id="@+id/tv_product_edit_title"
         android:layout_width="match_parent"
         android:layout_weight="0.05"
         android:layout_height="0dp"
         android:padding="5dp"
         android:gravity="center_horizontal"
-        android:text="Sửa sản phẩm"
+        android:text="Thêm sản phẩm"
         android:textStyle="bold"
         android:textColor="@color/white"
         android:textSize="27dp"
@@ -22,14 +28,11 @@
         android:backgroundTint="@color/green_dark"/>
 
     <ScrollView
-        android:background="@drawable/bg_line_green"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:scrollbars="none"
         android:layout_weight="0.9">
 
         <LinearLayout
-
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical">
@@ -66,11 +69,12 @@
                             android:text="Tên sản phẩm" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Name_Product"
+                            android:id="@+id/edt_Add_Name_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -85,12 +89,12 @@
                             android:text="Hãng" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Production_Company_Product"
+                            android:id="@+id/edt_Add_Production_Company_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Samsung"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -107,17 +111,19 @@
                             android:text="Giá" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Price_Product"
+                            android:id="@+id/edt_Add_Price_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="25000000"
+                            android:inputType="number"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
 
                     <TableRow android:layout_marginBottom="3dp">
+
                         <TextView
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
@@ -126,12 +132,13 @@
                             android:text="Số lượng" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Quantity_Product"
+                            android:id="@+id/edt_Add_Quantity_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="200"
+                            android:hint="Nhập..."
+                            android:inputType="number"
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -151,7 +158,8 @@
                             android:layout_weight="1">
 
                             <ImageButton
-                                android:id="@+id/btn_Edit_Image_Product"
+                                android:id="@+id/btn_Add_Image_Product"
+                                android:contentDescription="@string/product_image_pick"
                                 android:layout_width="50dp"
                                 android:layout_height="50dp"
                                 android:layout_margin="1dp"
@@ -196,12 +204,12 @@
                             android:text="Kích thước màn hình" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Screen_Size_Product"
+                            android:id="@+id/edt_Add_Screen_Size_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="6.1 inches"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -216,12 +224,12 @@
                             android:text="Công nghệ màn hình" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Screen_Technology_Product"
+                            android:id="@+id/edt_Add_Screen_Technology_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Super Retina XDR OLED"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -236,12 +244,12 @@
                             android:text="Tính năng màn hình" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Screen_Feature_Product"
+                            android:id="@+id/edt_Add_Screen_Feature_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Màn OLED 1.5K\nTần số quét 144 Hz\nDolby Vision, HDR10+"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -280,12 +288,12 @@
                             android:text="Camera sau" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Rear_Camera_Product"
+                            android:id="@+id/edt_Add_Rear_Camera_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Camera chính góc rộng: 50 MP, 1/1.22\nCamera góc siêu rộng: 12 MP\nCamera Tele: 50 MP"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -300,12 +308,12 @@
                             android:text="Quay video" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Video_Rear_Camera_Product"
+                            android:id="@+id/edt_Add_Video_Rear_Camera_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="8K@24fps (HDR)\n4K@24/30/60fp\n1080p@30/120/240/960fps\n1080p@1920fps, gyro-EIS"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -345,12 +353,12 @@
                             android:text="Camera trước" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Front_Camera_Product"
+                            android:id="@+id/edt_Add_Front_Camera_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="20 MP"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -365,12 +373,12 @@
                             android:text="Quay video trước" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Video_Front_Camera_Product"
+                            android:id="@+id/edt_Add_Video_Front_Camera_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="1080p@30fps"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -408,12 +416,12 @@
                             android:text="Chipset" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Chipset_Product"
+                            android:id="@+id/edt_Add_Chipset_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Dimensity 8200"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -453,7 +461,7 @@
                             android:text="Dung Lượng\nRAM" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Ram_Product"
+                            android:id="@+id/edt_Add_Ram_Product"
                             android:layout_width="0dp"
                             android:layout_gravity="center_vertical"
                             android:layout_weight="1"
@@ -461,7 +469,7 @@
                             android:paddingLeft="3dp"
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
-                            android:text="5000 mAh"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -476,12 +484,12 @@
                             android:text="Bộ nhớ trong" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Rom_Product"
+                            android:id="@+id/edt_Add_Rom_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="256 GB"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -521,12 +529,12 @@
                             android:text="Pin" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Pin_Product"
+                            android:id="@+id/edt_Add_Pin_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="12 GB"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -541,12 +549,12 @@
                             android:text="Công nghệ sạc" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Charger_Product"
+                            android:id="@+id/edt_Add_Charger_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Sạc nhanh 67 W"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -585,12 +593,12 @@
                             android:text="Hệ điều hành" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Operating_System_Product"
+                            android:id="@+id/edt_Add_Operating_System_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Android 13"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -606,12 +614,13 @@
                             android:text="Hỗ trợ mạng" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Network_Support_Product"
+                            android:id="@+id/edt_Add_Network_Support_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="5G"
+
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -628,12 +637,12 @@
                             android:text="Wifi" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Wifi_Product"
+                            android:id="@+id/edt_Add_Wifi_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Wifi 6"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -648,12 +657,12 @@
                             android:text="Bluetooth" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Bluetooth_Product"
+                            android:id="@+id/edt_Add_Bluetooth_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="v5.3"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -669,12 +678,12 @@
                             android:text="GPS" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_GPS_Product"
+                            android:id="@+id/edt_Add_GPS_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="GPS (L1+L5), GLONASS (G1), BDS (B1I+B1c+B2a), GALILEO (E1+E5a), QZSS (L1+L5), NavIC (L5)"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -713,12 +722,12 @@
                             android:text="Chỉ số kháng nước, bụi" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Waterproof_Product"
+                            android:id="@+id/edt_Add_Waterproof_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="IP68"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
@@ -733,42 +742,16 @@
                             android:text="Công nghệ âm thanh" />
 
                         <EditText
-                            android:id="@+id/edt_Edit_Audio_Technology_Product"
+                            android:id="@+id/edt_Add_Audio_Technology_Product"
                             android:layout_width="0dp"
                             android:layout_weight="1"
                             android:background="@drawable/bg_line_green"
                             android:padding="3dp"
-                            android:text="Loa âm thanh nổi"
+                            android:hint="Nhập..."
                             android:textColor="@color/black_600"
                             android:textSize="13.5dp" />
                     </TableRow>
                 </TableLayout>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="8dp"
-                    android:text="Thêm thông tin"
-                    android:textColor="@color/black_700"
-                    android:textSize="20dp"
-                    android:textStyle="bold" />
-
-                <EditText
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="3dp"
-                    android:background="@drawable/bg_line_green"
-                    android:textStyle="normal"
-                    android:layout_weight="1"
-                    android:textSize="13.5dp"
-                    android:textColor="@color/black_600"
-                    android:hint="Nhập..." />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
@@ -781,23 +764,30 @@
         <Button
             android:background="@drawable/shape_green_dark_radiusbottom"
             android:textColor="@color/white"
-            android:id="@+id/btn_Edit_Close"
+            android:id="@+id/btn_Close"
             android:layout_width="0dp"
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
-            android:text="Hủy"
+            android:text="Đóng"
             android:textSize="23dp"
             android:textAllCaps="false"/>
         <Button
             android:background="@drawable/shape_green_dark_radiusbottom"
             android:textColor="@color/white"
-            android:id="@+id/btn_Edit_Save"
+            android:id="@+id/btn_Save"
             android:layout_width="0dp"
             android:layout_weight="0.5"
             android:layout_height="wrap_content"
-            android:text="Lưu"
+            android:text="Thêm"
             android:textSize="23dp"
             android:textAllCaps="false"/>
 
     </LinearLayout>
-</LinearLayout>
+    </LinearLayout>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/product_edit_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>

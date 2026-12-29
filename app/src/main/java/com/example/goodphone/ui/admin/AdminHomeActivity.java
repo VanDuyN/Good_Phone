@@ -7,7 +7,6 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.goodphone.AppContainer;
-import com.example.goodphone.QLSanPhamActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.common.Dialogs;
@@ -18,7 +17,7 @@ public class AdminHomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_home);
-        open(R.id.btnQLSP, QLSanPhamActivity.class);
+        open(R.id.btnQLSP, AdminProductsActivity.class);
         open(R.id.btn_Shipping, AdminOrdersActivity.class);
         open(R.id.btn_Profile_Admin, ProfileActivity.class);
         findViewById(R.id.btnQLKH).setOnClickListener(view ->
