@@ -23,7 +23,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.goodphone.adapter.Cart_Adapter;
 import com.example.goodphone.adapter.Payment_Adapter;
 import com.example.goodphone.dialog.Dialog_Other;
 import com.example.goodphone.dialog.Dialog_Successful_Payment;
