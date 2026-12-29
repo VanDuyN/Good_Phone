@@ -3,12 +3,10 @@ package com.example.goodphone.ui.checkout;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.IdRes;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -20,45 +18,42 @@ import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.databinding.ActivityCheckoutBinding;
+import com.example.goodphone.databinding.DialogOrderPlacedBinding;
 import com.example.goodphone.domain.CheckoutForm;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/** Delivery details and price of an order, for one product or for the ticked cart lines. */
+/** Delivery details and price of an binding.btnOderPayment, for one product or for the ticked cart lines. */
 @AndroidEntryPoint
 public class CheckoutActivity extends AppCompatActivity {
+    private ActivityCheckoutBinding binding;
     private CheckoutViewModel viewModel;
-    private StateView state;
-    private View content;
-    private Button order;
     private BusyDialog busy;
     private Dialog success;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_checkout);
+        binding = ActivityCheckoutBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(CheckoutViewModel.class);
-        state = findViewById(R.id.checkout_state);
-        content = findViewById(R.id.checkout_content);
-        order = findViewById(R.id.btn_Oder_Payment);
         busy = new BusyDialog(this, R.string.placing_order);
 
-        RecyclerView list = findViewById(R.id.rcv_Payment);
+        RecyclerView list = binding.rcvPayment;
         list.setLayoutManager(new LinearLayoutManager(this));
-        findViewById(R.id.ic_back).setOnClickListener(view -> finish());
-        order.setOnClickListener(view -> confirm());
+        binding.icBack.setOnClickListener(view -> finish());
+        binding.btnOderPayment.setOnClickListener(view -> confirm());
         User user = viewModel.customer();
         if (savedInstanceState == null && user != null) {
-            field(R.id.edt_Name_Payment).setText(user.fullName());
-            field(R.id.edt_PhoneNumber_Payment).setText(user.phone);
+            binding.edtNamePayment.setText(user.fullName());
+            binding.edtPhoneNumberPayment.setText(user.phone);
         }
 
         viewModel.quote().observe(this, quote -> show(quote, list));
@@ -76,58 +71,58 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private void show(UiState<Quote> loaded, RecyclerView list) {
         Quote quote = loaded.data;
-        content.setVisibility(quote == null ? View.GONE : View.VISIBLE);
-        order.setEnabled(viewModel.canPlace());
+        binding.checkoutContent.setVisibility(quote == null ? View.GONE : View.VISIBLE);
+        binding.btnOderPayment.setEnabled(viewModel.canPlace());
         if (loaded.isLoading()) {
-            state.showLoading();
+            binding.checkoutState.showLoading();
         } else if (loaded.error != null) {
-            state.showError(loaded.error, viewModel::loadQuote);
+            binding.checkoutState.showError(loaded.error, viewModel::loadQuote);
         } else {
-            state.hide();
+            binding.checkoutState.hide();
             list.setAdapter(new CheckoutAdapter(quote.items));
-            text(R.id.tv_SumPrice_Product_Payment, Money.format(quote.subtotal));
-            text(R.id.tv_ShippingFee_Payment, Money.format(quote.shippingFee));
-            text(R.id.tvSumPrice_Payment, Money.format(quote.total));
+            text(binding.tvSumPriceProductPayment, Money.format(quote.subtotal));
+            text(binding.tvShippingFeePayment, Money.format(quote.shippingFee));
+            text(binding.tvSumPricePayment, Money.format(quote.total));
         }
-        text(R.id.pricePayment, quote == null ? "—" : Money.format(quote.total));
+        text(binding.pricePayment, quote == null ? "—" : Money.format(quote.total));
     }
 
     /** Leaves alone whatever the customer has typed while the address was on its way. */
     private void fill(Address address) {
-        fillIfEmpty(R.id.edt_District_Payment, address.district);
-        fillIfEmpty(R.id.edt_Wards_Payment, address.ward);
-        fillIfEmpty(R.id.edt_HouseNumber_Payment, address.street);
+        fillIfEmpty(binding.edtDistrictPayment, address.district);
+        fillIfEmpty(binding.edtWardsPayment, address.ward);
+        fillIfEmpty(binding.edtHouseNumberPayment, address.street);
     }
 
-    private void fillIfEmpty(@IdRes int id, String value) {
-        if (field(id).length() == 0) {
-            field(id).setText(value);
+    private void fillIfEmpty(EditText field, String value) {
+        if (field.length() == 0) {
+            field.setText(value);
         }
     }
 
     private void confirm() {
-        CheckoutForm form = new CheckoutForm(typed(R.id.edt_Name_Payment),
-                typed(R.id.edt_PhoneNumber_Payment), typed(R.id.edt_District_Payment),
-                typed(R.id.edt_Wards_Payment), typed(R.id.edt_HouseNumber_Payment),
-                typed(R.id.edt_NoteAddress_Payment));
+        CheckoutForm form = new CheckoutForm(typed(binding.edtNamePayment),
+                typed(binding.edtPhoneNumberPayment), typed(binding.edtDistrictPayment),
+                typed(binding.edtWardsPayment), typed(binding.edtHouseNumberPayment),
+                typed(binding.edtNoteAddressPayment));
         switch (form.check()) {
             case NAME:
-                reject(R.id.edt_Name_Payment, R.string.checkout_name_invalid);
+                reject(binding.edtNamePayment, R.string.checkout_name_invalid);
                 break;
             case PHONE:
-                reject(R.id.edt_PhoneNumber_Payment, R.string.invalid_phone);
+                reject(binding.edtPhoneNumberPayment, R.string.invalid_phone);
                 break;
             case DISTRICT:
-                reject(R.id.edt_District_Payment, R.string.address_part_invalid);
+                reject(binding.edtDistrictPayment, R.string.address_part_invalid);
                 break;
             case WARD:
-                reject(R.id.edt_Wards_Payment, R.string.address_part_invalid);
+                reject(binding.edtWardsPayment, R.string.address_part_invalid);
                 break;
             case STREET:
-                reject(R.id.edt_HouseNumber_Payment, R.string.address_part_invalid);
+                reject(binding.edtHouseNumberPayment, R.string.address_part_invalid);
                 break;
             case NOTE:
-                reject(R.id.edt_NoteAddress_Payment, R.string.checkout_note_invalid);
+                reject(binding.edtNoteAddressPayment, R.string.checkout_note_invalid);
                 break;
             default:
                 Dialogs.confirm(this, R.string.checkout_confirm_title,
@@ -136,36 +131,36 @@ public class CheckoutActivity extends AppCompatActivity {
         }
     }
 
-    private void reject(@IdRes int id, @StringRes int message) {
-        field(id).setError(getString(message));
-        field(id).requestFocus();
+    private void reject(EditText field, @StringRes int message) {
+        field.setError(getString(message));
+        field.requestFocus();
     }
 
     private void showPlaced(Order placed) {
-        order.setEnabled(false);
-        success = Dialogs.create(this, R.layout.dialog_order_placed);
+        binding.btnOderPayment.setEnabled(false);
+        success = Dialogs.create(this);
+        DialogOrderPlacedBinding views =
+                Dialogs.setContent(success, DialogOrderPlacedBinding::inflate);
         success.setCancelable(false);
-        set(success, R.id.tv_idOther, placed.code);
-        set(success, R.id.tv_DateTime, Timestamps.format(placed.createdAt));
-        set(success, R.id.tvPhoneNumber, placed.phone);
-        set(success, R.id.tvNameUser, placed.recipientName);
-        set(success, R.id.tvAddress, placed.shippingAddress == null
+        views.tvIdOther.setText(placed.code);
+        views.tvDateTime.setText(Timestamps.format(placed.createdAt));
+        views.tvPhoneNumber.setText(placed.phone);
+        views.tvNameUser.setText(placed.recipientName);
+        views.tvAddress.setText(placed.shippingAddress == null
                 ? "" : placed.shippingAddress.singleLine());
-        set(success, R.id.tvSumPrice, Money.format(placed.total));
-        success.findViewById(R.id.guest_order_hint)
-                .setVisibility(placed.isGuest ? View.VISIBLE : View.GONE);
-        success.findViewById(R.id.btnContinue).setOnClickListener(view -> goHome());
+        views.tvSumPrice.setText(Money.format(placed.total));
+        views.guestOrderHint.setVisibility(placed.isGuest ? View.VISIBLE : View.GONE);
+        views.btnContinue.setOnClickListener(view -> goHome());
         success.show();
     }
 
     /** An earlier try went through, although its answer never arrived. */
     private void showEarlierOrder(String code) {
-        order.setEnabled(false);
-        success = Dialogs.confirm(this, R.string.checkout_earlier_title,
+        binding.btnOderPayment.setEnabled(false);
+        success = Dialogs.inform(this, R.string.checkout_earlier_title,
                 getString(R.string.checkout_earlier_detail, code), R.string.checkout_go_home,
                 this::goHome);
         success.setCancelable(false);
-        success.findViewById(R.id.btn_Refuse).setVisibility(View.GONE);
     }
 
     private void goHome() {
@@ -173,21 +168,14 @@ public class CheckoutActivity extends AppCompatActivity {
         finish();
     }
 
-    private EditText field(@IdRes int id) {
-        return findViewById(id);
+    private String typed(EditText field) {
+        return field.getText().toString();
     }
 
-    private String typed(@IdRes int id) {
-        return field(id).getText().toString();
+    private void text(TextView view, String value) {
+        view.setText(value);
     }
 
-    private void text(@IdRes int id, String value) {
-        ((TextView) findViewById(id)).setText(value);
-    }
-
-    private static void set(Dialog dialog, @IdRes int id, String value) {
-        ((TextView) dialog.findViewById(id)).setText(value);
-    }
 
     @Override
     protected void onDestroy() {

@@ -8,7 +8,7 @@ import android.view.WindowManager;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.R;
+import com.example.goodphone.databinding.ActivitySplashBinding;
 import com.example.goodphone.ui.common.Navigator;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -25,7 +25,7 @@ public class SplashActivity extends AppCompatActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_splash);
+        setContentView(ActivitySplashBinding.inflate(getLayoutInflater()).getRoot());
 
         SplashViewModel viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
         handler.postDelayed(() -> Navigator.start(this, viewModel.user()), SHOWN_FOR_MS);

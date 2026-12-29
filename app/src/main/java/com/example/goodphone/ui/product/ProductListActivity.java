@@ -8,14 +8,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.databinding.ActivityProductListBinding;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.SearchInput;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -25,21 +24,20 @@ import java.util.List;
 /** All products, one brand, or the result of a search. */
 @AndroidEntryPoint
 public class ProductListActivity extends AppCompatActivity {
+    private ActivityProductListBinding binding;
     private static final int COLUMNS = 2;
 
     private final ProductAdapter adapter = new ProductAdapter(
             product -> Navigator.openProduct(this, product.id));
     private ProductListViewModel viewModel;
-    private RecyclerView list;
-    private StateView state;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_product_list);
+        binding = ActivityProductListBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ProductListViewModel.class);
-        state = findViewById(R.id.product_list_state);
-        findViewById(R.id.btnExitProduct).setOnClickListener(view -> finish());
+        binding.btnExitProduct.setOnClickListener(view -> finish());
         bindList();
         bindSearch();
         viewModel.items().observe(this, this::show);
@@ -52,29 +50,28 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void bindList() {
-        list = findViewById(R.id.recycleView_product);
-        list.setLayoutManager(new GridLayoutManager(this, COLUMNS));
-        list.setAdapter(adapter);
-        list.addOnScrollListener(new LoadMoreListener(viewModel));
+        binding.recycleViewProduct.setLayoutManager(new GridLayoutManager(this, COLUMNS));
+        binding.recycleViewProduct.setAdapter(adapter);
+        binding.recycleViewProduct.addOnScrollListener(new LoadMoreListener(viewModel));
     }
 
     private void bindSearch() {
-        SearchView search = findViewById(R.id.search_view_product);
+        SearchView search = binding.searchViewProduct;
         search.setQuery(viewModel.query().text, false);
         SearchInput.bind(search, viewModel::search);
     }
 
     private void show(UiState<List<ProductSummary>> items) {
         boolean filled = items.data != null && !items.data.isEmpty();
-        list.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.recycleViewProduct.setVisibility(filled ? View.VISIBLE : View.GONE);
         if (items.isLoading()) {
-            state.showLoading();
+            binding.productListState.showLoading();
         } else if (items.error != null) {
-            state.showError(items.error, viewModel::reload);
+            binding.productListState.showError(items.error, viewModel::reload);
         } else if (!filled) {
-            state.showEmpty(R.string.no_products);
+            binding.productListState.showEmpty(R.string.no_products);
         } else {
-            state.hide();
+            binding.productListState.hide();
         }
         if (items.data != null) {
             adapter.submitList(items.data);

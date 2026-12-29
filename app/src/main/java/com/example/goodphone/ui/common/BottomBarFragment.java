@@ -3,7 +3,6 @@ package com.example.goodphone.ui.common;
 import android.os.Bundle;
 import android.view.View;
 
-import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
@@ -11,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
+import com.example.goodphone.databinding.FragmentBottomBarBinding;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -26,14 +26,14 @@ public class BottomBarFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         viewModel = new ViewModelProvider(this).get(BottomBarViewModel.class);
-        bind(view, R.id.btnBar_Home, Navigator.Tab.HOME, false);
-        bind(view, R.id.btnBar_Cart, Navigator.Tab.CART, true);
-        bind(view, R.id.btnBar_Convert, Navigator.Tab.ORDERS, true);
-        bind(view, R.id.btnBar_Profile, Navigator.Tab.PROFILE, false);
+        FragmentBottomBarBinding binding = FragmentBottomBarBinding.bind(view);
+        bind(binding.btnBarHome, Navigator.Tab.HOME, false);
+        bind(binding.btnBarCart, Navigator.Tab.CART, true);
+        bind(binding.btnBarConvert, Navigator.Tab.ORDERS, true);
+        bind(binding.btnBarProfile, Navigator.Tab.PROFILE, false);
     }
 
-    private void bind(View bar, @IdRes int id, Navigator.Tab tab, boolean needsAccount) {
-        View button = bar.findViewById(id);
+    private void bind(View button, Navigator.Tab tab, boolean needsAccount) {
         boolean current = tab.isShownBy(requireActivity());
         button.setSelected(current);
         button.setBackgroundColor(ContextCompat.getColor(requireContext(),

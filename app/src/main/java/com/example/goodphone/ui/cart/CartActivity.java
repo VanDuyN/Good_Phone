@@ -2,52 +2,43 @@ package com.example.goodphone.ui.cart;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
+import com.example.goodphone.databinding.ActivityCartBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class CartActivity extends AppCompatActivity implements CartAdapter.Listener {
+    private ActivityCartBinding binding;
     private CartViewModel viewModel;
     private CartAdapter adapter;
-    private RecyclerView list;
-    private StateView state;
-    private CheckBox selectAll;
-    private Button order;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_cart);
+        binding = ActivityCartBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(CartViewModel.class);
-        state = findViewById(R.id.cart_state);
-        selectAll = findViewById(R.id.checkbox_Select_All);
-        order = findViewById(R.id.btn_Oder_Cart);
         adapter = new CartAdapter(viewModel.selection(), this);
-        list = findViewById(R.id.rcv_Cart);
-        list.setLayoutManager(new LinearLayoutManager(this));
-        list.setAdapter(adapter);
+        binding.rcvCart.setLayoutManager(new LinearLayoutManager(this));
+        binding.rcvCart.setAdapter(adapter);
 
-        selectAll.setOnClickListener(view -> viewModel.tickAll(selectAll.isChecked()));
-        order.setOnClickListener(view -> checkOut());
+        binding.checkboxSelectAll.setOnClickListener(view ->
+                viewModel.tickAll(binding.checkboxSelectAll.isChecked()));
+        binding.btnOderCart.setOnClickListener(view -> checkOut());
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.navigation_bar, new BottomBarFragment()).commit();
@@ -70,22 +61,22 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
     private void show(UiState<Cart> loaded) {
         Cart cart = loaded.data;
         boolean filled = cart != null && !cart.items.isEmpty();
-        list.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.rcvCart.setVisibility(filled ? View.VISIBLE : View.GONE);
         if (loaded.isLoading()) {
-            state.showLoading();
+            binding.cartState.showLoading();
         } else if (loaded.error != null) {
-            state.showError(loaded.error, viewModel::load);
+            binding.cartState.showError(loaded.error, viewModel::load);
         } else if (!filled) {
-            state.showEmpty(R.string.cart_empty, R.string.cart_empty_action, this::goShopping);
+            binding.cartState.showEmpty(R.string.cart_empty, R.string.cart_empty_action, this::goShopping);
         } else {
-            state.hide();
+            binding.cartState.hide();
         }
         if (cart != null) {
             adapter.show(cart.items);
         }
-        selectAll.setEnabled(filled);
-        selectAll.setChecked(filled && viewModel.selection().isAll(cart));
-        ((TextView) findViewById(R.id.priceTemp)).setText(
+        binding.checkboxSelectAll.setEnabled(filled);
+        binding.checkboxSelectAll.setChecked(filled && viewModel.selection().isAll(cart));
+        binding.priceTemp.setText(
                 Money.format(cart == null ? 0 : viewModel.selection().total(cart)));
     }
 

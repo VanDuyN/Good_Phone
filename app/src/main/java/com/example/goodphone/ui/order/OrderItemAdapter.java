@@ -1,22 +1,19 @@
 package com.example.goodphone.ui.order;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.R;
 import com.example.goodphone.data.model.OrderItem;
+import com.example.goodphone.databinding.ItemCheckoutProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
 import java.util.List;
 
-/** The products of an order, at the price they were bought for. */
+/** The products of an order, at the binding.tvPriceProductPayment they were bought for. */
 class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
     private final List<OrderItem> items;
 
@@ -27,18 +24,18 @@ class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_checkout_product, parent, false));
+        return new Holder(ItemCheckoutProductBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         OrderItem item = items.get(position);
-        holder.name.setText(item.name);
-        holder.price.setText(Money.format(item.unitPrice));
-        holder.quantity.setText(String.valueOf(item.quantity));
-        holder.image.setContentDescription(item.name);
-        ProductImages.load(holder.image, item.imageUrl);
+        holder.binding.tvNameProductPayment.setText(item.name);
+        holder.binding.tvPriceProductPayment.setText(Money.format(item.unitPrice));
+        holder.binding.tvQuantityProductPayment.setText(String.valueOf(item.quantity));
+        holder.binding.imgProductPayment.setContentDescription(item.name);
+        ProductImages.load(holder.binding.imgProductPayment, item.imageUrl);
     }
 
     @Override
@@ -47,17 +44,11 @@ class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
     }
 
     static class Holder extends RecyclerView.ViewHolder {
-        private final ImageView image;
-        private final TextView name;
-        private final TextView price;
-        private final TextView quantity;
+        private final ItemCheckoutProductBinding binding;
 
-        Holder(@NonNull View view) {
-            super(view);
-            image = view.findViewById(R.id.img_Product_Payment);
-            name = view.findViewById(R.id.tv_Name_Product_Payment);
-            price = view.findViewById(R.id.tv_Price_Product_Payment);
-            quantity = view.findViewById(R.id.tv_Quantity_Product_Payment);
+        Holder(@NonNull ItemCheckoutProductBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
         }
     }
 }

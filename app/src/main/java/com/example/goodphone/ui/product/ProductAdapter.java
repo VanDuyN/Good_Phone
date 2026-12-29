@@ -1,10 +1,7 @@
 package com.example.goodphone.ui.product;
 
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.DiffUtil;
@@ -13,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.databinding.ItemProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
@@ -52,8 +50,8 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
     @NonNull
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_product, parent, false));
+        return new Holder(ItemProductBinding.inflate(
+                LayoutInflater.from(parent.getContext()), parent, false));
     }
 
     @Override
@@ -62,28 +60,22 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
     }
 
     class Holder extends RecyclerView.ViewHolder {
-        private final ImageView image;
-        private final TextView name;
-        private final TextView price;
-        private final TextView rating;
-        private final TextView sold;
+        private final ItemProductBinding binding;
 
-        Holder(@NonNull View view) {
-            super(view);
-            image = view.findViewById(R.id.img_Product_Item);
-            name = view.findViewById(R.id.tv_Name_Product_Item);
-            price = view.findViewById(R.id.tv_Price_Product_Item);
-            rating = view.findViewById(R.id.tv_Rating_Item);
-            sold = view.findViewById(R.id.tv_Sold_Item);
+        Holder(@NonNull ItemProductBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
         }
 
         void bind(ProductSummary product) {
-            name.setText(product.name);
-            price.setText(Money.format(product.price));
-            rating.setText(itemView.getResources().getString(R.string.rating_value, product.rating));
-            sold.setText(itemView.getResources().getString(R.string.sold_count, product.sold));
-            image.setContentDescription(product.name);
-            ProductImages.load(image, product.imageUrl);
+            binding.tvNameProductItem.setText(product.name);
+            binding.tvPriceProductItem.setText(Money.format(product.price));
+            binding.tvRatingItem.setText(itemView.getResources()
+                    .getString(R.string.rating_value, product.rating));
+            binding.tvSoldItem.setText(itemView.getResources()
+                    .getString(R.string.sold_count, product.sold));
+            binding.imgProductItem.setContentDescription(product.name);
+            ProductImages.load(binding.imgProductItem, product.imageUrl);
             itemView.setOnClickListener(view -> listener.onOpen(product));
         }
     }

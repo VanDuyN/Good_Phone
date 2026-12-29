@@ -3,7 +3,6 @@ package com.example.goodphone.ui.profile;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,17 +13,13 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.databinding.FragmentEditProfileBinding;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class EditProfileFragment extends Fragment {
-    private EditText lastName;
-    private EditText firstName;
-    private EditText phone;
-    private EditText street;
-    private EditText ward;
-    private EditText district;
+    private FragmentEditProfileBinding binding;
     private boolean addressFilled;
 
     public EditProfileFragment() {
@@ -33,37 +28,38 @@ public class EditProfileFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        lastName = view.findViewById(R.id.edt_LastName_edit_Profile);
-        firstName = view.findViewById(R.id.edt_FirstName_edit_Profile);
-        phone = view.findViewById(R.id.edt_PhoneNumber_edit_Profile);
-        street = view.findViewById(R.id.edt_Address_Number_Profile);
-        ward = view.findViewById(R.id.edt_Address_Wards_Profile);
-        district = view.findViewById(R.id.edt_Address_District_Profile);
+        binding = FragmentEditProfileBinding.bind(view);
 
         ProfileViewModel viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         // After a rotation the fields restore what the user typed, so they are filled only once.
         addressFilled = savedInstanceState != null;
         User user = viewModel.user().getValue();
         if (user != null) {
-            ((TextView) view.findViewById(R.id.tv_Email_edit_Profile)).setText(user.email);
-            ((TextView) view.findViewById(R.id.tv_Role_edit_Profile))
+            binding.tvEmailEditProfile.setText(user.email);
+            binding.tvRoleEditProfile
                     .setText(user.isAdmin() ? R.string.role_admin : R.string.role_customer);
             if (savedInstanceState == null) {
-                lastName.setText(user.lastName);
-                firstName.setText(user.firstName);
-                phone.setText(user.phone);
+                binding.edtLastNameEditProfile.setText(user.lastName);
+                binding.edtFirstNameEditProfile.setText(user.firstName);
+                binding.edtPhoneNumberEditProfile.setText(user.phone);
             }
         }
         viewModel.address().observe(getViewLifecycleOwner(), this::fillAddress);
 
-        View save = view.findViewById(R.id.btn_Save_Profile);
-        save.setOnClickListener(button -> viewModel.save(readAccount(), readAddress()));
-        viewModel.busy().observe(getViewLifecycleOwner(), busy -> save.setEnabled(!busy));
+        binding.btnSaveProfile.setOnClickListener(button -> viewModel.save(readAccount(), readAddress()));
+        viewModel.busy().observe(getViewLifecycleOwner(), busy ->
+                binding.btnSaveProfile.setEnabled(!busy));
         viewModel.saved().observe(getViewLifecycleOwner(), event -> {
             if (event.take() != null) {
                 getParentFragmentManager().popBackStack();
             }
         });
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 
     private void fillAddress(@Nullable Address address) {
@@ -72,24 +68,24 @@ public class EditProfileFragment extends Fragment {
             return;
         }
         addressFilled = true;
-        street.setText(address.street);
-        ward.setText(address.ward);
-        district.setText(address.district);
+        binding.edtAddressNumberProfile.setText(address.street);
+        binding.edtAddressWardsProfile.setText(address.ward);
+        binding.edtAddressDistrictProfile.setText(address.district);
     }
 
     private Requests.UpdateProfile readAccount() {
         Requests.UpdateProfile changes = new Requests.UpdateProfile();
-        changes.lastName = text(lastName);
-        changes.firstName = text(firstName);
-        changes.phone = text(phone);
+        changes.lastName = text(binding.edtLastNameEditProfile);
+        changes.firstName = text(binding.edtFirstNameEditProfile);
+        changes.phone = text(binding.edtPhoneNumberEditProfile);
         return changes;
     }
 
     @Nullable
     private Address readAddress() {
-        String streetText = text(street);
-        String wardText = text(ward);
-        String districtText = text(district);
+        String streetText = text(binding.edtAddressNumberProfile);
+        String wardText = text(binding.edtAddressWardsProfile);
+        String districtText = text(binding.edtAddressDistrictProfile);
         if (streetText.isEmpty() && wardText.isEmpty() && districtText.isEmpty()) {
             return null;
         }

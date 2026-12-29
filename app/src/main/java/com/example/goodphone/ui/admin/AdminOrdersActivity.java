@@ -6,20 +6,24 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
+import com.example.goodphone.databinding.ActivityAdminOrdersBinding;
 import com.example.goodphone.domain.OrderStatus;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.order.OrderListActivity;
+import com.example.goodphone.ui.order.OrderListViews;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 /** Every customer's orders, with the buttons that move them on. */
 @AndroidEntryPoint
 public class AdminOrdersActivity extends OrderListActivity {
+    private ActivityAdminOrdersBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        findViewById(R.id.ic_back).setOnClickListener(view -> finish());
-        SearchInput.bind(findViewById(R.id.search_view_order), viewModel::search);
+        binding.icBack.setOnClickListener(view -> finish());
+        SearchInput.bind(binding.searchViewOrder, viewModel::search);
     }
 
     @Override
@@ -28,9 +32,11 @@ public class AdminOrdersActivity extends OrderListActivity {
         viewModel.refresh();
     }
 
+    @NonNull
     @Override
-    protected int screen() {
-        return R.layout.activity_admin_orders;
+    protected OrderListViews inflateViews() {
+        binding = ActivityAdminOrdersBinding.inflate(getLayoutInflater());
+        return new OrderListViews(binding);
     }
 
     @Override

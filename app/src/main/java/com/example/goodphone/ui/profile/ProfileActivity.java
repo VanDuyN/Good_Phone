@@ -9,21 +9,22 @@ import androidx.fragment.app.FragmentManager;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
+import com.example.goodphone.databinding.ActivityProfileBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class ProfileActivity extends AppCompatActivity {
+    private ActivityProfileBinding binding;
     private ProfileViewModel viewModel;
-    private View editButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_profile);
+        binding = ActivityProfileBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ProfileViewModel.class);
-        editButton = findViewById(R.id.btn_editProfile);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -36,11 +37,11 @@ public class ProfileActivity extends AppCompatActivity {
             }
         }
 
-        View exit = findViewById(R.id.btn_Exit_Profile);
+        View exit = binding.btnExitProfile;
         exit.setVisibility(viewModel.isAdmin() ? View.VISIBLE : View.GONE);
         exit.setOnClickListener(view -> finish());
 
-        editButton.setOnClickListener(view -> getSupportFragmentManager().beginTransaction()
+        binding.btnEditProfile.setOnClickListener(view -> getSupportFragmentManager().beginTransaction()
                 .replace(R.id.layout_profile, new EditProfileFragment())
                 .addToBackStack(null)
                 .commit());
@@ -59,9 +60,9 @@ public class ProfileActivity extends AppCompatActivity {
         FragmentManager fragments = getSupportFragmentManager();
         boolean editing = fragments.getBackStackEntryCount() > 0;
         if (!viewModel.isSignedIn()) {
-            editButton.setVisibility(View.GONE);
+            binding.btnEditProfile.setVisibility(View.GONE);
         } else {
-            editButton.setVisibility(editing ? View.INVISIBLE : View.VISIBLE);
+            binding.btnEditProfile.setVisibility(editing ? View.INVISIBLE : View.VISIBLE);
         }
     }
 }
