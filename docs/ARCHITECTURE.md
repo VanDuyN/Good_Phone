@@ -47,7 +47,7 @@ line that calls a repository. Rules that need no data access are plain classes i
 | UI state | ViewModel, LiveData, `SavedStateHandle` | Survives rotation; needs no coroutine or Rx runtime in a Java app |
 | Dependency injection | Hilt 2.58 | Hands intent extras to ViewModels and checks the graph at compile time. From 2.59 on it requires AGP 9 |
 | Navigation | `Navigator`, one class for all Activity starts | See the table below |
-| Network | Retrofit, OkHttp, Gson | Typed calls; one interceptor adds the token and renews it after a 401 |
+| Network | Retrofit, OkHttp, Gson | Typed calls; one interceptor adds the token and renews it after a 401. OkHttp keeps the answers that the server allows to keep, products and brands, and asks each time whether they changed |
 | Session storage | AES-GCM with an Android Keystore key | Tokens are unreadable in a copy of the app's files |
 | Local database | none | Prices, stock and the cart are only right on the server. Room earns its place with an offline catalogue, not before |
 | Log and crashes | `AppLog`, `CrashHandler` in `diagnostics` | One place decides what may be written. Requests are noted without headers, bodies or query strings; OkHttp's own logging interceptor would print search terms. The last crash stays in the app's private files, no service receives it |
