@@ -27,6 +27,7 @@ Newest first. The app has not been released under a version number since the reb
 - Change history of a product for staff
 - Saving the orders of a period as a CSV file, for staff
 - Pulling a list down loads it again
+- The language of the app can be chosen in the settings of Android 13 and later
 - Sorting phones by their reviews, and a list of blocked customers only
 - Sales report per month, 90 days or year, with the best sellers
 - Returns: a customer asks, the shop accepts or refuses and notes the refund
