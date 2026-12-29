@@ -22,6 +22,7 @@ import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
+import retrofit2.http.Header;
 import retrofit2.http.Multipart;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
@@ -115,7 +116,7 @@ public interface ApiService {
     Call<Quote> quote(@Body OrderRequest body);
 
     @POST("orders")
-    Call<Order> placeOrder(@Body OrderRequest body);
+    Call<Order> placeOrder(@Header("Idempotency-Key") String key, @Body OrderRequest body);
 
     @POST("orders/lookup")
     Call<Order> lookupOrder(@Body Requests.Lookup body);

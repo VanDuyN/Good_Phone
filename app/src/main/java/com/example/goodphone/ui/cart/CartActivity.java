@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.AppContainer;
-import com.example.goodphone.Payment;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
@@ -25,7 +25,6 @@ import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.common.ViewModels;
 import com.example.goodphone.ui.home.HomeActivity;
 
-import java.util.ArrayList;
 
 public class CartActivity extends AppCompatActivity implements CartAdapter.Listener {
     private CartViewModel viewModel;
@@ -103,8 +102,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
             Toast.makeText(this, R.string.cart_nothing_selected, Toast.LENGTH_SHORT).show();
             return;
         }
-        startActivity(new Intent(this, Payment.class).putStringArrayListExtra("listId",
-                new ArrayList<>(viewModel.selection().productIds())));
+        startActivity(CheckoutActivity.fromCart(this, viewModel.selection().productIds()));
     }
 
     @Override

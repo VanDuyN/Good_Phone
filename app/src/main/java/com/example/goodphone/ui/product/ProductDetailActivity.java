@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.goodphone.AppContainer;
-import com.example.goodphone.Payment;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductSpecs;
@@ -89,8 +89,7 @@ public class ProductDetailActivity extends AppCompatActivity {
 
     private void buyNow() {
         askQuantity(R.string.quantity_to_buy, R.string.buy_now, quantity ->
-                startActivity(new Intent(this, Payment.class)
-                        .putExtra("id", product.id).putExtra("quantity", quantity)));
+                startActivity(CheckoutActivity.buyNow(this, product.id, quantity)));
     }
 
     private void askQuantity(int title, int action, QuantityDialog.Listener listener) {

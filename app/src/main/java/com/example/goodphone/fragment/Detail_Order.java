@@ -19,7 +19,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.example.goodphone.Payment;
 import com.example.goodphone.R;
 import com.example.goodphone.adapter.Payment_Adapter;
 import com.example.goodphone.model.List_Product;
