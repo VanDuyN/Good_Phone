@@ -6,9 +6,11 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.data.repo.DiscountRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.domain.DiscountForm;
@@ -53,34 +55,65 @@ public class DiscountViewModelsTest {
 
     @Test
     public void aWrongFormIsNotSent() {
-        DiscountCreateViewModel create = create();
-        create.create(new DiscountForm());
+        DiscountEditViewModel create = create();
+        create.save(new DiscountForm());
         assertEquals((Integer) R.string.discount_invalid_code, create.message().getValue().take());
         assertEquals(0, backend.server.getRequestCount());
     }
 
     @Test
     public void aNewCodeIsSentWithoutTheLimitsLeftEmpty() throws Exception {
-        DiscountCreateViewModel create = create();
+        DiscountEditViewModel create = create();
         backend.answer(201, String.format(TET, true));
-        create.create(form());
-        assertEquals("{\"code\":\"TET2027\",\"kind\":\"amount\",\"value\":50000}",
+        create.save(form());
+        assertEquals("{\"code\":\"TET2027\",\"kind\":\"amount\",\"value\":50000,"
+                        + "\"oncePerCustomer\":false}",
                 backend.request().getBody().readUtf8());
-        assertTrue(create.created().getValue().take());
+        assertTrue(create.saved().getValue().take());
     }
 
     @Test
     public void aTakenCodeKeepsTheForm() {
-        DiscountCreateViewModel create = create();
+        DiscountEditViewModel create = create();
         backend.answerError(409, AppError.DISCOUNT_EXISTS);
-        create.create(form());
+        create.save(form());
         assertEquals((Integer) R.string.error_discount_exists,
                 create.message().getValue().take());
-        assertNull(create.created().getValue());
+        assertNull(create.saved().getValue());
     }
 
-    private DiscountCreateViewModel create() {
-        return new DiscountCreateViewModel(new DiscountRepository(backend.api));
+    @Test
+    public void aLimitThatWasClearedIsSentAsNull() throws Exception {
+        Discount discount = new Discount();
+        discount.code = "TET2027";
+        discount.kind = Discount.PERCENT;
+        discount.value = 10;
+        discount.maxAmount = 500_000L;
+        discount.endsOn = "2027-02-10";
+        discount.maxUses = 100;
+        SavedStateHandle args = new SavedStateHandle();
+        args.set(DiscountEditViewModel.ARG_FORM, DiscountForm.of(discount));
+        DiscountEditViewModel edit =
+                new DiscountEditViewModel(new DiscountRepository(backend.api), args);
+        DiscountForm form = edit.existing();
+        assertEquals("10/02/2027", form.endsOn);
+        form.maxUses = "";
+        form.oncePerCustomer = true;
+
+        backend.answer(200, String.format(TET, true));
+        edit.save(form);
+
+        RecordedRequest change = backend.request();
+        assertEquals("PATCH /api/v1/admin/discounts/TET2027 HTTP/1.1", change.getRequestLine());
+        assertEquals("{\"maxAmount\":500000,\"minSubtotal\":0,\"startsOn\":null,"
+                + "\"endsOn\":\"2027-02-10\",\"maxUses\":null,\"oncePerCustomer\":true}",
+                change.getBody().readUtf8());
+        assertTrue(edit.saved().getValue().take());
+    }
+
+    private DiscountEditViewModel create() {
+        return new DiscountEditViewModel(new DiscountRepository(backend.api),
+                new SavedStateHandle());
     }
 
     private static DiscountForm form() {

@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.admin.DiscountCreateActivity">
+    tools:context=".ui.admin.DiscountEditActivity">
 
     <include
         android:id="@+id/title_bar"
@@ -135,6 +135,15 @@
                 android:importantForAutofill="no"
                 android:inputType="number"
                 android:maxLength="7" />
+
+            <CheckBox
+                android:id="@+id/cb_once"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_10"
+                android:minHeight="48dp"
+                android:text="@string/discount_once"
+                android:textSize="@dimen/text_16" />
 
             <Button
                 android:id="@+id/btn_save_discount"

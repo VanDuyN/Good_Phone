@@ -399,7 +399,7 @@
     <string name="discount_add">Add a discount code</string>
     <string name="discount_save">Create the code</string>
     <string name="discount_saving">Creating the code…</string>
-    <string name="discount_created">Discount code created</string>
+    <string name="discount_saved">Discount code saved</string>
     <string name="discount_kind_percent">A percentage off</string>
     <string name="discount_kind_amount">An amount off</string>
     <string name="discount_value">Discount (percent or dong)</string>
@@ -574,4 +574,9 @@
     <string name="sales_products">Best sellers</string>
     <string name="sales_by_day">By day</string>
     <string name="sales_by_month">By month</string>
+
+    <!-- Editing a discount code -->
+    <string name="discount_edit">Edit discount code</string>
+    <string name="discount_once">Each account can use it for one order (guests cannot use it)</string>
+    <string name="discount_used_once_each">%1$s · once per account</string>
 </resources>

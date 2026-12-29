@@ -18,7 +18,10 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
+import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
+import com.example.goodphone.ui.admin.DiscountEditActivity;
+import com.example.goodphone.ui.admin.DiscountEditViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
@@ -222,6 +225,25 @@ public class ScreenFlowTest {
         ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertSent("POST admin/orders/*/cancel", "Khách đổi ý");
+    }
+
+    @Test
+    public void anAnnouncedCodeKeepsItsValueButNotItsLimits() {
+        backend.signIn("admin");
+        DiscountForm form = new DiscountForm();
+        form.code = "TET2027";
+        form.value = "50000";
+        form.maxUses = "100";
+        open(new Intent(app(), DiscountEditActivity.class)
+                .putExtra(DiscountEditViewModel.ARG_FORM, form));
+
+        assertFalse(screen.get().findViewById(R.id.edt_value).isEnabled());
+        assertEquals("50000",
+                ((TextView) screen.get().findViewById(R.id.edt_value)).getText().toString());
+        type(R.id.edt_max_uses, "200");
+        tap(R.id.btn_save_discount);
+        assertSent("PATCH admin/discounts/TET2027", "\"maxUses\":200");
+        assertTrue(screen.get().isFinishing());
     }
 
     @Test

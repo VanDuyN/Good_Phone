@@ -292,6 +292,50 @@ public class BackendContractTest {
     }
 
     @Test
+    public void changingADiscountCode() {
+        App staff = admin();
+        DiscountForm form = new DiscountForm();
+        form.code = "E-" + UUID.randomUUID().toString().substring(0, 8);
+        form.percent = true;
+        form.value = "10";
+        form.maxAmount = "1000";
+        form.maxUses = "5";
+        form.endsOn = "31/12/2099";
+        Discount made = ok((ResultCallback<Discount> done) ->
+                staff.discounts.create(form.toInput(), done));
+        assertFalse(made.oncePerCustomer);
+
+        DiscountForm changed = DiscountForm.of(made);
+        changed.maxAmount = "2000";
+        changed.maxUses = "";
+        changed.endsOn = "";
+        changed.oncePerCustomer = true;
+        Discount after = ok((ResultCallback<Discount> done) ->
+                staff.discounts.change(made.code, changed.toLimits(), done));
+        assertEquals((Long) 2000L, after.maxAmount);
+        assertNull(after.maxUses);
+        assertNull(after.endsOn);
+        assertTrue(after.oncePerCustomer);
+
+        App guest = new App();
+        OrderRequest selection = OrderRequest.buyNow(guest.productInStock().id, 1);
+        selection.discountCode = made.code;
+        assertEquals(AppError.DISCOUNT_NOT_VALID, error((ResultCallback<Quote> done) ->
+                guest.orders.quote(selection, done)).code);
+        App customer = new App().register(newEmail());
+        assertEquals(2000, ok((ResultCallback<Quote> done) ->
+                customer.orders.quote(selection, done)).discount);
+
+        DiscountForm amount = new DiscountForm();
+        amount.code = "F-" + UUID.randomUUID().toString().substring(0, 8);
+        amount.value = "1000";
+        Discount plain = ok((ResultCallback<Discount> done) ->
+                staff.discounts.create(amount.toInput(), done));
+        ok((ResultCallback<Discount> done) -> staff.discounts.change(
+                plain.code, DiscountForm.of(plain).toLimits(), done));
+    }
+
+    @Test
     public void guestOrder() {
         App guest = new App();
         ProductSummary product = guest.productInStock();

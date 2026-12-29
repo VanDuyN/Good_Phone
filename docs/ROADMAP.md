@@ -75,7 +75,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Giá trước khi giảm trên thẻ, trang sản phẩm và form của admin | API đã có, app chưa hiện nên khách không biết máy đang giảm giá | xong `feat/sale-price` |
 | Mã giảm giá khi đặt hàng | API đã có, khách chưa có chỗ nhập mã | xong `feat/discount-codes` |
 | Quản lý mã giảm giá cho admin | Không có màn hình thì phải gọi API bằng tay để tạo mã | xong `feat/admin-discounts`: danh sách, tạo mã, tắt và bật |
-| Sửa hạn mức của mã giảm giá đã tạo | API cho sửa ngày, số lượt, mức tối thiểu | chưa làm: tạm thời tắt mã cũ rồi tạo mã mới; cách làm là mở lại form với mã và mức giảm bị khóa |
+| Sửa hạn mức của mã giảm giá đã tạo | API cho sửa ngày, số lượt, mức tối thiểu | xong `feat/edit-discounts`; thêm mã mỗi tài khoản dùng một lần |
 | Đổi email đăng nhập | Khách mất hộp thư cũ thì không đặt lại được mật khẩu; API đã có | xong `feat/change-email` |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |

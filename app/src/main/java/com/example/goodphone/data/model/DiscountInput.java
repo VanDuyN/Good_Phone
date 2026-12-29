@@ -10,4 +10,5 @@ public class DiscountInput {
     public String startsOn;
     public String endsOn;
     public Integer maxUses;
+    public boolean oncePerCustomer;
 }

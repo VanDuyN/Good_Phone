@@ -23,7 +23,8 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 **Staff**
 
 - Add, edit, hide and delete products and their photos, group them as versions of one phone, and put a product on sale
-- Create discount codes, see how often they were used, and turn them off and on
+- Create discount codes, change their limits, see how often they were used, and turn them off
+  and on
 - Move orders to the next step, correct where they go, or cancel them with a reason
 - Answer reviews, starting with those that still wait for a reply
 - Filter orders by day and by kind of customer, sort them by age or total

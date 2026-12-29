@@ -22,6 +22,8 @@ public class Discount {
     public String endsOn;
     /** Null for a code without a limit. */
     public Integer maxUses;
+    /** Each account may use it for one order; guests cannot use it. */
+    public boolean oncePerCustomer;
     public int timesUsed;
     public boolean isActive;
 
@@ -29,6 +31,7 @@ public class Discount {
     public boolean hasSameContent(@NonNull Discount other) {
         return isActive == other.isActive
                 && timesUsed == other.timesUsed
+                && oncePerCustomer == other.oncePerCustomer
                 && value == other.value
                 && minSubtotal == other.minSubtotal
                 && Objects.equals(kind, other.kind)
