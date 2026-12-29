@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
+import com.example.goodphone.databinding.ActivityAdminHomeBinding;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
 
@@ -14,19 +15,21 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class AdminHomeActivity extends AppCompatActivity {
+    private ActivityAdminHomeBinding binding;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_admin_home);
-        findViewById(R.id.btnQLSP).setOnClickListener(
+        binding = ActivityAdminHomeBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        binding.btnQLSP.setOnClickListener(
                 view -> Navigator.openAdminProducts(this));
-        findViewById(R.id.btn_Shipping).setOnClickListener(
+        binding.btnShipping.setOnClickListener(
                 view -> Navigator.openAdminOrders(this));
-        findViewById(R.id.btn_Profile_Admin).setOnClickListener(
+        binding.btnProfileAdmin.setOnClickListener(
                 view -> Navigator.openProfile(this));
-        findViewById(R.id.btnQLKH).setOnClickListener(view ->
+        binding.btnQLKH.setOnClickListener(view ->
                 Toast.makeText(this, R.string.customers_not_available, Toast.LENGTH_SHORT).show());
-        findViewById(R.id.btn_Logout).setOnClickListener(view -> Dialogs.confirm(this,
+        binding.btnLogout.setOnClickListener(view -> Dialogs.confirm(this,
                 R.string.logout_title, R.string.logout_detail, R.string.confirm, this::logout));
     }
 

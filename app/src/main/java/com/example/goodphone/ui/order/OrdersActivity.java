@@ -9,21 +9,24 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
+import com.example.goodphone.databinding.ActivityOrdersBinding;
+import com.example.goodphone.databinding.DialogOrderLookupBinding;
 import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.StateView;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 /** The customer's orders. Guests look an order up by its code and phone number instead. */
 @AndroidEntryPoint
 public class OrdersActivity extends OrderListActivity {
+    private ActivityOrdersBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        findViewById(R.id.btn_order_lookup).setOnClickListener(view -> lookUp());
+        binding.btnOrderLookup.setOnClickListener(view -> lookUp());
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.navigation_bar, new BottomBarFragment()).commit();
@@ -36,18 +39,20 @@ public class OrdersActivity extends OrderListActivity {
         if (((CustomerOrdersViewModel) viewModel).isSignedIn()) {
             viewModel.refresh();
         } else {
-            ((StateView) findViewById(R.id.order_state)).showEmpty(
+            binding.orderState.showEmpty(
                     R.string.orders_guest, R.string.order_lookup_title, this::lookUp);
-            findViewById(R.id.linearLayout).setVisibility(View.GONE);
+            binding.linearLayout.setVisibility(View.GONE);
         }
     }
 
     private void lookUp() {
-        Dialog dialog = Dialogs.create(this, R.layout.dialog_order_lookup);
-        EditText code = dialog.findViewById(R.id.edt_lookup_code);
-        EditText phone = dialog.findViewById(R.id.edt_lookup_phone);
-        dialog.findViewById(R.id.btn_lookup_close).setOnClickListener(view -> dialog.dismiss());
-        dialog.findViewById(R.id.btn_lookup).setOnClickListener(view -> {
+        Dialog dialog = Dialogs.create(this);
+        DialogOrderLookupBinding views =
+                Dialogs.setContent(dialog, DialogOrderLookupBinding::inflate);
+        EditText code = views.edtLookupCode;
+        EditText phone = views.edtLookupPhone;
+        views.btnLookupClose.setOnClickListener(view -> dialog.dismiss());
+        views.btnLookup.setOnClickListener(view -> {
             String typedCode = code.getText().toString().trim();
             String typedPhone = phone.getText().toString().trim();
             if (typedCode.isEmpty()) {
@@ -62,9 +67,11 @@ public class OrdersActivity extends OrderListActivity {
         dialog.show();
     }
 
+    @NonNull
     @Override
-    protected int screen() {
-        return R.layout.activity_orders;
+    protected OrderListViews inflateViews() {
+        binding = ActivityOrdersBinding.inflate(getLayoutInflater());
+        return new OrderListViews(binding);
     }
 
     @NonNull

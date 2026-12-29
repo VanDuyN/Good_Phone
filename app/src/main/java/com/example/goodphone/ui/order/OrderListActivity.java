@@ -2,18 +2,14 @@ package com.example.goodphone.ui.order;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.IdRes;
-import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
@@ -22,7 +18,6 @@ import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import java.util.List;
@@ -32,12 +27,11 @@ public abstract class OrderListActivity extends AppCompatActivity
         implements OrderAdapter.Listener {
     protected OrderListViewModel viewModel;
     private OrderAdapter adapter;
-    private RecyclerView list;
-    private StateView state;
+    private OrderListViews views;
     private BusyDialog busy;
 
-    @LayoutRes
-    protected abstract int screen();
+    @NonNull
+    protected abstract OrderListViews inflateViews();
 
     @NonNull
     protected abstract Class<? extends OrderListViewModel> viewModelType();
@@ -50,21 +44,17 @@ public abstract class OrderListActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(screen());
+        views = inflateViews();
+        setContentView(views.root);
         viewModel = new ViewModelProvider(this).get(viewModelType());
-        state = findViewById(R.id.order_state);
         busy = new BusyDialog(this, R.string.loading);
-        adapter = new OrderAdapter(isStaff() ? R.layout.item_order_admin : R.layout.item_order,
-                isStaff(), this);
-        list = findViewById(R.id.order_list);
-        list.setLayoutManager(new LinearLayoutManager(this));
-        list.setAdapter(adapter);
-        list.addOnScrollListener(new LoadMoreListener(viewModel));
+        adapter = new OrderAdapter(isStaff(), this);
+        views.list.setLayoutManager(new LinearLayoutManager(this));
+        views.list.setAdapter(adapter);
+        views.list.addOnScrollListener(new LoadMoreListener(viewModel));
 
-        findViewById(R.id.btn_Waiting_for_delivery)
-                .setOnClickListener(view -> open(OrderGroup.ACTIVE));
-        findViewById(R.id.btn_delivered).setOnClickListener(view -> open(OrderGroup.COMPLETED));
-        findViewById(R.id.btn_cancel).setOnClickListener(view -> open(OrderGroup.CANCELLED));
+        views.tabs.forEach((group, tab) ->
+                tab.button.setOnClickListener(view -> open(group)));
         markTabs();
 
         viewModel.items().observe(this, this::show);
@@ -83,32 +73,27 @@ public abstract class OrderListActivity extends AppCompatActivity
     }
 
     private void markTabs() {
-        OrderGroup group = viewModel.group();
-        mark(R.id.tv_Waiting_for_delivery, R.id.v_Waiting_for_delivery,
-                group == OrderGroup.ACTIVE);
-        mark(R.id.tv_delivered, R.id.v_delivered, group == OrderGroup.COMPLETED);
-        mark(R.id.tv_cancel, R.id.v_cancel, group == OrderGroup.CANCELLED);
-    }
-
-    private void mark(@IdRes int label, @IdRes int line, boolean selected) {
-        int color = ContextCompat.getColor(this, selected ? R.color.green_dark : R.color.black);
-        ((TextView) findViewById(label)).setTextColor(color);
-        findViewById(line).setBackgroundColor(color);
+        views.tabs.forEach((group, tab) -> {
+            int color = ContextCompat.getColor(this,
+                    group == viewModel.group() ? R.color.green_dark : R.color.black);
+            tab.label.setTextColor(color);
+            tab.line.setBackgroundColor(color);
+        });
     }
 
     private void show(UiState<List<Order>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        list.setVisibility(filled ? View.VISIBLE : View.GONE);
+        views.list.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
-            state.showLoading();
+            views.state.showLoading();
         } else if (loaded.error != null) {
-            state.showError(loaded.error, viewModel::reload);
+            views.state.showError(loaded.error, viewModel::reload);
         } else if (!filled) {
-            state.showEmpty(viewModel.text().isEmpty()
+            views.state.showEmpty(viewModel.text().isEmpty()
                     ? R.string.orders_empty : R.string.orders_not_found);
         } else {
-            state.hide();
+            views.state.hide();
         }
     }
 

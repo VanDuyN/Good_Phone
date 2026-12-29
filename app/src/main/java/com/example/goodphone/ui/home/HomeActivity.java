@@ -3,7 +3,6 @@ package com.example.goodphone.ui.home;
 import android.os.Bundle;
 import android.view.View;
 
-import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.lifecycle.ViewModelProvider;
@@ -13,9 +12,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductQuery;
+import com.example.goodphone.databinding.ActivityHomeBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.product.ProductAdapter;
 
@@ -28,31 +27,29 @@ import java.util.Map;
 /** Start screen of the shop: one horizontal section per brand. */
 @AndroidEntryPoint
 public class HomeActivity extends AppCompatActivity {
+    private ActivityHomeBinding binding;
     private static final int ROWS = 2;
 
     private final Map<String, ProductAdapter> adapters = new HashMap<>();
     private HomeViewModel viewModel;
-    private StateView state;
-    private View content;
     private boolean started;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.customer_home);
-        state = findViewById(R.id.home_state);
-        content = findViewById(R.id.home_content);
+        binding = ActivityHomeBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
         // The keys are the ones the server uses for sections and brand filters.
-        bindSection(ProductQuery.ALL, R.id.recycleView_home_All, R.id.btnViewAllProduct);
-        bindSection("iPhone", R.id.recycleView_home_Iphone, R.id.btnViewAllIPhone);
-        bindSection("Xiaomi", R.id.recycleView_home_Xiaomi, R.id.btnViewAllXiaomi);
-        bindSection("Samsung", R.id.recycleView_home_Samsung, R.id.btnViewAllSamSung);
-        bindSection("OPPO", R.id.recycleView_home_OPPO, R.id.btnViewAllOPPO);
-        bindSection("other", R.id.recycleView_home_other, R.id.btnViewAllOther);
+        bindSection(ProductQuery.ALL, binding.recycleViewHomeAll, binding.btnViewAllProduct);
+        bindSection("iPhone", binding.recycleViewHomeIphone, binding.btnViewAllIPhone);
+        bindSection("Xiaomi", binding.recycleViewHomeXiaomi, binding.btnViewAllXiaomi);
+        bindSection("Samsung", binding.recycleViewHomeSamsung, binding.btnViewAllSamSung);
+        bindSection("OPPO", binding.recycleViewHomeOPPO, binding.btnViewAllOPPO);
+        bindSection("other", binding.recycleViewHomeOther, binding.btnViewAllOther);
 
-        findViewById(R.id.btn_Login).setOnClickListener(view ->
+        binding.btnLogin.setOnClickListener(view ->
                 Navigator.openLogin(this));
         bindSearch();
         if (savedInstanceState == null) {
@@ -65,7 +62,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        findViewById(R.id.btn_Login).setVisibility(
+        binding.btnLogin.setVisibility(
                 viewModel.isSignedIn() ? View.GONE : View.VISIBLE);
         if (started) {
             viewModel.load();
@@ -73,19 +70,18 @@ public class HomeActivity extends AppCompatActivity {
         started = true;
     }
 
-    private void bindSection(String key, @IdRes int list, @IdRes int viewAll) {
+    private void bindSection(String key, RecyclerView list, View viewAll) {
         ProductAdapter adapter = new ProductAdapter(product -> Navigator.openProduct(this, product.id));
         adapters.put(key, adapter);
-        RecyclerView recycler = findViewById(list);
-        recycler.setLayoutManager(
+        list.setLayoutManager(
                 new GridLayoutManager(this, ROWS, GridLayoutManager.HORIZONTAL, false));
-        recycler.setAdapter(adapter);
-        findViewById(viewAll).setOnClickListener(view ->
+        list.setAdapter(adapter);
+        viewAll.setOnClickListener(view ->
                 Navigator.openBrand(this, key));
     }
 
     private void bindSearch() {
-        SearchView search = findViewById(R.id.search_view_home);
+        SearchView search = binding.searchViewHome;
         search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String text) {
@@ -103,13 +99,13 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void show(UiState<HomeSections> sections) {
-        content.setVisibility(sections.data == null ? View.GONE : View.VISIBLE);
+        binding.homeContent.setVisibility(sections.data == null ? View.GONE : View.VISIBLE);
         if (sections.isLoading()) {
-            state.showLoading();
+            binding.homeState.showLoading();
         } else if (sections.error != null) {
-            state.showError(sections.error, viewModel::load);
+            binding.homeState.showError(sections.error, viewModel::load);
         } else {
-            state.hide();
+            binding.homeState.hide();
             for (ProductAdapter adapter : adapters.values()) {
                 adapter.submitList(Collections.emptyList());
             }

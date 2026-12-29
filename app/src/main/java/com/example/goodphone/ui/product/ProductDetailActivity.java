@@ -5,27 +5,25 @@ import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.IdRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductSpecs;
+import com.example.goodphone.databinding.ActivityProductDetailBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductImages;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class ProductDetailActivity extends AppCompatActivity {
+    private ActivityProductDetailBinding binding;
     private ProductDetailViewModel viewModel;
-    private StateView state;
-    private View content;
     private Product product;
     private boolean started;
 
@@ -36,15 +34,14 @@ public class ProductDetailActivity extends AppCompatActivity {
             finish();
             return;
         }
-        setContentView(R.layout.detail_product);
-        state = findViewById(R.id.product_state);
-        content = findViewById(R.id.product_content);
+        binding = ActivityProductDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ProductDetailViewModel.class);
 
-        findViewById(R.id.img_return).setOnClickListener(view -> finish());
-        findViewById(R.id.btn_Add_Cart).setOnClickListener(view -> addToCart());
-        findViewById(R.id.btn_Buy_Now).setOnClickListener(view -> buyNow());
-        findViewById(R.id.tv_Detail).setOnClickListener(view ->
+        binding.imgReturn.setOnClickListener(view -> finish());
+        binding.btnAddCart.setOnClickListener(view -> addToCart());
+        binding.btnBuyNow.setOnClickListener(view -> buyNow());
+        binding.tvDetail.setOnClickListener(view ->
                 SpecsDialog.show(this, specsOf(product)));
 
         viewModel.product().observe(this, this::show);
@@ -91,42 +88,42 @@ public class ProductDetailActivity extends AppCompatActivity {
 
     private void show(UiState<Product> loaded) {
         product = loaded.data;
-        content.setVisibility(product == null ? View.GONE : View.VISIBLE);
+        binding.productContent.setVisibility(product == null ? View.GONE : View.VISIBLE);
         if (loaded.isLoading()) {
-            state.showLoading();
+            binding.productState.showLoading();
         } else if (loaded.error != null) {
-            state.showError(loaded.error, viewModel::load);
+            binding.productState.showError(loaded.error, viewModel::load);
         } else {
-            state.hide();
+            binding.productState.hide();
             bind(product);
         }
     }
 
     private void bind(Product shown) {
-        ProductImages.load(findViewById(R.id.img_main), shown.imageUrl);
-        findViewById(R.id.img_main).setContentDescription(shown.name);
-        set(R.id.name_Product_Detail, shown.name);
-        set(R.id.priceDetail, Money.format(shown.price));
-        set(R.id.numRatingDetail, shown.rating > 0
+        ProductImages.load(binding.imgMain, shown.imageUrl);
+        binding.imgMain.setContentDescription(shown.name);
+        set(binding.nameProductDetail, shown.name);
+        set(binding.priceDetail, Money.format(shown.price));
+        set(binding.numRatingDetail, shown.rating > 0
                 ? getString(R.string.rating_out_of_five, shown.rating)
                 : getString(R.string.not_rated));
-        set(R.id.tv_Quantity, shown.isInStock()
+        set(binding.tvQuantity, shown.isInStock()
                 ? getString(R.string.stock_left, shown.stock) : getString(R.string.out_of_stock));
         ProductSpecs specs = specsOf(shown);
-        set(R.id.tv_Screen_Size, SpecsDialog.orDash(specs.screenSize));
-        set(R.id.tv_Screen_Technology, SpecsDialog.orDash(specs.screenTechnology));
-        set(R.id.tv_Screen_Feature, SpecsDialog.orDash(specs.screenFeature));
-        set(R.id.tv_Rear_Camera, SpecsDialog.orDash(specs.rearCamera));
-        set(R.id.tv_Front_Camera, SpecsDialog.orDash(specs.frontCamera));
-        set(R.id.tv_Rom, SpecsDialog.orDash(specs.rom));
-        set(R.id.tv_Chipset, SpecsDialog.orDash(specs.chipset));
+        set(binding.tvScreenSize, SpecsDialog.orDash(specs.screenSize));
+        set(binding.tvScreenTechnology, SpecsDialog.orDash(specs.screenTechnology));
+        set(binding.tvScreenFeature, SpecsDialog.orDash(specs.screenFeature));
+        set(binding.tvRearCamera, SpecsDialog.orDash(specs.rearCamera));
+        set(binding.tvFrontCamera, SpecsDialog.orDash(specs.frontCamera));
+        set(binding.tvRom, SpecsDialog.orDash(specs.rom));
+        set(binding.tvChipset, SpecsDialog.orDash(specs.chipset));
     }
 
     private static ProductSpecs specsOf(Product product) {
         return product.specs == null ? new ProductSpecs() : product.specs;
     }
 
-    private void set(@IdRes int id, String text) {
-        ((TextView) findViewById(id)).setText(text);
+    private void set(TextView view, String text) {
+        view.setText(text);
     }
 }

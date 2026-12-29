@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.databinding.ActivityLoginBinding;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Navigator;
 
@@ -16,20 +17,22 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class LoginActivity extends AppCompatActivity {
+    private ActivityLoginBinding binding;
     private BusyDialog busyDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.log_in);
+        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         busyDialog = new BusyDialog(this, R.string.signing_in);
         LoginViewModel viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
 
-        EditText email = findViewById(R.id.edtEmailLogin);
-        EditText password = findViewById(R.id.edtPassLogin);
-        findViewById(R.id.btnLogin).setOnClickListener(view ->
+        EditText email = binding.edtEmailLogin;
+        EditText password = binding.edtPassLogin;
+        binding.btnLogin.setOnClickListener(view ->
                 viewModel.login(email.getText().toString(), password.getText().toString()));
-        findViewById(R.id.RegisterNow).setOnClickListener(view ->
+        binding.registerNow.setOnClickListener(view ->
                 Navigator.openRegister(this));
 
         viewModel.busy().observe(this, busyDialog::show);

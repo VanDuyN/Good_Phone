@@ -2,20 +2,19 @@ package com.example.goodphone.ui.common;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
-import com.example.goodphone.R;
+import com.example.goodphone.databinding.DialogBusyBinding;
 
 /** Blocks the screen while something is being sent, so that it cannot be sent twice. */
 public final class BusyDialog {
     private final Dialog dialog;
 
     public BusyDialog(@NonNull Context context, @StringRes int text) {
-        dialog = Dialogs.create(context, R.layout.dialog_busy);
-        ((TextView) dialog.findViewById(R.id.busy_message)).setText(text);
+        dialog = Dialogs.create(context);
+        Dialogs.setContent(dialog, DialogBusyBinding::inflate).busyMessage.setText(text);
         dialog.setCancelable(false);
     }
 

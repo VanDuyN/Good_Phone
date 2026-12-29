@@ -4,15 +4,14 @@ import android.app.Dialog;
 import android.content.Context;
 import android.view.Gravity;
 import android.view.Window;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 
 import com.example.goodphone.R;
+import com.example.goodphone.databinding.DialogQuantityBinding;
 import com.example.goodphone.domain.QuantityRules;
 import com.example.goodphone.ui.common.Dialogs;
 
@@ -28,20 +27,21 @@ final class QuantityDialog {
     /** @param max highest quantity the user may choose, at least 1 */
     static void show(@NonNull Context context, @StringRes int title, @StringRes int action,
                      int max, @NonNull Listener listener) {
-        Dialog dialog = Dialogs.create(context, R.layout.dialog_quantity_product);
+        Dialog dialog = Dialogs.create(context);
+        DialogQuantityBinding views =
+                Dialogs.setContent(dialog, DialogQuantityBinding::inflate);
         Window window = dialog.getWindow();
         if (window != null) {
             window.setGravity(Gravity.BOTTOM);
         }
-        ((TextView) dialog.findViewById(R.id.tvDialogQuantity)).setText(title);
-        EditText field = dialog.findViewById(R.id.edt_Quantity);
-        dialog.findViewById(R.id.btn_Delete_Quantity).setOnClickListener(view ->
+        views.tvDialogQuantity.setText(title);
+        EditText field = views.edtQuantity;
+        views.btnDeleteQuantity.setOnClickListener(view ->
                 step(field, -1, max));
-        dialog.findViewById(R.id.btn_Add_Quantity).setOnClickListener(view ->
+        views.btnAddQuantity.setOnClickListener(view ->
                 step(field, 1, max));
-        Button confirm = dialog.findViewById(R.id.btn_Add_Quantity_Cart_Product);
-        confirm.setText(action);
-        confirm.setOnClickListener(view -> {
+        views.btnAddQuantityCartProduct.setText(action);
+        views.btnAddQuantityCartProduct.setOnClickListener(view -> {
             int quantity = QuantityRules.parse(field.getText());
             if (quantity < 1 || quantity > max) {
                 Toast.makeText(context, context.getString(R.string.quantity_range, max),

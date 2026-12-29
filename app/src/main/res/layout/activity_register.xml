@@ -4,10 +4,10 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.auth.LoginActivity">
+    tools:context=".ui.auth.RegisterActivity">
 
     <ImageView
-        android:id="@+id/imageView2"
+        android:id="@+id/imageView4"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:src="@drawable/introb"
@@ -16,17 +16,6 @@
         app:layout_constraintStart_toStartOf="parent"
         tools:ignore="MissingConstraints"
         tools:layout_editor_absoluteY="-23dp" />
-
-    <ImageView
-        android:id="@+id/imageView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/introa"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="-57dp" />
 
     <ImageView
         android:id="@+id/imageView3"
@@ -39,27 +28,38 @@
         app:layout_constraintStart_toStartOf="parent"
         tools:ignore="MissingConstraints" />
 
+    <ImageView
+        android:id="@+id/imageView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/introa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteY="-57dp" />
+
     <LinearLayout
-        android:id="@+id/linearLayout2"
+        android:id="@+id/linearLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
         android:layout_marginEnd="30dp"
+        android:layout_marginTop="30dp"
         android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/imageView2"
+        app:layout_constraintTop_toTopOf="parent"
         tools:ignore="MissingConstraints">
 
         <TextView
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="50dp"
-            android:text="Đăng nhập"
-            android:textSize="150px"
+            android:layout_marginBottom="10dp"
             android:textColor="@color/black_800"
+            android:text="Đăng ký"
+            android:textSize="150px"
             android:textStyle="bold"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="20dp"
@@ -69,24 +69,91 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Email"
+            android:text="Họ"
             android:textColor="@color/black_800"
-            android:textSize="50px"
+            android:textSize="70px"
             android:textStyle="normal"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="20dp"
             tools:layout_editor_absoluteY="399dp" />
 
         <EditText
-            android:id="@+id/edtEmailLogin"
+            android:id="@+id/edtHoRe"
             android:layout_width="match_parent"
             android:layout_height="35dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/bg_line_green"
-            android:hint="Nhập email của bạn"
-            android:textColorHint="@color/black_400"
-            android:textSize="13dp"
             android:padding="5dp"
+            tools:ignore="DuplicateIds,MissingConstraints"
+            tools:layout_editor_absoluteX="35dp"
+            tools:layout_editor_absoluteY="438dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Tên"
+            android:textColor="@color/black_800"
+            android:textSize="70px"
+            android:textStyle="normal"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="399dp" />
+
+        <EditText
+            android:id="@+id/edtTenRe"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_line_green"
+            android:padding="5dp"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="35dp"
+            tools:layout_editor_absoluteY="438dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Email"
+            android:textColor="@color/black_800"
+            android:textSize="70px"
+            android:textStyle="normal"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="399dp" />
+
+        <EditText
+            android:id="@+id/edtEmailRe"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_line_green"
+            android:padding="5dp"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="35dp"
+            tools:layout_editor_absoluteY="438dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:text="Số Điện Thoại"
+            android:textColor="@color/black_800"
+            android:textSize="70px"
+            android:textStyle="normal"
+            tools:ignore="MissingConstraints"
+            tools:layout_editor_absoluteX="20dp"
+            tools:layout_editor_absoluteY="399dp" />
+
+        <EditText
+            android:id="@+id/edtSdtRe"
+            android:layout_width="match_parent"
+            android:layout_height="35dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_line_green"
+            android:padding="5dp"
+            android:inputType="number"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="35dp"
             tools:layout_editor_absoluteY="438dp" />
@@ -97,20 +164,17 @@
             android:layout_marginBottom="10dp"
             android:text="Mật khẩu"
             android:textColor="@color/black_800"
-            android:textSize="50px"
+            android:textSize="70px"
             android:textStyle="normal"
             tools:ignore="MissingConstraints"
             tools:layout_editor_absoluteX="20dp"
             tools:layout_editor_absoluteY="479dp" />
 
         <EditText
-            android:id="@+id/edtPassLogin"
+            android:id="@+id/edtPassRe"
             android:layout_width="match_parent"
             android:layout_height="35dp"
             android:background="@drawable/bg_line_green"
-            android:hint="Nhập mật khẩu của bạn"
-            android:textColorHint="@color/black_400"
-            android:textSize="13dp"
             android:padding="5dp"
             android:inputType="textPassword"
             tools:ignore="MissingConstraints"
@@ -121,12 +185,13 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/linearLayout3"
+        android:id="@+id/linearLayout4"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="20dp"
         android:gravity="bottom|end"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="200dp"
@@ -138,30 +203,31 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Bạn chưa có tài khoản ? "
+                android:text="Bạn đã có tài khoản ? "
                 android:textColor="@color/black"
-
                 android:textSize="10dp" />
 
             <TextView
-                android:id="@+id/RegisterNow"
+                android:id="@+id/login_now"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Đăng ký ngay "
+                android:text="Đăng nhập ngay "
                 android:textColor="@color/black"
                 android:textStyle="bold" />
 
         </LinearLayout>
 
         <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnLogin"
+            android:id="@+id/btnRegister"
             android:layout_width="150dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="10dp"
             android:background="@drawable/bg_line_black"
-            android:text="Đăng nhập"
+            android:text="Đăng ký"
             android:backgroundTint="@color/white"
             android:textColor="@color/green_dark"
-            android:textSize="22dp" />
+            android:textSize="23dp" />
+
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

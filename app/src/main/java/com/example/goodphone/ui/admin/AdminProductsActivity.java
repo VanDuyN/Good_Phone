@@ -8,15 +8,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.databinding.ActivityAdminProductsBinding;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.SearchInput;
-import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -26,30 +25,28 @@ import java.util.List;
 @AndroidEntryPoint
 public class AdminProductsActivity extends AppCompatActivity
         implements AdminProductAdapter.Listener {
+    private ActivityAdminProductsBinding binding;
 
     private AdminProductsViewModel viewModel;
     private AdminProductAdapter adapter;
-    private RecyclerView list;
-    private StateView state;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_qlsanpham);
+        binding = ActivityAdminProductsBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(AdminProductsViewModel.class);
-        state = findViewById(R.id.admin_products_state);
         adapter = new AdminProductAdapter(this);
-        list = findViewById(R.id.rcv_sanpham);
-        list.setLayoutManager(new LinearLayoutManager(this));
-        list.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
-        list.setAdapter(adapter);
-        list.addOnScrollListener(new LoadMoreListener(viewModel));
+        binding.rcvSanpham.setLayoutManager(new LinearLayoutManager(this));
+        binding.rcvSanpham.addItemDecoration(new DividerItemDecoration(this, DividerItemDecoration.VERTICAL));
+        binding.rcvSanpham.setAdapter(adapter);
+        binding.rcvSanpham.addOnScrollListener(new LoadMoreListener(viewModel));
 
-        findViewById(R.id.btn_Exit_QLSP).setOnClickListener(view -> finish());
-        findViewById(R.id.btnRefresh).setOnClickListener(view -> viewModel.reload());
-        findViewById(R.id.btn_Add_Product).setOnClickListener(
+        binding.btnExitQLSP.setOnClickListener(view -> finish());
+        binding.btnRefresh.setOnClickListener(view -> viewModel.reload());
+        binding.btnAddProduct.setOnClickListener(
                 view -> Navigator.addProduct(this));
-        SearchInput.bind(findViewById(R.id.search_view_admin), viewModel::search);
+        SearchInput.bind(binding.searchViewAdmin, viewModel::search);
         viewModel.items().observe(this, this::show);
         viewModel.message().observe(this, event -> {
             Integer text = event.take();
@@ -68,16 +65,16 @@ public class AdminProductsActivity extends AppCompatActivity
 
     private void show(UiState<List<ProductSummary>> loaded) {
         boolean filled = loaded.data != null && !loaded.data.isEmpty();
-        list.setVisibility(filled ? View.VISIBLE : View.GONE);
+        binding.rcvSanpham.setVisibility(filled ? View.VISIBLE : View.GONE);
         adapter.submitList(filled ? loaded.data : null);
         if (loaded.isLoading()) {
-            state.showLoading();
+            binding.adminProductsState.showLoading();
         } else if (loaded.error != null) {
-            state.showError(loaded.error, viewModel::reload);
+            binding.adminProductsState.showError(loaded.error, viewModel::reload);
         } else if (!filled) {
-            state.showEmpty(R.string.no_products);
+            binding.adminProductsState.showEmpty(R.string.no_products);
         } else {
-            state.hide();
+            binding.adminProductsState.hide();
         }
     }
 
