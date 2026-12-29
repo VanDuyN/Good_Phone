@@ -23,7 +23,7 @@ Newest first. The app has not been released under a version number since the reb
 - Orders without an account: looking one up by code and phone number, and cancelling it
 - Correcting the recipient, address and note of an order that is not on its way yet
 - Answers of the shop below reviews, and a staff list of reviews that wait for one
-- For staff: customers and their orders, blocking of accounts, hidden products, sales figures, product photos, sign-out
+- For staff: customers and their orders, the steps of an order with who took them, blocking of accounts, hidden products, sales figures, product photos, sign-out
 - English, next to Vietnamese
 - Loading, empty and error states with a retry button on every list
 - Descriptions for screen readers and text that follows the size set on the phone

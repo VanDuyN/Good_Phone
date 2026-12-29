@@ -43,6 +43,10 @@ public class Order {
 
     public Customer customer;
     public String nextStatus;
+    /** Every step from the oldest to the newest; only on the staff's view of one order. */
+    public List<Step> history;
+    /** The last correction of the delivery details, or null; staff only. */
+    public DeliveryChange deliveryChange;
 
     /** The server decides what may be done with an order; the app only shows it. */
     public boolean allows(String action) {
@@ -53,6 +57,19 @@ public class Order {
         public String method;
         public String status;
         public String reference;
+    }
+
+    public static class Step {
+        public String status;
+        public String at;
+        /** customer, guest, admin, or null when the server did it or nobody wrote it down. */
+        public String by;
+        public String name;
+    }
+
+    public static class DeliveryChange {
+        public String at;
+        public String by;
     }
 
     public static class Customer {

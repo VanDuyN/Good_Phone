@@ -1063,7 +1063,11 @@
    }
   ],
   "discountCode": "TET2027",
-  "discount": 500000
+  "discount": 500000,
+  "deliveryChange": {
+   "at": "2026-12-29T20:30:00.000Z",
+   "by": "customer"
+  }
  },
  "POST cart/items": {
   "items": [
