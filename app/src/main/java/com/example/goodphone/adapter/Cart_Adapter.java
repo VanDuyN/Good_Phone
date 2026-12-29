@@ -98,13 +98,13 @@ public class Cart_Adapter extends RecyclerView.Adapter<Cart_Adapter.CartProductV
         holder.checkBox.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
             @Override
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                List_Product item = arrProduct.get(position);
+                List_Product item = arrProduct.get(holder.getBindingAdapterPosition());
                 item.setChecked(holder.checkBox.isChecked());
                 if (isChecked) {
-                    selectedPositions.add(position);
+                    selectedPositions.add(holder.getBindingAdapterPosition());
                     mCart.getDataAdapter();
                 } else {
-                    selectedPositions.remove(Integer.valueOf(position));
+                    selectedPositions.remove(Integer.valueOf(holder.getBindingAdapterPosition()));
                     holder.checkBox.setChecked(false);
                     mCart.updateCheckBox(isChecked);
                     mCart.getDataAdapter();
@@ -115,9 +115,9 @@ public class Cart_Adapter extends RecyclerView.Adapter<Cart_Adapter.CartProductV
         holder.btnDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                idUser = arrProduct.get(position).idUser;
-                idProduct = arrProduct.get(position).id;
-                pst = position;
+                idUser = arrProduct.get(holder.getBindingAdapterPosition()).idUser;
+                idProduct = arrProduct.get(holder.getBindingAdapterPosition()).id;
+                pst = holder.getBindingAdapterPosition();
                 openDialogConfirm(Gravity.CENTER);
             }
         });
@@ -125,12 +125,12 @@ public class Cart_Adapter extends RecyclerView.Adapter<Cart_Adapter.CartProductV
             @Override
             public void onClick(View view) {
 
-                idProduct = arrProduct.get(position).id;
+                idProduct = arrProduct.get(holder.getBindingAdapterPosition()).id;
                 quantityPrd = Integer.valueOf(holder.tvQuantity.getText().toString());
 
                 quantityPrd ++;
 
-                getQuantityDB(idProduct,position,quantityPrd);
+                getQuantityDB(idProduct,holder.getBindingAdapterPosition(),quantityPrd);
 
 
             }
@@ -138,8 +138,8 @@ public class Cart_Adapter extends RecyclerView.Adapter<Cart_Adapter.CartProductV
         holder.btnSubtract.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                idUser = arrProduct.get(position).idUser;
-                idProduct = arrProduct.get(position).id;
+                idUser = arrProduct.get(holder.getBindingAdapterPosition()).idUser;
+                idProduct = arrProduct.get(holder.getBindingAdapterPosition()).id;
                 quantityPrd = Integer.valueOf(holder.tvQuantity.getText().toString());
                 quantityPrd --;
                 if (quantityPrd > 0)

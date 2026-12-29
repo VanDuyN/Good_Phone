@@ -32,11 +32,9 @@ import com.example.goodphone.R;
 import com.example.goodphone.fragment.Detail_Order;
 import com.example.goodphone.fragment.Navigation_Bar;
 import com.example.goodphone.model.List_Product;
-import com.example.goodphone.model.User;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
-import com.google.android.material.bottomnavigation.BottomNavigationItemView;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -87,11 +85,12 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
 
     @Override
     public void onBindViewHolder(@NonNull OderViewHolder holder, int position) {
+        List_Product item = data.get(position);
 
         Locale locale = new Locale("vi", "VN");
         NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(locale);
-        String formattedPrice = currencyFormat.format(data.get(position).price);
-        timestamp = data.get(position).timestamp;
+        String formattedPrice = currencyFormat.format(item.price);
+        timestamp = item.timestamp;
 
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
             LocalDateTime dateTime = LocalDateTime.ofInstant(timestamp.toDate().toInstant(), ZoneId.systemDefault());
@@ -103,7 +102,7 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
         db.collection("User")
                 .document(user.getUid())
                 .collection("Other")
-                .document(data.get(position).id)
+                .document(item.id)
                 .collection("OtherDetail")
                 .get()
                 .addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -122,19 +121,19 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
                 });
 
         holder.btnConfirmU.setText("Xác nhận");
-        holder.tvID.setText("Mã đơn hàng: "+data.get(position).id);
+        holder.tvID.setText("Mã đơn hàng: "+item.id);
         holder.tvPrice.setText(formattedPrice);
-        holder.tvStatus.setText("Trạng thái: "+data.get(position).status);
-        if (data.get(position).status.equals("Thành công")){
+        holder.tvStatus.setText("Trạng thái: "+item.status);
+        if (item.status.equals("Thành công")){
             holder.btnCancel.setBackground(context.getDrawable(R.drawable.line_grey_light));
             holder.btnCancel.setTextColor(context.getResources().getColor(R.color.black));
             holder.btnConfirmU.setBackground(context.getDrawable(R.drawable.line_grey_light));
             holder.btnConfirmU.setTextColor(context.getResources().getColor(R.color.black));
-        }else if (data.get(position).status.equals("Đã giao cho khách")){
+        }else if (item.status.equals("Đã giao cho khách")){
             holder.btnCancel.setBackground(context.getDrawable(R.drawable.line_grey_light));
             holder.btnCancel.setTextColor(context.getResources().getColor(R.color.black));
 
-        }else if (data.get(position).status.equals("Quản lý hủy") || data.get(position).status.equals("Khách hàng hủy")){
+        }else if (item.status.equals("Quản lý hủy") || item.status.equals("Khách hàng hủy")){
             holder.btnCancel.setBackground(context.getDrawable(R.drawable.line_grey_light));
             holder.btnCancel.setTextColor(context.getResources().getColor(R.color.black));
             holder.btnConfirmU.setBackground(context.getDrawable(R.drawable.line_grey_light));
@@ -143,13 +142,13 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
             holder.btnConfirmU.setBackground(context.getDrawable(R.drawable.line_grey_light));
             holder.btnConfirmU.setTextColor(context.getResources().getColor(R.color.black));
         }
-        reference = db.collection("User").document(user.getUid()).collection("Other").document(data.get(position).id);
+        reference = db.collection("User").document(user.getUid()).collection("Other").document(item.id);
         holder.btnConfirmU.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (data.get(position).status.equals("Đã giao cho khách")){
-                    confirm(data.get(position).id);
-                    data.remove(position);
+                if (data.get(holder.getBindingAdapterPosition()).status.equals("Đã giao cho khách")){
+                    confirm(data.get(holder.getBindingAdapterPosition()).id);
+                    data.remove(holder.getBindingAdapterPosition());
                     notifyDataSetChanged();
 
                 }else {
@@ -160,7 +159,7 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
         holder.btnDetail.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String id = data.get(position).id;
+                String id = data.get(holder.getBindingAdapterPosition()).id;
                 bundle.putString("idOder",id);
                 detailOrder.setArguments(bundle);
                 FragmentManager fragmentManager = ((AppCompatActivity) context).getSupportFragmentManager();
@@ -171,11 +170,11 @@ public class Oder_Adapter extends RecyclerView.Adapter<Oder_Adapter.OderViewHold
         holder.btnCancel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (data.get(position).status.equals("Đã giao cho khách") || (data.get(position).status.equals("Thành công")) || data.get(position).status.equals("Quản lý hủy") || data.get(position).status.equals("Khách hàng hủy")){
+                if (data.get(holder.getBindingAdapterPosition()).status.equals("Đã giao cho khách") || (data.get(holder.getBindingAdapterPosition()).status.equals("Thành công")) || data.get(holder.getBindingAdapterPosition()).status.equals("Quản lý hủy") || data.get(holder.getBindingAdapterPosition()).status.equals("Khách hàng hủy")){
 
                 }else {
-                    openDialog(data.get(position).id);
-                    pst = position;
+                    openDialog(data.get(holder.getBindingAdapterPosition()).id);
+                    pst = holder.getBindingAdapterPosition();
 
                 }
 
