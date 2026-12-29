@@ -51,7 +51,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mục | Vì sao | Trạng thái |
 |---|---|---|
 | Phân trang danh sách | Bản cũ tải toàn bộ sản phẩm | xong (`feat/products-backend`) |
-| Rút gọn mã và tài nguyên bản release (R8) | APK nhỏ hơn, khó đọc ngược hơn | chưa làm |
+| Rút gọn mã và tài nguyên bản release (R8) | APK nhỏ hơn, khó đọc ngược hơn | xong `build/release-shrinking` |
 
 ## Trải nghiệm
 

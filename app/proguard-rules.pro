@@ -1,21 +1,9 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 rules of the release build. The libraries bring their own.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Gson fills these by field name: the JSON of the API and the saved session.
+-keep class com.example.goodphone.data.model.** { <init>(...); <fields>; }
+-keep class com.example.goodphone.data.api.ApiErrorParser$* { <init>(...); <fields>; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Readable line numbers in crash reports, together with the mapping.txt of the build.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
