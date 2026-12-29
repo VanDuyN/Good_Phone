@@ -25,7 +25,7 @@
                 android:id="@+id/tvQlSP"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Quản lý sản phẩm"
+                android:text="@string/admin_products"
                 android:textSize="27dp"
                 android:layout_marginLeft="30dp"
                 android:textColor="@color/black_700"
@@ -89,7 +89,7 @@
             android:layout_margin="10dp"
             android:background="@drawable/bg_motion"
             android:gravity="center"
-            android:text="+"
+            android:text="@string/symbol_plus"
             android:textColor="@color/white"
             android:textSize="50dp" />
     </RelativeLayout>

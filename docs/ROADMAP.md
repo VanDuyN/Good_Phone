@@ -57,7 +57,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mục | Vì sao | Trạng thái |
 |---|---|---|
 | Trạng thái đang tải, rỗng, lỗi | Màn hình cũ đứng im khi mất mạng | xong ở các danh sách (các nhánh `feat/*-backend`) |
-| Tiếng Anh | Chuỗi còn viết thẳng trong layout | chưa làm |
+| Tiếng Anh | Chuỗi còn viết thẳng trong layout | xong: `refactor/string-resources` |
 | Đánh giá sản phẩm, yêu thích | API đã có, app chưa dùng | chưa làm |
 | Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | chưa làm |
 | Sắp xếp danh sách | API đã có | chưa làm |

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardView_Product_Item"
     android:layout_width="180dp"
     android:layout_height="wrap_content"
@@ -30,7 +31,7 @@
                     android:id="@+id/tv_Name_Product_Item"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
-                    android:text="iPhone 15 Pro 256GB | Chính hãng VN/A "
+                    tools:text="iPhone 15 Pro 256GB | Chính hãng VN/A "
                     android:maxLines="2"
                     android:ellipsize="none"
                     android:textStyle="bold"
@@ -44,7 +45,7 @@
                         android:id="@+id/tv_Price_Product_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="25000000"
+                        tools:text="25000000"
                         android:textStyle="bold"
                         android:textSize="18dp"
                         android:textColor="@color/green_dark"/>
@@ -70,7 +71,7 @@
                         android:id="@+id/tv_Rating_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="4.5"
+                        tools:text="4.5"
                         android:textSize="10dp"/>
                     <TextView
                         android:layout_width="wrap_content"
@@ -78,13 +79,13 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginRight="5dp"
                         android:layout_marginBottom="2dp"
-                        android:text="|"/>
+                        android:text="@string/symbol_separator"/>
                     <TextView
                         android:id="@+id/tv_Sold_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textSize="9dp"
-                        android:text="Đã bán: 4000"
+                        tools:text="Đã bán: 4000"
                         android:padding="2dp"/>
                 </LinearLayout>
                 <LinearLayout

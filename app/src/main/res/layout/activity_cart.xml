@@ -13,7 +13,7 @@
         android:gravity="center"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Giỏ hàng của bạn"
+        android:text="@string/cart_title"
         android:textSize="27dp"
         android:textColor="@color/black"
         android:textFontWeight="600"
@@ -34,7 +34,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Chọn tất cả"
+            android:text="@string/cart_select_all"
             android:textSize="16dp"
             android:textColor="@color/black_700"/>
     </LinearLayout>
@@ -75,7 +75,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tạm tính"
+                android:text="@string/cart_subtotal"
                 android:textFontWeight="600"
                 android:textColor="@color/black_700"
                 android:textSize="18dp"/>
@@ -89,7 +89,7 @@
                     android:textFontWeight="700"
                     android:textSize="20dp"
                     android:textColor="@color/green_dark"
-                    android:text="0 ₫"/>
+                    tools:text="0 ₫"/>
 
             </RelativeLayout>
         </LinearLayout>
@@ -104,7 +104,7 @@
                 android:padding="10dp"
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
-                android:text="Đặt hàng"
+                android:text="@string/checkout_action"
                 android:textSize="20dp"
                 android:textColor="@color/white"
                 android:textAllCaps="false"/>

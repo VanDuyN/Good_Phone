@@ -10,7 +10,7 @@
         android:layout_height="wrap_content"
         android:textSize="23dp"
         android:gravity="center"
-        android:text="Chỉnh sửa"
+        android:text="@string/edit"
         android:textColor="@color/black_800"
         android:background="@color/green_light"/>
     <LinearLayout
@@ -33,7 +33,7 @@
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:textSize="20dp"
-                    android:text="Họ" />
+                    android:text="@string/last_name" />
 
                 <EditText
                     android:id="@+id/edt_LastName_edit_Profile"
@@ -42,7 +42,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textSize="20dp"
-                    android:text="--" />
+                    tools:text="--" />
             </TableRow>
             <TableRow android:padding="5dp">
                 <TextView
@@ -50,7 +50,7 @@
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:textSize="20dp"
-                    android:text="Tên" />
+                    android:text="@string/first_name" />
 
                 <EditText
                     android:id="@+id/edt_FirstName_edit_Profile"
@@ -59,7 +59,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textSize="20dp"
-                    android:text="--" />
+                    tools:text="--" />
             </TableRow>
 
             <TableRow
@@ -70,7 +70,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Email"
+                    android:text="@string/email"
                     android:textSize="20dp"/>
 
                 <TextView
@@ -80,7 +80,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textColor="@color/black"
-                    android:text="--"
+                    tools:text="--"
                     android:textSize="20dp"/>
             </TableRow>
 
@@ -91,7 +91,7 @@
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:textSize="20dp"
-                    android:text="Số điện thoại" />
+                    android:text="@string/phone_number" />
 
                 <EditText
                     android:id="@+id/edt_PhoneNumber_edit_Profile"
@@ -100,7 +100,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textSize="20dp"
-                    android:text="--" />
+                    tools:text="--" />
             </TableRow>
 
             <TableRow
@@ -110,7 +110,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Địa chỉ"
+                    android:text="@string/address"
                     android:textSize="20dp"/>
             </TableRow>
             <TableRow
@@ -119,7 +119,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Tỉnh/Thành Phố"
+                    android:text="@string/address_city"
                     android:textSize="20dp"/>
 
                 <TextView
@@ -130,7 +130,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textSize="20dp"
-                    android:text="TP.Hồ Chí Minh" />
+                    android:text="@string/delivery_city" />
             </TableRow>
             <TableRow
                 android:padding="5dp">
@@ -138,7 +138,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Quận/Huyện"
+                    android:text="@string/address_district"
                     android:textSize="20dp"/>
 
                 <EditText
@@ -156,7 +156,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Xã/Phường"
+                    android:text="@string/address_ward"
                     android:textSize="20dp"/>
 
                 <EditText
@@ -174,7 +174,7 @@
                     android:layout_width="0dp"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
-                    android:text="Số nhà"
+                    android:text="@string/address_street"
                     android:textSize="20dp"/>
 
                 <EditText
@@ -197,7 +197,7 @@
                     android:layout_gravity="center_vertical"
                     android:layout_weight="0.6"
                     android:textSize="20dp"
-                    android:text="Phân loại" />
+                    android:text="@string/profile_role" />
 
                 <TextView
                     android:id="@+id/tv_Role_edit_Profile"
@@ -207,7 +207,7 @@
                     android:background="@drawable/bg_line_green"
                     android:padding="3dp"
                     android:textSize="20dp"
-                    android:text="--" />
+                    tools:text="--" />
             </TableRow>
 
 
@@ -226,7 +226,7 @@
                 android:textColor="@color/white"
                 android:textSize="20dp"
                 android:textAllCaps="false"
-                android:text="Lưu"/>
+                android:text="@string/save"/>
         </RelativeLayout>
     </LinearLayout>
 

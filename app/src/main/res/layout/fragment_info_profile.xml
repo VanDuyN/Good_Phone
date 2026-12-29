@@ -12,7 +12,7 @@
         android:textSize="23dp"
         android:padding="5dp"
         android:gravity="center"
-        android:text="Thông tin cá nhân"
+        android:text="@string/profile_info"
         android:textColor="@color/black_800"
         android:background="@color/green_light"/>
 <LinearLayout
@@ -35,7 +35,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:textSize="20dp"
-                android:text="Họ" />
+                android:text="@string/last_name" />
 
             <TextView
                 android:id="@+id/tv_LastName_Profile"
@@ -50,7 +50,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:textSize="20dp"
-                android:text="Tên" />
+                android:text="@string/first_name" />
 
             <TextView
                 android:id="@+id/tv_FirstName_Profile"
@@ -68,7 +68,7 @@
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:text="Email"
+                android:text="@string/email"
                 android:textSize="20dp"/>
 
             <TextView
@@ -86,7 +86,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:textSize="20dp"
-                android:text="Số điện thoại" />
+                android:text="@string/phone_number" />
 
             <TextView
                 android:id="@+id/tv_PhoneNumber_Profile"
@@ -104,7 +104,7 @@
                 android:layout_width="0dp"
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
-                android:text="Địa chỉ"
+                android:text="@string/address"
                 android:textSize="20dp"/>
 
             <TextView
@@ -121,7 +121,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.6"
                 android:textSize="20dp"
-                android:text="Phân loại" />
+                android:text="@string/profile_role" />
 
             <TextView
                 android:id="@+id/tv_Role_Profile"
@@ -160,7 +160,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="bottom"
-                android:text="Đăng xuất"
+                android:text="@string/logout"
                 android:textColor="@color/black_600"
                 android:textSize="18dp"
                 android:textStyle="bold" />

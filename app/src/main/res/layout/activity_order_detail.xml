@@ -26,7 +26,7 @@
                 android:id="@+id/mini_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Trạng thái: "
+                android:text="@string/order_status_label"
                 android:textSize="20dp"
                 android:textStyle="bold"/>
             <TextView
@@ -73,7 +73,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="Thời gian đặt hàng"/>
+                    android:text="@string/order_placed_at"/>
                 <TextView
                     android:id="@+id/tvBookingDate"
                     android:layout_weight="0.6"
@@ -86,7 +86,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="Thời gian xác nhận"/>
+                    android:text="@string/order_confirmed_at"/>
 
                 <TextView
                     android:id="@+id/tvConfirmationDate"
@@ -100,7 +100,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
-                    android:text="Thời gian nhận hàng"/>
+                    android:text="@string/order_received_at"/>
                 <TextView
                     android:id="@+id/tvReceivedDate"
                     android:layout_weight="0.6"
@@ -133,7 +133,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Địa chỉ nhận hàng"
+                    android:text="@string/order_delivery_address"
                     android:textColor="@color/black_800"
                     android:textStyle="bold"
                     android:textSize="17dp"/>
@@ -183,7 +183,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
-                    android:text="Tổng tiền hàng"/>
+                    android:text="@string/order_items_total"/>
                 <TextView
                     android:id="@+id/tvSumPrice"
                     android:layout_weight="0.5"
@@ -197,7 +197,7 @@
 
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
-                    android:text="Tổng tiền phí vận chuyển"/>
+                    android:text="@string/order_shipping_total"/>
                 <TextView
                     android:id="@+id/tvPriceShipping"
                     android:layout_weight="0.5"
@@ -211,7 +211,7 @@
 
                     android:layout_width="0dp"
                     android:layout_weight="0.5"
-                    android:text="Thành tiền"
+                    android:text="@string/order_amount_due"
                     android:textSize="17dp"
                     android:textColor="@color/black_800"/>
                 <TextView
@@ -238,7 +238,7 @@
                 android:textColor="@color/black"
                 android:textSize="20dp"
                 android:padding="5dp"
-                android:text="Lý do hủy"/>
+                android:text="@string/order_cancel_reason"/>
 
             <TextView
                 android:id="@+id/tv_Reason"
@@ -272,7 +272,7 @@
                 android:layout_marginRight="5dp"
                 android:background="@drawable/bg_line_green"
                 android:backgroundTint="@color/green_dark"
-                android:text="Thoát"
+                android:text="@string/exit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16dp" />

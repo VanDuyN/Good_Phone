@@ -13,7 +13,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="5dp"
-        android:text="Nhập số lượng muốn thêm:"
+        android:text="@string/quantity_to_add"
         android:textColor="@color/black"
         android:textSize="18dp"
         tools:ignore="MissingConstraints" />
@@ -34,7 +34,7 @@
             android:textColor="@color/white"
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
-            android:text="-"/>
+            android:text="@string/symbol_minus"/>
         <EditText
             android:id="@+id/edt_Quantity"
             android:layout_width="match_parent"
@@ -44,9 +44,9 @@
             android:padding="4dp"
             android:inputType="number"
             android:textSize="20dp"
-            android:text="1"
+            android:text="@string/quantity_initial"
             android:layout_margin="5dp"
-            android:hint="Nhập"
+            android:hint="@string/quantity_hint"
             android:textColorHint="@color/black_400"
             />
         <Button
@@ -59,7 +59,7 @@
             android:backgroundTint="@color/green_dark"
             android:background="@drawable/bg_line_green"
             android:layout_weight="1"
-            android:text="+"/>
+            android:text="@string/symbol_plus"/>
 
     </LinearLayout>
     <Button
@@ -70,7 +70,7 @@
         android:padding="5dp"
         android:backgroundTint="@color/green_dark"
         android:background="@drawable/bg_line_green"
-        android:text="Thêm ngay"
+        android:text="@string/add_now"
         android:textColor="@color/white"
         android:textSize="20dp"
         android:textAllCaps="false"/>
