@@ -466,4 +466,19 @@
     <string name="product_hidden">%1$s (hidden)</string>
     <string name="product_hide">Hide from the shop</string>
     <string name="filter_hidden">Hidden only</string>
+
+    <!-- Replies to reviews -->
+    <string name="admin_reviews">Reviews</string>
+    <string name="review_reply">Reply</string>
+    <string name="review_reply_edit">Edit reply</string>
+    <string name="review_reply_shown">The shop replied: %1$s</string>
+    <string name="review_reply_title">Reply to review</string>
+    <string name="review_reply_detail">Everybody who looks at the product can read this reply.</string>
+    <string name="review_reply_edit_detail">To delete the reply, clear the text and confirm.</string>
+    <string name="review_reply_hint">Type your reply</string>
+    <string name="review_reply_missing">Please type a reply</string>
+    <string name="review_reply_saved">Reply sent</string>
+    <string name="review_reply_deleted">Reply deleted</string>
+    <string name="reviews_unanswered">Only reviews without a reply</string>
+    <string name="reviews_all_answered">No reviews are waiting for a reply</string>
 </resources>

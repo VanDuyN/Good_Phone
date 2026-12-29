@@ -6,6 +6,8 @@ import androidx.annotation.Nullable;
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.model.MyReview;
+import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
 import com.example.goodphone.data.model.ReviewPage;
@@ -51,5 +53,22 @@ public class ReviewRepository {
     /** Staff only. */
     public void delete(String reviewId, @NonNull ResultCallback<Void> callback) {
         ApiCall.enqueue(api.deleteReview(reviewId), callback);
+    }
+
+    /** Staff only. The reviews of all products, newest first. */
+    public void listAll(boolean unansweredOnly, int page,
+                        @NonNull ResultCallback<Page<Review>> callback) {
+        ApiCall.enqueue(api.allReviews(unansweredOnly ? false : null, page, PAGE_SIZE), callback);
+    }
+
+    /** Staff only. Replaces an earlier answer. */
+    public void reply(String reviewId, @NonNull String text,
+                      @NonNull ResultCallback<Review> callback) {
+        ApiCall.enqueue(api.replyToReview(reviewId, new Requests.Reply(text)), callback);
+    }
+
+    /** Staff only. */
+    public void deleteReply(String reviewId, @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.deleteReply(reviewId), callback);
     }
 }

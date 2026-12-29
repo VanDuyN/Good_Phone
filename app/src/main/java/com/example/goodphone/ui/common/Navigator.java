@@ -40,6 +40,7 @@ import com.example.goodphone.ui.profile.ChangeEmailActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
 import com.example.goodphone.ui.review.ReviewListActivity;
 import com.example.goodphone.ui.review.ReviewListViewModel;
+import com.example.goodphone.ui.review.StaffReviewsActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -208,6 +209,10 @@ public final class Navigator {
         from.startActivity(intent(from, AdminOrdersActivity.class)
                 .putExtra(AdminOrdersViewModel.ARG_CUSTOMER, customerId)
                 .putExtra(AdminOrdersViewModel.ARG_CUSTOMER_NAME, customerName));
+    }
+
+    public static void openAllReviews(@NonNull Context from) {
+        from.startActivity(intent(from, StaffReviewsActivity.class));
     }
 
     public static void openDiscounts(@NonNull Context from) {

@@ -342,7 +342,11 @@
     "comment": "Máy đẹp, pin dùng được cả ngày.",
     "authorName": "Demo C.",
     "createdAt": "2026-12-29T20:26:40.280Z",
-    "updatedAt": "2026-12-29T20:26:40.280Z"
+    "updatedAt": "2026-12-29T20:26:40.280Z",
+    "reply": {
+     "text": "Cảm ơn bạn đã mua hàng.",
+     "at": "2026-12-29T21:00:00.000Z"
+    }
    }
   ],
   "pagination": {
@@ -1282,5 +1286,46 @@
   "createdAt": "2026-12-29T20:10:48.990Z",
   "updatedAt": "2026-12-29T20:10:48.990Z",
   "originalPrice": 24990000
+ },
+ "GET admin/reviews": {
+  "items": [
+   {
+    "id": "a0427be3-7bf5-4843-aed6-396f5d67c4c9",
+    "rating": 4,
+    "comment": "Máy đẹp, pin dùng được cả ngày.",
+    "authorName": "Demo C.",
+    "createdAt": "2026-12-29T20:26:40.280Z",
+    "updatedAt": "2026-12-29T20:26:40.280Z",
+    "reply": {
+     "text": "Cảm ơn bạn đã mua hàng.",
+     "at": "2026-12-29T21:00:00.000Z"
+    },
+    "product": {
+     "id": "a0427be3-7bf5-4843-aed6-396f5d67c4c1",
+     "name": "iPhone Demo",
+     "imageUrl": null
+    }
+   },
+   {
+    "id": "a0427be3-7bf5-4843-aed6-396f5d67c4ca",
+    "rating": 2,
+    "comment": "Máy đẹp, pin dùng được cả ngày.",
+    "authorName": "Demo C.",
+    "createdAt": "2026-12-29T20:26:40.280Z",
+    "updatedAt": "2026-12-29T20:26:40.280Z",
+    "reply": null,
+    "product": {
+     "id": "a0427be3-7bf5-4843-aed6-396f5d67c4c1",
+     "name": "iPhone Demo",
+     "imageUrl": null
+    }
+   }
+  ],
+  "pagination": {
+   "page": 1,
+   "limit": 20,
+   "total": 2,
+   "totalPages": 1
+  }
  }
 }

@@ -26,10 +26,9 @@ import javax.inject.Inject;
 
 /** Reviews of one product. Buyers write theirs here, staff remove what does not belong. */
 @HiltViewModel
-public class ReviewListViewModel extends PagedViewModel<Review> {
+public class ReviewListViewModel extends ReviewModerationViewModel {
     public static final String ARG_PRODUCT = "product_id";
 
-    private final ReviewRepository reviews;
     private final SessionManager sessions;
     private final String productId;
     /** Null while all reviews are listed. */
@@ -40,7 +39,7 @@ public class ReviewListViewModel extends PagedViewModel<Review> {
     @Inject
     public ReviewListViewModel(@NonNull ReviewRepository reviews, @NonNull SessionManager sessions,
                                @NonNull SavedStateHandle args) {
-        this.reviews = reviews;
+        super(reviews);
         this.sessions = sessions;
         this.productId = args.get(ARG_PRODUCT);
         reload();
@@ -89,18 +88,6 @@ public class ReviewListViewModel extends PagedViewModel<Review> {
         }
     }
 
-    public void delete(@NonNull Review review) {
-        if (begin()) {
-            reviews.delete(review.id, changed(R.string.review_deleted));
-        }
-    }
-
-    @NonNull
-    @Override
-    protected String keyOf(@NonNull Review review) {
-        return review.id;
-    }
-
     @Override
     protected void fetch(int page, @NonNull ResultCallback<Page<Review>> callback) {
         reviews.list(productId, stars, page, new ResultCallback<ReviewPage>() {
@@ -134,20 +121,9 @@ public class ReviewListViewModel extends PagedViewModel<Review> {
         });
     }
 
-    private <T> ResultCallback<T> changed(int text) {
-        return new ResultCallback<T>() {
-            @Override
-            public void onSuccess(T result) {
-                finish();
-                show(text);
-                refresh();
-                loadMine();
-            }
-
-            @Override
-            public void onError(@NonNull AppError error) {
-                fail(error);
-            }
-        };
+    @Override
+    protected void onChanged() {
+        super.onChanged();
+        loadMine();
     }
 }
