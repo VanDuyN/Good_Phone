@@ -36,7 +36,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Look up customers, see the orders of each one, block an account
 - See revenue, orders per status and products that are running out
 
-The app speaks Vietnamese and English and follows the language of the phone.
+The app speaks Vietnamese and English and follows the language of the phone. Since Android 13 the system settings can also give it a language of its own.
 
 **Not included:** payment is cash on delivery only, there are no push notifications, and nothing works offline.
 
