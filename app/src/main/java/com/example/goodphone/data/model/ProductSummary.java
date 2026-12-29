@@ -10,6 +10,8 @@ public class ProductSummary {
     public String name;
     public String brand;
     public long price;
+    /** The price before a sale, or null when there is no sale. */
+    public Long originalPrice;
     public int stock;
     public int sold;
     public double rating;
@@ -26,6 +28,7 @@ public class ProductSummary {
     public boolean hasSameContent(@NonNull ProductSummary other) {
         return price == other.price && stock == other.stock && sold == other.sold
                 && rating == other.rating
+                && Objects.equals(originalPrice, other.originalPrice)
                 && Objects.equals(name, other.name)
                 && Objects.equals(imageUrl, other.imageUrl);
     }

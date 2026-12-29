@@ -28,6 +28,8 @@ final class ProductFields {
         views.edtAddNameProduct.setText(product.name);
         views.edtAddProductionCompanyProduct.setText(product.brand);
         views.edtAddPriceProduct.setText(String.valueOf(product.price));
+        views.edtOriginalPrice.setText(product.originalPrice == null
+                ? "" : String.valueOf(product.originalPrice));
         showStock(product.stock);
         if (product.specs != null) {
             show(product.specs);
@@ -42,7 +44,8 @@ final class ProductFields {
     ProductForm form() {
         return new ProductForm(typed(views.edtAddNameProduct),
                 typed(views.edtAddProductionCompanyProduct),
-                typed(views.edtAddPriceProduct), typed(views.edtAddQuantityProduct));
+                typed(views.edtAddPriceProduct), typed(views.edtOriginalPrice),
+                typed(views.edtAddQuantityProduct));
     }
 
     /** Points at the field to correct. */
@@ -56,6 +59,9 @@ final class ProductFields {
                 break;
             case PRICE:
                 reject(views.edtAddPriceProduct, R.string.product_price_invalid);
+                break;
+            case ORIGINAL_PRICE:
+                reject(views.edtOriginalPrice, R.string.product_original_price_invalid);
                 break;
             case STOCK:
                 reject(views.edtAddQuantityProduct, R.string.product_stock_invalid);

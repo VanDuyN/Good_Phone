@@ -86,10 +86,19 @@
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/name_Product_Detail"
+                android:id="@+id/tv_original_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/priceDetail"
+                android:textColor="@color/black_600"
+                android:textSize="@dimen/text_16"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/name_Product_Detail"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tv_original_price"
                 android:textColor="@color/black_900"
                 android:textSize="@dimen/text_23"
                 android:textStyle="bold" />

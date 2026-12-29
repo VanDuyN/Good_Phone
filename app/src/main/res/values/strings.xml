@@ -390,4 +390,9 @@
     <string name="reviews_with_stars">%1$d★ (%2$d)</string>
     <string name="reviews_filter">Lọc theo số sao</string>
     <string name="reviews_empty_stars">Chưa có đánh giá nào với số sao này</string>
+
+    <!-- Sale price -->
+    <string name="price_before_sale">Giá trước khi giảm: %1$s</string>
+    <string name="product_original_price">Giá trước khi giảm (nếu có)</string>
+    <string name="product_original_price_invalid">Giá trước khi giảm cần cao hơn giá bán và không quá 1 000 000 000</string>
 </resources>

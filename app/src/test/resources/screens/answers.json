@@ -32,7 +32,8 @@
     "sold": 14,
     "rating": 4,
     "ratingCount": 1,
-    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+    "originalPrice": 24990000
    },
    {
     "id": "a22de983-f378-4e58-9df1-7dd24c06891f",
@@ -89,7 +90,8 @@
       "sold": 14,
       "rating": 4,
       "ratingCount": 1,
-      "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+      "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+      "originalPrice": 24990000
      },
      {
       "id": "a22de983-f378-4e58-9df1-7dd24c06891f",
@@ -193,7 +195,8 @@
       "sold": 14,
       "rating": 4,
       "ratingCount": 1,
-      "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+      "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+      "originalPrice": 24990000
      },
      {
       "id": "a22de983-f378-4e58-9df1-7dd24c06891f",
@@ -328,7 +331,8 @@
    }
   ],
   "createdAt": "2026-12-29T20:10:48.990Z",
-  "updatedAt": "2026-12-29T20:10:48.990Z"
+  "updatedAt": "2026-12-29T20:10:48.990Z",
+  "originalPrice": 24990000
  },
  "GET products/*/reviews": {
   "items": [
@@ -387,7 +391,8 @@
      "sold": 14,
      "rating": 4,
      "ratingCount": 1,
-     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+     "originalPrice": 24990000
     },
     "quantity": 1,
     "lineTotal": 21990000,
@@ -448,7 +453,8 @@
     "sold": 14,
     "rating": 4,
     "ratingCount": 1,
-    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+    "originalPrice": 24990000
    }
   ],
   "pagination": {
@@ -639,7 +645,8 @@
      "sold": 14,
      "rating": 4,
      "ratingCount": 1,
-     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+     "originalPrice": 24990000
     },
     "quantity": 1,
     "lineTotal": 21990000,
@@ -719,7 +726,8 @@
     "sold": 14,
     "rating": 4,
     "ratingCount": 1,
-    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+    "originalPrice": 24990000
    },
    {
     "id": "e91e9ab8-62d2-4f0f-96d3-d0c5bd05deaa",
@@ -1052,7 +1060,8 @@
      "sold": 14,
      "rating": 4,
      "ratingCount": 1,
-     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+     "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+     "originalPrice": 24990000
     },
     "quantity": 1,
     "lineTotal": 21990000,

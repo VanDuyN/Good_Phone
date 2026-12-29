@@ -95,7 +95,7 @@ public class ProductRepositoryTest {
     }
 
     @Test
-    public void updateSendsOnlyTheChangedFields() throws Exception {
+    public void updateLeavesOutEmptyFieldsExceptTheOneThatEndsASale() throws Exception {
         backend.signIn("admin");
         backend.answer(200, SUMMARY);
         ProductInput input = new ProductInput();
@@ -106,7 +106,7 @@ public class ProductRepositoryTest {
         RecordedRequest request = backend.request();
         assertEquals("PATCH", request.getMethod());
         assertEquals("Bearer access-1", request.getHeader("Authorization"));
-        assertEquals("{\"price\":18000000}", request.getBody().readUtf8());
+        assertEquals("{\"price\":18000000,\"originalPrice\":null}", request.getBody().readUtf8());
     }
 
     @Test
