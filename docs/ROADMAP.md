@@ -64,7 +64,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Quản lý khách hàng, số liệu cho admin | API đã có | chưa làm |
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
-| Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | chưa làm: cần dịch vụ gửi mail do chủ dự án chọn |
+| Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
 
 ## Tài liệu

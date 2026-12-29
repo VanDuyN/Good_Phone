@@ -14,6 +14,7 @@ import com.example.goodphone.ui.admin.AdminProductsActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
+import com.example.goodphone.ui.auth.PasswordResetActivity;
 import com.example.goodphone.ui.auth.RegisterActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
@@ -147,6 +148,10 @@ public final class Navigator {
 
     public static void openProfile(@NonNull Context from) {
         from.startActivity(intent(from, ProfileActivity.class));
+    }
+
+    public static void openPasswordReset(@NonNull Context from) {
+        from.startActivity(intent(from, PasswordResetActivity.class));
     }
 
     public static void openAccountSecurity(@NonNull Context from) {

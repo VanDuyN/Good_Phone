@@ -296,4 +296,20 @@
     <string name="account_keep">Keep my account</string>
     <string name="account_deleted">Account deleted</string>
     <string name="error_orders_in_progress">You still have an order in progress. Wait until it is finished, or cancel it first.</string>
+
+    <!-- Password reset -->
+    <string name="forgot_password">Forgot your password?</string>
+    <string name="reset_title">Reset password</string>
+    <string name="reset_explained">Enter the email of your account. We will send an 8-digit code that lets you set a new password.</string>
+    <string name="reset_email">Email</string>
+    <string name="reset_send_code">Send the code</string>
+    <string name="reset_code_sent">If %1$s has an account, a code is on its way to it. The code works for 15 minutes.</string>
+    <string name="reset_code">Code from the email</string>
+    <string name="reset_set_password">Set the new password</string>
+    <string name="reset_start_again">Send again or use another email</string>
+    <string name="reset_working">Please wait</string>
+    <string name="reset_code_format">The code has 8 digits</string>
+    <string name="reset_done">New password set. Please sign in.</string>
+    <string name="error_mail_unavailable">Email cannot be sent right now. Please try again later.</string>
+    <string name="error_invalid_reset_code">The code is wrong or has expired</string>
 </resources>

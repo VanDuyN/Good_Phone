@@ -35,6 +35,11 @@ public final class Validators {
         return text != null && PHONE.matcher(text.trim()).matches();
     }
 
+    /** The code from a password reset mail. */
+    public static boolean isResetCode(String code) {
+        return code != null && code.trim().matches("[0-9]{8}");
+    }
+
     public static boolean isPassword(@Nullable String text) {
         return text != null && text.length() >= PASSWORD_MIN && text.length() <= PASSWORD_MAX;
     }

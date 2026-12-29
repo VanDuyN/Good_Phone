@@ -32,6 +32,7 @@ public class LoginActivity extends AppCompatActivity {
         EditText password = binding.edtPassLogin;
         binding.btnLogin.setOnClickListener(view ->
                 viewModel.login(email.getText().toString(), password.getText().toString()));
+        binding.forgotPassword.setOnClickListener(view -> Navigator.openPasswordReset(this));
         binding.registerNow.setOnClickListener(view ->
                 Navigator.openRegister(this));
 
