@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.product.ProductDetailActivity"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".DetailProduct">
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/product_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 <RelativeLayout
     android:layout_width="wrap_content"
     android:layout_height="wrap_content">
@@ -51,19 +57,11 @@
             android:orientation="vertical"
             android:visibility="visible">
 
-            <ImageView
-                android:id="@+id/btn_favourite"
-                android:layout_width="35dp"
-                android:layout_height="45dp"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="10dp"
-                android:src="@drawable/ic_heart_white" />
 
             <TextView
                 android:id="@+id/priceDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="25 000 000"
                 android:textColor="@color/green_dark"
                 android:textSize="29dp"
                 android:textStyle="bold" />
@@ -73,7 +71,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/priceDetail"
-                android:text="iPhone 15 Pro 256GB | Chính hãng VN/A"
                 android:textColor="@color/black_900"
                 android:textSize="23dp"
                 android:textStyle="bold" />
@@ -103,17 +100,8 @@
                     android:layout_height="wrap_content"
                     android:layout_toRightOf="@id/rating_detail"
                     android:layout_marginLeft="8dp"
-                    android:text="3"
                     android:textColor="@color/black_500"
                     android:textSize="18dp" />
-                <TextView
-                    android:layout_toRightOf="@id/numRatingDetail"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="3dp"
-                    android:textSize="18dp"
-                    android:textColor="@color/black_500"
-                    android:text="Lượt đánh giá"/>
                 <TextView
                     android:layout_marginRight="1dp"
                     android:textSize="18dp"
@@ -172,75 +160,12 @@
                     android:textSize="13dp" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout
-            android:id="@+id/layoutComment"
-            android:layout_below="@id/optionPay"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/line_grey_light"
-            android:orientation="vertical">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:padding="5dp"
-                android:background="@drawable/shape_green_light_radiustop"
-                android:textSize="20dp"
-                android:textStyle="bold"
-                android:textColor="@color/green_dark"
-                android:text="Bình luận"/>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <ImageView
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:layout_margin="2dp"
-                    android:padding="3dp"
-                    android:src="@drawable/profile_avt"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/tv_NameUser_Comment"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="3dp"
-                        android:textSize="16dp"
-                        android:textColor="@color/black_800"
-                        android:textStyle="bold"
-                        android:text="Dang Phuong"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginLeft="3dp"
-                        android:text="Sản phẩm giá hợp lý, giá săn sale cmt mang tính săn xu"
-                        android:maxLines="2"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="0.6dp"
-                android:background="@color/black_200" />
-            <TextView
-                android:id="@+id/btn_CommentView"
-                android:layout_width="match_parent"
-                android:layout_height="25dp"
-                android:gravity="center"
-                android:textSize="15dp"
-                android:textColor="@color/black_600"
-                android:text="Xem lượt đánh giá cũ hơn"/>
-        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/decriptionDetail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/layoutComment"
+            android:layout_below="@id/optionPay"
             android:background="@drawable/line_grey_light"
             android:orientation="vertical"
             android:padding="10dp"
@@ -267,7 +192,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/descriptionVoucher"
+            android:layout_below="@id/decriptionDetail"
             android:background="@drawable/line_grey_light"
             android:orientation="vertical"
             android:padding="10dp"
@@ -300,7 +225,7 @@
                         android:id="@+id/tv_Screen_Size"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="6.1 inches" />
+                         />
                 </TableRow>
                 <TableRow android:padding="5dp">
                     <TextView
@@ -313,7 +238,7 @@
                         android:id="@+id/tv_Screen_Technology"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="Super Retina XDR OLED" />
+                         />
                 </TableRow>
 
                 <TableRow
@@ -330,7 +255,7 @@
                         android:id="@+id/tv_Rear_Camera"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="Camera chính: 48MP\nCamera chính: 48MP\nCamera Tele: 12MP " />
+                         />
                 </TableRow>
 
                 <TableRow android:padding="5dp">
@@ -345,7 +270,7 @@
                         android:id="@+id/tv_Front_Camera"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="12MP" />
+                         />
                 </TableRow>
 
                 <TableRow
@@ -362,7 +287,7 @@
                         android:id="@+id/tv_Rom"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="128 GB" />
+                         />
                 </TableRow>
 
                 <TableRow android:padding="5dp">
@@ -377,7 +302,7 @@
                         android:id="@+id/tv_Chipset"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="Apple A16 Bionic" />
+                         />
                 </TableRow>
 
                 <TableRow
@@ -396,7 +321,7 @@
                         android:id="@+id/tv_Screen_Feature"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:text="Dynamic Island\nHDR display\nTrue Tone\nWide color (P3)\nHaptic Touch\nLớp phủ oleophobia chống dấu vân tay\nĐộ sáng tối đa: 2000 nits " />
+                         />
                 </TableRow>
             </TableLayout>
 
@@ -414,45 +339,13 @@
 
         </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/descriptionVoucher"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/decriptionDetail"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
-            android:background="@drawable/line_grey_light"
-            android:orientation="vertical">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/shape_green_light_radiustop">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="10dp"
-                    android:src="@drawable/ic_voucher_green" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
-                    android:text="Khuyến mãi"
-                    android:textColor="@color/green_dark"
-                    android:textSize="20dp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:text="1. Ưu đãi khách hàng thân thiết khi mua trên 5 triệu đồng sẽ nhận được voucher giảm 10% tối đa 200k.\n2. Đơn hàng đầu tiên giảm 300k cho đơn hàng tối thiểu 4 triệu."
-                android:textColor="@color/black_600"
-                android:textSize="15dp" />
-        </LinearLayout>
     </RelativeLayout>
 </RelativeLayout>
-</ScrollView>
+    </ScrollView>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/product_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>

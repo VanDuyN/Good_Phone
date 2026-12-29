@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".Product"
+    tools:context=".ui.product.ProductListActivity"
     tools:ignore="MissingDefaultResource">
     <RelativeLayout
         android:id="@+id/relativeLayout"
@@ -43,4 +43,11 @@
         android:foregroundGravity="center"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/product_list_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/relativeLayout"
+        android:visibility="gone" />
 </RelativeLayout>

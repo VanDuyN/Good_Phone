@@ -21,7 +21,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.example.goodphone.adapter.Cart_Adapter;
-import com.example.goodphone.adapter.Product_adapter;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.model.List_Product;
 import com.google.android.gms.tasks.OnCompleteListener;

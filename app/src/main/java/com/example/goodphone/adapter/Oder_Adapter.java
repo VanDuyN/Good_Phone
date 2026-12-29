@@ -27,7 +27,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.DetailProduct;
+import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.fragment.Detail_Order;
 import com.example.goodphone.ui.common.BottomBarFragment;

@@ -11,7 +11,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.goodphone.Home;
+import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.ui.auth.LoginActivity;
@@ -50,7 +50,7 @@ public final class SessionExpiryHandler
         pending = false;
         Toast.makeText(visible, R.string.error_session_expired, Toast.LENGTH_LONG).show();
         visible.startActivities(new Intent[]{
-                new Intent(visible, Home.class)
+                new Intent(visible, HomeActivity.class)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
                 new Intent(visible, LoginActivity.class)});
     }

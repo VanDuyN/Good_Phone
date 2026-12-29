@@ -30,8 +30,8 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.bumptech.glide.Glide;
-import com.example.goodphone.DetailProduct;
-import com.example.goodphone.Home;
+import com.example.goodphone.ui.product.ProductDetailActivity;
+import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.QLSanPhamActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.adapter.SanPhamAdapter;
