@@ -3,6 +3,7 @@ package com.example.goodphone.data.api;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.Customer;
+import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.data.model.DiscountInput;
 import com.example.goodphone.data.model.HomeSections;
@@ -210,6 +211,9 @@ public interface ApiService {
     @POST("orders/{id}/cancel")
     Call<Order> cancelOrder(@Path("id") String id, @Body Requests.Reason body);
 
+    @PATCH("orders/{id}/delivery")
+    Call<Order> changeDelivery(@Path("id") String id, @Body Delivery body);
+
     @POST("orders/{id}/confirm-received")
     Call<Order> confirmReceived(@Path("id") String id);
 
@@ -247,4 +251,7 @@ public interface ApiService {
 
     @POST("admin/orders/{id}/cancel")
     Call<Order> adminCancelOrder(@Path("id") String id, @Body Requests.Reason body);
+
+    @PATCH("admin/orders/{id}/delivery")
+    Call<Order> adminChangeDelivery(@Path("id") String id, @Body Delivery body);
 }

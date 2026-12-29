@@ -23,6 +23,9 @@
             android:name=".ui.order.OrderDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.order.DeliveryEditActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.order.OrdersActivity"
             android:exported="false" />
         <activity

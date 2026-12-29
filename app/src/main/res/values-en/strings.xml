@@ -481,4 +481,12 @@
     <string name="review_reply_deleted">Reply deleted</string>
     <string name="reviews_unanswered">Only reviews without a reply</string>
     <string name="reviews_all_answered">No reviews are waiting for a reply</string>
+
+    <!-- Correcting where an order goes -->
+    <string name="delivery_edit">Edit delivery details</string>
+    <string name="delivery_change">Edit</string>
+    <string name="delivery_recipient">Recipient</string>
+    <string name="delivery_note">Note (optional)</string>
+    <string name="delivery_saving">Saving…</string>
+    <string name="delivery_saved">Delivery details changed</string>
 </resources>

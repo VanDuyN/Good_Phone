@@ -28,6 +28,7 @@ import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.favourite.FavouriteListActivity;
 import com.example.goodphone.ui.home.HomeActivity;
+import com.example.goodphone.ui.order.DeliveryEditActivity;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.order.OrdersActivity;
@@ -156,6 +157,13 @@ public final class Navigator {
 
     public static void openOrder(@NonNull Context from, @NonNull String id, boolean staff) {
         from.startActivity(intent(from, OrderDetailActivity.class)
+                .putExtra(OrderDetailViewModel.ARG_ID, id)
+                .putExtra(OrderDetailViewModel.ARG_STAFF, staff));
+    }
+
+    /** Corrects where an order goes, as its customer or as staff. */
+    public static void editDelivery(@NonNull Context from, @NonNull String id, boolean staff) {
+        from.startActivity(intent(from, DeliveryEditActivity.class)
                 .putExtra(OrderDetailViewModel.ARG_ID, id)
                 .putExtra(OrderDetailViewModel.ARG_STAFF, staff));
     }

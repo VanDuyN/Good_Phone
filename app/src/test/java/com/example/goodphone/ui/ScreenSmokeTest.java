@@ -40,6 +40,7 @@ import com.example.goodphone.ui.favourite.FavouriteListActivity;
 import com.example.goodphone.ui.home.*;
 import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.order.*;
+import com.example.goodphone.ui.order.DeliveryEditActivity;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.order.OrdersActivity;
@@ -108,6 +109,8 @@ public class ScreenSmokeTest {
                 screen(AdminProductsActivity.class, "admin"),
                 screen(ProductEditActivity.class, "admin", ProductEditViewModel.ARG_ID, ID),
                 screen(ProductPhotosActivity.class, "admin", ProductPhotosViewModel.ARG_ID, ID),
+                screen(DeliveryEditActivity.class, "customer", OrderDetailViewModel.ARG_ID, ID,
+                        OrderDetailViewModel.ARG_STAFF, false),
                 screen(AdminOrdersActivity.class, "admin"),
                 screen(StaffReviewsActivity.class, "admin"),
                 screen(CustomerListActivity.class, "admin"),

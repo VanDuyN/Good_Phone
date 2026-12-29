@@ -3,6 +3,7 @@ package com.example.goodphone.ui.order;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -13,12 +14,13 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.databinding.ActivityOrderDetailBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/** Everything about one order, read only. */
+/** Everything about one order. */
 @AndroidEntryPoint
 public class OrderDetailActivity extends AppCompatActivity {
     private final OrderItemAdapter items = new OrderItemAdapter();
@@ -35,6 +37,19 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding.listProduct.setAdapter(items);
         binding.btnExit.setOnClickListener(view -> finish());
         viewModel.order().observe(this, this::show);
+        viewModel.message().observe(this, event -> {
+            Integer text = event.take();
+            if (text != null) {
+                Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /** Back from the delivery form, or from another app after a while. */
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        viewModel.refresh();
     }
 
     private void show(UiState<Order> loaded) {
@@ -63,6 +78,10 @@ public class OrderDetailActivity extends AppCompatActivity {
                 ? "" : order.shippingAddress.singleLine());
         optional(binding.tvOrderNote, binding.tvOrderNote, order.note == null ? null
                 : getString(R.string.order_note_line, order.note));
+        binding.btnChangeDelivery.setVisibility(
+                order.allows(Order.ACTION_CHANGE_DELIVERY) ? View.VISIBLE : View.GONE);
+        binding.btnChangeDelivery.setOnClickListener(view ->
+                Navigator.editDelivery(this, order.id, viewModel.isStaff()));
         binding.tvSumPrice.setText(Money.format(order.subtotal));
         optional(binding.rowDiscount, binding.tvDiscountLabel, order.discountCode == null ? null
                 : getString(R.string.order_discount, order.discountCode));
