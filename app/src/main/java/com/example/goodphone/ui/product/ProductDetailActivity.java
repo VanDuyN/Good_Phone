@@ -14,6 +14,7 @@ import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.databinding.ActivityProductDetailBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.FavouritesViewModel;
 import com.example.goodphone.ui.common.Navigator;
@@ -27,6 +28,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class ProductDetailActivity extends AppCompatActivity {
     private ActivityProductDetailBinding binding;
     private ProductDetailViewModel viewModel;
+    private StockAlertViewModel stockAlert;
     private final PhotoPagerAdapter photos = new PhotoPagerAdapter();
     private Product product;
     private boolean started;
@@ -58,14 +60,17 @@ public class ProductDetailActivity extends AppCompatActivity {
         FavouritesViewModel hearts = Favourites.bind(this);
         bindHeart(hearts, getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
         bindRelated(hearts);
+        bindStockAlert();
 
         viewModel.product().observe(this, this::show);
-        viewModel.message().observe(this, event -> {
-            Integer text = event.take();
-            if (text != null) {
-                Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
-            }
-        });
+        viewModel.message().observe(this, this::showMessage);
+    }
+
+    private void showMessage(Event<Integer> event) {
+        Integer text = event.take();
+        if (text != null) {
+            Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+        }
     }
 
     @Override
@@ -91,6 +96,35 @@ public class ProductDetailActivity extends AppCompatActivity {
                 });
     }
 
+    private void bindStockAlert() {
+        stockAlert = new ViewModelProvider(this).get(StockAlertViewModel.class);
+        stockAlert.waiting().observe(this, waiting -> binding.btnStockAlert.setText(
+                waiting ? R.string.stock_alert_stop : R.string.stock_alert_ask));
+        stockAlert.message().observe(this, this::showMessage);
+        stockAlert.backInStock().observe(this, event -> {
+            if (event.take() != null) {
+                viewModel.load();
+            }
+        });
+        binding.btnStockAlert.setOnClickListener(view -> {
+            if (askToSignIn()) {
+                return;
+            }
+            stockAlert.toggle();
+        });
+    }
+
+    /** True when nobody is signed in and the dialog about it is open. */
+    private boolean askToSignIn() {
+        if (viewModel.isSignedIn()) {
+            return false;
+        }
+        Dialogs.confirm(this, R.string.sign_in_required_title,
+                R.string.sign_in_required_detail, R.string.sign_in,
+                () -> Navigator.openLogin(this));
+        return true;
+    }
+
     private void bindHeart(FavouritesViewModel hearts, String productId) {
         hearts.ids().observe(this, ids ->
                 Favourites.show(binding.btnFavourite, ids.contains(productId)));
@@ -98,10 +132,7 @@ public class ProductDetailActivity extends AppCompatActivity {
     }
 
     private void addToCart() {
-        if (!viewModel.isSignedIn()) {
-            Dialogs.confirm(this, R.string.sign_in_required_title,
-                    R.string.sign_in_required_detail, R.string.sign_in,
-                    () -> Navigator.openLogin(this));
+        if (askToSignIn()) {
             return;
         }
         askQuantity(R.string.quantity_to_add, R.string.add_now, viewModel::addToCart);
@@ -152,6 +183,10 @@ public class ProductDetailActivity extends AppCompatActivity {
                 : getString(R.string.not_rated));
         binding.tvQuantity.setText(shown.isInStock()
                 ? getString(R.string.stock_left, shown.stock) : getString(R.string.out_of_stock));
+        binding.btnStockAlert.setVisibility(shown.isInStock() ? View.GONE : View.VISIBLE);
+        if (!shown.isInStock()) {
+            stockAlert.load();
+        }
         binding.btnReviews.setText(getString(R.string.reviews_open, shown.ratingCount));
         ProductSpecs specs = specsOf(shown);
         binding.tvScreenSize.setText(SpecsDialog.orDash(specs.screenSize));

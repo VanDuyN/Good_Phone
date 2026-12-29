@@ -521,4 +521,11 @@
     <string name="product_version">Tên phiên bản</string>
     <string name="product_model_invalid">Nhập dòng máy, tối đa 100 ký tự</string>
     <string name="product_version_invalid">Nhập tên phiên bản, tối đa 60 ký tự</string>
+
+    <!-- Stock alerts -->
+    <string name="stock_alert_ask">Báo tôi khi có hàng</string>
+    <string name="stock_alert_stop">Thôi báo khi có hàng</string>
+    <string name="stock_alert_set">Cửa hàng sẽ gửi email khi máy có hàng lại</string>
+    <string name="stock_alert_removed">Đã tắt báo có hàng</string>
+    <string name="error_in_stock">Máy vừa có hàng lại, bạn đặt được ngay</string>
 </resources>

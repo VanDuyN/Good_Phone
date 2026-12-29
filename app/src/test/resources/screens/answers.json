@@ -1384,5 +1384,8 @@
    "total": 2,
    "totalPages": 1
   }
+ },
+ "GET me/stock-alerts": {
+  "productIds": []
  }
 }

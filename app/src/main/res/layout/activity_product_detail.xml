@@ -152,11 +152,20 @@
             app:selectionRequired="true"
             app:singleSelection="true" />
 
+        <Button
+            android:id="@+id/btn_stock_alert"
+            style="@style/Widget.GoodPhone.FormButton"
+            android:layout_below="@id/versions"
+            android:layout_marginTop="@dimen/space_5"
+            android:layout_marginBottom="@dimen/space_5"
+            android:text="@string/stock_alert_ask"
+            android:visibility="gone" />
+
         <LinearLayout
             android:id="@+id/optionPay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/versions"
+            android:layout_below="@id/btn_stock_alert"
             android:orientation="horizontal">
 
             <TextView

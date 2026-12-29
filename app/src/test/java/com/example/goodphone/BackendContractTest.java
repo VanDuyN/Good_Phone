@@ -48,6 +48,7 @@ import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.repo.ReviewRepository;
 import com.example.goodphone.data.repo.StatsRepository;
+import com.example.goodphone.data.repo.StockAlertRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
@@ -90,6 +91,7 @@ public class BackendContractTest {
         final AdminOrderRepository adminOrders = new AdminOrderRepository(api);
         final ReviewRepository reviews = new ReviewRepository(api);
         final FavouriteRepository favourites = new FavouriteRepository(api);
+        final StockAlertRepository alerts = new StockAlertRepository(api);
         final CustomerRepository customers = new CustomerRepository(api);
         final DiscountRepository discounts = new DiscountRepository(api);
         final StatsRepository stats = new StatsRepository(api);
@@ -386,6 +388,24 @@ public class BackendContractTest {
         ok((ResultCallback<Void> done) -> staff.products.delete(created.id, done));
         assertEquals(AppError.NOT_FOUND, error((ResultCallback<Product> done) ->
                 staff.products.get(created.id, done)).code);
+    }
+
+    @Test
+    public void stockAlerts() {
+        App staff = admin();
+        App customer = new App().register(newEmail());
+        String soldOut = ok((ResultCallback<Product> done) -> staff.products.create(
+                input("Contract sold out", "0", new ProductSpecs()), done)).id;
+        ok((ResultCallback<Void> done) -> customer.alerts.set(soldOut, true, done));
+        assertTrue(ok((ResultCallback<Boolean> done) ->
+                customer.alerts.isWaiting(soldOut, done)));
+        ok((ResultCallback<Void> done) -> customer.alerts.set(soldOut, false, done));
+        assertFalse(ok((ResultCallback<Boolean> done) ->
+                customer.alerts.isWaiting(soldOut, done)));
+        String inStock = customer.productInStock().id;
+        assertEquals(AppError.IN_STOCK, error((ResultCallback<Void> done) ->
+                customer.alerts.set(inStock, true, done)).code);
+        ok((ResultCallback<Void> done) -> staff.products.delete(soldOut, done));
     }
 
     @Test

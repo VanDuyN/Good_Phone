@@ -205,6 +205,15 @@ public interface ApiService {
     @DELETE("me/favourites/{productId}")
     Call<Void> removeFavourite(@Path("productId") String productId);
 
+    @GET("me/stock-alerts")
+    Call<ProductIds> stockAlerts();
+
+    @PUT("me/stock-alerts/{productId}")
+    Call<Void> addStockAlert(@Path("productId") String productId);
+
+    @DELETE("me/stock-alerts/{productId}")
+    Call<Void> removeStockAlert(@Path("productId") String productId);
+
     @GET("orders")
     Call<Page<Order>> orders(@QueryMap Map<String, String> query);
 
