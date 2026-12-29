@@ -21,6 +21,7 @@ import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
 import com.example.goodphone.data.model.ReviewPage;
+import com.example.goodphone.data.model.SalesReport;
 import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
@@ -233,6 +234,10 @@ public interface ApiService {
     Call<Order> requestReturn(@Path("id") String id, @Body Requests.Reason body);
 
     // Admin orders
+
+    /** Both days are yyyy-MM-dd and count; at most 366 of them. */
+    @GET("admin/stats/sales")
+    Call<SalesReport> sales(@Query("from") String from, @Query("to") String to);
 
     @GET("admin/stats")
     Call<Stats> stats();

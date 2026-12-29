@@ -50,6 +50,13 @@ public final class Timestamps {
                 ? day.substring(8) + "/" + day.substring(5, 7) : day;
     }
 
+    /** Turns yyyy-MM-dd into MM/yyyy; anything else comes back unchanged. */
+    @NonNull
+    public static String month(@NonNull String day) {
+        String full = day(day);
+        return full.equals(day) ? day : full.substring(3);
+    }
+
     @NonNull
     public static String format(@Nullable String iso) {
         return format(iso, TimeZone.getDefault());

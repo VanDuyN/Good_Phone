@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.SalesReport;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.result.ResultCallback;
 
@@ -16,6 +17,12 @@ public class StatsRepository {
     @Inject
     public StatsRepository(@NonNull ApiService api) {
         this.api = api;
+    }
+
+    /** Both days are yyyy-MM-dd and count. */
+    public void sales(@NonNull String from, @NonNull String to,
+                      @NonNull ResultCallback<SalesReport> callback) {
+        ApiCall.enqueue(api.sales(from, to), callback);
     }
 
     public void get(@NonNull ResultCallback<Stats> callback) {

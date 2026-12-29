@@ -570,4 +570,20 @@
     <string name="stats_returns_requested">Yêu cầu trả hàng chờ trả lời</string>
     <string name="stats_returns_accepted">Trả hàng chờ hoàn tiền</string>
     <string name="order_updating">Đang cập nhật đơn hàng…</string>
+
+    <!-- Sales report -->
+    <string name="sales_title">Báo cáo bán hàng</string>
+    <string name="sales_open">Xem theo tháng, năm</string>
+    <string name="sales_period">Khoảng thời gian</string>
+    <string name="sales_this_month">Tháng này</string>
+    <string name="sales_last_month">Tháng trước</string>
+    <string name="sales_last_90_days">90 ngày qua</string>
+    <string name="sales_this_year">Năm nay</string>
+    <string name="sales_last_year">Năm trước</string>
+    <string name="sales_range">Từ %1$s đến %2$s</string>
+    <string name="sales_orders">Số đơn thành công: %1$d</string>
+    <string name="sales_quantity">x %1$d</string>
+    <string name="sales_products">Bán chạy nhất</string>
+    <string name="sales_by_day">Theo ngày</string>
+    <string name="sales_by_month">Theo tháng</string>
 </resources>

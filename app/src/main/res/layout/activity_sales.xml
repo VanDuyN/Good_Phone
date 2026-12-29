@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.admin.SalesActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <Button
+        android:id="@+id/btn_period"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/space_15"
+        android:background="@drawable/bg_line_green"
+        android:minHeight="48dp"
+        android:textAllCaps="false"
+        android:textColor="@color/green_dark"
+        android:textSize="@dimen/text_16" />
+
+    <ScrollView
+        android:id="@+id/sales_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/space_15"
+            android:paddingBottom="@dimen/space_15">
+
+            <TextView
+                android:id="@+id/tv_range"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/black_800"
+                android:textSize="@dimen/text_16" />
+
+            <TextView
+                android:id="@+id/tv_revenue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_10"
+                android:textColor="@color/black"
+                android:textSize="@dimen/text_25"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_10"
+                android:textColor="@color/black_800"
+                android:textSize="@dimen/text_16" />
+
+            <TextView
+                android:id="@+id/tv_products"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20"
+                android:accessibilityHeading="true"
+                android:text="@string/sales_products"
+                android:textColor="@color/green_dark"
+                android:textSize="@dimen/text_18"
+                android:textStyle="bold"
+                tools:targetApi="p" />
+
+            <LinearLayout
+                android:id="@+id/product_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tv_days"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_20"
+                android:accessibilityHeading="true"
+                android:textColor="@color/green_dark"
+                android:textSize="@dimen/text_18"
+                android:textStyle="bold"
+                tools:targetApi="p" />
+
+            <LinearLayout
+                android:id="@+id/day_rows"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/sales_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</LinearLayout>
