@@ -14,8 +14,6 @@ import com.example.goodphone.databinding.ItemProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
-import java.util.Objects;
-
 /** Product cards, used by the home sections and by the product list. */
 public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.Holder> {
     private static final DiffUtil.ItemCallback<ProductSummary> DIFF =
@@ -29,9 +27,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
                 @Override
                 public boolean areContentsTheSame(@NonNull ProductSummary a,
                                                   @NonNull ProductSummary b) {
-                    return a.price == b.price && a.sold == b.sold && a.rating == b.rating
-                            && Objects.equals(a.name, b.name)
-                            && Objects.equals(a.imageUrl, b.imageUrl);
+                    return a.hasSameContent(b);
                 }
             };
 

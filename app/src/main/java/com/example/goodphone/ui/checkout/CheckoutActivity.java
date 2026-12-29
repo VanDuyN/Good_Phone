@@ -11,7 +11,6 @@ import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
@@ -33,6 +32,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 /** Delivery details and price of an binding.btnOderPayment, for one product or for the ticked cart lines. */
 @AndroidEntryPoint
 public class CheckoutActivity extends AppCompatActivity {
+    private final CheckoutAdapter lines = new CheckoutAdapter();
     private ActivityCheckoutBinding binding;
     private CheckoutViewModel viewModel;
     private BusyDialog busy;
@@ -46,8 +46,8 @@ public class CheckoutActivity extends AppCompatActivity {
         viewModel = new ViewModelProvider(this).get(CheckoutViewModel.class);
         busy = new BusyDialog(this, R.string.placing_order);
 
-        RecyclerView list = binding.rcvPayment;
-        list.setLayoutManager(new LinearLayoutManager(this));
+        binding.rcvPayment.setLayoutManager(new LinearLayoutManager(this));
+        binding.rcvPayment.setAdapter(lines);
         binding.icBack.setOnClickListener(view -> finish());
         binding.btnOderPayment.setOnClickListener(view -> confirm());
         User user = viewModel.customer();
@@ -56,7 +56,7 @@ public class CheckoutActivity extends AppCompatActivity {
             binding.edtPhoneNumberPayment.setText(user.phone);
         }
 
-        viewModel.quote().observe(this, quote -> show(quote, list));
+        viewModel.quote().observe(this, this::show);
         viewModel.savedAddress().observe(this, this::fill);
         viewModel.busy().observe(this, busy::show);
         viewModel.placed().observe(this, this::showPlaced);
@@ -69,7 +69,7 @@ public class CheckoutActivity extends AppCompatActivity {
         });
     }
 
-    private void show(UiState<Quote> loaded, RecyclerView list) {
+    private void show(UiState<Quote> loaded) {
         Quote quote = loaded.data;
         binding.checkoutContent.setVisibility(quote == null ? View.GONE : View.VISIBLE);
         binding.btnOderPayment.setEnabled(viewModel.canPlace());
@@ -79,7 +79,7 @@ public class CheckoutActivity extends AppCompatActivity {
             binding.checkoutState.showError(loaded.error, viewModel::loadQuote);
         } else {
             binding.checkoutState.hide();
-            list.setAdapter(new CheckoutAdapter(quote.items));
+            lines.submitList(quote.items);
             text(binding.tvSumPriceProductPayment, Money.format(quote.subtotal));
             text(binding.tvShippingFeePayment, Money.format(quote.shippingFee));
             text(binding.tvSumPricePayment, Money.format(quote.total));
@@ -175,7 +175,6 @@ public class CheckoutActivity extends AppCompatActivity {
     private void text(TextView view, String value) {
         view.setText(value);
     }
-
 
     @Override
     protected void onDestroy() {

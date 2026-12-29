@@ -32,7 +32,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
         binding = ActivityCartBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(CartViewModel.class);
-        adapter = new CartAdapter(viewModel.selection(), this);
+        adapter = new CartAdapter(this);
         binding.rcvCart.setLayoutManager(new LinearLayoutManager(this));
         binding.rcvCart.setAdapter(adapter);
 
@@ -67,12 +67,13 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
         } else if (loaded.error != null) {
             binding.cartState.showError(loaded.error, viewModel::load);
         } else if (!filled) {
-            binding.cartState.showEmpty(R.string.cart_empty, R.string.cart_empty_action, this::goShopping);
+            binding.cartState.showEmpty(
+                    R.string.cart_empty, R.string.cart_empty_action, this::goShopping);
         } else {
             binding.cartState.hide();
         }
         if (cart != null) {
-            adapter.show(cart.items);
+            adapter.show(cart.items, viewModel.selection());
         }
         binding.checkboxSelectAll.setEnabled(filled);
         binding.checkboxSelectAll.setChecked(filled && viewModel.selection().isAll(cart));

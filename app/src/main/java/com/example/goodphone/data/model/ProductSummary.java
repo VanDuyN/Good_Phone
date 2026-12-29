@@ -1,5 +1,9 @@
 package com.example.goodphone.data.model;
 
+import androidx.annotation.NonNull;
+
+import java.util.Objects;
+
 /** Product fields shown in lists, carts and quotes. */
 public class ProductSummary {
     public String id;
@@ -14,5 +18,13 @@ public class ProductSummary {
 
     public boolean isInStock() {
         return stock > 0;
+    }
+
+    /** True when a list showing the other one would look the same. */
+    public boolean hasSameContent(@NonNull ProductSummary other) {
+        return price == other.price && stock == other.stock && sold == other.sold
+                && rating == other.rating
+                && Objects.equals(name, other.name)
+                && Objects.equals(imageUrl, other.imageUrl);
     }
 }

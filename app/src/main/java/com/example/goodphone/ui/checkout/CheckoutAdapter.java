@@ -4,6 +4,8 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
@@ -12,14 +14,23 @@ import com.example.goodphone.databinding.ItemCheckoutProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
-import java.util.List;
-
 /** The lines of a quote. */
-class CheckoutAdapter extends RecyclerView.Adapter<CheckoutAdapter.Holder> {
-    private final List<CartLine> lines;
+class CheckoutAdapter extends ListAdapter<CartLine, CheckoutAdapter.Holder> {
+    private static final DiffUtil.ItemCallback<CartLine> DIFF =
+            new DiffUtil.ItemCallback<CartLine>() {
+                @Override
+                public boolean areItemsTheSame(@NonNull CartLine one, @NonNull CartLine other) {
+                    return one.product.id.equals(other.product.id);
+                }
 
-    CheckoutAdapter(@NonNull List<CartLine> lines) {
-        this.lines = lines;
+                @Override
+                public boolean areContentsTheSame(@NonNull CartLine one, @NonNull CartLine other) {
+                    return one.hasSameContent(other);
+                }
+            };
+
+    CheckoutAdapter() {
+        super(DIFF);
     }
 
     @NonNull
@@ -31,7 +42,7 @@ class CheckoutAdapter extends RecyclerView.Adapter<CheckoutAdapter.Holder> {
 
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
-        CartLine line = lines.get(position);
+        CartLine line = getItem(position);
         holder.binding.tvNameProductPayment.setText(line.product.name);
         if (line.available) {
             holder.binding.tvPriceProductPayment.setText(Money.format(line.product.price));
@@ -44,11 +55,6 @@ class CheckoutAdapter extends RecyclerView.Adapter<CheckoutAdapter.Holder> {
         holder.binding.tvQuantityProductPayment.setText(String.valueOf(line.quantity));
         holder.binding.imgProductPayment.setContentDescription(line.product.name);
         ProductImages.load(holder.binding.imgProductPayment, line.product.imageUrl);
-    }
-
-    @Override
-    public int getItemCount() {
-        return lines.size();
     }
 
     static class Holder extends RecyclerView.ViewHolder {
