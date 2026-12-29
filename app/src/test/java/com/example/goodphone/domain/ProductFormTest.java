@@ -1,6 +1,7 @@
 package com.example.goodphone.domain;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSpecs;
@@ -47,5 +48,21 @@ public class ProductFormTest {
         ProductForm sale = new ProductForm("A", "B", "1000", " 1200 ", "1");
         assertEquals(Problem.NONE, sale.check());
         assertEquals((Long) 1200L, sale.toInput(new ProductSpecs()).originalPrice);
+    }
+
+    @Test
+    public void modelAndVersionGoTogether() {
+        assertEquals(Problem.MODEL, phone("", "256 GB").check());
+        assertEquals(Problem.VERSION, phone("A", " ").check());
+        assertEquals(Problem.NONE, phone("", "").check());
+        assertNull(phone("", "").toInput(new ProductSpecs()).model);
+
+        ProductInput input = phone(" A ", " 256 GB ").toInput(new ProductSpecs());
+        assertEquals("A", input.model);
+        assertEquals("256 GB", input.versionName);
+    }
+
+    private static ProductForm phone(String model, String version) {
+        return new ProductForm("A", "B", "1", "", "1").versionOf(model, version);
     }
 }

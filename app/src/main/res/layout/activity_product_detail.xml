@@ -142,11 +142,21 @@
 
         </RelativeLayout>
 
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/versions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/rltlo_name"
+            android:contentDescription="@string/versions"
+            android:visibility="gone"
+            app:selectionRequired="true"
+            app:singleSelection="true" />
+
         <LinearLayout
             android:id="@+id/optionPay"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/rltlo_name"
+            android:layout_below="@id/versions"
             android:orientation="horizontal">
 
             <TextView

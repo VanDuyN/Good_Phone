@@ -146,6 +146,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.nameProductDetail.setText(shown.name);
         binding.priceDetail.setText(Money.format(shown.price));
         SalePrice.show(binding.tvOriginalPrice, shown);
+        VersionChips.show(binding.versions, shown, id -> Navigator.switchProduct(this, id));
         binding.numRatingDetail.setText(shown.rating > 0
                 ? getString(R.string.rating_out_of_five, shown.rating)
                 : getString(R.string.not_rated));

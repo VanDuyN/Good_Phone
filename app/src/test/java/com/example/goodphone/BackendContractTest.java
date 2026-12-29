@@ -352,6 +352,22 @@ public class BackendContractTest {
         assertEquals("Contract phone 2", updated.name);
         assertEquals(9, updated.stock);
 
+        String model = "Contract " + UUID.randomUUID();
+        ProductInput small = input("Contract phone 2", "9", specs);
+        small.model = model;
+        small.versionName = "128 GB";
+        ok((ResultCallback<Product> done) -> staff.products.update(created.id, small, done));
+        ProductInput large = input("Contract phone 2 large", "3", specs);
+        large.model = model;
+        large.versionName = "256 GB";
+        large.price = 1_100_000L;
+        Product other = ok(done -> staff.products.create(large, done));
+        assertTrue(other.hasOtherVersions());
+        assertEquals(created.id, other.versions.get(0).id);
+        assertEquals("256 GB", other.versions.get(1).versionName);
+        assertFalse(ok((ResultCallback<Product> done) -> staff.products.update(other.id,
+                input("Contract phone 2 large", "3", specs), done)).hasOtherVersions());
+
         ProductInput hide = new ProductInput();
         hide.isHidden = true;
         assertTrue(ok((ResultCallback<Product> done) ->

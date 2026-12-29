@@ -12,7 +12,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 
 - Register, sign in, edit the profile, change or reset the password, change the email, delete the account
 - Browse by brand, search by name, filter by price and sale, sort, keep favourites
-- See phones similar to the one on screen
+- Switch between the versions of a phone, such as 128 and 256 GB, and see similar phones
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
 - See the price before a sale, struck through
 - Use a discount code at checkout
@@ -21,7 +21,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 
 **Staff**
 
-- Add, edit, hide and delete products and their photos, and put a product on sale
+- Add, edit, hide and delete products and their photos, group them as versions of one phone, and put a product on sale
 - Create discount codes, see how often they were used, and turn them off and on
 - Move orders to the next step, correct where they go, or cancel them with a reason
 - Answer reviews, starting with those that still wait for a reply

@@ -332,7 +332,32 @@
   ],
   "createdAt": "2026-12-29T20:10:48.990Z",
   "updatedAt": "2026-12-29T20:10:48.990Z",
-  "originalPrice": 24990000
+  "originalPrice": 24990000,
+  "model": "iPhone Demo",
+  "versionName": "128 GB",
+  "versions": [
+   {
+    "id": "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a",
+    "versionName": "128 GB",
+    "price": 21990000,
+    "stock": 3,
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000256",
+    "versionName": "256 GB",
+    "price": 24990000,
+    "stock": 0,
+    "imageUrl": null
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000512",
+    "versionName": "512 GB",
+    "price": 29990000,
+    "stock": 4,
+    "imageUrl": null
+   }
+  ]
  },
  "GET products/*/reviews": {
   "items": [
@@ -1292,7 +1317,32 @@
   ],
   "createdAt": "2026-12-29T20:10:48.990Z",
   "updatedAt": "2026-12-29T20:10:48.990Z",
-  "originalPrice": 24990000
+  "originalPrice": 24990000,
+  "model": "iPhone Demo",
+  "versionName": "128 GB",
+  "versions": [
+   {
+    "id": "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a",
+    "versionName": "128 GB",
+    "price": 21990000,
+    "stock": 3,
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000256",
+    "versionName": "256 GB",
+    "price": 24990000,
+    "stock": 0,
+    "imageUrl": null
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000512",
+    "versionName": "512 GB",
+    "price": 29990000,
+    "stock": 4,
+    "imageUrl": null
+   }
+  ]
  },
  "GET admin/reviews": {
   "items": [
