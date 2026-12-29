@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.diagnostics.AppLog;
 
 import java.io.IOException;
 
@@ -14,6 +15,8 @@ import retrofit2.Response;
 
 /** Turns Retrofit responses into the app's success and error types, in one place. */
 public final class ApiCall {
+    private static final String TAG = "ApiCall";
+
     private ApiCall() {
     }
 
@@ -38,9 +41,14 @@ public final class ApiCall {
                 if (call.isCanceled()) {
                     return;
                 }
-                callback.onError(error instanceof IOException
-                        ? AppError.network()
-                        : AppError.unexpected(0));
+                if (error instanceof IOException) {
+                    callback.onError(AppError.network());
+                } else {
+                    // The answer did not fit the model: a bug here or a change on the server.
+                    AppLog.warn(TAG, "Unreadable answer from " + call.request().url().encodedPath(),
+                            error);
+                    callback.onError(AppError.unexpected(0));
+                }
             }
         });
     }

@@ -5,12 +5,12 @@ import android.content.SharedPreferences;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 import android.util.Base64;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.model.Session;
+import com.example.goodphone.diagnostics.AppLog;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 
@@ -61,7 +61,7 @@ public final class KeystoreSessionStore implements SessionStore {
             return gson.fromJson(new String(json, StandardCharsets.UTF_8), Session.class);
         } catch (GeneralSecurityException | IOException | JsonParseException
                  | IllegalArgumentException e) {
-            Log.w(TAG, "Stored session is not readable, signing out");
+            AppLog.warn(TAG, "Stored session is not readable, signing out", null);
             clear();
             return null;
         }
@@ -79,7 +79,7 @@ public final class KeystoreSessionStore implements SessionStore {
                     .apply();
         } catch (GeneralSecurityException | IOException e) {
             // Never fall back to plain text: the session then lasts until the app is closed.
-            Log.w(TAG, "Session could not be stored");
+            AppLog.warn(TAG, "Session could not be stored", e);
             clear();
         }
     }

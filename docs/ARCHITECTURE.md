@@ -19,6 +19,7 @@ ui  ──▶  domain  ──▶  data.model
 | Package | Holds | May use |
 |---|---|---|
 | `ui.<feature>` | Activities, Fragments, adapters and ViewModels of one feature | `ui.common`, `domain`, `data.repo`, `data.model`, `data.result` |
+| `diagnostics` | `AppLog` and `CrashHandler` | nothing |
 | `ui.common` | What at least two features share: state view, dialogs, navigator, paging | same |
 | `domain` | Rules without Android: validation, formatting, quantities | `data.model` |
 | `data.repo` | One repository per area of the backend; the only entrance to data | everything in `data` |
@@ -45,6 +46,7 @@ line that calls a repository. Rules that need no data access are plain classes i
 | Network | Retrofit, OkHttp, Gson | Typed calls; one interceptor adds the token and renews it after a 401 |
 | Session storage | AES-GCM with an Android Keystore key | Tokens are unreadable in a copy of the app's files |
 | Local database | none | Prices, stock and the cart are only right on the server. Room earns its place with an offline catalogue, not before |
+| Log and crashes | `AppLog`, `CrashHandler` in `diagnostics` | One place decides what may be written. Requests are noted without headers, bodies or query strings; OkHttp's own logging interceptor would print search terms. The last crash stays in the app's private files, no service receives it |
 | Images | Glide behind `ProductImages` | One place for placeholder, error image and base address |
 | Lists | `ListAdapter` with `DiffUtil`, `PagedViewModel` | The backend pages by number, so a small base class is enough |
 | Views | ViewBinding | A missing or mistyped view is a compile error |
