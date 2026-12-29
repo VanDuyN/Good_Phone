@@ -8,6 +8,7 @@ import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductEvent;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.result.ResultCallback;
@@ -85,6 +86,12 @@ public class ProductRepository {
     private static MultipartBody.Part part(byte[] image, String mimeType) {
         return MultipartBody.Part.createFormData(
                 "image", "image", RequestBody.create(image, MediaType.parse(mimeType)));
+    }
+
+    /** What staff did to the product, newest first. */
+    public void history(@NonNull String id, int page,
+                        @NonNull ResultCallback<Page<ProductEvent>> callback) {
+        ApiCall.enqueue(api.productHistory(id, page), callback);
     }
 
     public void delete(String id, @NonNull ResultCallback<Void> callback) {

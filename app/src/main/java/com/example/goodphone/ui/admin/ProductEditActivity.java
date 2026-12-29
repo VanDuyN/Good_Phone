@@ -58,6 +58,9 @@ public class ProductEditActivity extends AppCompatActivity {
             binding.btnPhotos.setVisibility(View.VISIBLE);
             binding.btnPhotos.setOnClickListener(view -> Navigator.openProductPhotos(this,
                     getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));
+            binding.btnHistory.setVisibility(View.VISIBLE);
+            binding.btnHistory.setOnClickListener(view -> Navigator.openProductHistory(this,
+                    getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));
             binding.btnReviews.setVisibility(View.VISIBLE);
             binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this,
                     getIntent().getStringExtra(ProductEditViewModel.ARG_ID)));

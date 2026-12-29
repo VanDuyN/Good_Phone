@@ -19,9 +19,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.domain.DiscountForm;
+import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.DiscountEditActivity;
 import com.example.goodphone.ui.admin.DiscountEditViewModel;
+import com.example.goodphone.ui.admin.ProductHistoryActivity;
+import com.example.goodphone.ui.admin.ProductHistoryViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
@@ -244,6 +247,24 @@ public class ScreenFlowTest {
         tap(R.id.btn_save_discount);
         assertSent("PATCH admin/discounts/TET2027", "\"maxUses\":200");
         assertTrue(screen.get().isFinishing());
+    }
+
+    @Test
+    public void aProductsHistoryIsPutIntoWords() {
+        backend.signIn("admin");
+        open(new Intent(app(), ProductHistoryActivity.class)
+                .putExtra(ProductHistoryViewModel.ARG_ID, "p1"));
+        View first = row(R.id.history_list, 0);
+        String what = ((TextView) first.findViewById(R.id.tv_what)).getText().toString();
+        assertEquals(app().getString(R.string.history_change,
+                app().getString(R.string.product_price),
+                Money.format(12_990_000), Money.format(11_990_000)), what.split("\n")[0]);
+        assertEquals(app().getString(R.string.history_change,
+                app().getString(R.string.product_stock), "4", "12"), what.split("\n")[2]);
+        assertTrue(((TextView) first.findViewById(R.id.tv_moment)).getText().toString()
+                .contains("Lan Nguyễn"));
+        assertEquals(3, ((TextView) row(R.id.history_list, 1).findViewById(R.id.tv_what))
+                .getText().toString().split("\n").length);
     }
 
     @Test

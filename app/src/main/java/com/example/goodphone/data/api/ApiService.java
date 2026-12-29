@@ -14,6 +14,7 @@ import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductEvent;
 import com.example.goodphone.data.model.ProductIds;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
@@ -106,6 +107,9 @@ public interface ApiService {
 
     @GET("admin/products/{id}")
     Call<Product> anyProduct(@Path("id") String id);
+
+    @GET("admin/products/{id}/history")
+    Call<Page<ProductEvent>> productHistory(@Path("id") String id, @Query("page") int page);
 
     @POST("admin/products")
     Call<Product> createProduct(@Body ProductInput body);

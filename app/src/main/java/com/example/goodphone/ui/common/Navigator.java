@@ -20,6 +20,8 @@ import com.example.goodphone.ui.admin.DiscountEditViewModel;
 import com.example.goodphone.ui.admin.DiscountListActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
+import com.example.goodphone.ui.admin.ProductHistoryActivity;
+import com.example.goodphone.ui.admin.ProductHistoryViewModel;
 import com.example.goodphone.ui.admin.ProductPhotosActivity;
 import com.example.goodphone.ui.admin.ProductPhotosViewModel;
 import com.example.goodphone.ui.admin.SalesActivity;
@@ -146,6 +148,11 @@ public final class Navigator {
     public static void openProductPhotos(@NonNull Context from, @NonNull String productId) {
         from.startActivity(intent(from, ProductPhotosActivity.class)
                 .putExtra(ProductPhotosViewModel.ARG_ID, productId));
+    }
+
+    public static void openProductHistory(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, ProductHistoryActivity.class)
+                .putExtra(ProductHistoryViewModel.ARG_ID, productId));
     }
 
     public static void openReviews(@NonNull Context from, @NonNull String productId) {
