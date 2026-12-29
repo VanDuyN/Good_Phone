@@ -33,6 +33,8 @@ public class OrderDetailViewModel extends SubmitViewModel {
     private final AdminOrderRepository adminOrders;
     private final SavedStateHandle args;
     private final MutableLiveData<UiState<Order>> order = new MutableLiveData<>();
+    /** Counts changes: a refresh asked before one must not bring the old order back. */
+    private int version;
 
     @Inject
     public OrderDetailViewModel(@NonNull OrderRepository orders,
@@ -69,10 +71,13 @@ public class OrderDetailViewModel extends SubmitViewModel {
         if (shown == null || shown.data == null) {
             return;
         }
+        int asked = version;
         fetch(new ResultCallback<Order>() {
             @Override
             public void onSuccess(Order result) {
-                order.setValue(UiState.of(result));
+                if (asked == version) {
+                    order.setValue(UiState.of(result));
+                }
             }
 
             @Override
@@ -108,6 +113,7 @@ public class OrderDetailViewModel extends SubmitViewModel {
         if (!begin()) {
             return;
         }
+        version++;
         request.accept(new ResultCallback<Order>() {
             @Override
             public void onSuccess(Order result) {

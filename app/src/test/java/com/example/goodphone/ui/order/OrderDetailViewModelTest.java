@@ -24,6 +24,9 @@ import com.example.goodphone.data.result.ResultCallback;
 import org.junit.Rule;
 import org.junit.Test;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class OrderDetailViewModelTest {
     @Rule
     public final InstantTaskExecutorRule instant = new InstantTaskExecutorRule();
@@ -126,6 +129,26 @@ public class OrderDetailViewModelTest {
                 (int) viewModel.message().getValue().take());
         assertEquals(false, viewModel.busy().getValue());
         verify(orders, times(2)).get(eq("o1"), any());
+    }
+
+    @Test
+    public void aRefreshAskedBeforeAChangeDoesNotUndoItOnTheScreen() {
+        args.set(OrderDetailViewModel.ARG_ID, "o1");
+        List<ResultCallback<Order>> answers = new ArrayList<>();
+        doAnswer(call -> answers.add(call.getArgument(1))).when(orders).get(eq("o1"), any());
+        Order changed = new Order();
+        doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(2).onSuccess(changed);
+            return null;
+        }).when(orders).requestReturn(eq("o1"), eq("Màn hình nhấp nháy"), any());
+        OrderDetailViewModel viewModel = open();
+        answers.get(0).onSuccess(new Order());
+
+        viewModel.refresh();
+        viewModel.requestReturn("Màn hình nhấp nháy");
+        answers.get(1).onSuccess(new Order());
+
+        assertSame(changed, viewModel.order().getValue().data);
     }
 
     private OrderDetailViewModel open() {
