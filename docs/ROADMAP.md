@@ -64,7 +64,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | xong `feat/account-security` |
 | Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Danh sách khách hàng cho admin, đơn của từng khách | Nút cũ không mở gì | xong (`feat/admin-customers`) |
-| Số liệu bán hàng cho admin | API đã có | chưa làm |
+| Số liệu bán hàng cho admin | Admin phải tự cộng từ danh sách đơn | xong (`feat/admin-stats`) |
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |

@@ -15,6 +15,7 @@ import com.example.goodphone.ui.admin.AdminProductsActivity;
 import com.example.goodphone.ui.admin.CustomerListActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
+import com.example.goodphone.ui.admin.StatsActivity;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.auth.PasswordResetActivity;
 import com.example.goodphone.ui.auth.RegisterActivity;
@@ -178,6 +179,10 @@ public final class Navigator {
 
     public static void openAdminOrders(@NonNull Context from) {
         from.startActivity(intent(from, AdminOrdersActivity.class));
+    }
+
+    public static void openStats(@NonNull Context from) {
+        from.startActivity(intent(from, StatsActivity.class));
     }
 
     public static void openCustomers(@NonNull Context from) {

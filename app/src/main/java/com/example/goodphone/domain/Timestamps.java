@@ -36,6 +36,13 @@ public final class Timestamps {
         }
     }
 
+    /** Turns yyyy-MM-dd into dd/MM; anything else comes back unchanged. */
+    @NonNull
+    public static String shortDay(@NonNull String day) {
+        return day.matches("\\d{4}-\\d{2}-\\d{2}")
+                ? day.substring(8) + "/" + day.substring(5, 7) : day;
+    }
+
     @NonNull
     public static String format(@Nullable String iso) {
         return format(iso, TimeZone.getDefault());
