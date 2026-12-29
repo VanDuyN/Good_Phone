@@ -95,12 +95,12 @@ tasks.matching { it.name in ['packageProdDebug', 'packageProdRelease', 'packageP
 
 dependencies {
     implementation libs.androidx.appcompat
-    implementation libs.androidx.cardview
     implementation libs.androidx.constraintlayout
     implementation libs.androidx.lifecycle.livedata
     implementation libs.androidx.lifecycle.viewmodel
     implementation libs.androidx.lifecycle.viewmodel.savedstate
     implementation libs.androidx.recyclerview
+    implementation libs.material
 
     implementation libs.hilt.android
     annotationProcessor libs.hilt.compiler
