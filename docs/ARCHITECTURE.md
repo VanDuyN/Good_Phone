@@ -33,7 +33,8 @@ A feature opens another feature's screens only through `Navigator`. A class that
 lives in that feature, not in `ui.common`. One exception: the staff lists in `ui.admin` extend the
 customer lists of `ui.order` and `ui.product`.
 
-`ArchitectureTest` checks these rules on every test run.
+`ArchitectureTest` checks these rules on every test run. Lint treats every warning as an error;
+`app/lint-baseline.xml` lists what is left of the original layouts and may only get shorter.
 
 There is no layer of use-case classes. Google's guide calls the domain layer optional and warns that
 forcing every call through it adds complexity for little benefit; here most use cases would be one
