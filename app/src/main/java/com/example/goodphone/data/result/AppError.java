@@ -32,6 +32,7 @@ public final class AppError {
     public static final String IDEMPOTENCY_KEY_REUSED = "IDEMPOTENCY_KEY_REUSED";
     public static final String TOO_MANY_REQUESTS = "TOO_MANY_REQUESTS";
     public static final String INVALID_STATUS_CHANGE = "INVALID_STATUS_CHANGE";
+    public static final String ORDERS_IN_PROGRESS = "ORDERS_IN_PROGRESS";
     public static final String FILE_TOO_LARGE = "FILE_TOO_LARGE";
 
     public final int status;

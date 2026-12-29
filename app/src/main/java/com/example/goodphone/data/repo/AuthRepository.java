@@ -67,6 +67,9 @@ public class AuthRepository {
     /**
      * Changes the password. The server then ends every sign-in of the account, so this device
      * signs in again with the new password.
+     *
+     * @param callback gets null when the password was changed but signing in again failed; the
+     *                 user is then signed out
      */
     public void changePassword(String currentPassword, String newPassword,
                                @NonNull ResultCallback<User> callback) {
@@ -80,7 +83,35 @@ public class AuthRepository {
                 new ResultCallback<Void>() {
                     @Override
                     public void onSuccess(Void result) {
-                        login(user.email, newPassword, callback);
+                        sessions.end();
+                        login(user.email, newPassword, new ResultCallback<User>() {
+                            @Override
+                            public void onSuccess(User again) {
+                                callback.onSuccess(again);
+                            }
+
+                            @Override
+                            public void onError(@NonNull AppError error) {
+                                callback.onSuccess(null);
+                            }
+                        });
+                    }
+
+                    @Override
+                    public void onError(@NonNull AppError error) {
+                        callback.onError(error);
+                    }
+                });
+    }
+
+    /** Deletes the account for good and signs out. */
+    public void deleteAccount(String password, @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.deleteAccount(new Requests.Password(password)),
+                new ResultCallback<Void>() {
+                    @Override
+                    public void onSuccess(Void result) {
+                        sessions.end();
+                        callback.onSuccess(null);
                     }
 
                     @Override
