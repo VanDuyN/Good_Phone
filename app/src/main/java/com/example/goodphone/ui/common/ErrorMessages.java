@@ -42,6 +42,12 @@ public final class ErrorMessages {
                 return R.string.error_total_changed;
             case ApiError.INVALID_STATUS_CHANGE:
                 return R.string.error_invalid_status_change;
+            case ApiError.STOCK_CHANGED:
+                return R.string.error_stock_changed;
+            case ApiError.NOT_PURCHASED:
+                return R.string.error_not_purchased;
+            case ApiError.TOO_MANY_REQUESTS:
+                return R.string.error_too_many_requests;
             case ApiError.INVALID_UPLOAD:
                 return R.string.error_invalid_upload;
             case ApiError.FILE_TOO_LARGE:

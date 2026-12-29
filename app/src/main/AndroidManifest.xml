@@ -38,7 +38,10 @@
             android:name=".ui.admin.AdminHomeActivity"
             android:exported="false" />
         <activity
-            android:name=".QLSanPhamActivity"
+            android:name=".ui.admin.ProductEditActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.admin.AdminProductsActivity"
             android:exported="false" />
         <activity
             android:name=".ui.product.ProductDetailActivity"

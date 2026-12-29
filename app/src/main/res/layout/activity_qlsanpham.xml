@@ -5,7 +5,7 @@
     android:id="@+id/root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".QLSanPhamActivity">
+    tools:context=".ui.admin.AdminProductsActivity">
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -16,6 +16,7 @@
             android:layout_height="wrap_content">
             <ImageButton
                 android:id="@+id/btn_Exit_QLSP"
+                android:contentDescription="@string/back"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_margin="15dp"
@@ -38,6 +39,7 @@
                 android:layout_gravity="center_vertical">
                 <Button
                     android:id="@+id/btnRefresh"
+                    android:contentDescription="@string/refresh"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:background="@drawable/ic_refresh" />
@@ -62,8 +64,24 @@
             app:iconifiedByDefault="false"
             android:background="@drawable/shape_search"
             android:textSize="18dp"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_below="@+id/search_view_admin"
+            android:id="@+id/rcv_sanpham"
+            android:paddingBottom="80dp"
+            android:clipToPadding="false"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.goodphone.ui.common.StateView
+            android:id="@+id/admin_products_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/search_view_admin"
+            android:visibility="gone" />
+
         <Button
             android:id="@+id/btn_Add_Product"
+            android:contentDescription="@string/product_add_title"
             android:layout_width="70dp"
             android:layout_height="70dp"
             android:layout_alignParentEnd="true"
@@ -74,10 +92,5 @@
             android:text="+"
             android:textColor="@color/white"
             android:textSize="50dp" />
-        <androidx.recyclerview.widget.RecyclerView
-            android:layout_below="@+id/search_view_admin"
-            android:id="@+id/rcv_sanpham"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />
     </RelativeLayout>
 </RelativeLayout>
