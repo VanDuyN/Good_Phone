@@ -19,7 +19,7 @@ final class SpecsDialog {
     }
 
     static void show(@NonNull Context context, @NonNull ProductSpecs specs) {
-        Dialog dialog = Dialogs.create(context, R.layout.dialog_tskthuat);
+        Dialog dialog = Dialogs.create(context, R.layout.dialog_specs);
         Window window = dialog.getWindow();
         if (window != null) {
             window.setLayout(WindowManager.LayoutParams.MATCH_PARENT,

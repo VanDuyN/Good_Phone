@@ -54,7 +54,7 @@ public abstract class OrderListActivity extends AppCompatActivity
         viewModel = new ViewModelProvider(this).get(viewModelType());
         state = findViewById(R.id.order_state);
         busy = new BusyDialog(this, R.string.loading);
-        adapter = new OrderAdapter(isStaff() ? R.layout.item_order_admin : R.layout.item_order,
+        adapter = new OrderAdapter(isStaff() ? R.layout.item_admin_order : R.layout.item_order,
                 isStaff(), this);
         list = findViewById(R.id.order_list);
         list.setLayoutManager(new LinearLayoutManager(this));

@@ -49,7 +49,7 @@ public final class Dialogs {
     public static Dialog confirm(@NonNull Context context, @StringRes int title,
                                  @NonNull CharSequence detail, @StringRes int confirmLabel,
                                  @NonNull Runnable onConfirm) {
-        Dialog dialog = create(context, R.layout.dialog_comfirm);
+        Dialog dialog = create(context, R.layout.dialog_confirm);
         ((TextView) dialog.findViewById(R.id.tv_Title_Confirm)).setText(title);
         ((TextView) dialog.findViewById(R.id.tv_Detail_Confirm)).setText(detail);
         Button confirm = dialog.findViewById(R.id.btn_Confirm);
@@ -73,7 +73,7 @@ public final class Dialogs {
     /** Asks for the reason of a cancellation. */
     public static Dialog cancelReason(@NonNull Context context, @StringRes int detail,
                                       @NonNull ReasonListener listener) {
-        Dialog dialog = create(context, R.layout.dialog_comfirm);
+        Dialog dialog = create(context, R.layout.dialog_confirm);
         ((TextView) dialog.findViewById(R.id.tv_Title_Confirm)).setText(R.string.cancel_order_title);
         ((TextView) dialog.findViewById(R.id.tv_Detail_Confirm)).setText(detail);
         EditText reason = dialog.findViewById(R.id.edt_Confirm);

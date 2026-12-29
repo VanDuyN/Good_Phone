@@ -53,7 +53,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_list, parent, false));
+                .inflate(R.layout.item_product, parent, false));
     }
 
     @Override

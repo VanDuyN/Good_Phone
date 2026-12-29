@@ -28,7 +28,7 @@ final class QuantityDialog {
     /** @param max highest quantity the user may choose, at least 1 */
     static void show(@NonNull Context context, @StringRes int title, @StringRes int action,
                      int max, @NonNull Listener listener) {
-        Dialog dialog = Dialogs.create(context, R.layout.dialog_quantity_product);
+        Dialog dialog = Dialogs.create(context, R.layout.dialog_quantity);
         Window window = dialog.getWindow();
         if (window != null) {
             window.setGravity(Gravity.BOTTOM);

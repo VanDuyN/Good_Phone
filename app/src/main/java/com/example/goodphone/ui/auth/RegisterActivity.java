@@ -23,7 +23,7 @@ public class RegisterActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.register);
+        setContentView(R.layout.activity_register);
         busyDialog = new BusyDialog(this, R.string.registering);
         RegisterViewModel viewModel = new ViewModelProvider(this).get(RegisterViewModel.class);
 

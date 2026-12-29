@@ -35,7 +35,7 @@ public class AdminProductsActivity extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_qlsanpham);
+        setContentView(R.layout.activity_admin_products);
         viewModel = new ViewModelProvider(this).get(AdminProductsViewModel.class);
         state = findViewById(R.id.admin_products_state);
         adapter = new AdminProductAdapter(this);

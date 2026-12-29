@@ -20,7 +20,7 @@ public class BottomBarFragment extends Fragment {
     private BottomBarViewModel viewModel;
 
     public BottomBarFragment() {
-        super(R.layout.fragment_navigation_bar);
+        super(R.layout.fragment_bottom_bar);
     }
 
     @Override

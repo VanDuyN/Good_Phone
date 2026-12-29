@@ -51,7 +51,7 @@ class AdminProductAdapter extends ListAdapter<ProductSummary, AdminProductAdapte
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_sanpham, parent, false));
+                .inflate(R.layout.item_admin_product, parent, false));
     }
 
     @Override

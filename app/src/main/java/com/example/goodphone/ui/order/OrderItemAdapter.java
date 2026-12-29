@@ -28,7 +28,7 @@ class OrderItemAdapter extends RecyclerView.Adapter<OrderItemAdapter.Holder> {
     @Override
     public Holder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         return new Holder(LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_product_payment, parent, false));
+                .inflate(R.layout.item_checkout_product, parent, false));
     }
 
     @Override

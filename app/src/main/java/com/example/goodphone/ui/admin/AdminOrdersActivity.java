@@ -30,7 +30,7 @@ public class AdminOrdersActivity extends OrderListActivity {
 
     @Override
     protected int screen() {
-        return R.layout.activity_admin_order;
+        return R.layout.activity_admin_orders;
     }
 
     @Override

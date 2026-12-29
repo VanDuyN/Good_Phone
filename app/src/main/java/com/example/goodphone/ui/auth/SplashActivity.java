@@ -25,7 +25,7 @@ public class SplashActivity extends AppCompatActivity {
         getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN,
                 WindowManager.LayoutParams.FLAG_FULLSCREEN);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.motion_layout);
+        setContentView(R.layout.activity_splash);
 
         SplashViewModel viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
         handler.postDelayed(() -> Navigator.start(this, viewModel.user()), SHOWN_FOR_MS);

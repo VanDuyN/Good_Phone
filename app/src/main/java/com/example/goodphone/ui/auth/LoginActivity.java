@@ -21,7 +21,7 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.log_in);
+        setContentView(R.layout.activity_login);
         busyDialog = new BusyDialog(this, R.string.signing_in);
         LoginViewModel viewModel = new ViewModelProvider(this).get(LoginViewModel.class);
 

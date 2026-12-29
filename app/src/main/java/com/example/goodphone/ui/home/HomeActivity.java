@@ -39,7 +39,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.customer_home);
+        setContentView(R.layout.activity_home);
         state = findViewById(R.id.home_state);
         content = findViewById(R.id.home_content);
         viewModel = new ViewModelProvider(this).get(HomeViewModel.class);

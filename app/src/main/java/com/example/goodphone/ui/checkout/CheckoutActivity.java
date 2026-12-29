@@ -44,7 +44,7 @@ public class CheckoutActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_payment);
+        setContentView(R.layout.activity_checkout);
         viewModel = new ViewModelProvider(this).get(CheckoutViewModel.class);
         state = findViewById(R.id.checkout_state);
         content = findViewById(R.id.checkout_content);
@@ -143,7 +143,7 @@ public class CheckoutActivity extends AppCompatActivity {
 
     private void showPlaced(Order placed) {
         order.setEnabled(false);
-        success = Dialogs.create(this, R.layout.dialog_successful_payment);
+        success = Dialogs.create(this, R.layout.dialog_order_placed);
         success.setCancelable(false);
         set(success, R.id.tv_idOther, placed.code);
         set(success, R.id.tv_DateTime, Timestamps.format(placed.createdAt));

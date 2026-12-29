@@ -36,7 +36,7 @@ public class ProductListActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.product);
+        setContentView(R.layout.activity_product_list);
         viewModel = new ViewModelProvider(this).get(ProductListViewModel.class);
         state = findViewById(R.id.product_list_state);
         findViewById(R.id.btnExitProduct).setOnClickListener(view -> finish());

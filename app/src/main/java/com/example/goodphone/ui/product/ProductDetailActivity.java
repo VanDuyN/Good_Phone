@@ -36,7 +36,7 @@ public class ProductDetailActivity extends AppCompatActivity {
             finish();
             return;
         }
-        setContentView(R.layout.detail_product);
+        setContentView(R.layout.activity_product_detail);
         state = findViewById(R.id.product_state);
         content = findViewById(R.id.product_content);
         viewModel = new ViewModelProvider(this).get(ProductDetailViewModel.class);
