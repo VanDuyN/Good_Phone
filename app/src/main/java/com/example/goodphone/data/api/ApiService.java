@@ -1,0 +1,148 @@
+package com.example.goodphone.data.api;
+
+import com.example.goodphone.data.model.Address;
+import com.example.goodphone.data.model.Cart;
+import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.ItemList;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.model.OrderRequest;
+import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductInput;
+import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.data.model.Quote;
+import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.Session;
+import com.example.goodphone.data.model.User;
+
+import java.util.Map;
+
+import okhttp3.MultipartBody;
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.Multipart;
+import retrofit2.http.PATCH;
+import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Part;
+import retrofit2.http.Path;
+import retrofit2.http.Query;
+import retrofit2.http.QueryMap;
+
+/** Every backend route the app uses. The contract is docs/API.md in the backend repository. */
+public interface ApiService {
+
+    // Auth and profile
+
+    @POST("auth/register")
+    Call<Session> register(@Body Requests.Register body);
+
+    @POST("auth/login")
+    Call<Session> login(@Body Requests.Login body);
+
+    @POST("auth/refresh")
+    Call<Session> refresh(@Body Requests.RefreshToken body);
+
+    @POST("auth/logout")
+    Call<Void> logout(@Body Requests.RefreshToken body);
+
+    @GET("me")
+    Call<User> me();
+
+    @PATCH("me")
+    Call<User> updateMe(@Body Requests.UpdateProfile body);
+
+    @POST("me/password")
+    Call<Void> changePassword(@Body Requests.ChangePassword body);
+
+    // Products
+
+    @GET("products")
+    Call<Page<ProductSummary>> products(@QueryMap Map<String, String> query);
+
+    @GET("products/home")
+    Call<HomeSections> home(@Query("limit") int limit);
+
+    @GET("products/{id}")
+    Call<Product> product(@Path("id") String id);
+
+    @POST("admin/products")
+    Call<Product> createProduct(@Body ProductInput body);
+
+    @PATCH("admin/products/{id}")
+    Call<Product> updateProduct(@Path("id") String id, @Body ProductInput body);
+
+    @Multipart
+    @PUT("admin/products/{id}/image")
+    Call<Product> uploadProductImage(@Path("id") String id, @Part MultipartBody.Part image);
+
+    @DELETE("admin/products/{id}")
+    Call<Void> deleteProduct(@Path("id") String id);
+
+    // Cart
+
+    @GET("cart")
+    Call<Cart> cart();
+
+    @POST("cart/items")
+    Call<Cart> addToCart(@Body Requests.CartItem body);
+
+    @PUT("cart/items/{productId}")
+    Call<Cart> setCartQuantity(@Path("productId") String productId, @Body Requests.Quantity body);
+
+    @DELETE("cart/items/{productId}")
+    Call<Cart> removeFromCart(@Path("productId") String productId);
+
+    // Addresses
+
+    @GET("addresses")
+    Call<ItemList<Address>> addresses();
+
+    @POST("addresses")
+    Call<Address> createAddress(@Body Address body);
+
+    @PATCH("addresses/{id}")
+    Call<Address> updateAddress(@Path("id") String id, @Body Address body);
+
+    @DELETE("addresses/{id}")
+    Call<Void> deleteAddress(@Path("id") String id);
+
+    // Checkout and orders
+
+    @POST("orders/quote")
+    Call<Quote> quote(@Body OrderRequest body);
+
+    @POST("orders")
+    Call<Order> placeOrder(@Body OrderRequest body);
+
+    @POST("orders/lookup")
+    Call<Order> lookupOrder(@Body Requests.Lookup body);
+
+    @GET("orders")
+    Call<Page<Order>> orders(@QueryMap Map<String, String> query);
+
+    @GET("orders/{id}")
+    Call<Order> order(@Path("id") String id);
+
+    @POST("orders/{id}/cancel")
+    Call<Order> cancelOrder(@Path("id") String id, @Body Requests.Reason body);
+
+    @POST("orders/{id}/confirm-received")
+    Call<Order> confirmReceived(@Path("id") String id);
+
+    // Admin orders
+
+    @GET("admin/orders")
+    Call<Page<Order>> adminOrders(@QueryMap Map<String, String> query);
+
+    @GET("admin/orders/{id}")
+    Call<Order> adminOrder(@Path("id") String id);
+
+    @POST("admin/orders/{id}/advance")
+    Call<Order> advanceOrder(@Path("id") String id, @Body Requests.Advance body);
+
+    @POST("admin/orders/{id}/cancel")
+    Call<Order> adminCancelOrder(@Path("id") String id, @Body Requests.Reason body);
+}
