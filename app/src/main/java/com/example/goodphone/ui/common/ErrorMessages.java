@@ -40,6 +40,10 @@ public final class ErrorMessages {
                 return R.string.error_cart_item_missing;
             case AppError.TOTAL_CHANGED:
                 return R.string.error_total_changed;
+            case AppError.DISCOUNT_NOT_VALID:
+                return R.string.error_discount_not_valid;
+            case AppError.DISCOUNT_BELOW_MINIMUM:
+                return R.string.error_discount_below_minimum;
             case AppError.INVALID_STATUS_CHANGE:
                 return R.string.error_invalid_status_change;
             case AppError.STOCK_CHANGED:

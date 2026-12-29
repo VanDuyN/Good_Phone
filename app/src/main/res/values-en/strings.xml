@@ -383,4 +383,13 @@
     <string name="price_before_sale">Price before the sale: %1$s</string>
     <string name="product_original_price">Price before the sale (if any)</string>
     <string name="product_original_price_invalid">The price before the sale must be higher than the price and at most 1 000 000 000</string>
+
+    <!-- Discount codes -->
+    <string name="discount">Discount</string>
+    <string name="discount_code">Discount code</string>
+    <string name="discount_apply">Apply</string>
+    <string name="discount_remove">Remove</string>
+    <string name="order_discount">Discount code %1$s</string>
+    <string name="error_discount_not_valid">This discount code is wrong, has ended or is used up</string>
+    <string name="error_discount_below_minimum">The goods cost less than this discount code asks for</string>
 </resources>

@@ -395,4 +395,13 @@
     <string name="price_before_sale">Giá trước khi giảm: %1$s</string>
     <string name="product_original_price">Giá trước khi giảm (nếu có)</string>
     <string name="product_original_price_invalid">Giá trước khi giảm cần cao hơn giá bán và không quá 1 000 000 000</string>
+
+    <!-- Discount codes -->
+    <string name="discount">Giảm giá</string>
+    <string name="discount_code">Mã giảm giá</string>
+    <string name="discount_apply">Áp dụng</string>
+    <string name="discount_remove">Bỏ mã</string>
+    <string name="order_discount">Mã giảm giá %1$s</string>
+    <string name="error_discount_not_valid">Mã giảm giá không đúng, đã hết hạn hoặc hết lượt dùng</string>
+    <string name="error_discount_below_minimum">Tiền hàng chưa đủ mức tối thiểu của mã giảm giá này</string>
 </resources>

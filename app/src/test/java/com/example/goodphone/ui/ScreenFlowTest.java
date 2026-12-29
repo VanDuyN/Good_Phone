@@ -145,6 +145,33 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void aDiscountCodeIsAppliedAndTakenOff() {
+        String discounted = backend.answerTo("POST orders/quote");
+        JsonObject plain = JsonParser.parseString(discounted).getAsJsonObject();
+        plain.remove("discountCode");
+        backend.answer("POST orders/quote", plain.toString());
+        open(new Intent(app(), CheckoutActivity.class)
+                .putExtra(CheckoutViewModel.ARG_PRODUCT, ID)
+                .putExtra(CheckoutViewModel.ARG_QUANTITY, 1));
+        TextView field = screen.get().findViewById(R.id.edt_discount);
+        View row = screen.get().findViewById(R.id.row_discount);
+        assertEquals(View.GONE, row.getVisibility());
+
+        backend.answer("POST orders/quote", discounted);
+        type(R.id.edt_discount, "TET2027");
+        tap(R.id.btn_discount);
+        assertEquals(1, backend.requests().stream()
+                .filter(request -> request.contains("\"discountCode\":\"TET2027\"")).count());
+        assertFalse(field.isEnabled());
+        assertEquals(View.VISIBLE, row.getVisibility());
+
+        backend.answer("POST orders/quote", plain.toString());
+        tap(R.id.btn_discount);
+        assertTrue(field.isEnabled());
+        assertEquals(View.GONE, row.getVisibility());
+    }
+
+    @Test
     public void staffMustGiveAReasonToCancel() {
         backend.signIn("admin");
         open(new Intent(app(), AdminOrdersActivity.class));

@@ -9,6 +9,7 @@ import static org.junit.Assert.assertTrue;
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
 import androidx.lifecycle.SavedStateHandle;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.OrderRepository;
@@ -119,6 +120,48 @@ public class CheckoutViewModelTest {
         RecordedRequest request = backend.request();
         String body = request.getBody().readUtf8();
         assertTrue(body, body.contains("\"saveAddress\":true"));
+    }
+
+    @Test
+    public void ordersWithTheDiscountThatWasShown() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answer(200, quote(30500, true));
+        checkout.useDiscount(" tet2027 ");
+        assertTrue(body().contains("\"discountCode\":\"tet2027\""));
+        backend.answer(201, ORDER);
+        checkout.place(FORM);
+        String order = body();
+        assertTrue(order, order.contains("\"discountCode\":\"tet2027\""));
+        assertTrue(order, order.contains("\"expectedTotal\":30500"));
+    }
+
+    @Test
+    public void aRefusedDiscountLeavesThePriceWithoutIt() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answerError(409, "DISCOUNT_NOT_VALID");
+        backend.answer(200, quote(31000, true));
+        checkout.useDiscount("OLD");
+        assertEquals((Integer) R.string.error_discount_not_valid,
+                checkout.message().getValue().take());
+        assertTrue(checkout.canPlace());
+        backend.request();
+        assertFalse(body().contains("discountCode"));
+    }
+
+    @Test
+    public void aDiscountThatRanOutMeanwhileIsTakenOff() throws Exception {
+        args.set("discount", "TET");
+        CheckoutViewModel checkout = guest(quote(30500, true));
+        backend.answerError(409, "DISCOUNT_NOT_VALID");
+        backend.answer(200, quote(31000, true));
+        checkout.place(FORM);
+        assertTrue(body().contains("\"discountCode\":\"TET\""));
+        assertFalse(body().contains("discountCode"));
+        assertEquals(31000L, checkout.quote().getValue().data.total);
+    }
+
+    private String body() throws Exception {
+        return backend.request().getBody().readUtf8();
     }
 
     private CheckoutViewModel guest(String quote) throws Exception {

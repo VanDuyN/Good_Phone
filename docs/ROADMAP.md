@@ -69,6 +69,8 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Số liệu bán hàng cho admin | Admin phải tự cộng từ danh sách đơn | xong (`feat/admin-stats`) |
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Giá trước khi giảm trên thẻ, trang sản phẩm và form của admin | API đã có, app chưa hiện nên khách không biết máy đang giảm giá | xong `feat/sale-price` |
+| Mã giảm giá khi đặt hàng | API đã có, khách chưa có chỗ nhập mã | xong `feat/discount-codes` |
+| Quản lý mã giảm giá cho admin | Không có màn hình thì phải gọi API bằng tay để tạo mã | đang làm |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | xong `feat/password-reset` |
 | Thanh toán trực tuyến, thông báo đẩy | Hiện chỉ có tiền mặt khi nhận hàng | chưa làm: cần tài khoản cổng thanh toán và dịch vụ đẩy |
 | Nhiều ảnh cho một sản phẩm | Khách chỉ xem được một ảnh; API mới cho thêm 8 ảnh | xong (`feat/product-gallery`) |

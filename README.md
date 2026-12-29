@@ -14,6 +14,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Browse by brand, search by name, sort by price or date, keep favourites
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
 - See the price before a sale, struck through
+- Use a discount code at checkout
 - Keep a cart, order from it or with "buy now", with an account or as a guest
 - Follow an order, cancel it while it is pending, confirm that it arrived, and review the phone
 
