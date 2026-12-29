@@ -14,10 +14,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GoodPhone">
         <activity
-            android:name=".admin.Admin_Order"
+            android:name=".ui.admin.AdminOrdersActivity"
             android:exported="false" />
         <activity
-            android:name=".Orders"
+            android:name=".ui.order.OrderDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.order.OrdersActivity"
             android:exported="false" />
         <activity
             android:name=".ui.checkout.CheckoutActivity"

@@ -13,11 +13,10 @@
         android:layout_height="wrap_content"
         android:layout_marginLeft="5dp">
         <TextView
-            android:id="@+id/tv_Status_Oder"
+            android:id="@+id/tv_order_status"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="5dp"
-            android:text="Đang giao"
             android:textColor="@color/green_dark"/>
     </LinearLayout>
     <LinearLayout
@@ -42,7 +41,7 @@
             android:layout_marginLeft="10dp"
             android:orientation="vertical">
             <TextView
-                android:id="@+id/tv_id_Oder"
+                android:id="@+id/tv_order_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="17dp"
@@ -52,7 +51,7 @@
                 android:maxLines="1"
                 android:ellipsize="none"/>
             <TextView
-                android:id="@+id/tv_DateTime_Order"
+                android:id="@+id/tv_order_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textFontWeight="700"
@@ -71,29 +70,29 @@
         android:layout_below="@id/item_product_order"
         android:layout_marginLeft="5dp">
         <TextView
-            android:id="@+id/amount_product_item_order"
+            android:id="@+id/tv_order_item_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginRight="5dp"
             android:textSize="13dp"
-            android:text="2"/>
+            />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/amount_product_item_order"
+            android:layout_toRightOf="@id/tv_order_item_count"
             android:text="sản phẩm"
             android:textSize="13dp"/>
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toLeftOf="@id/total_price_item_order"
+            android:layout_toLeftOf="@id/tv_order_total"
             android:text="Thành tiền: "
             android:textSize="16dp"
             android:textStyle="bold"
             android:textColor="@color/black_800"/>
         <TextView
-            android:id="@+id/total_price_item_order"
+            android:id="@+id/tv_order_total"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -107,7 +106,7 @@
         android:layout_marginTop="5dp"
         android:layout_below="@id/rlv_price_item_order">
         <Button
-            android:id="@+id/btnDetail"
+            android:id="@+id/btn_order_detail"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"
@@ -117,7 +116,7 @@
             android:textColor="@color/black_600"
             android:textAllCaps="false"/>
         <Button
-            android:id="@+id/btnCancel_Oder"
+            android:id="@+id/btn_order_cancel"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"
@@ -129,7 +128,7 @@
             android:textAllCaps="false"
             android:textColor="@color/green_dark"/>
         <Button
-            android:id="@+id/btnConfirm"
+            android:id="@+id/btn_order_proceed"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"

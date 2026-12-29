@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.goodphone.AppContainer;
 import com.example.goodphone.QLSanPhamActivity;
 import com.example.goodphone.R;
-import com.example.goodphone.admin.Admin_Order;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.profile.ProfileActivity;
@@ -20,7 +19,7 @@ public class AdminHomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_home);
         open(R.id.btnQLSP, QLSanPhamActivity.class);
-        open(R.id.btn_Shipping, Admin_Order.class);
+        open(R.id.btn_Shipping, AdminOrdersActivity.class);
         open(R.id.btn_Profile_Admin, ProfileActivity.class);
         findViewById(R.id.btnQLKH).setOnClickListener(view ->
                 Toast.makeText(this, R.string.customers_not_available, Toast.LENGTH_SHORT).show());

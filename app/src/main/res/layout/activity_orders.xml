@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:id="@+id/userOder"
     android:background="@color/black_200"
-    tools:context=".Orders">
+    tools:context=".ui.order.OrdersActivity">
     <RelativeLayout
         android:id="@+id/relativeLayout"
         android:layout_alignParentTop="true"
@@ -27,7 +27,8 @@
             android:textSize="27dp" />
         <ImageView
             android:layout_marginRight="10dp"
-            android:id="@+id/search_view_other"
+            android:id="@+id/btn_order_lookup"
+            android:contentDescription="@string/order_lookup_title"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:padding="3dp"
@@ -106,11 +107,23 @@
         </LinearLayout>
     </LinearLayout>
     <FrameLayout
-        android:id="@+id/fragment_Other"
-        android:layout_above="@id/navigation_bar"
-        android:layout_below="@+id/linearLayout"
+        android:id="@+id/order_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="match_parent"
+        android:layout_above="@id/navigation_bar"
+        android:layout_below="@+id/linearLayout">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/order_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <com.example.goodphone.ui.common.StateView
+            android:id="@+id/order_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

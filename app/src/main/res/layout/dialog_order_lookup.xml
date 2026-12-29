@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_line_green"
+    android:layout_margin="5dp">
+    <RelativeLayout
+        android:id="@+id/relativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:id="@+id/tv_lookup_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="27dp"
+            android:text="@string/order_lookup_title"
+            android:textStyle="bold"
+            android:textAlignment="center"
+            android:padding="5dp"
+            android:textColor="@color/white"
+            android:background="@drawable/shape_green_dark_radiustop"/>
+
+        <EditText
+            android:id="@+id/edt_lookup_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/tv_lookup_title"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/line_grey_light"
+            android:hint="@string/order_lookup_code"
+            android:inputType="textCapCharacters"
+            android:padding="8dp"
+            android:textSize="18sp" />
+
+        <EditText
+            android:id="@+id/edt_lookup_phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/edt_lookup_code"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/line_grey_light"
+            android:hint="@string/order_lookup_phone"
+            android:inputType="phone"
+            android:padding="8dp"
+            android:textSize="18sp" />
+
+
+    </RelativeLayout>
+    <LinearLayout
+        android:layout_below="@+id/relativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="2dp"
+        android:layout_margin="3dp"
+        android:orientation="horizontal">
+        <Button
+            android:id="@+id/btn_lookup_close"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginRight="3dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/order_lookup_close"
+            android:textSize="20dp"
+            android:textColor="@color/green_dark"
+            android:textAllCaps="false"
+            android:background="@drawable/bg_line_green"/>
+
+        <Button
+            android:id="@+id/btn_lookup"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_weight="1"
+            android:textSize="20dp"
+            android:text="@string/order_lookup_action"
+            android:textColor="@color/white"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/green_dark"
+            android:background="@drawable/bg_line_green"/>
+    </LinearLayout>
+</RelativeLayout>

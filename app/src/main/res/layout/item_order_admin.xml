@@ -15,20 +15,18 @@
         android:orientation="horizontal"
         android:layout_marginLeft="5dp">
         <TextView
-            android:id="@+id/tv_name_user"
+            android:id="@+id/tv_order_customer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Đặng Phương"
             android:textStyle="bold"
             android:textColor="@color/black_700"
             android:textSize="15dp"/>
         <TextView
-            android:id="@+id/tv_Status_Admin_Oder"
+            android:id="@+id/tv_order_status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="end"
             android:layout_marginBottom="5dp"
-            android:text="Đang giao"
             android:textColor="@color/green_dark"/>
     </LinearLayout>
 
@@ -55,7 +53,7 @@
             android:layout_marginLeft="10dp"
             android:orientation="vertical">
             <TextView
-                android:id="@+id/tv_Id_Admin_Oder"
+                android:id="@+id/tv_order_code"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="17dp"
@@ -65,7 +63,7 @@
                 android:maxLines="1"
                 android:ellipsize="none"/>
             <TextView
-                android:id="@+id/tv_DateTime_Admin_Order"
+                android:id="@+id/tv_order_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textFontWeight="700"
@@ -83,33 +81,32 @@
         android:layout_below="@id/item_product_order"
         android:layout_marginLeft="5dp">
         <TextView
-            android:id="@+id/tv_amount_product_item_order"
+            android:id="@+id/tv_order_item_count"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginRight="5dp"
             android:textSize="13dp"
-            android:text="2"/>
+            />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/tv_amount_product_item_order"
+            android:layout_toRightOf="@id/tv_order_item_count"
             android:text="sản phẩm"
             android:textSize="13dp"/>
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toLeftOf="@id/tv_total_price_item_admin_order"
+            android:layout_toLeftOf="@id/tv_order_total"
             android:text="Thành tiền: "
             android:textSize="16dp"
             android:textStyle="bold"
             android:textColor="@color/black_800"/>
         <TextView
-            android:id="@+id/tv_total_price_item_admin_order"
+            android:id="@+id/tv_order_total"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:text="5 000 000đ"
             android:textSize="16dp"
             android:textColor="@color/green_dark"            />
     </RelativeLayout>
@@ -119,7 +116,7 @@
         android:layout_marginTop="5dp"
         android:layout_below="@id/rlv_price_item_order">
         <Button
-            android:id="@+id/btn_Detail_Oder"
+            android:id="@+id/btn_order_detail"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"
@@ -129,7 +126,7 @@
             android:textColor="@color/black_600"
             android:textAllCaps="false"/>
         <Button
-            android:id="@+id/btn_cancel_admin"
+            android:id="@+id/btn_order_cancel"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"
@@ -141,7 +138,7 @@
             android:textAllCaps="false"
             android:textColor="@color/green_dark"/>
         <Button
-            android:id="@+id/btn_Confirm_Admin"
+            android:id="@+id/btn_order_proceed"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="35dp"

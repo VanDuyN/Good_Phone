@@ -17,6 +17,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.common.ViewModels;
@@ -28,14 +29,11 @@ public class ProductListActivity extends AppCompatActivity {
     private static final String EXTRA_BRAND = "brand";
     private static final String EXTRA_SEARCH = "search";
     private static final int COLUMNS = 2;
-    private static final long TYPING_PAUSE_MS = 350;
 
     private final ProductAdapter adapter = new ProductAdapter();
     private ProductListViewModel viewModel;
     private RecyclerView list;
     private StateView state;
-    private SearchView search;
-    private final Runnable runSearch = this::searchNow;
 
     public static Intent forBrand(@NonNull Context context, @NonNull String brand) {
         return new Intent(context, ProductListActivity.class).putExtra(EXTRA_BRAND, brand);
@@ -74,28 +72,9 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void bindSearch() {
-        search = findViewById(R.id.search_view_product);
+        SearchView search = findViewById(R.id.search_view_product);
         search.setQuery(viewModel.query().text, false);
-        search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-            @Override
-            public boolean onQueryTextSubmit(String text) {
-                searchNow();
-                search.clearFocus();
-                return true;
-            }
-
-            @Override
-            public boolean onQueryTextChange(String text) {
-                search.removeCallbacks(runSearch);
-                search.postDelayed(runSearch, TYPING_PAUSE_MS);
-                return true;
-            }
-        });
-    }
-
-    private void searchNow() {
-        search.removeCallbacks(runSearch);
-        viewModel.search(search.getQuery().toString());
+        SearchInput.bind(search, viewModel::search);
     }
 
     private void show(UiState<List<ProductSummary>> items) {
@@ -113,11 +92,5 @@ public class ProductListActivity extends AppCompatActivity {
         if (items.data != null) {
             adapter.submitList(items.data);
         }
-    }
-
-    @Override
-    protected void onDestroy() {
-        search.removeCallbacks(runSearch);
-        super.onDestroy();
     }
 }

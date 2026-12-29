@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".ui.order.OrderDetailActivity"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black_200"
-    tools:context=".fragment.Detail_Order">
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:id="@+id/order_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/black_200">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -28,7 +34,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentBottom="true"
-                android:text="Đang chờ xác nhận"
                 android:textSize="20dp"
                 android:textStyle="bold"/>
             <LinearLayout
@@ -47,6 +52,22 @@
             android:layout_height="wrap_content"
             android:padding="5dp"
             android:layout_below="@id/title">
+
+            <TableRow android:padding="5dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/order_code_label" />
+
+                <TextView
+                    android:id="@+id/tvOrderCode"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textIsSelectable="true" />
+            </TableRow>
             <TableRow
                 android:paddingLeft="5dp">
                 <TextView
@@ -58,7 +79,7 @@
                     android:layout_weight="0.6"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:text="00-00-0000 00:00"/>
+                    />
             </TableRow>
             <TableRow
                 android:paddingLeft="5dp">
@@ -72,7 +93,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="00-00-0000 00:00" />
+                     />
             </TableRow>
             <TableRow
                 android:paddingLeft="5dp">
@@ -85,7 +106,7 @@
                     android:layout_weight="0.6"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:text="00-00-0000 00:00"/>
+                    />
             </TableRow>
         </TableLayout>
 
@@ -120,17 +141,23 @@
                     android:id="@+id/tvNameUser"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="--"/>
+                    />
                 <TextView
                     android:id="@+id/tvPhoneNumberUser"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="--"/>
+                    />
                 <TextView
                     android:id="@+id/tvAddressUser"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="--"/>
+                    />
+
+                <TextView
+                    android:id="@+id/tvOrderNote"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
         <View
@@ -162,7 +189,7 @@
                     android:layout_weight="0.5"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:text="1 000 000đ"/>
+                    />
             </TableRow>
             <TableRow
                 android:paddingLeft="5dp">
@@ -176,7 +203,7 @@
                     android:layout_weight="0.5"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:text="15 000đ"/>
+                    />
             </TableRow>
             <TableRow
                 android:paddingLeft="5dp">
@@ -192,7 +219,6 @@
                     android:layout_weight="0.5"
                     android:layout_width="0dp"
                     android:gravity="end"
-                    android:text="1 000 000đ"
                     android:textSize="17dp"
                     android:textColor="@color/green_dark"/>
             </TableRow>
@@ -225,7 +251,6 @@
                 android:paddingTop="3dp"
                 android:paddingRight="5dp"
                 android:paddingBottom="5dp"
-                android:text="123"
                 android:textColor="@color/black_800"
                 android:textSize="17dp" />
         </RelativeLayout>
@@ -238,16 +263,6 @@
             android:layout_marginEnd="5dp"
             android:gravity="end"
             android:layout_below="@id/relativeLayout_Reason">
-            <Button
-                android:id="@+id/btnRating"
-                android:layout_width="150dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_line_green"
-                android:backgroundTint="@color/green_dark"
-                android:text="Đánh giá"
-                android:textSize="16dp"
-                android:visibility="gone"
-                android:textColor="@color/white"/>
 
             <Button
                 android:id="@+id/btnExit"
@@ -263,4 +278,11 @@
                 android:textSize="16dp" />
         </LinearLayout>
     </RelativeLayout>
-</ScrollView>
+    </ScrollView>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/order_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+</FrameLayout>
