@@ -1181,5 +1181,106 @@
     "imageUrl": "/uploads/1bf92197-6a2c-4de7-9146-fd69a83aaea1.webp"
    }
   ]
+ },
+ "GET admin/products": {
+  "items": [
+   {
+    "id": "db61de0c-6293-4404-b4a3-696c661acd01",
+    "name": "Contract phone 2",
+    "brand": "OPPO",
+    "price": 1000000,
+    "stock": 5,
+    "sold": 4,
+    "rating": 0,
+    "ratingCount": 0,
+    "imageUrl": "/uploads/529b9e05-13d9-47a9-81a7-b370e71ec0c4.webp"
+   },
+   {
+    "id": "e91e9ab8-62d2-4f0f-96d3-d0c5bd05deaa",
+    "name": "iPhone Demo Max",
+    "brand": "iPhone",
+    "price": 35990000,
+    "stock": 3,
+    "sold": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "imageUrl": "/uploads/c7c8a94d-6092-4dd9-ba89-bde99b49fe50.webp",
+    "isHidden": true
+   },
+   {
+    "id": "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a",
+    "name": "iPhone Demo",
+    "brand": "iPhone",
+    "price": 21990000,
+    "stock": 3,
+    "sold": 14,
+    "rating": 4,
+    "ratingCount": 1,
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+    "originalPrice": 24990000
+   },
+   {
+    "id": "a22de983-f378-4e58-9df1-7dd24c06891f",
+    "name": "iPhone Demo Mini",
+    "brand": "iPhone",
+    "price": 14990000,
+    "stock": 12,
+    "sold": 0,
+    "rating": 0,
+    "ratingCount": 0,
+    "imageUrl": "/uploads/1bf92197-6a2c-4de7-9146-fd69a83aaea1.webp"
+   }
+  ],
+  "pagination": {
+   "page": 1,
+   "limit": 20,
+   "total": 4,
+   "totalPages": 1
+  }
+ },
+ "GET admin/products/*": {
+  "id": "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a",
+  "name": "iPhone Demo",
+  "brand": "iPhone",
+  "price": 21990000,
+  "stock": 3,
+  "sold": 14,
+  "rating": 4,
+  "ratingCount": 1,
+  "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp",
+  "specs": {
+   "screenSize": "6.6 inch",
+   "screenTechnology": "AMOLED",
+   "screenFeature": "120 Hz, HDR",
+   "rearCamera": "50 MP + 12 MP",
+   "rearVideo": "4K 30 fps",
+   "frontCamera": "16 MP",
+   "frontVideo": "1080p 60 fps",
+   "chipset": "Demo Chip middle",
+   "ram": "8 GB",
+   "rom": "256 GB",
+   "battery": "5000 mAh",
+   "charger": "45 W",
+   "operatingSystem": "iOS",
+   "network": "5G",
+   "wifi": "Wi-Fi 6",
+   "bluetooth": "5.3",
+   "gps": "GPS, GLONASS, Galileo",
+   "waterproof": "IP67",
+   "audio": "Stereo speakers"
+  },
+  "photos": [
+   {
+    "id": "f1",
+    "url": "/uploads/side.webp"
+   },
+   {
+    "id": "f2",
+    "url": "/uploads/back.webp"
+   }
+  ],
+  "createdAt": "2026-12-29T20:10:48.990Z",
+  "updatedAt": "2026-12-29T20:10:48.990Z",
+  "originalPrice": 24990000
  }
 }

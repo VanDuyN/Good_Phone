@@ -20,13 +20,16 @@ public class ProductSummary {
     /** Path below the server root, or null when the product has no image. */
     public String imageUrl;
 
+    /** True while the shop keeps it from customers. Only the staff routes send it. */
+    public boolean isHidden;
+
     public boolean isInStock() {
         return stock > 0;
     }
 
     /** True when a list showing the other one would look the same. */
     public boolean hasSameContent(@NonNull ProductSummary other) {
-        return price == other.price && stock == other.stock && sold == other.sold
+        return isHidden == other.isHidden && price == other.price && stock == other.stock && sold == other.sold
                 && rating == other.rating
                 && Objects.equals(originalPrice, other.originalPrice)
                 && Objects.equals(name, other.name)

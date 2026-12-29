@@ -13,5 +13,7 @@ public class ProductInput {
     public Integer stock;
     /** On an edit: the stock the screen loaded, so that sales made since are not undone. */
     public Integer expectedStock;
+    /** True keeps the product from customers. */
+    public Boolean isHidden;
     public ProductSpecs specs;
 }

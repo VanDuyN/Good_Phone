@@ -3,6 +3,7 @@ package com.example.goodphone.ui.admin;
 import androidx.annotation.NonNull;
 
 import com.example.goodphone.R;
+import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
@@ -19,6 +20,11 @@ public class AdminProductsViewModel extends ProductListViewModel {
     @Inject
     public AdminProductsViewModel(@NonNull ProductRepository products) {
         super(products, new ProductQuery(null, null, ProductQuery.Sort.NEWEST));
+    }
+
+    @Override
+    protected void fetch(int page, @NonNull ResultCallback<Page<ProductSummary>> callback) {
+        products.listAll(query(), page, callback);
     }
 
     public void delete(@NonNull ProductSummary product) {

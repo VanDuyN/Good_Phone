@@ -329,6 +329,18 @@ public class BackendContractTest {
         assertEquals("Contract phone 2", updated.name);
         assertEquals(9, updated.stock);
 
+        ProductInput hide = new ProductInput();
+        hide.isHidden = true;
+        assertTrue(ok((ResultCallback<Product> done) ->
+                staff.products.update(created.id, hide, done)).isHidden);
+        assertEquals(AppError.NOT_FOUND, error((ResultCallback<Product> done) ->
+                staff.products.get(created.id, done)).code);
+        assertEquals("Contract phone 2", ok((ResultCallback<Product> done) ->
+                staff.products.getAny(created.id, done)).name);
+        assertTrue(ok((ResultCallback<Page<ProductSummary>> done) -> staff.products.listAll(
+                new ProductQuery(null, null, ProductQuery.Sort.NEWEST).withHiddenOnly(true),
+                1, done)).items.stream().anyMatch(hidden -> hidden.id.equals(created.id)));
+
         App customer = new App().register(newEmail());
         assertEquals(AppError.FORBIDDEN, error((ResultCallback<Void> done) ->
                 customer.products.delete(created.id, done)).code);

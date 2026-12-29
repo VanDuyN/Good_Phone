@@ -843,6 +843,15 @@
                 </TableLayout>
             </LinearLayout>
 
+            <CheckBox
+                android:id="@+id/cb_hide_product"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/product_hide"
+                android:textColor="@color/black_800"
+                android:textSize="@dimen/text_15" />
+
             <TextView
                 android:id="@+id/btn_photos"
                 android:layout_width="match_parent"

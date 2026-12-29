@@ -69,7 +69,7 @@ public class ProductEditViewModel extends SubmitViewModel {
 
     public void load() {
         product.setValue(UiState.loading());
-        products.get(id, new ResultCallback<Product>() {
+        products.getAny(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 knownStock = result.stock;
@@ -131,7 +131,7 @@ public class ProductEditViewModel extends SubmitViewModel {
     }
 
     private void loadStock() {
-        products.get(id, new ResultCallback<Product>() {
+        products.getAny(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 knownStock = result.stock;

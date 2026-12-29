@@ -66,4 +66,14 @@
             android:textColor="@color/black_800"
             android:textSize="@dimen/text_15" />
     </LinearLayout>
+
+    <CheckBox
+        android:id="@+id/cb_hidden"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:text="@string/filter_hidden"
+        android:textColor="@color/black_800"
+        android:textSize="@dimen/text_15"
+        android:visibility="gone" />
 </LinearLayout>

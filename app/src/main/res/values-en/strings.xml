@@ -461,4 +461,9 @@
     <string name="customer_now_blocked">Account blocked</string>
     <string name="customer_now_unblocked">Account unblocked</string>
     <string name="error_account_blocked">The shop has blocked this account</string>
+
+    <!-- Products kept from customers -->
+    <string name="product_hidden">%1$s (hidden)</string>
+    <string name="product_hide">Hide from the shop</string>
+    <string name="filter_hidden">Hidden only</string>
 </resources>
