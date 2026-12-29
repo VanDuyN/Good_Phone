@@ -53,7 +53,7 @@ public class DiscountViewModelsTest {
 
     @Test
     public void aWrongFormIsNotSent() {
-        DiscountCreateViewModel create = create();
+        DiscountEditViewModel create = create();
         create.create(new DiscountForm());
         assertEquals((Integer) R.string.discount_invalid_code, create.message().getValue().take());
         assertEquals(0, backend.server.getRequestCount());
@@ -61,7 +61,7 @@ public class DiscountViewModelsTest {
 
     @Test
     public void aNewCodeIsSentWithoutTheLimitsLeftEmpty() throws Exception {
-        DiscountCreateViewModel create = create();
+        DiscountEditViewModel create = create();
         backend.answer(201, String.format(TET, true));
         create.create(form());
         assertEquals("{\"code\":\"TET2027\",\"kind\":\"amount\",\"value\":50000}",
@@ -71,7 +71,7 @@ public class DiscountViewModelsTest {
 
     @Test
     public void aTakenCodeKeepsTheForm() {
-        DiscountCreateViewModel create = create();
+        DiscountEditViewModel create = create();
         backend.answerError(409, AppError.DISCOUNT_EXISTS);
         create.create(form());
         assertEquals((Integer) R.string.error_discount_exists,
@@ -79,8 +79,8 @@ public class DiscountViewModelsTest {
         assertNull(create.created().getValue());
     }
 
-    private DiscountCreateViewModel create() {
-        return new DiscountCreateViewModel(new DiscountRepository(backend.api));
+    private DiscountEditViewModel create() {
+        return new DiscountEditViewModel(new DiscountRepository(backend.api));
     }
 
     private static DiscountForm form() {

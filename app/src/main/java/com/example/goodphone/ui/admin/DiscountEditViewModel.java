@@ -18,12 +18,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import javax.inject.Inject;
 
 @HiltViewModel
-public class DiscountCreateViewModel extends SubmitViewModel {
+public class DiscountEditViewModel extends SubmitViewModel {
     private final DiscountRepository discounts;
     private final MutableLiveData<Event<Boolean>> created = new MutableLiveData<>();
 
     @Inject
-    public DiscountCreateViewModel(@NonNull DiscountRepository discounts) {
+    public DiscountEditViewModel(@NonNull DiscountRepository discounts) {
         this.discounts = discounts;
     }
 

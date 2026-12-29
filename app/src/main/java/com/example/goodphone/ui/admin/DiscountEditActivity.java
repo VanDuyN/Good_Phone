@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
-import com.example.goodphone.databinding.ActivityDiscountCreateBinding;
+import com.example.goodphone.databinding.ActivityDiscountEditBinding;
 import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.ui.common.BusyDialog;
 
@@ -16,18 +16,18 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 /** The form for a new discount code. */
 @AndroidEntryPoint
-public class DiscountCreateActivity extends AppCompatActivity {
-    private ActivityDiscountCreateBinding binding;
+public class DiscountEditActivity extends AppCompatActivity {
+    private ActivityDiscountEditBinding binding;
     private BusyDialog busyDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        binding = ActivityDiscountCreateBinding.inflate(getLayoutInflater());
+        binding = ActivityDiscountEditBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         busyDialog = new BusyDialog(this, R.string.discount_saving);
-        DiscountCreateViewModel viewModel =
-                new ViewModelProvider(this).get(DiscountCreateViewModel.class);
+        DiscountEditViewModel viewModel =
+                new ViewModelProvider(this).get(DiscountEditViewModel.class);
         binding.titleBar.tvTitle.setText(R.string.discount_add);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());
         binding.rbPercent.setOnCheckedChangeListener((button, checked) ->

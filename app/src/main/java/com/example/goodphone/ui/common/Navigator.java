@@ -13,7 +13,7 @@ import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.AdminOrdersViewModel;
 import com.example.goodphone.ui.admin.AdminProductsActivity;
 import com.example.goodphone.ui.admin.CustomerListActivity;
-import com.example.goodphone.ui.admin.DiscountCreateActivity;
+import com.example.goodphone.ui.admin.DiscountEditActivity;
 import com.example.goodphone.ui.admin.DiscountListActivity;
 import com.example.goodphone.ui.admin.ProductEditActivity;
 import com.example.goodphone.ui.admin.ProductEditViewModel;
@@ -245,7 +245,7 @@ public final class Navigator {
     }
 
     public static void addDiscount(@NonNull Context from) {
-        from.startActivity(intent(from, DiscountCreateActivity.class));
+        from.startActivity(intent(from, DiscountEditActivity.class));
     }
 
     public static void addProduct(@NonNull Context from) {

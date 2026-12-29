@@ -77,7 +77,7 @@
             android:name=".ui.admin.DiscountListActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.admin.DiscountCreateActivity"
+            android:name=".ui.admin.DiscountEditActivity"
             android:exported="false" />
         <activity
             android:name=".ui.admin.ProductPhotosActivity"
