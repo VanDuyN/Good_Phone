@@ -1,0 +1,53 @@
+# Changelog
+
+Newest first. The app has not been released under a version number since the rebuild.
+
+## Unreleased: rebuilt on a REST server (December 2026)
+
+### Changed
+
+- The app talks to [goodphone-backend](https://github.com/VanDuyN/goodphone-backend) instead of Firebase. Prices, totals, stock and the staff role are decided by the server.
+- Structure: MVVM with ViewModel and LiveData, repositories, Hilt, one `Navigator`, ViewBinding, `ListAdapter`. Tests check the rules between the layers.
+- Gradle 8.11, Android Gradle Plugin 8.10, target SDK 36, a version catalog, Material Components.
+- Two flavours: `dev` for a local server, `prod` for release. Release builds are shrunk with R8.
+- All texts, text sizes and distances live in resources.
+
+### Added
+
+- Password reset by mail, change of password, deletion of the account
+- Favourites, reviews with stars, several photos per product, sorting
+- Orders without an account, and looking one up by code and phone number
+- For staff: customers and their orders, sales figures, product photos, sign-out
+- English, next to Vietnamese
+- Loading, empty and error states with a retry button on every list
+- Descriptions for screen readers and text that follows the size set on the phone
+- A note of the last crash in the app's private files
+- Unit tests, tests that open every screen under Robolectric, a contract test against a real server, lint without new warnings, and GitHub Actions
+- README and documentation
+
+### Fixed
+
+- Passwords were stored readable in the database, and the staff role was only checked on the phone.
+- Stock was changed by each phone on its own, so two customers could buy the last item.
+- The stored total of an order left out the shipping fee, and the note to the shop was lost.
+- Tapping twice could place an order twice.
+- In lists of orders, an action could reach the wrong order after scrolling.
+- The Samsung row on the home page showed every brand, and OPPO phones were missing because of a typing mistake.
+- Editing a product set its rating and number sold back to zero.
+- The start screen waited forever without a connection.
+- An empty quantity crashed the quantity dialog.
+- Product pages showed invented comments and a voucher that did nothing.
+- On narrow phones, parts of the staff menu, the cart buttons, the sign-out button and the second column of products lay outside the screen.
+
+### Removed
+
+- The Firebase libraries and `google-services.json`. The file is still in the git history; its key belongs to the old project and is no longer used.
+
+### Security
+
+- Session tokens are encrypted with a key in the Android Keystore and left out of backups.
+- Release builds only accept `https`.
+
+## 2023: first version
+
+A team project with Firebase Authentication, Firestore and Storage: sign-in, product catalogue, cart, orders and a staff area.
