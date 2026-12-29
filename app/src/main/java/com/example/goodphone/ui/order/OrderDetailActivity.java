@@ -52,20 +52,20 @@ public class OrderDetailActivity extends AppCompatActivity {
 
     private void show(Order order) {
         binding.tvStatus.setText(OrderTexts.status(order));
-        text(binding.tvOrderCode, order.code);
-        text(binding.tvBookingDate, date(order.createdAt));
-        text(binding.tvConfirmationDate, date(order.confirmedAt));
-        text(binding.tvReceivedDate, date(
+        binding.tvOrderCode.setText(order.code);
+        binding.tvBookingDate.setText(date(order.createdAt));
+        binding.tvConfirmationDate.setText(date(order.confirmedAt));
+        binding.tvReceivedDate.setText(date(
                 order.completedAt != null ? order.completedAt : order.deliveredAt));
-        text(binding.tvNameUser, order.recipientName);
-        text(binding.tvPhoneNumberUser, order.phone);
-        text(binding.tvAddressUser, order.shippingAddress == null
+        binding.tvNameUser.setText(order.recipientName);
+        binding.tvPhoneNumberUser.setText(order.phone);
+        binding.tvAddressUser.setText(order.shippingAddress == null
                 ? "" : order.shippingAddress.singleLine());
         optional(binding.tvOrderNote, binding.tvOrderNote, order.note == null ? null
                 : getString(R.string.order_note_line, order.note));
-        text(binding.tvSumPrice, Money.format(order.subtotal));
-        text(binding.tvPriceShipping, Money.format(order.shippingFee));
-        text(binding.tvSumMoney, Money.format(order.total));
+        binding.tvSumPrice.setText(Money.format(order.subtotal));
+        binding.tvPriceShipping.setText(Money.format(order.shippingFee));
+        binding.tvSumMoney.setText(Money.format(order.total));
         optional(binding.relativeLayoutReason, binding.tvReason, order.cancelReason);
         if (order.items != null) {
             items.submitList(order.items);
@@ -76,13 +76,9 @@ public class OrderDetailActivity extends AppCompatActivity {
         return iso == null ? getString(R.string.order_date_none) : Timestamps.format(iso);
     }
 
-    private void text(TextView view, String value) {
-        view.setText(value);
-    }
-
     private void optional(View box, TextView label, String value) {
         box.setVisibility(
                 value == null || value.isEmpty() ? View.GONE : View.VISIBLE);
-        text(label, value);
+        label.setText(value);
     }
 }

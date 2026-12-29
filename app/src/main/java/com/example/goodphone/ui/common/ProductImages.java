@@ -28,6 +28,11 @@ public final class ProductImages {
                 .into(view);
     }
 
+    /** Shows a photo that has not been uploaded yet. */
+    public static void load(@NonNull ImageView view, @NonNull byte[] jpeg) {
+        Glide.with(view).load(jpeg).into(view);
+    }
+
     static String url(String baseUrl, String path) {
         return baseUrl + (path.startsWith("/") ? path.substring(1) : path);
     }
