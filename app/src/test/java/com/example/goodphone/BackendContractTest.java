@@ -187,7 +187,7 @@ public class BackendContractTest {
 
         App staff = admin();
         Order seen = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
-                OrderGroup.ACTIVE, placed.code, 1, done)).items.get(0);
+                OrderGroup.ACTIVE, placed.code, null, 1, done)).items.get(0);
         for (String expected : new String[]{"confirmed", "shipping", "delivered"}) {
             assertTrue(seen.allows(Order.ACTION_ADVANCE));
             Order before = seen;

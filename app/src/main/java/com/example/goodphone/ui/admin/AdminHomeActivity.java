@@ -1,7 +1,6 @@
 package com.example.goodphone.ui.admin;
 
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
@@ -16,6 +15,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 @AndroidEntryPoint
 public class AdminHomeActivity extends AppCompatActivity {
     private ActivityAdminHomeBinding binding;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -27,8 +27,8 @@ public class AdminHomeActivity extends AppCompatActivity {
                 view -> Navigator.openAdminOrders(this));
         binding.btnProfileAdmin.setOnClickListener(
                 view -> Navigator.openProfile(this));
-        binding.btnQLKH.setOnClickListener(view ->
-                Toast.makeText(this, R.string.customers_not_available, Toast.LENGTH_SHORT).show());
+        binding.btnQLKH.setOnClickListener(
+                view -> Navigator.openCustomers(this));
         binding.btnLogout.setOnClickListener(view -> Dialogs.confirm(this,
                 R.string.logout_title, R.string.logout_detail, R.string.confirm, this::logout));
     }
