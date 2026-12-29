@@ -443,4 +443,12 @@
     <string name="price_5_to_10">5 to 10 million</string>
     <string name="price_10_to_20">10 to 20 million</string>
     <string name="price_from_20">From 20 million</string>
+
+    <!-- Change of email -->
+    <string name="email_change">Change email</string>
+    <string name="email_change_reason">You sign in with your email.</string>
+    <string name="email_change_explained">We will send an 8-digit code to the new address. The old email keeps working until you enter the code.</string>
+    <string name="email_new">New email</string>
+    <string name="email_code_sent">The code was sent to %1$s. It works for 15 minutes.</string>
+    <string name="email_changed">Email changed. Sign in with the new address from now on.</string>
 </resources>

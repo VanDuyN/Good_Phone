@@ -109,6 +109,17 @@ public class AuthRepository {
         ApiCall.enqueue(api.requestPasswordReset(new Requests.Email(email)), callback);
     }
 
+    /** Has a code mailed to the new address. The account keeps its old one until the code is in. */
+    public void requestEmailChange(String email, String password,
+                                   @NonNull ResultCallback<Void> callback) {
+        ApiCall.enqueue(api.requestEmailChange(new Requests.ChangeEmail(email, password)),
+                callback);
+    }
+
+    public void confirmEmailChange(String code, @NonNull ResultCallback<User> callback) {
+        ApiCall.enqueue(api.confirmEmailChange(new Requests.Code(code)), storeUser(callback));
+    }
+
     /** Sets a new password with the mailed code. Does not sign in. */
     public void resetPassword(String email, String code, String newPassword,
                               @NonNull ResultCallback<Void> callback) {

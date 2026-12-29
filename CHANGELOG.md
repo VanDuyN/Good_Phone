@@ -16,7 +16,7 @@ Newest first. The app has not been released under a version number since the reb
 
 - Filters for price range and phones on sale
 - Similar phones below a product
-- Password reset by mail, change of password, deletion of the account
+- Password reset by mail, change of password and email, deletion of the account
 - Favourites, reviews with stars, several photos per product, sorting
 - The price before a sale, set by staff and shown struck through
 - Discount codes at checkout and on the order, made and turned off by staff

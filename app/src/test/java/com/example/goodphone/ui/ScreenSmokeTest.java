@@ -50,6 +50,7 @@ import com.example.goodphone.ui.product.ProductListActivity;
 import com.example.goodphone.ui.product.ProductListViewModel;
 import com.example.goodphone.ui.profile.*;
 import com.example.goodphone.ui.profile.AccountSecurityActivity;
+import com.example.goodphone.ui.profile.ChangeEmailActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
 import com.example.goodphone.ui.review.*;
 import com.example.goodphone.ui.review.ReviewListActivity;
@@ -57,13 +58,6 @@ import com.example.goodphone.ui.review.ReviewListViewModel;
 
 import dagger.hilt.android.testing.HiltAndroidRule;
 import dagger.hilt.android.testing.HiltAndroidTest;
-
-import java.io.File;
-import java.io.FileOutputStream;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -74,6 +68,13 @@ import org.robolectric.Robolectric;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
 
 /** Every screen opens, and survives a backend that is empty, broken or slow to come back. */
 @HiltAndroidTest
@@ -101,6 +102,7 @@ public class ScreenSmokeTest {
                         OrderDetailViewModel.ARG_STAFF, false),
                 screen(ProfileActivity.class, "customer"),
                 screen(AccountSecurityActivity.class, "customer"),
+                screen(ChangeEmailActivity.class, "customer"),
                 screen(AdminHomeActivity.class, "admin"),
                 screen(AdminProductsActivity.class, "admin"),
                 screen(ProductEditActivity.class, "admin", ProductEditViewModel.ARG_ID, ID),

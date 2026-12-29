@@ -62,6 +62,19 @@
                 style="@style/Widget.GoodPhone.FormButton"
                 android:text="@string/password_change" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_32"
+                android:text="@string/email_change_reason"
+                android:textColor="@color/black_700"
+                android:textSize="@dimen/text_15" />
+
+            <Button
+                android:id="@+id/btn_change_email"
+                style="@style/Widget.GoodPhone.FormButton"
+                android:text="@string/email_change" />
+
             <LinearLayout
                 android:id="@+id/delete_account_section"
                 android:layout_width="match_parent"

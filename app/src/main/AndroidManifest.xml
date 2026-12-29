@@ -41,6 +41,9 @@
             android:name=".ui.auth.PasswordResetActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.profile.ChangeEmailActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.profile.AccountSecurityActivity"
             android:exported="false" />
         <activity

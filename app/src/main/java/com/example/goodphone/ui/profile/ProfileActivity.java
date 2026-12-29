@@ -56,6 +56,12 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+        viewModel.showStored();
+    }
+
     private void showEditButton() {
         FragmentManager fragments = getSupportFragmentManager();
         boolean editing = fragments.getBackStackEntryCount() > 0;

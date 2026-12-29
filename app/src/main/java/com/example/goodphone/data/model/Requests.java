@@ -67,6 +67,24 @@ public final class Requests {
         }
     }
 
+    public static class ChangeEmail {
+        public final String email;
+        public final String password;
+
+        public ChangeEmail(String email, String password) {
+            this.email = email;
+            this.password = password;
+        }
+    }
+
+    public static class Code {
+        public final String code;
+
+        public Code(String code) {
+            this.code = code;
+        }
+    }
+
     public static class Password {
         public final String password;
 

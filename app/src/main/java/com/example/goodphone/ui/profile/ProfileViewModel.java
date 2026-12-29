@@ -1,5 +1,4 @@
 package com.example.goodphone.ui.profile;
-import com.example.goodphone.ui.common.ErrorMessages;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -17,6 +16,7 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.Validators;
+import com.example.goodphone.ui.common.ErrorMessages;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
 
@@ -67,6 +67,14 @@ public class ProfileViewModel extends SubmitViewModel {
 
     public LiveData<Event<Boolean>> saved() {
         return saved;
+    }
+
+    /** Shows what another screen changed meanwhile, such as the email. */
+    public void showStored() {
+        User stored = sessions.user();
+        if (stored != null && user.getValue() != stored) {
+            user.setValue(stored);
+        }
     }
 
     public void load() {
