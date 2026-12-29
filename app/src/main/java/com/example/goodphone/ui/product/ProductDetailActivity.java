@@ -6,6 +6,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
@@ -16,7 +17,6 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.FavouritesViewModel;
 import com.example.goodphone.ui.common.Navigator;
-import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
@@ -25,6 +25,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 public class ProductDetailActivity extends AppCompatActivity {
     private ActivityProductDetailBinding binding;
     private ProductDetailViewModel viewModel;
+    private final PhotoPagerAdapter photos = new PhotoPagerAdapter();
     private Product product;
     private boolean started;
 
@@ -39,6 +40,13 @@ public class ProductDetailActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ProductDetailViewModel.class);
 
+        binding.photoPager.setAdapter(photos);
+        binding.photoPager.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                showPosition(position);
+            }
+        });
         binding.imgReturn.setOnClickListener(view -> finish());
         binding.btnAddCart.setOnClickListener(view -> addToCart());
         binding.btnBuyNow.setOnClickListener(view -> buyNow());
@@ -109,9 +117,15 @@ public class ProductDetailActivity extends AppCompatActivity {
         }
     }
 
+    private void showPosition(int position) {
+        int count = photos.getItemCount();
+        binding.tvPhotoPosition.setVisibility(count > 1 ? View.VISIBLE : View.GONE);
+        binding.tvPhotoPosition.setText(getString(R.string.photos_position, position + 1, count));
+    }
+
     private void bind(Product shown) {
-        ProductImages.load(binding.imgMain, shown.imageUrl);
-        binding.imgMain.setContentDescription(shown.name);
+        photos.show(shown.name, shown.allPhotos());
+        showPosition(binding.photoPager.getCurrentItem());
         binding.nameProductDetail.setText(shown.name);
         binding.priceDetail.setText(Money.format(shown.price));
         binding.numRatingDetail.setText(shown.rating > 0

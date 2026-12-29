@@ -94,6 +94,13 @@ public interface ApiService {
     @PUT("admin/products/{id}/image")
     Call<Product> uploadProductImage(@Path("id") String id, @Part MultipartBody.Part image);
 
+    @Multipart
+    @POST("admin/products/{id}/photos")
+    Call<Product> addProductPhoto(@Path("id") String id, @Part MultipartBody.Part image);
+
+    @DELETE("admin/products/{id}/photos/{photoId}")
+    Call<Void> deleteProductPhoto(@Path("id") String id, @Path("photoId") String photoId);
+
     @DELETE("admin/products/{id}")
     Call<Void> deleteProduct(@Path("id") String id);
 

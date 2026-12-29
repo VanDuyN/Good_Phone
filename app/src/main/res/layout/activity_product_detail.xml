@@ -19,6 +19,24 @@
         android:layout_width="match_parent"
         android:visibility="visible"
         android:layout_height="wrap_content">
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/photo_pager"
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:layout_margin="@dimen/space_5" />
+
+        <TextView
+            android:id="@+id/tv_photo_position"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignEnd="@id/photo_pager"
+            android:layout_alignBottom="@id/photo_pager"
+            android:layout_margin="@dimen/space_10"
+            android:importantForAccessibility="no"
+            android:textColor="@color/black_800"
+            android:textSize="@dimen/text_14"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/img_return"
             android:layout_margin="@dimen/space_25"
@@ -26,17 +44,6 @@
             android:layout_height="30dp"
             android:src="@drawable/ic_back_left"
             android:contentDescription="@string/back" />
-
-        <ImageView
-            android:id="@+id/img_main"
-            android:layout_width="match_parent"
-            android:layout_height="250dp"
-            android:layout_marginStart="@dimen/space_5"
-            android:layout_marginTop="@dimen/space_5"
-            android:layout_marginEnd="@dimen/space_5"
-            android:layout_marginBottom="@dimen/space_5"
-            android:backgroundTint="@color/white"
-            android:contentDescription="@null" />
 
         <ImageView
             android:id="@+id/btn_favourite"

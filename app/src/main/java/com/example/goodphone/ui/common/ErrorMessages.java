@@ -44,6 +44,8 @@ public final class ErrorMessages {
                 return R.string.error_invalid_status_change;
             case AppError.STOCK_CHANGED:
                 return R.string.error_stock_changed;
+            case AppError.TOO_MANY_PHOTOS:
+                return R.string.error_too_many_photos;
             case AppError.NOT_PURCHASED:
                 return R.string.error_not_purchased;
             case AppError.MAIL_UNAVAILABLE:

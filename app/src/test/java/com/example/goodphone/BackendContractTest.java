@@ -20,6 +20,7 @@ import com.example.goodphone.data.model.MyReview;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.model.Photo;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSpecs;
@@ -251,6 +252,14 @@ public class BackendContractTest {
         assertEquals("8 GB", created.specs.ram);
         assertNotNull(ok((ResultCallback<Product> done) ->
                 staff.products.uploadImage(created.id, PNG, "image/png", done)).imageUrl);
+
+        Photo extra = ok((ResultCallback<Product> done) ->
+                staff.products.addPhoto(created.id, PNG, "image/png", done))
+                .photos.get(0);
+        assertEquals(2, ok((ResultCallback<Product> done) ->
+                staff.products.get(created.id, done)).allPhotos().size());
+        ok((ResultCallback<Void> done) ->
+                staff.products.deletePhoto(created.id, extra.id, done));
 
         ProductInput stale = input("Contract phone 2", "9", specs);
         stale.expectedStock = 6;
