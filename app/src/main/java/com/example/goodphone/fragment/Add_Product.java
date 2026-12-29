@@ -34,7 +34,6 @@ import android.widget.Toast;
 
 import com.example.goodphone.QLSanPhamActivity;
 import com.example.goodphone.R;
-import com.example.goodphone.Register;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.firestore.DocumentReference;

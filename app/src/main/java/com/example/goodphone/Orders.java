@@ -17,7 +17,7 @@ import com.example.goodphone.admin.Admin_Cancel_Order;
 import com.example.goodphone.admin.Admin_Complete_Order;
 import com.example.goodphone.fragment.Cancel_Order;
 import com.example.goodphone.fragment.Complete_Order;
-import com.example.goodphone.fragment.Navigation_Bar;
+import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.fragment.Waiting_Order;
 
 public class Orders extends AppCompatActivity {
@@ -109,7 +109,7 @@ public class Orders extends AppCompatActivity {
         fragmentTransaction.commit();
     }
     public void fragmentNavigation(){
-        Fragment bottomBar = new Navigation_Bar();
+        Fragment bottomBar = new BottomBarFragment();
         FragmentTransaction fragmentTransaction = getSupportFragmentManager().beginTransaction();
         fragmentTransaction.replace(R.id.navigation_bar, bottomBar);
         fragmentTransaction.commit();

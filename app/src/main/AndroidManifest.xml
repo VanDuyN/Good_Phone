@@ -29,10 +29,10 @@
             android:name=".Cart"
             android:exported="false" />
         <activity
-            android:name=".Profile"
+            android:name=".ui.profile.ProfileActivity"
             android:exported="false" />
         <activity
-            android:name=".admin.Admin_Home"
+            android:name=".ui.admin.AdminHomeActivity"
             android:exported="false" />
         <activity
             android:name=".QLSanPhamActivity"
@@ -45,13 +45,13 @@
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".LogIn"
+            android:name=".ui.auth.LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".Register"
+            android:name=".ui.auth.RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".MotionLayout"
+            android:name=".ui.auth.SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -30,7 +30,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.goodphone.DetailProduct;
 import com.example.goodphone.R;
 import com.example.goodphone.fragment.Detail_Order;
-import com.example.goodphone.fragment.Navigation_Bar;
+import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.model.List_Product;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
