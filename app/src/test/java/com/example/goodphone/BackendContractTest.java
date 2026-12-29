@@ -14,7 +14,9 @@ import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
+import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.MyReview;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
@@ -24,15 +26,22 @@ import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.Review;
+import com.example.goodphone.data.model.ReviewInput;
+import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.AuthRepository;
 import com.example.goodphone.data.repo.CartRepository;
+import com.example.goodphone.data.repo.CustomerRepository;
+import com.example.goodphone.data.repo.FavouriteRepository;
 import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductRepository;
+import com.example.goodphone.data.repo.ReviewRepository;
+import com.example.goodphone.data.repo.StatsRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
@@ -72,6 +81,10 @@ public class BackendContractTest {
         final AddressRepository addresses = new AddressRepository(api);
         final OrderRepository orders = new OrderRepository(api);
         final AdminOrderRepository adminOrders = new AdminOrderRepository(api);
+        final ReviewRepository reviews = new ReviewRepository(api);
+        final FavouriteRepository favourites = new FavouriteRepository(api);
+        final CustomerRepository customers = new CustomerRepository(api);
+        final StatsRepository stats = new StatsRepository(api);
 
         App signIn(String email, String password) {
             ok((ResultCallback<User> done) -> auth.login(email, password, done));
@@ -255,6 +268,99 @@ public class BackendContractTest {
         ok((ResultCallback<Void> done) -> staff.products.delete(created.id, done));
         assertEquals(AppError.NOT_FOUND, error((ResultCallback<Product> done) ->
                 staff.products.get(created.id, done)).code);
+    }
+
+    @Test
+    public void favourites() {
+        App customer = new App().register(newEmail());
+        String product = customer.productInStock().id;
+        ok((ResultCallback<Void> done) -> customer.favourites.set(product, true, done));
+        assertEquals(Collections.singleton(product), ok(customer.favourites::ids));
+        assertEquals(product, ok((ResultCallback<Page<ProductSummary>> done) ->
+                customer.favourites.list(1, done)).items.get(0).id);
+        ok((ResultCallback<Void> done) -> customer.favourites.set(product, false, done));
+        assertTrue(ok(customer.favourites::ids).isEmpty());
+    }
+
+    @Test
+    public void reviewOfAReceivedProduct() {
+        App customer = new App().register(newEmail());
+        String product = customer.productInStock().id;
+        assertFalse(ok((ResultCallback<MyReview> done) ->
+                customer.reviews.mine(product, done)).canReview);
+        assertEquals(AppError.NOT_PURCHASED, error((ResultCallback<Review> done) ->
+                customer.reviews.save(product, new ReviewInput(5, "Tốt"), done)).code);
+
+        receive(customer, product);
+        assertTrue(ok((ResultCallback<MyReview> done) ->
+                customer.reviews.mine(product, done)).canReview);
+        Review written = ok(done ->
+                customer.reviews.save(product, new ReviewInput(4, "Tốt"), done));
+        Review replaced = ok(done ->
+                customer.reviews.save(product, new ReviewInput(5, null), done));
+        assertEquals(written.id, replaced.id);
+        assertFalse(replaced.hasComment());
+        assertEquals(written.id, ok((ResultCallback<Page<Review>> done) ->
+                customer.reviews.list(product, 1, done)).items.get(0).id);
+
+        App staff = admin();
+        ok((ResultCallback<Void> done) -> staff.reviews.delete(written.id, done));
+        assertNull(ok((ResultCallback<MyReview> done) ->
+                customer.reviews.mine(product, done)).review);
+        ok((ResultCallback<Void> done) -> customer.reviews.deleteMine(product, done));
+    }
+
+    @Test
+    public void customersAndFigures() {
+        App staff = admin();
+        Stats before = ok(staff.stats::get);
+        String email = newEmail();
+        App customer = new App().register(email);
+        receive(customer, customer.productInStock().id);
+
+        Customer found = ok((ResultCallback<Page<Customer>> done) ->
+                staff.customers.list(email, true, 1, done)).items.get(0);
+        assertEquals(email, found.email);
+        assertEquals(1, found.orderCount);
+        assertEquals(1, ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
+                OrderGroup.COMPLETED, "", found.id, 1, done)).pagination.total);
+
+        Stats after = ok(staff.stats::get);
+        assertEquals(7, after.salesByDay.size());
+        assertTrue(after.revenueToday >= before.revenueToday + found.totalSpent);
+        assertEquals(AppError.FORBIDDEN, error((ResultCallback<Stats> done) ->
+                customer.stats.get(done)).code);
+    }
+
+    @Test
+    public void passwordResetAndAccountDeletion() {
+        String email = newEmail();
+        App customer = new App().register(email);
+        ok((ResultCallback<Void> done) -> customer.auth.requestPasswordReset(email, done));
+        assertEquals(AppError.INVALID_RESET_CODE, error((ResultCallback<Void> done) ->
+                customer.auth.resetPassword(email, "00000000", "second-Pass-123", done)).code);
+
+        assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<Void> done) ->
+                customer.auth.deleteAccount("wrong-Pass-123", done)).code);
+        ok((ResultCallback<Void> done) -> customer.auth.deleteAccount("first-Pass-123", done));
+        assertNull(customer.sessions.current());
+        assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<User> done) ->
+                customer.auth.login(email, "first-Pass-123", done)).code);
+    }
+
+    /** Buys one of the product and has it delivered. */
+    private static void receive(App customer, String productId) {
+        OrderRequest selection = OrderRequest.buyNow(productId, 1);
+        Quote quote = ok(done -> customer.orders.quote(selection, done));
+        Order order = ok(done -> customer.orders.place(FORM.toOrder(selection, quote.total, false),
+                UUID.randomUUID().toString(), done));
+        App staff = admin();
+        for (int step = 0; step < 3; step++) {
+            Order current = order;
+            order = ok(done -> staff.adminOrders.advance(current, done));
+        }
+        String id = order.id;
+        ok((ResultCallback<Order> done) -> customer.orders.confirmReceived(id, done));
     }
 
     private static App admin() {
