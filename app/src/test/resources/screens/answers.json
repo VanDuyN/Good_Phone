@@ -613,7 +613,8 @@
    "reference": null
   },
   "allowedActions": [
-   "change_delivery"
+   "change_delivery",
+   "cancel_by_lookup"
   ],
   "createdAt": "2026-12-29T20:26:40.140Z",
   "confirmedAt": null,

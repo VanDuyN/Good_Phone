@@ -20,7 +20,7 @@ Newest first. The app has not been released under a version number since the reb
 - Favourites, reviews with stars, several photos per product, sorting
 - The price before a sale, set by staff and shown struck through
 - Discount codes at checkout and on the order, made and turned off by staff
-- Orders without an account, and looking one up by code and phone number
+- Orders without an account: looking one up by code and phone number, and cancelling it
 - Correcting the recipient, address and note of an order that is not on its way yet
 - Answers of the shop below reviews, and a staff list of reviews that wait for one
 - For staff: customers and their orders, blocking of accounts, hidden products, sales figures, product photos, sign-out

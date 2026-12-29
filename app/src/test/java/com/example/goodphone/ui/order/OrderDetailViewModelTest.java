@@ -86,6 +86,24 @@ public class OrderDetailViewModelTest {
         assertNotNull(viewModel.message().getValue());
     }
 
+    @Test
+    public void aGuestCancelsWithTheCodeAndPhoneOfTheLookup() {
+        Order cancelled = new Order();
+        doAnswer(call -> {
+            call.<ResultCallback<Order>>getArgument(3).onSuccess(cancelled);
+            return null;
+        }).when(orders).cancelAsGuest(eq("GP-1"), eq("0912345678"), eq("Đặt nhầm màu máy"), any());
+        args.set(OrderDetailViewModel.ARG_CODE, "GP-1");
+        args.set(OrderDetailViewModel.ARG_PHONE, "0912345678");
+        OrderDetailViewModel viewModel = open();
+
+        viewModel.cancelAsGuest("Đặt nhầm màu máy");
+
+        assertSame(cancelled, viewModel.order().getValue().data);
+        assertEquals(false, viewModel.busy().getValue());
+        assertNotNull(viewModel.message().getValue());
+    }
+
     private OrderDetailViewModel open() {
         return new OrderDetailViewModel(orders, adminOrders, args);
     }

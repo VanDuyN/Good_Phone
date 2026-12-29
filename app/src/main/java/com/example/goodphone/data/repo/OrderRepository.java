@@ -43,6 +43,13 @@ public class OrderRepository {
         ApiCall.enqueue(api.lookupOrder(new Requests.Lookup(code, phone)), callback);
     }
 
+    /** For orders without an account; the owner of an account signs in and uses {@link #cancel}. */
+    public void cancelAsGuest(String code, String phone, String reason,
+                              @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.cancelByLookup(new Requests.LookupCancel(code, phone, reason)),
+                callback);
+    }
+
     public void list(@NonNull OrderGroup group, int page,
                      @NonNull ResultCallback<Page<Order>> callback) {
         ApiCall.enqueue(api.orders(parameters(group, page)), callback);

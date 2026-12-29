@@ -153,4 +153,13 @@ public final class Requests {
             this.phone = phone;
         }
     }
+
+    public static class LookupCancel extends Lookup {
+        public final String reason;
+
+        public LookupCancel(String code, String phone, String reason) {
+            super(code, phone);
+            this.reason = reason;
+        }
+    }
 }

@@ -311,6 +311,14 @@ public class BackendContractTest {
                 staff.adminOrders.cancel(placed.id, REASON, done)).status);
         assertEquals(product.stock,
                 ok((ResultCallback<Product> done) -> guest.products.get(product.id, done)).stock);
+
+        Order regretted = ok(done -> guest.orders.place(
+                FORM.toOrder(selection, quote.total, false), UUID.randomUUID().toString(), done));
+        assertTrue(regretted.allows(Order.ACTION_CANCEL_BY_LOOKUP));
+        Order dropped = ok(done ->
+                guest.orders.cancelAsGuest(regretted.code, "0912345678", REASON, done));
+        assertEquals("cancelled", dropped.status);
+        assertFalse(dropped.allows(Order.ACTION_CANCEL_BY_LOOKUP));
     }
 
     @Test

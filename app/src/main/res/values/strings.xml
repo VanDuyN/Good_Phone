@@ -501,4 +501,7 @@
     <string name="delivery_note">Ghi chú (nếu có)</string>
     <string name="delivery_saving">Đang lưu…</string>
     <string name="delivery_saved">Đã sửa thông tin giao hàng</string>
+
+    <!-- Cancelling an order without an account -->
+    <string name="order_cancelling">Đang hủy đơn hàng…</string>
 </resources>
