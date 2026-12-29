@@ -23,6 +23,7 @@ public final class ApiClient {
                 .connectTimeout(10, TimeUnit.SECONDS)
                 .readTimeout(20, TimeUnit.SECONDS)
                 .writeTimeout(60, TimeUnit.SECONDS)
+                .addInterceptor(new RequestLogInterceptor())
                 .build());
     }
 

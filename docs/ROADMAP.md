@@ -34,7 +34,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 |---|---|---|
 | Token mã hóa bằng Keystore, không nằm trong bản sao lưu | Lộ token là lộ tài khoản | xong (`refactor/networking-repository-layer`) |
 | Bản release bắt buộc https | Tránh gửi mật khẩu dạng rõ | xong (`fix/release-transport-security`) |
-| Chặn log lộ token | Log mạng khi debug không được in header | chưa làm: cùng log mạng |
+| Chặn log lộ token | Log mạng khi debug không được in header | xong `feat/diagnostics` |
 | Khóa API Firebase cũ còn trong lịch sử git | Dự án Firebase cũ vẫn có thể bị gọi | chưa làm: chủ dự án phải khóa trong Google Cloud |
 
 ## Kiểm thử
@@ -77,5 +77,5 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Mục | Vì sao | Trạng thái |
 |---|---|---|
 | CI chạy build, lint, test | Lỗi phải lộ ra trước khi gộp | xong (`ci/build-lint-test`) |
-| Lớp ghi log và bộ bắt lỗi cuối | Lỗi ở máy khách hiện không để lại dấu vết | chưa làm |
+| Lớp ghi log và bộ bắt lỗi cuối | Lỗi ở máy khách hiện không để lại dấu vết | xong `feat/diagnostics` |
 | Ký và phát hành bản release | Chưa có khóa ký | chưa làm: chủ dự án phải tạo và giữ keystore |
