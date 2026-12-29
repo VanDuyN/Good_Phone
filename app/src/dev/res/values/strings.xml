@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tells the two apps apart when both are installed. -->
+    <string name="app_name" translatable="false">Good Phone Dev</string>
+</resources>

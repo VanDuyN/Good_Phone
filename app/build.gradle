@@ -4,10 +4,10 @@ plugins {
 }
 
 // Where the backend runs: -Pgoodphone.apiBaseUrl=https://example.com/ or the same line in
-// ~/.gradle/gradle.properties. Debug builds default to the host machine as the Android emulator
-// sees it. Release builds have no default and must use https.
+// ~/.gradle/gradle.properties. The dev flavour defaults to the host machine as the Android
+// emulator sees it. The prod flavour has no default and must use https.
 def apiBaseUrl = providers.gradleProperty('goodphone.apiBaseUrl').getOrElse('')
-def debugApiBaseUrl = apiBaseUrl ?: 'http://10.0.2.2:4000/'
+def devApiBaseUrl = apiBaseUrl ?: 'http://10.0.2.2:4000/'
 
 android {
     namespace 'com.example.goodphone'
@@ -32,13 +32,25 @@ android {
     }
 
     buildTypes {
-        debug {
-            buildConfigField 'String', 'API_BASE_URL', "\"${debugApiBaseUrl}\""
-        }
         release {
-            buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    flavorDimensions = ['backend']
+    productFlavors {
+        dev {
+            dimension 'backend'
+            applicationIdSuffix '.dev'
+            versionNameSuffix '-dev'
+            buildConfigField 'String', 'API_BASE_URL', "\"${devApiBaseUrl}\""
+            buildConfigField 'boolean', 'ALLOW_HTTP', 'true'
+        }
+        prod {
+            dimension 'backend'
+            buildConfigField 'String', 'API_BASE_URL', "\"${apiBaseUrl}\""
+            buildConfigField 'boolean', 'ALLOW_HTTP', 'false'
         }
     }
 
@@ -56,18 +68,29 @@ android {
     }
 }
 
-// Unit tests and lint of the release variant still run without an address; packaging does not.
-def checkReleaseApiBaseUrl = tasks.register('checkReleaseApiBaseUrl') {
+androidComponents {
+    // What is released is always the prod flavour.
+    beforeVariants(selector().withFlavor('backend', 'dev').withBuildType('release')) {
+        it.enable = false
+    }
+    // Without an address there is no prod debug build, so a plain assembleDebug works.
+    beforeVariants(selector().withFlavor('backend', 'prod').withBuildType('debug')) {
+        it.enable = !apiBaseUrl.isEmpty()
+    }
+}
+
+// Unit tests and lint of the prod flavour still run without an address; packaging does not.
+def checkProdApiBaseUrl = tasks.register('checkProdApiBaseUrl') {
     def url = apiBaseUrl
     doLast {
         if (!url.startsWith('https://') || !url.endsWith('/')) {
-            throw new GradleException("A release build needs the backend address: " +
+            throw new GradleException("The prod flavour needs the backend address: " +
                     "-Pgoodphone.apiBaseUrl=https://your-server/ (https, ending in '/'), got '${url}'")
         }
     }
 }
-tasks.matching { it.name in ['packageRelease', 'packageReleaseBundle'] }.configureEach {
-    dependsOn checkReleaseApiBaseUrl
+tasks.matching { it.name in ['packageProdDebug', 'packageProdRelease', 'packageProdReleaseBundle'] }.configureEach {
+    dependsOn checkProdApiBaseUrl
 }
 
 dependencies {

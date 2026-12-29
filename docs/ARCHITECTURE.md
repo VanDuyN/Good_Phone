@@ -119,4 +119,4 @@ locks. The token refresh in `AuthInterceptor` is the one place that blocks, on a
 4. Write `XxxActivity` with `@AndroidEntryPoint` and ViewBinding; observe the state and
    forward the events.
 5. Register it in the manifest and add an opening method to `Navigator`.
-6. Run `./gradlew assembleDebug test lint`.
+6. Run `./gradlew assembleDevDebug testDevDebugUnitTest lintDevDebug`.
