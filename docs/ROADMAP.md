@@ -61,7 +61,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Tiếng Anh | Chuỗi còn viết thẳng trong layout | xong: `refactor/string-resources` |
 | Đánh giá sản phẩm, yêu thích | API đã có, app chưa dùng | chưa làm |
 | Đổi mật khẩu, xóa tài khoản | API đã có, app chưa có màn hình | chưa làm |
-| Sắp xếp danh sách | API đã có | chưa làm |
+| Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Quản lý khách hàng, số liệu cho admin | API đã có | chưa làm |
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Quên mật khẩu | Khách mất mật khẩu là mất tài khoản | chưa làm: cần dịch vụ gửi mail do chủ dự án chọn |
