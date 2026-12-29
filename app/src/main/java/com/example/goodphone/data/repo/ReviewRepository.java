@@ -1,13 +1,14 @@
 package com.example.goodphone.data.repo;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.model.MyReview;
-import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
+import com.example.goodphone.data.model.ReviewPage;
 import com.example.goodphone.data.result.ResultCallback;
 
 import javax.inject.Inject;
@@ -23,9 +24,14 @@ public class ReviewRepository {
         this.api = api;
     }
 
-    /** Newest first. */
-    public void list(String productId, int page, @NonNull ResultCallback<Page<Review>> callback) {
-        ApiCall.enqueue(api.reviews(productId, page, PAGE_SIZE), callback);
+    /**
+     * Newest first.
+     *
+     * @param stars only the reviews with this many, or null for all
+     */
+    public void list(String productId, @Nullable Integer stars, int page,
+                     @NonNull ResultCallback<ReviewPage> callback) {
+        ApiCall.enqueue(api.reviews(productId, stars, page, PAGE_SIZE), callback);
     }
 
     public void mine(String productId, @NonNull ResultCallback<MyReview> callback) {

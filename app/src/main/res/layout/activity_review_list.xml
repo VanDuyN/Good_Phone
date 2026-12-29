@@ -17,6 +17,19 @@
         android:text="@string/review_write"
         android:visibility="gone" />
 
+    <TextView
+        android:id="@+id/btn_stars"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:minHeight="48dp"
+        android:paddingStart="@dimen/space_10"
+        android:paddingEnd="@dimen/space_10"
+        android:textColor="@color/green_dark"
+        android:textSize="@dimen/text_16"
+        android:visibility="gone" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/review_list"
         android:layout_width="match_parent"

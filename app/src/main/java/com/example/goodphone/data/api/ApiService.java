@@ -17,6 +17,7 @@ import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.Review;
 import com.example.goodphone.data.model.ReviewInput;
+import com.example.goodphone.data.model.ReviewPage;
 import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.Stats;
 import com.example.goodphone.data.model.User;
@@ -144,8 +145,8 @@ public interface ApiService {
     Call<Order> lookupOrder(@Body Requests.Lookup body);
 
     @GET("products/{id}/reviews")
-    Call<Page<Review>> reviews(@Path("id") String productId, @Query("page") int page,
-                               @Query("limit") int limit);
+    Call<ReviewPage> reviews(@Path("id") String productId, @Query("rating") Integer stars,
+                             @Query("page") int page, @Query("limit") int limit);
 
     @GET("products/{id}/reviews/me")
     Call<MyReview> myReview(@Path("id") String productId);
