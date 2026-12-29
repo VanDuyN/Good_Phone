@@ -27,6 +27,9 @@ public class CartViewModel extends SubmitViewModel {
     private final CartSelection selection = new CartSelection();
     private final MutableLiveData<UiState<Cart>> cart = new MutableLiveData<>();
 
+    /** Counts loads and changes: an older load must not bring back what a change removed. */
+    private int version;
+
     @Inject
     public CartViewModel(@NonNull CartRepository repository) {
         this.repository = repository;
@@ -46,10 +49,13 @@ public class CartViewModel extends SubmitViewModel {
         if (current() == null) {
             cart.setValue(UiState.loading());
         }
+        int asked = ++version;
         repository.get(new ResultCallback<Cart>() {
             @Override
             public void onSuccess(Cart result) {
-                publish(result);
+                if (asked == version) {
+                    publish(result);
+                }
             }
 
             @Override
@@ -84,12 +90,14 @@ public class CartViewModel extends SubmitViewModel {
 
     private void change(CartLine line, int quantity) {
         if (begin()) {
+            version++;
             repository.setQuantity(line.product.id, quantity, new Change());
         }
     }
 
     public void remove(@NonNull CartLine line) {
         if (begin()) {
+            version++;
             repository.remove(line.product.id, new Change());
         }
     }
