@@ -20,7 +20,7 @@
             android:layout_height="40dp"
             android:layout_width="40dp"
             android:background="@drawable/ic_back_left"
-            />
+            android:contentDescription="@string/back" />
 
         <androidx.appcompat.widget.SearchView
             android:id="@+id/search_view_product"
@@ -42,7 +42,7 @@
         android:layout_below="@+id/relativeLayout"
         android:foregroundGravity="center"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
 
     <com.example.goodphone.ui.common.StateView
         android:id="@+id/product_list_state"

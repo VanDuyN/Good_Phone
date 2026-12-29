@@ -26,12 +26,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/admin_products"
-                android:textSize="27dp"
+                android:textSize="27sp"
                 android:layout_marginStart="30dp"
                 android:textColor="@color/black_700"
                 android:textFontWeight="600"
                 tools:targetApi="p"
-                android:layout_gravity="center"/>
+                android:layout_gravity="center" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -64,7 +64,7 @@
             app:queryBackground="@null"
             app:iconifiedByDefault="false"
             android:background="@drawable/shape_search"
-            android:textSize="18dp"/>
+            android:textSize="18sp" />
         <androidx.recyclerview.widget.RecyclerView
             android:layout_below="@+id/search_view_admin"
             android:id="@+id/rcv_sanpham"
@@ -92,6 +92,6 @@
             android:gravity="center"
             android:text="@string/symbol_plus"
             android:textColor="@color/white"
-            android:textSize="50dp" />
+            android:textSize="50sp" />
     </RelativeLayout>
 </RelativeLayout>

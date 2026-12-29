@@ -16,7 +16,7 @@
             android:id="@+id/img_Product_Item"
             android:layout_width="wrap_content"
             android:layout_height="180dp"
-            />
+            android:contentDescription="@null" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -35,8 +35,8 @@
                     android:maxLines="2"
                     android:ellipsize="none"
                     android:textStyle="bold"
-                    android:textSize="11dp"
-                    android:textColor="@color/black"/>
+                    android:textSize="11sp"
+                    android:textColor="@color/black" />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -47,8 +47,8 @@
                         android:layout_height="wrap_content"
                         tools:text="25000000"
                         android:textStyle="bold"
-                        android:textSize="18dp"
-                        android:textColor="@color/green_dark"/>
+                        android:textSize="18sp"
+                        android:textColor="@color/green_dark" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -66,27 +66,28 @@
                         android:layout_width="13dp"
                         android:layout_height="13dp"
                         android:layout_marginEnd="3dp"
-                        android:src="@drawable/ic_star_rating"/>
+                        android:src="@drawable/ic_star_rating"
+                        android:contentDescription="@null" />
                     <TextView
                         android:id="@+id/tv_Rating_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         tools:text="4.5"
-                        android:textSize="10dp"/>
+                        android:textSize="10sp" />
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="5dp"
                         android:layout_marginEnd="5dp"
                         android:layout_marginBottom="2dp"
-                        android:text="@string/symbol_separator"/>
+                        android:text="@string/symbol_separator" />
                     <TextView
                         android:id="@+id/tv_Sold_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:textSize="9dp"
+                        android:textSize="9sp"
                         tools:text="Đã bán: 4000"
-                        android:padding="2dp"/>
+                        android:padding="2dp" />
                 </LinearLayout>
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -97,7 +98,8 @@
                         android:id="@+id/img_Favourite_Item"
                         android:layout_width="wrap_content"
                         android:layout_height="17dp"
-                        android:src="@drawable/ic_heart_white" />
+                        android:src="@drawable/ic_heart_white"
+                        android:contentDescription="@null" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

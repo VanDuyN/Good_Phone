@@ -13,13 +13,13 @@
             android:id="@+id/tv_Title_Confirm"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="27dp"
+            android:textSize="27sp"
             android:text="@string/confirm"
             android:textStyle="bold"
             android:textAlignment="center"
             android:padding="5dp"
             android:textColor="@color/white"
-            android:background="@drawable/shape_green_dark_radiustop"/>
+            android:background="@drawable/shape_green_dark_radiustop" />
 
         <TextView
             android:id="@+id/tv_Detail_Confirm"
@@ -29,7 +29,7 @@
             android:padding="10dp"
             tools:text="Xác nhận cái gì zay?"
             android:textColor="@color/black_800"
-            android:textSize="20dp" />
+            android:textSize="20sp" />
 
         <EditText
             android:visibility="gone"
@@ -44,7 +44,9 @@
             android:background="@drawable/line_grey_light"
             android:hint="@string/cancel_reason_hint"
             android:padding="4dp"
-            android:textSize="20dp" />
+            android:textSize="20sp"
+            android:inputType="textMultiLine|textCapSentences"
+            android:importantForAutofill="no" />
 
     </RelativeLayout>
     <LinearLayout
@@ -62,21 +64,21 @@
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/decline"
-            android:textSize="20dp"
+            android:textSize="20sp"
             android:textColor="@color/green_dark"
             android:textAllCaps="false"
-            android:background="@drawable/bg_line_green"/>
+            android:background="@drawable/bg_line_green" />
 
         <Button
             android:id="@+id/btn_Confirm"
             android:layout_width="0dp"
             android:layout_height="50dp"
             android:layout_weight="1"
-            android:textSize="20dp"
+            android:textSize="20sp"
             android:text="@string/confirm"
             android:textColor="@color/white"
             android:textAllCaps="false"
             android:backgroundTint="@color/green_dark"
-            android:background="@drawable/bg_line_green"/>
+            android:background="@drawable/bg_line_green" />
     </LinearLayout>
 </RelativeLayout>

@@ -16,7 +16,8 @@
             android:layout_width="200dp"
             android:layout_height="200dp"
             android:layout_centerInParent="true"
-            android:src="@drawable/profile_avt" />
+            android:src="@drawable/profile_avt"
+            android:contentDescription="@null" />
 
         <ImageView
             android:visibility="gone"
@@ -27,7 +28,8 @@
             android:layout_marginTop="25dp"
             android:layout_marginEnd="25dp"
             android:layout_marginBottom="25dp"
-            android:src="@drawable/ic_back_left" />
+            android:src="@drawable/ic_back_left"
+            android:contentDescription="@string/back" />
 
         <ImageButton
 
@@ -40,7 +42,9 @@
             android:layout_marginTop="25dp"
             android:layout_marginEnd="25dp"
             android:layout_marginBottom="25dp"
-            android:background="@drawable/ic_edit_profile" />
+            android:background="@drawable/ic_edit_profile"
+
+            android:contentDescription="@string/profile_edit" />
     </RelativeLayout>
 
     <RelativeLayout

@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="5dp"
-            android:textColor="@color/green_dark"/>
+            android:textColor="@color/green_dark" />
     </LinearLayout>
     <LinearLayout
         android:id="@+id/item_product_order"
@@ -32,7 +32,8 @@
             android:layout_width="0dp"
             android:layout_height="70dp"
             android:layout_weight="0.15"
-            android:src="@drawable/oder" />
+            android:src="@drawable/oder"
+            android:contentDescription="@null" />
         <LinearLayout
             android:id="@+id/infoItemPayment"
             android:layout_width="0dp"
@@ -48,18 +49,18 @@
                 android:layout_marginBottom="17dp"
                 tools:text="--"
                 android:textColor="@color/black_700"
-                android:textSize="14dp"
+                android:textSize="14sp"
                 android:maxLines="1"
-                android:ellipsize="none"/>
+                android:ellipsize="none" />
             <TextView
                 android:id="@+id/tv_order_date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textFontWeight="700"
                 tools:targetApi="p"
-                android:textSize="14dp"
+                android:textSize="14sp"
                 android:textColor="@color/black_700"
-                tools:text="--"/>
+                tools:text="--" />
 
         </LinearLayout>
 
@@ -76,30 +77,30 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="5dp"
-            android:textSize="13dp"
+            android:textSize="13sp"
             />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toEndOf="@id/tv_order_item_count"
             android:text="@string/order_items_unit"
-            android:textSize="13dp"/>
+            android:textSize="13sp" />
         <TextView
             android:id="@+id/title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toStartOf="@id/tv_order_total"
             android:text="@string/order_amount_due_inline"
-            android:textSize="16dp"
+            android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="@color/black_800"/>
+            android:textColor="@color/black_800" />
         <TextView
             android:id="@+id/tv_order_total"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             tools:text="--"
-            android:textSize="16dp"
+            android:textSize="16sp"
             android:textColor="@color/green_dark"            />
     </RelativeLayout>
     <LinearLayout
@@ -116,7 +117,7 @@
             android:background="@drawable/line_grey_light"
             android:text="@string/order_details"
             android:textColor="@color/black_600"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false" />
         <Button
             android:id="@+id/btn_order_cancel"
             android:layout_width="0dp"
@@ -127,7 +128,7 @@
             android:background="@drawable/bg_line_green"
             android:text="@string/order_cancel"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"/>
+            android:textColor="@color/green_dark" />
         <Button
             android:id="@+id/btn_order_proceed"
             android:layout_width="0dp"
@@ -137,6 +138,6 @@
             android:background="@drawable/bg_line_green"
             android:text="@string/order_received"
             android:textColor="@color/green_dark"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false" />
     </LinearLayout>
 </RelativeLayout>

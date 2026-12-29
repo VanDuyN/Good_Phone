@@ -24,7 +24,8 @@
             android:layout_margin="25dp"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:src="@drawable/ic_back_left" />
+            android:src="@drawable/ic_back_left"
+            android:contentDescription="@string/back" />
 
         <ImageView
             android:id="@+id/img_main"
@@ -34,7 +35,8 @@
             android:layout_marginTop="5dp"
             android:layout_marginEnd="5dp"
             android:layout_marginBottom="5dp"
-            android:backgroundTint="@color/white"/>
+            android:backgroundTint="@color/white"
+            android:contentDescription="@null" />
     </RelativeLayout>
 
     <RelativeLayout
@@ -63,7 +65,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="@color/green_dark"
-                android:textSize="29dp"
+                android:textSize="29sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -72,7 +74,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/priceDetail"
                 android:textColor="@color/black_900"
-                android:textSize="23dp"
+                android:textSize="23sp"
                 android:textStyle="bold" />
 
             <RelativeLayout
@@ -93,7 +95,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:layout_marginTop="2dp"
-                    android:src="@drawable/ic_star_rating"/>
+                    android:src="@drawable/ic_star_rating"
+                    android:contentDescription="@null" />
                 <TextView
                     android:id="@+id/numRatingDetail"
                     android:layout_width="wrap_content"
@@ -101,14 +104,14 @@
                     android:layout_toEndOf="@id/rating_detail"
                     android:layout_marginStart="8dp"
                     android:textColor="@color/black_500"
-                    android:textSize="18dp" />
+                    android:textSize="18sp" />
                 <TextView
                     android:layout_marginEnd="1dp"
-                    android:textSize="18dp"
+                    android:textSize="18sp"
                     android:id="@+id/tv_Quantity"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"/>
+                    android:layout_alignParentEnd="true" />
             </RelativeLayout>
 
         </RelativeLayout>
@@ -132,10 +135,11 @@
                 android:text="@string/product_buy_now"
                 android:textAlignment="center"
                 android:textColor="@color/white"
-                android:textSize="22dp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <LinearLayout
+                android:id="@+id/btn_Add_Cart"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="3dp"
@@ -144,11 +148,11 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:id="@+id/btn_Add_Cart"
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:layout_gravity="center_horizontal"
-                    android:src="@drawable/ic_cart" />
+                    android:src="@drawable/ic_cart"
+                    android:contentDescription="@null" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -157,7 +161,7 @@
                     android:text="@string/product_add_to_cart"
                     android:textAlignment="center"
                     android:textColor="@color/black_800"
-                    android:textSize="13dp" />
+                    android:textSize="13sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -176,7 +180,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/product_info"
                 android:textColor="@color/black_800"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -185,7 +189,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/product_warranty"
                 android:textColor="@color/black_600"
-                android:textSize="15dp" />
+                android:textSize="15sp" />
 
         </LinearLayout>
 
@@ -203,7 +207,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/specs_title"
                 android:textColor="@color/black_800"
-                android:textSize="20dp"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <TableLayout

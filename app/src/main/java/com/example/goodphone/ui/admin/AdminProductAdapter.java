@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.databinding.ItemAdminProductBinding;
 import com.example.goodphone.ui.common.ProductImages;
@@ -54,6 +55,8 @@ class AdminProductAdapter extends ListAdapter<ProductSummary, AdminProductAdapte
         holder.binding.tvName.setText(product.name);
         ProductImages.load(holder.binding.itemImageView, product.imageUrl);
         holder.binding.layoutForeground.setOnClickListener(view -> listener.onEdit(product));
+        holder.binding.btnDeleteSP.setContentDescription(holder.itemView.getResources()
+                .getString(R.string.product_delete_item, product.name));
         holder.binding.btnDeleteSP.setOnClickListener(view -> listener.onDelete(product));
     }
 

@@ -267,4 +267,13 @@
     <string name="brand_samsung" translatable="false">SamSung</string>
     <string name="brand_oppo" translatable="false">OPPO</string>
     <string name="brand_xiaomi" translatable="false">Xiaomi</string>
+
+    <!-- Read aloud for icons without a text of their own -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_orders">Đơn hàng</string>
+    <string name="nav_profile">Tài khoản</string>
+    <string name="profile_edit">Sửa thông tin</string>
+    <string name="cart_select_item">Chọn %1$s để đặt hàng</string>
+    <string name="product_delete_item">Xóa %1$s</string>
 </resources>
