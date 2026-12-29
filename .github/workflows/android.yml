@@ -28,6 +28,8 @@ jobs:
       # Also checks the wrapper jar against Gradle's published checksums.
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - run: ./gradlew assembleDevDebug testDevDebugUnitTest lintDevDebug --continue --console=plain
+      # Unsigned; proves that the shrunk release still builds. The address is a placeholder.
+      - run: ./gradlew assembleProdRelease -Pgoodphone.apiBaseUrl=https://example.com/ --console=plain
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:
