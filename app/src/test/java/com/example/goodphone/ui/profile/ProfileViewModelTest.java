@@ -10,6 +10,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.AuthRepository;
 
@@ -37,6 +38,17 @@ public class ProfileViewModelTest {
     public void aGuestHasNoAccountAndNothingIsRequested() {
         assertNull(open().user().getValue());
         assertEquals(0, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void anEmailChangedElsewhereIsShownOnReturn() {
+        ProfileViewModel profile = signedIn();
+        User changed = new User();
+        changed.id = "u1";
+        changed.email = "new@example.com";
+        backend.sessions.updateUser(changed);
+        profile.showStored();
+        assertEquals("new@example.com", profile.user().getValue().email);
     }
 
     @Test

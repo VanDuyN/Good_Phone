@@ -10,7 +10,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 
 **Customers**
 
-- Register, sign in, edit the profile, change or reset the password, delete the account
+- Register, sign in, edit the profile, change or reset the password, change the email, delete the account
 - Browse by brand, search by name, filter by price and sale, sort, keep favourites
 - See phones similar to the one on screen
 - See several photos of a phone, its rating, and reviews that can be filtered by stars

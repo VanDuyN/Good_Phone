@@ -74,6 +74,12 @@ public interface ApiService {
     @POST("auth/password-reset/confirm")
     Call<Void> confirmPasswordReset(@Body Requests.PasswordReset body);
 
+    @POST("me/email")
+    Call<Void> requestEmailChange(@Body Requests.ChangeEmail body);
+
+    @POST("me/email/confirm")
+    Call<User> confirmEmailChange(@Body Requests.Code body);
+
     @POST("me/delete")
     Call<Void> deleteAccount(@Body Requests.Password body);
 

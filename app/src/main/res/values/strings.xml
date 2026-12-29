@@ -455,4 +455,12 @@
     <string name="price_5_to_10">5 đến 10 triệu</string>
     <string name="price_10_to_20">10 đến 20 triệu</string>
     <string name="price_from_20">Từ 20 triệu</string>
+
+    <!-- Change of email -->
+    <string name="email_change">Đổi email</string>
+    <string name="email_change_reason">Email là tên đăng nhập của tài khoản.</string>
+    <string name="email_change_explained">Chúng tôi sẽ gửi một mã gồm 8 chữ số tới địa chỉ mới. Email cũ vẫn dùng được cho tới khi bạn nhập mã.</string>
+    <string name="email_new">Email mới</string>
+    <string name="email_code_sent">Mã đã được gửi tới %1$s. Mã dùng được trong 15 phút.</string>
+    <string name="email_changed">Đã đổi email. Lần sau hãy đăng nhập bằng địa chỉ mới.</string>
 </resources>

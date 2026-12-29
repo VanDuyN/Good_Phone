@@ -38,6 +38,7 @@ public final class AppError {
     public static final String INVALID_STATUS_CHANGE = "INVALID_STATUS_CHANGE";
     public static final String MAIL_UNAVAILABLE = "MAIL_UNAVAILABLE";
     public static final String INVALID_RESET_CODE = "INVALID_RESET_CODE";
+    public static final String INVALID_EMAIL_CODE = "INVALID_EMAIL_CODE";
     public static final String ORDERS_IN_PROGRESS = "ORDERS_IN_PROGRESS";
     public static final String FILE_TOO_LARGE = "FILE_TOO_LARGE";
 

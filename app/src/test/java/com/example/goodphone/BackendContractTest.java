@@ -402,12 +402,21 @@ public class BackendContractTest {
     }
 
     @Test
-    public void passwordResetAndAccountDeletion() {
+    public void mailedCodesAndAccountDeletion() {
         String email = newEmail();
         App customer = new App().register(email);
         ok((ResultCallback<Void> done) -> customer.auth.requestPasswordReset(email, done));
         assertEquals(AppError.INVALID_RESET_CODE, error((ResultCallback<Void> done) ->
                 customer.auth.resetPassword(email, "00000000", "second-Pass-123", done)).code);
+
+        String wanted = newEmail();
+        assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<Void> done) ->
+                customer.auth.requestEmailChange(wanted, "wrong-Pass-123", done)).code);
+        ok((ResultCallback<Void> done) ->
+                customer.auth.requestEmailChange(wanted, "first-Pass-123", done));
+        assertEquals(AppError.INVALID_EMAIL_CODE, error((ResultCallback<User> done) ->
+                customer.auth.confirmEmailChange("00000000", done)).code);
+        assertEquals(email, ok(customer.auth::refreshProfile).email);
 
         assertEquals(AppError.INVALID_CREDENTIALS, error((ResultCallback<Void> done) ->
                 customer.auth.deleteAccount("wrong-Pass-123", done)).code);

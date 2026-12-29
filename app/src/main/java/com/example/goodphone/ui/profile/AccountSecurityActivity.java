@@ -18,7 +18,7 @@ import com.example.goodphone.ui.profile.AccountSecurityViewModel.Outcome;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/** Changes the password, and deletes the account. */
+/** Changes the password, leads to the change of email, and deletes the account. */
 @AndroidEntryPoint
 public class AccountSecurityActivity extends AppCompatActivity {
     private AccountSecurityViewModel viewModel;
@@ -39,6 +39,7 @@ public class AccountSecurityActivity extends AppCompatActivity {
                 binding.edtCurrentPassword.getText().toString(),
                 binding.edtNewPassword.getText().toString(),
                 binding.edtRepeatPassword.getText().toString()));
+        binding.btnChangeEmail.setOnClickListener(view -> Navigator.openChangeEmail(this));
         binding.deleteAccountSection.setVisibility(
                 viewModel.canDelete() ? View.VISIBLE : View.GONE);
         binding.btnDeleteAccount.setOnClickListener(view -> askToDelete());
