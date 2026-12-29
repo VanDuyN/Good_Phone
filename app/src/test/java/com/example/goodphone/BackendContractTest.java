@@ -173,6 +173,13 @@ public class BackendContractTest {
         Page<ProductSummary> found = ok(done -> guest.products.list(
                 new ProductQuery(product.name, null, ProductQuery.Sort.NEWEST), 1, done));
         assertTrue(found.pagination.total >= 1);
+        Page<ProductSummary> bargains = ok(done -> guest.products.list(
+                new ProductQuery(null, null, ProductQuery.Sort.PRICE_ASC)
+                        .withPrice(ProductQuery.Price.FROM_20_MILLION).withOnSaleOnly(true),
+                1, done));
+        for (ProductSummary bargain : bargains.items) {
+            assertTrue(bargain.price >= 20_000_000 && bargain.originalPrice != null);
+        }
         assertEquals(AppError.NOT_FOUND,
                 error((ResultCallback<Product> done) -> guest.products.get("missing", done)).code);
     }

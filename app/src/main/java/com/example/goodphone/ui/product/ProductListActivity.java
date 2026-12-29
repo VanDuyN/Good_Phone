@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
 import androidx.lifecycle.ViewModelProvider;
@@ -70,17 +69,8 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void bindFilters() {
-        ProductFilterBar.bind(binding.filters, viewModel.query(), new ProductFilterBar.Listener() {
-            @Override
-            public void onSort(@NonNull Sort sort) {
-                viewModel.sort(sort);
-            }
-
-            @Override
-            public void onInStockOnly(boolean only) {
-                viewModel.showInStockOnly(only);
-            }
-        }, Sort.NEWEST, Sort.BEST_SELLING, Sort.PRICE_ASC, Sort.PRICE_DESC, Sort.NAME);
+        ProductFilterBar.bind(binding.filters, viewModel,
+                Sort.NEWEST, Sort.BEST_SELLING, Sort.PRICE_ASC, Sort.PRICE_DESC, Sort.NAME);
     }
 
     private void show(UiState<List<ProductSummary>> items) {

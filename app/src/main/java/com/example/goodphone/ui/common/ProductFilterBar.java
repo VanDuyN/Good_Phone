@@ -8,59 +8,66 @@ import androidx.appcompat.app.AlertDialog;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.repo.ProductQuery;
+import com.example.goodphone.data.repo.ProductQuery.Price;
 import com.example.goodphone.data.repo.ProductQuery.Sort;
 import com.example.goodphone.databinding.ViewProductFiltersBinding;
 
-/** The row above a product list: how it is sorted, and whether sold-out products show. */
-public final class ProductFilterBar {
-    public interface Listener {
-        void onSort(@NonNull Sort sort);
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Function;
 
-        void onInStockOnly(boolean only);
+/** The rows above a product list: how it is sorted, and which products show. */
+public final class ProductFilterBar {
+    /** Holds what the list shows. The bar reads it each time, as a search changes it too. */
+    public interface Filtered {
+        @NonNull
+        ProductQuery query();
+
+        void filter(@NonNull ProductQuery query);
     }
 
     private final ViewProductFiltersBinding views;
-    private final Sort[] choices;
-    private final Listener listener;
-    private Sort chosen;
+    private final Filtered list;
 
-    private ProductFilterBar(ViewProductFiltersBinding views, Sort[] choices, Sort chosen,
-                             Listener listener) {
+    private ProductFilterBar(ViewProductFiltersBinding views, Filtered list) {
         this.views = views;
-        this.choices = choices;
-        this.chosen = chosen;
-        this.listener = listener;
+        this.list = list;
     }
 
-    public static void bind(@NonNull ViewProductFiltersBinding views, @NonNull ProductQuery query,
-                            @NonNull Listener listener, @NonNull Sort... choices) {
-        ProductFilterBar bar = new ProductFilterBar(views, choices, query.sort, listener);
+    public static void bind(@NonNull ViewProductFiltersBinding views, @NonNull Filtered list,
+                            @NonNull Sort... sorts) {
+        ProductFilterBar bar = new ProductFilterBar(views, list);
         bar.showChosen();
-        views.btnSort.setOnClickListener(view -> bar.choose());
-        views.cbInStock.setChecked(query.inStockOnly);
+        views.btnSort.setOnClickListener(view -> bar.choose(R.string.sort_title,
+                Arrays.asList(sorts), list.query().sort, ProductFilterBar::label,
+                sort -> list.query().withSort(sort)));
+        views.btnPrice.setOnClickListener(view -> bar.choose(R.string.price_filter_title,
+                Arrays.asList(Price.values()), list.query().price, ProductFilterBar::label,
+                price -> list.query().withPrice(price)));
         // Not saved with the views: the query in the ViewModel is what the list shows.
         views.cbInStock.setSaveEnabled(false);
+        views.cbOnSale.setSaveEnabled(false);
+        views.cbInStock.setChecked(list.query().inStockOnly);
+        views.cbOnSale.setChecked(list.query().onSaleOnly);
         views.cbInStock.setOnCheckedChangeListener(
-                (button, checked) -> listener.onInStockOnly(checked));
+                (button, checked) -> list.filter(list.query().withInStockOnly(checked)));
+        views.cbOnSale.setOnCheckedChangeListener(
+                (button, checked) -> list.filter(list.query().withOnSaleOnly(checked)));
     }
 
-    private void choose() {
+    private <T> void choose(@StringRes int title, List<T> choices, T chosen,
+                            Function<T, Integer> label, Function<T, ProductQuery> pick) {
         Context context = views.getRoot().getContext();
-        CharSequence[] labels = new CharSequence[choices.length];
-        int current = -1;
-        for (int i = 0; i < choices.length; i++) {
-            labels[i] = context.getText(label(choices[i]));
-            if (choices[i] == chosen) {
-                current = i;
-            }
+        CharSequence[] labels = new CharSequence[choices.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = context.getText(label.apply(choices.get(i)));
         }
         new AlertDialog.Builder(context)
-                .setTitle(R.string.sort_title)
-                .setSingleChoiceItems(labels, current, (dialog, index) -> {
+                .setTitle(title)
+                .setSingleChoiceItems(labels, choices.indexOf(chosen), (dialog, index) -> {
                     dialog.dismiss();
-                    chosen = choices[index];
+                    list.filter(pick.apply(choices.get(index)));
                     showChosen();
-                    listener.onSort(chosen);
                 })
                 .show();
     }
@@ -68,7 +75,9 @@ public final class ProductFilterBar {
     private void showChosen() {
         Context context = views.getRoot().getContext();
         views.btnSort.setText(context.getString(R.string.sort_by,
-                context.getString(label(chosen))));
+                context.getString(label(list.query().sort))));
+        views.btnPrice.setText(context.getString(R.string.price_filter,
+                context.getString(label(list.query().price))));
     }
 
     @StringRes
@@ -86,6 +95,22 @@ public final class ProductFilterBar {
                 return R.string.sort_stock_asc;
             default:
                 return R.string.sort_newest;
+        }
+    }
+
+    @StringRes
+    private static int label(Price price) {
+        switch (price) {
+            case UNDER_5_MILLION:
+                return R.string.price_under_5;
+            case FROM_5_TO_10_MILLION:
+                return R.string.price_5_to_10;
+            case FROM_10_TO_20_MILLION:
+                return R.string.price_10_to_20;
+            case FROM_20_MILLION:
+                return R.string.price_from_20;
+            default:
+                return R.string.price_any;
         }
     }
 }

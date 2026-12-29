@@ -14,6 +14,7 @@ Newest first. The app has not been released under a version number since the reb
 
 ### Added
 
+- Filters for price range and phones on sale
 - Similar phones below a product
 - Password reset by mail, change of password, deletion of the account
 - Favourites, reviews with stars, several photos per product, sorting

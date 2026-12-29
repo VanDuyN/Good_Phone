@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
@@ -61,17 +60,8 @@ public class AdminProductsActivity extends AppCompatActivity
     }
 
     private void bindFilters() {
-        ProductFilterBar.bind(binding.filters, viewModel.query(), new ProductFilterBar.Listener() {
-            @Override
-            public void onSort(@NonNull Sort sort) {
-                viewModel.sort(sort);
-            }
-
-            @Override
-            public void onInStockOnly(boolean only) {
-                viewModel.showInStockOnly(only);
-            }
-        }, Sort.NEWEST, Sort.STOCK_ASC, Sort.BEST_SELLING, Sort.NAME);
+        ProductFilterBar.bind(binding.filters, viewModel,
+                Sort.NEWEST, Sort.STOCK_ASC, Sort.BEST_SELLING, Sort.NAME);
     }
 
     /** Back from the edit screen, where a product may have changed. */

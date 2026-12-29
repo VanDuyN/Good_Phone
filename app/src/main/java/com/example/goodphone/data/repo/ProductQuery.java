@@ -28,34 +28,65 @@ public final class ProductQuery {
         }
     }
 
+    /** Price bands a customer can pick from, in dong and with both ends included. */
+    public enum Price {
+        ANY(0, 0),
+        UNDER_5_MILLION(0, 4_999_999),
+        FROM_5_TO_10_MILLION(5_000_000, 9_999_999),
+        FROM_10_TO_20_MILLION(10_000_000, 19_999_999),
+        FROM_20_MILLION(20_000_000, 0);
+
+        /** 0 leaves that end open. */
+        final long min;
+        final long max;
+
+        Price(long min, long max) {
+            this.min = min;
+            this.max = max;
+        }
+    }
+
     private static final int PAGE_SIZE = 20;
 
     public final String text;
     public final String brand;
     public final Sort sort;
+    public final Price price;
     public final boolean inStockOnly;
+    public final boolean onSaleOnly;
 
     public ProductQuery(@Nullable String text, @Nullable String brand, @NonNull Sort sort) {
-        this(text, brand, sort, false);
+        this(text, brand, sort, Price.ANY, false, false);
     }
 
-    private ProductQuery(String text, String brand, Sort sort, boolean inStockOnly) {
+    private ProductQuery(String text, String brand, Sort sort, Price price, boolean inStockOnly,
+                         boolean onSaleOnly) {
         this.text = text == null ? "" : text.trim();
         this.brand = brand == null || ALL.equals(brand) ? "" : brand;
         this.sort = sort;
+        this.price = price;
         this.inStockOnly = inStockOnly;
+        this.onSaleOnly = onSaleOnly;
     }
 
     public ProductQuery withText(@Nullable String newText) {
-        return new ProductQuery(newText, brand, sort, inStockOnly);
+        return new ProductQuery(newText, brand, sort, price, inStockOnly, onSaleOnly);
     }
 
     public ProductQuery withSort(@NonNull Sort newSort) {
-        return new ProductQuery(text, brand, newSort, inStockOnly);
+        return new ProductQuery(text, brand, newSort, price, inStockOnly, onSaleOnly);
+    }
+
+    public ProductQuery withPrice(@NonNull Price newPrice) {
+        return new ProductQuery(text, brand, sort, newPrice, inStockOnly, onSaleOnly);
     }
 
     public ProductQuery withInStockOnly(boolean only) {
-        return new ProductQuery(text, brand, sort, only);
+        return new ProductQuery(text, brand, sort, price, only, onSaleOnly);
+    }
+
+    public ProductQuery withOnSaleOnly(boolean only) {
+        return new ProductQuery(text, brand, sort, price, inStockOnly, only);
     }
 
     @Override
@@ -65,12 +96,13 @@ public final class ProductQuery {
         }
         ProductQuery that = (ProductQuery) other;
         return text.equals(that.text) && brand.equals(that.brand) && sort == that.sort
-                && inStockOnly == that.inStockOnly;
+                && price == that.price && inStockOnly == that.inStockOnly
+                && onSaleOnly == that.onSaleOnly;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(text, brand, sort, inStockOnly);
+        return Objects.hash(text, brand, sort, price, inStockOnly, onSaleOnly);
     }
 
     Map<String, String> toParameters(int page) {
@@ -83,6 +115,15 @@ public final class ProductQuery {
         }
         if (inStockOnly) {
             parameters.put("inStock", "true");
+        }
+        if (onSaleOnly) {
+            parameters.put("onSale", "true");
+        }
+        if (price.min > 0) {
+            parameters.put("minPrice", String.valueOf(price.min));
+        }
+        if (price.max > 0) {
+            parameters.put("maxPrice", String.valueOf(price.max));
         }
         parameters.put("sort", sort.value);
         parameters.put("page", String.valueOf(page));

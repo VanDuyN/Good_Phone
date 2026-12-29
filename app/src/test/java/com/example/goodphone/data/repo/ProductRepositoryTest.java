@@ -14,13 +14,14 @@ import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.result.AppError;
 
-import java.nio.charset.StandardCharsets;
-
 import okhttp3.HttpUrl;
 import okhttp3.mockwebserver.RecordedRequest;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
+
+import java.nio.charset.StandardCharsets;
 
 public class ProductRepositoryTest {
     private static final String SUMMARY = "{\"id\":\"p1\",\"name\":\"iPhone 15\",\"brand\":\"iPhone\","
@@ -56,6 +57,29 @@ public class ProductRepositoryTest {
         assertEquals(19_990_000L, first.price);
         assertEquals("/uploads/p1.jpg", first.imageUrl);
         assertTrue(callback.result.hasNext());
+    }
+
+    @Test
+    public void aPriceBandIsSentWithItsClosedEndsOnly() throws Exception {
+        ProductQuery all = new ProductQuery(null, null, ProductQuery.Sort.NEWEST);
+
+        HttpUrl between = sent(all.withPrice(ProductQuery.Price.FROM_5_TO_10_MILLION));
+        assertEquals("5000000", between.queryParameter("minPrice"));
+        assertEquals("9999999", between.queryParameter("maxPrice"));
+        assertNull(between.queryParameter("onSale"));
+
+        HttpUrl expensive = sent(all.withPrice(ProductQuery.Price.FROM_20_MILLION)
+                .withOnSaleOnly(true));
+        assertEquals("20000000", expensive.queryParameter("minPrice"));
+        assertNull(expensive.queryParameter("maxPrice"));
+        assertEquals("true", expensive.queryParameter("onSale"));
+    }
+
+    private HttpUrl sent(ProductQuery query) throws InterruptedException {
+        backend.answer(200, "{\"items\":[],\"pagination\":"
+                + "{\"page\":1,\"limit\":20,\"total\":0,\"totalPages\":0}}");
+        products.list(query, 1, new RecordingCallback<>());
+        return backend.request().getRequestUrl();
     }
 
     @Test
