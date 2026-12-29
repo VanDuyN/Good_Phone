@@ -19,10 +19,10 @@ import javax.inject.Inject;
 
 @HiltViewModel
 public class OrderDetailViewModel extends ViewModel {
-    static final String ARG_ID = "id";
-    static final String ARG_STAFF = "staff";
-    static final String ARG_CODE = "code";
-    static final String ARG_PHONE = "phone";
+    public static final String ARG_ID = "id";
+    public static final String ARG_STAFF = "staff";
+    public static final String ARG_CODE = "code";
+    public static final String ARG_PHONE = "phone";
 
     private final OrderRepository orders;
     private final AdminOrderRepository adminOrders;

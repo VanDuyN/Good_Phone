@@ -23,7 +23,7 @@ import javax.inject.Inject;
 /** Creates or changes one product; the picture is sent in a second request. */
 @HiltViewModel
 public class ProductEditViewModel extends SubmitViewModel {
-    static final String ARG_ID = "id";
+    public static final String ARG_ID = "id";
 
     private final ProductRepository products;
     private final boolean editing;

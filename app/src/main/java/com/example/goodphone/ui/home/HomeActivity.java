@@ -1,6 +1,5 @@
 package com.example.goodphone.ui.home;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -14,12 +13,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductQuery;
-import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.common.BottomBarFragment;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.product.ProductAdapter;
-import com.example.goodphone.ui.product.ProductListActivity;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -55,7 +53,7 @@ public class HomeActivity extends AppCompatActivity {
         bindSection("other", R.id.recycleView_home_other, R.id.btnViewAllOther);
 
         findViewById(R.id.btn_Login).setOnClickListener(view ->
-                startActivity(new Intent(this, LoginActivity.class)));
+                Navigator.openLogin(this));
         bindSearch();
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -76,14 +74,14 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void bindSection(String key, @IdRes int list, @IdRes int viewAll) {
-        ProductAdapter adapter = new ProductAdapter();
+        ProductAdapter adapter = new ProductAdapter(product -> Navigator.openProduct(this, product.id));
         adapters.put(key, adapter);
         RecyclerView recycler = findViewById(list);
         recycler.setLayoutManager(
                 new GridLayoutManager(this, ROWS, GridLayoutManager.HORIZONTAL, false));
         recycler.setAdapter(adapter);
         findViewById(viewAll).setOnClickListener(view ->
-                startActivity(ProductListActivity.forBrand(this, key)));
+                Navigator.openBrand(this, key));
     }
 
     private void bindSearch() {
@@ -91,7 +89,7 @@ public class HomeActivity extends AppCompatActivity {
         search.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String text) {
-                startActivity(ProductListActivity.forSearch(HomeActivity.this, text));
+                Navigator.openSearch(HomeActivity.this, text);
                 search.setQuery("", false);
                 search.clearFocus();
                 return true;

@@ -1,0 +1,171 @@
+package com.example.goodphone.ui.common;
+
+import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.example.goodphone.data.model.User;
+import com.example.goodphone.ui.admin.AdminHomeActivity;
+import com.example.goodphone.ui.admin.AdminOrdersActivity;
+import com.example.goodphone.ui.admin.AdminProductsActivity;
+import com.example.goodphone.ui.admin.ProductEditActivity;
+import com.example.goodphone.ui.admin.ProductEditViewModel;
+import com.example.goodphone.ui.auth.LoginActivity;
+import com.example.goodphone.ui.auth.RegisterActivity;
+import com.example.goodphone.ui.cart.CartActivity;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
+import com.example.goodphone.ui.checkout.CheckoutViewModel;
+import com.example.goodphone.ui.home.HomeActivity;
+import com.example.goodphone.ui.order.OrderDetailActivity;
+import com.example.goodphone.ui.order.OrderDetailViewModel;
+import com.example.goodphone.ui.order.OrdersActivity;
+import com.example.goodphone.ui.product.ProductDetailActivity;
+import com.example.goodphone.ui.product.ProductDetailViewModel;
+import com.example.goodphone.ui.product.ProductListActivity;
+import com.example.goodphone.ui.product.ProductListViewModel;
+import com.example.goodphone.ui.profile.ProfileActivity;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/** The only class that starts a screen of this app. */
+public final class Navigator {
+    /** The screens behind the bottom bar. */
+    public enum Tab {
+        HOME(HomeActivity.class),
+        CART(CartActivity.class),
+        ORDERS(OrdersActivity.class),
+        PROFILE(ProfileActivity.class);
+
+        private final Class<? extends Activity> screen;
+
+        Tab(Class<? extends Activity> screen) {
+            this.screen = screen;
+        }
+
+        public boolean isShownBy(@NonNull Activity activity) {
+            return screen.isInstance(activity);
+        }
+    }
+
+    private static final int NEW_START =
+            Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK;
+    private static final int BACK_TO_EXISTING =
+            Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP;
+
+    private Navigator() {
+    }
+
+    /** The first screen for this user, with nothing behind it. A null user is a guest. */
+    public static void start(@NonNull Activity from, @Nullable User user) {
+        from.startActivity(intent(from, user != null && user.isAdmin()
+                ? AdminHomeActivity.class : HomeActivity.class).addFlags(NEW_START));
+    }
+
+    public static void openLogin(@NonNull Context from) {
+        from.startActivity(intent(from, LoginActivity.class));
+    }
+
+    /** After an admin signs out: the login screen, with nothing behind it. */
+    public static void startAtLogin(@NonNull Activity from) {
+        from.startActivity(intent(from, LoginActivity.class).addFlags(NEW_START));
+    }
+
+    /** After the session ended: the login screen, with the shop behind it. */
+    public static void startAtLoginOverHome(@NonNull Activity from) {
+        from.startActivities(new Intent[]{
+                intent(from, HomeActivity.class).addFlags(NEW_START),
+                intent(from, LoginActivity.class)});
+    }
+
+    public static void openRegister(@NonNull Context from) {
+        from.startActivity(intent(from, RegisterActivity.class));
+    }
+
+    /** Back to the home screen that is already open. */
+    public static void backToHome(@NonNull Context from) {
+        from.startActivity(intent(from, HomeActivity.class).addFlags(BACK_TO_EXISTING));
+    }
+
+    /** Home stays at the bottom, so Back from any other tab leads there. */
+    public static void openTab(@NonNull Activity from, @NonNull Tab tab) {
+        Intent intent = intent(from, tab.screen).addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION);
+        if (tab == Tab.HOME) {
+            from.startActivity(intent.addFlags(BACK_TO_EXISTING));
+            return;
+        }
+        from.startActivity(intent);
+        if (!Tab.HOME.isShownBy(from)) {
+            from.finish();
+        }
+    }
+
+    public static void openBrand(@NonNull Context from, @NonNull String brand) {
+        from.startActivity(intent(from, ProductListActivity.class)
+                .putExtra(ProductListViewModel.ARG_BRAND, brand));
+    }
+
+    public static void openSearch(@NonNull Context from, @NonNull String text) {
+        from.startActivity(intent(from, ProductListActivity.class)
+                .putExtra(ProductListViewModel.ARG_SEARCH, text));
+    }
+
+    public static void openProduct(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, productId));
+    }
+
+    public static void buyNow(@NonNull Context from, @NonNull String productId, int quantity) {
+        from.startActivity(intent(from, CheckoutActivity.class)
+                .putExtra(CheckoutViewModel.ARG_PRODUCT, productId)
+                .putExtra(CheckoutViewModel.ARG_QUANTITY, quantity));
+    }
+
+    public static void checkOutCart(@NonNull Context from, @NonNull List<String> productIds) {
+        from.startActivity(intent(from, CheckoutActivity.class)
+                .putStringArrayListExtra(CheckoutViewModel.ARG_CART_PRODUCTS,
+                        new ArrayList<>(productIds)));
+    }
+
+    public static void openOrder(@NonNull Context from, @NonNull String id, boolean staff) {
+        from.startActivity(intent(from, OrderDetailActivity.class)
+                .putExtra(OrderDetailViewModel.ARG_ID, id)
+                .putExtra(OrderDetailViewModel.ARG_STAFF, staff));
+    }
+
+    /** A guest's order, found by its code and the phone number it was placed with. */
+    public static void lookUpOrder(@NonNull Context from, @NonNull String code,
+                                   @NonNull String phone) {
+        from.startActivity(intent(from, OrderDetailActivity.class)
+                .putExtra(OrderDetailViewModel.ARG_CODE, code)
+                .putExtra(OrderDetailViewModel.ARG_PHONE, phone));
+    }
+
+    public static void openProfile(@NonNull Context from) {
+        from.startActivity(intent(from, ProfileActivity.class));
+    }
+
+    public static void openAdminProducts(@NonNull Context from) {
+        from.startActivity(intent(from, AdminProductsActivity.class));
+    }
+
+    public static void openAdminOrders(@NonNull Context from) {
+        from.startActivity(intent(from, AdminOrdersActivity.class));
+    }
+
+    public static void addProduct(@NonNull Context from) {
+        from.startActivity(intent(from, ProductEditActivity.class));
+    }
+
+    public static void editProduct(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, ProductEditActivity.class)
+                .putExtra(ProductEditViewModel.ARG_ID, productId));
+    }
+
+    private static Intent intent(Context from, Class<? extends Activity> screen) {
+        return new Intent(from, screen);
+    }
+}

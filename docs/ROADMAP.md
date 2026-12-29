@@ -12,7 +12,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | `ui` không biết tới `data.api` (`AppError`, `ResultCallback`) | Đổi tầng mạng không được kéo theo màn hình | xong (`refactor/result-boundary`) |
 | Hilt thay `AppContainer` | Mỗi ViewModel đang phải có hàm tạo viết tay trong Activity | xong (`refactor/hilt`) |
 | ViewModel cho mọi màn hình, `SavedStateHandle` | Còn màn hình tự quyết định trong Activity; khóa chống đặt trùng mất khi hệ thống tắt app | xong (`refactor/hilt`) |
-| Một lớp `Navigator` | `new Intent` nằm rải rác, tên extra lặp lại | chưa làm |
+| Một lớp `Navigator` | `new Intent` nằm rải rác, tên extra lặp lại | xong (`refactor/navigator`) |
 | ViewBinding | `findViewById` sai id chỉ lộ ra khi chạy | chưa làm |
 | Chia nhỏ màn hình lớn | `ProductEditActivity`, `CheckoutActivity` ôm nhiều việc | chưa làm: sau ViewBinding |
 | Kiểm tra quy tắc tự động (ArchUnit, lint baseline) | Quy tắc phải tự báo khi bị phá | chưa làm: sau khi mã đạt quy tắc |

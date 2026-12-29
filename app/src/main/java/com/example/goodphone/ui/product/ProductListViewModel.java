@@ -18,8 +18,8 @@ import javax.inject.Inject;
 /** Products filtered by brand and text. Also used by the admin product screen. */
 @HiltViewModel
 public class ProductListViewModel extends PagedViewModel<ProductSummary> {
-    static final String ARG_BRAND = "brand";
-    static final String ARG_SEARCH = "search";
+    public static final String ARG_BRAND = "brand";
+    public static final String ARG_SEARCH = "search";
 
     protected final ProductRepository products;
     private ProductQuery query;

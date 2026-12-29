@@ -1,7 +1,5 @@
 package com.example.goodphone.ui.admin;
 
-import android.content.Context;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.InputFilter;
@@ -64,14 +62,6 @@ public class ProductEditActivity extends AppCompatActivity {
     /** The form is filled in from the server once; after that it belongs to the user. */
     private boolean filled;
     private ActivityResultLauncher<PickVisualMediaRequest> picker;
-
-    public static Intent create(@NonNull Context context) {
-        return new Intent(context, ProductEditActivity.class);
-    }
-
-    public static Intent edit(@NonNull Context context, @NonNull String productId) {
-        return create(context).putExtra(ProductEditViewModel.ARG_ID, productId);
-    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

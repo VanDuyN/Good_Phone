@@ -21,6 +21,7 @@ import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
 
@@ -113,7 +114,7 @@ public abstract class OrderListActivity extends AppCompatActivity
 
     @Override
     public void onDetail(Order order) {
-        startActivity(OrderDetailActivity.of(this, order.id, isStaff()));
+        Navigator.openOrder(this, order.id, isStaff());
     }
 
     @Override

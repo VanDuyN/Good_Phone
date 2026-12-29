@@ -12,6 +12,7 @@ import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -47,7 +48,7 @@ public class RegisterActivity extends AppCompatActivity {
             User user = event.take();
             if (user != null) {
                 Toast.makeText(this, R.string.register_done, Toast.LENGTH_SHORT).show();
-                StartScreen.open(this, user);
+                Navigator.start(this, user);
             }
         });
     }

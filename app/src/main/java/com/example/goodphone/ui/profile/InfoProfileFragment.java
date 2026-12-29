@@ -1,6 +1,5 @@
 package com.example.goodphone.ui.profile;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -15,9 +14,8 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.User;
-import com.example.goodphone.ui.auth.LoginActivity;
-import com.example.goodphone.ui.auth.StartScreen;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Navigator;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -44,7 +42,7 @@ public class InfoProfileFragment extends Fragment {
             sessionButton.setGravity(Gravity.CENTER);
             sessionButton.setBackgroundResource(R.drawable.bg_line_green);
             sessionButton.setOnClickListener(button ->
-                    startActivity(new Intent(requireContext(), LoginActivity.class)));
+                    Navigator.openLogin(requireContext()));
             return;
         }
         setText(view, R.id.tv_LastName_Profile, user.lastName);
@@ -59,7 +57,7 @@ public class InfoProfileFragment extends Fragment {
 
     private void logout() {
         viewModel.logout();
-        StartScreen.open(requireActivity(), null);
+        Navigator.start(requireActivity(), null);
     }
 
     private static void showAddress(View view, @Nullable Address address) {

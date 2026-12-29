@@ -14,6 +14,7 @@ import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.LoadMoreListener;
+import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
@@ -47,7 +48,7 @@ public class AdminProductsActivity extends AppCompatActivity
         findViewById(R.id.btn_Exit_QLSP).setOnClickListener(view -> finish());
         findViewById(R.id.btnRefresh).setOnClickListener(view -> viewModel.reload());
         findViewById(R.id.btn_Add_Product).setOnClickListener(
-                view -> startActivity(ProductEditActivity.create(this)));
+                view -> Navigator.addProduct(this));
         SearchInput.bind(findViewById(R.id.search_view_admin), viewModel::search);
         viewModel.items().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -82,7 +83,7 @@ public class AdminProductsActivity extends AppCompatActivity
 
     @Override
     public void onEdit(ProductSummary product) {
-        startActivity(ProductEditActivity.edit(this, product.id));
+        Navigator.editProduct(this, product.id);
     }
 
     @Override

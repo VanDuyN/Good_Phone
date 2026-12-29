@@ -30,9 +30,9 @@ import javax.inject.Inject;
 /** Shows what an order costs and places it. Every amount comes from the server's quote. */
 @HiltViewModel
 public class CheckoutViewModel extends SubmitViewModel {
-    static final String ARG_PRODUCT = "product";
-    static final String ARG_QUANTITY = "quantity";
-    static final String ARG_CART_PRODUCTS = "cartProducts";
+    public static final String ARG_PRODUCT = "product";
+    public static final String ARG_QUANTITY = "quantity";
+    public static final String ARG_CART_PRODUCTS = "cartProducts";
     private static final String STATE_ATTEMPT = "attempt";
 
     private final OrderRepository orders;
