@@ -1574,5 +1574,65 @@
     "amount": 73360000
    }
   ]
+ },
+ "GET admin/products/*/history": {
+  "items": [
+   {
+    "at": "2026-12-29T16:45:00.000Z",
+    "action": "changed",
+    "name": "Lan Nguyễn",
+    "changes": [
+     {
+      "field": "price",
+      "from": 12990000,
+      "to": 11990000
+     },
+     {
+      "field": "originalPrice",
+      "from": null,
+      "to": 12990000
+     },
+     {
+      "field": "stock",
+      "from": 4,
+      "to": 12
+     }
+    ]
+   },
+   {
+    "at": "2026-12-20T03:10:00.000Z",
+    "action": "changed",
+    "name": null,
+    "changes": [
+     {
+      "field": "isHidden",
+      "from": true,
+      "to": false
+     },
+     {
+      "field": "imageUrl",
+      "from": null,
+      "to": "https://x/y.webp"
+     },
+     {
+      "field": "specs.ram",
+      "from": "8 GB",
+      "to": "12 GB"
+     }
+    ]
+   },
+   {
+    "at": "2026-12-19T03:10:00.000Z",
+    "action": "created",
+    "name": "Lan Nguyễn",
+    "changes": []
+   }
+  ],
+  "pagination": {
+   "page": 1,
+   "limit": 20,
+   "total": 3,
+   "totalPages": 1
+  }
  }
 }

@@ -591,4 +591,19 @@
     <string name="discount_edit">Sửa mã giảm giá</string>
     <string name="discount_once">Mỗi tài khoản chỉ dùng cho một đơn (khách không đăng nhập không dùng được)</string>
     <string name="discount_used_once_each">%1$s · mỗi tài khoản một lần</string>
+
+    <!-- What staff did to a product -->
+    <string name="product_history">Lịch sử thay đổi</string>
+    <string name="history_none">Chưa có thay đổi nào được ghi lại</string>
+    <string name="history_created">Thêm sản phẩm</string>
+    <string name="history_deleted">Xóa sản phẩm</string>
+    <string name="history_changed">Sửa sản phẩm</string>
+    <string name="history_change">%1$s: %2$s → %3$s</string>
+    <string name="history_replaced">%1$s: đã đổi</string>
+    <string name="history_empty">trống</string>
+    <string name="history_yes">có</string>
+    <string name="history_no">không</string>
+    <string name="history_original_price">Giá trước khi giảm</string>
+    <string name="history_hidden">Ẩn khỏi cửa hàng</string>
+    <string name="history_model">Dòng máy</string>
 </resources>

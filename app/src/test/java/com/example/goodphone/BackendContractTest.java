@@ -25,6 +25,7 @@ import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Photo;
 import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductEvent;
 import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.data.model.ProductSummary;
@@ -333,6 +334,26 @@ public class BackendContractTest {
                 staff.discounts.create(amount.toInput(), done));
         ok((ResultCallback<Discount> done) -> staff.discounts.change(
                 plain.code, DiscountForm.of(plain).toLimits(), done));
+    }
+
+    @Test
+    public void productHistory() {
+        App staff = admin();
+        Product made = ok((ResultCallback<Product> done) -> staff.products.create(
+                input("History " + UUID.randomUUID(), "3", new ProductSpecs()), done));
+        ProductInput cheaper = new ProductInput();
+        cheaper.price = made.price - 1000;
+        ok((ResultCallback<Product> done) -> staff.products.update(made.id, cheaper, done));
+
+        List<ProductEvent> events = ok((ResultCallback<Page<ProductEvent>> done) ->
+                staff.products.history(made.id, 1, done)).items;
+        assertEquals(2, events.size());
+        assertEquals(ProductEvent.CREATED, events.get(1).action);
+        ProductEvent.Change change = events.get(0).changes.get(0);
+        assertEquals("price", change.field);
+        assertEquals(made.price, ((Number) change.from).longValue());
+        assertEquals(made.price - 1000, ((Number) change.to).longValue());
+        ok((ResultCallback<Void> done) -> staff.products.delete(made.id, done));
     }
 
     @Test

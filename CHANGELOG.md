@@ -23,6 +23,7 @@ Newest first. The app has not been released under a version number since the reb
 - Discount codes at checkout and on the order, made and turned off by staff
 - Orders without an account: looking one up by code and phone number, and cancelling it
 - Changing the limits of a discount code, and codes that each account can use once
+- Change history of a product for staff
 - Sales report per month, 90 days or year, with the best sellers
 - Returns: a customer asks, the shop accepts or refuses and notes the refund
 - Correcting the recipient, address and note of an order that is not on its way yet

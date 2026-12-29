@@ -56,6 +56,9 @@
             android:name=".ui.admin.ProductEditActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.admin.ProductHistoryActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.admin.AdminProductsActivity"
             android:exported="false" />
         <activity

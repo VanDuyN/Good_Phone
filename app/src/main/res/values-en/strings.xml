@@ -579,4 +579,19 @@
     <string name="discount_edit">Edit discount code</string>
     <string name="discount_once">Each account can use it for one order (guests cannot use it)</string>
     <string name="discount_used_once_each">%1$s · once per account</string>
+
+    <!-- What staff did to a product -->
+    <string name="product_history">Change history</string>
+    <string name="history_none">No changes have been recorded</string>
+    <string name="history_created">Product added</string>
+    <string name="history_deleted">Product deleted</string>
+    <string name="history_changed">Product changed</string>
+    <string name="history_change">%1$s: %2$s → %3$s</string>
+    <string name="history_replaced">%1$s: replaced</string>
+    <string name="history_empty">empty</string>
+    <string name="history_yes">yes</string>
+    <string name="history_no">no</string>
+    <string name="history_original_price">Price before the sale</string>
+    <string name="history_hidden">Hidden from the shop</string>
+    <string name="history_model">Phone model</string>
 </resources>
