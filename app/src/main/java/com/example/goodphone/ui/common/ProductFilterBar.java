@@ -1,6 +1,7 @@
 package com.example.goodphone.ui.common;
 
 import android.content.Context;
+import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
@@ -53,6 +54,16 @@ public final class ProductFilterBar {
                 (button, checked) -> list.filter(list.query().withInStockOnly(checked)));
         views.cbOnSale.setOnCheckedChangeListener(
                 (button, checked) -> list.filter(list.query().withOnSaleOnly(checked)));
+    }
+
+    /** Adds the row for staff, who also see products that are not on sale for now. */
+    public static void bindHidden(@NonNull ViewProductFiltersBinding views,
+                                  @NonNull Filtered list) {
+        views.cbHidden.setVisibility(View.VISIBLE);
+        views.cbHidden.setSaveEnabled(false);
+        views.cbHidden.setChecked(list.query().hiddenOnly);
+        views.cbHidden.setOnCheckedChangeListener(
+                (button, checked) -> list.filter(list.query().withHiddenOnly(checked)));
     }
 
     private <T> void choose(@StringRes int title, List<T> choices, T chosen,

@@ -39,6 +39,20 @@ public class ProductRepositoryTest {
     }
 
     @Test
+    public void staffAskForHiddenProductsOnTheirOwnRoute() throws Exception {
+        backend.answer(200, "{\"items\":[{\"id\":\"p1\",\"isHidden\":true}],\"pagination\":"
+                + "{\"page\":1,\"limit\":20,\"total\":1,\"totalPages\":1}}");
+        RecordingCallback<Page<ProductSummary>> callback = new RecordingCallback<>();
+        products.listAll(new ProductQuery(null, null, ProductQuery.Sort.NEWEST)
+                .withHiddenOnly(true), 1, callback);
+
+        HttpUrl url = backend.request().getRequestUrl();
+        assertEquals("/api/v1/admin/products", url.encodedPath());
+        assertEquals("true", url.queryParameter("isHidden"));
+        assertTrue(callback.result.items.get(0).isHidden);
+    }
+
+    @Test
     public void listSendsTheFiltersAndReadsThePage() throws Exception {
         backend.answer(200, "{\"items\":[" + SUMMARY + "],\"pagination\":"
                 + "{\"page\":2,\"limit\":20,\"total\":41,\"totalPages\":3}}");

@@ -1,5 +1,4 @@
 package com.example.goodphone.ui.admin;
-import com.example.goodphone.ui.common.ErrorMessages;
 
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
@@ -12,6 +11,7 @@ import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.ui.common.ErrorMessages;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
@@ -89,7 +89,7 @@ public class ProductPhotosViewModel extends SubmitViewModel {
     }
 
     private void read() {
-        products.get(id, new ResultCallback<Product>() {
+        products.getAny(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
                 put(result);

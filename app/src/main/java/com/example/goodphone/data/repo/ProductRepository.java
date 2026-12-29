@@ -42,6 +42,17 @@ public class ProductRepository {
         ApiCall.enqueue(api.product(id), callback);
     }
 
+    /** For staff: the products customers see, and the hidden ones. */
+    public void listAll(@NonNull ProductQuery query, int page,
+                        @NonNull ResultCallback<Page<ProductSummary>> callback) {
+        ApiCall.enqueue(api.allProducts(query.toParameters(page)), callback);
+    }
+
+    /** For staff: also finds a hidden product. */
+    public void getAny(String id, @NonNull ResultCallback<Product> callback) {
+        ApiCall.enqueue(api.anyProduct(id), callback);
+    }
+
     /** Phones in stock that resemble this one: the same brand first, then the nearest price. */
     public void related(String id, @NonNull ResultCallback<ItemList<ProductSummary>> callback) {
         ApiCall.enqueue(api.relatedProducts(id), callback);

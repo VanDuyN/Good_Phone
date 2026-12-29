@@ -52,7 +52,8 @@ class AdminProductAdapter extends ListAdapter<ProductSummary, AdminProductAdapte
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
         ProductSummary product = getItem(position);
-        holder.binding.tvName.setText(product.name);
+        holder.binding.tvName.setText(!product.isHidden ? product.name
+                : holder.itemView.getResources().getString(R.string.product_hidden, product.name));
         ProductImages.load(holder.binding.itemImageView, product.imageUrl);
         holder.binding.layoutForeground.setOnClickListener(view -> listener.onEdit(product));
         holder.binding.btnDeleteSP.setContentDescription(holder.itemView.getResources()

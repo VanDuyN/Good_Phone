@@ -31,6 +31,7 @@ final class ProductFields {
         views.edtOriginalPrice.setText(product.originalPrice == null
                 ? "" : String.valueOf(product.originalPrice));
         showStock(product.stock);
+        views.cbHideProduct.setChecked(product.isHidden);
         if (product.specs != null) {
             show(product.specs);
         }
@@ -46,6 +47,10 @@ final class ProductFields {
                 typed(views.edtAddProductionCompanyProduct),
                 typed(views.edtAddPriceProduct), typed(views.edtOriginalPrice),
                 typed(views.edtAddQuantityProduct));
+    }
+
+    boolean isHidden() {
+        return views.cbHideProduct.isChecked();
     }
 
     /** Points at the field to correct. */

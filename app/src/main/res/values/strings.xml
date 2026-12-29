@@ -473,4 +473,9 @@
     <string name="customer_now_blocked">Đã khóa tài khoản</string>
     <string name="customer_now_unblocked">Đã mở khóa tài khoản</string>
     <string name="error_account_blocked">Cửa hàng đã khóa tài khoản này</string>
+
+    <!-- Products kept from customers -->
+    <string name="product_hidden">%1$s (đang ẩn)</string>
+    <string name="product_hide">Ẩn khỏi cửa hàng</string>
+    <string name="filter_hidden">Chỉ máy đang ẩn</string>
 </resources>

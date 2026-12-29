@@ -97,6 +97,13 @@ public interface ApiService {
     @GET("products/{id}/related")
     Call<ItemList<ProductSummary>> relatedProducts(@Path("id") String id);
 
+    /** Like {@link #products}, with the hidden ones. */
+    @GET("admin/products")
+    Call<Page<ProductSummary>> allProducts(@QueryMap Map<String, String> query);
+
+    @GET("admin/products/{id}")
+    Call<Product> anyProduct(@Path("id") String id);
+
     @POST("admin/products")
     Call<Product> createProduct(@Body ProductInput body);
 

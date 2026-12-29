@@ -62,6 +62,7 @@ public class AdminProductsActivity extends AppCompatActivity
     private void bindFilters() {
         ProductFilterBar.bind(binding.filters, viewModel,
                 Sort.NEWEST, Sort.STOCK_ASC, Sort.BEST_SELLING, Sort.NAME);
+        ProductFilterBar.bindHidden(binding.filters, viewModel);
     }
 
     /** Back from the edit screen, where a product may have changed. */

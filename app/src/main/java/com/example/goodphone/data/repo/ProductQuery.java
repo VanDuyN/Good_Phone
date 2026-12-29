@@ -54,39 +54,46 @@ public final class ProductQuery {
     public final Price price;
     public final boolean inStockOnly;
     public final boolean onSaleOnly;
+    /** Only staff can ask for these; see {@link ProductRepository#listAll}. */
+    public final boolean hiddenOnly;
 
     public ProductQuery(@Nullable String text, @Nullable String brand, @NonNull Sort sort) {
-        this(text, brand, sort, Price.ANY, false, false);
+        this(text, brand, sort, Price.ANY, false, false, false);
     }
 
     private ProductQuery(String text, String brand, Sort sort, Price price, boolean inStockOnly,
-                         boolean onSaleOnly) {
+                         boolean onSaleOnly, boolean hiddenOnly) {
         this.text = text == null ? "" : text.trim();
         this.brand = brand == null || ALL.equals(brand) ? "" : brand;
         this.sort = sort;
         this.price = price;
         this.inStockOnly = inStockOnly;
         this.onSaleOnly = onSaleOnly;
+        this.hiddenOnly = hiddenOnly;
     }
 
     public ProductQuery withText(@Nullable String newText) {
-        return new ProductQuery(newText, brand, sort, price, inStockOnly, onSaleOnly);
+        return new ProductQuery(newText, brand, sort, price, inStockOnly, onSaleOnly, hiddenOnly);
     }
 
     public ProductQuery withSort(@NonNull Sort newSort) {
-        return new ProductQuery(text, brand, newSort, price, inStockOnly, onSaleOnly);
+        return new ProductQuery(text, brand, newSort, price, inStockOnly, onSaleOnly, hiddenOnly);
     }
 
     public ProductQuery withPrice(@NonNull Price newPrice) {
-        return new ProductQuery(text, brand, sort, newPrice, inStockOnly, onSaleOnly);
+        return new ProductQuery(text, brand, sort, newPrice, inStockOnly, onSaleOnly, hiddenOnly);
     }
 
     public ProductQuery withInStockOnly(boolean only) {
-        return new ProductQuery(text, brand, sort, price, only, onSaleOnly);
+        return new ProductQuery(text, brand, sort, price, only, onSaleOnly, hiddenOnly);
     }
 
     public ProductQuery withOnSaleOnly(boolean only) {
-        return new ProductQuery(text, brand, sort, price, inStockOnly, only);
+        return new ProductQuery(text, brand, sort, price, inStockOnly, only, hiddenOnly);
+    }
+
+    public ProductQuery withHiddenOnly(boolean only) {
+        return new ProductQuery(text, brand, sort, price, inStockOnly, onSaleOnly, only);
     }
 
     @Override
@@ -97,12 +104,12 @@ public final class ProductQuery {
         ProductQuery that = (ProductQuery) other;
         return text.equals(that.text) && brand.equals(that.brand) && sort == that.sort
                 && price == that.price && inStockOnly == that.inStockOnly
-                && onSaleOnly == that.onSaleOnly;
+                && onSaleOnly == that.onSaleOnly && hiddenOnly == that.hiddenOnly;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(text, brand, sort, price, inStockOnly, onSaleOnly);
+        return Objects.hash(text, brand, sort, price, inStockOnly, onSaleOnly, hiddenOnly);
     }
 
     Map<String, String> toParameters(int page) {
@@ -118,6 +125,9 @@ public final class ProductQuery {
         }
         if (onSaleOnly) {
             parameters.put("onSale", "true");
+        }
+        if (hiddenOnly) {
+            parameters.put("isHidden", "true");
         }
         if (price.min > 0) {
             parameters.put("minPrice", String.valueOf(price.min));

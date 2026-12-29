@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
+import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.databinding.ActivityProductEditBinding;
 import com.example.goodphone.domain.ProductForm;
 import com.example.goodphone.ui.common.BusyDialog;
@@ -141,7 +142,9 @@ public class ProductEditActivity extends AppCompatActivity {
         ProductForm form = fields.form();
         ProductForm.Problem problem = form.check();
         if (problem == ProductForm.Problem.NONE) {
-            viewModel.save(form.toInput(fields.specs()));
+            ProductInput input = form.toInput(fields.specs());
+            input.isHidden = fields.isHidden();
+            viewModel.save(input);
         } else {
             fields.reject(problem);
         }

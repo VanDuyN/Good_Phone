@@ -69,6 +69,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Sắp xếp danh sách | API đã có | xong `feat/product-sorting` |
 | Danh sách khách hàng cho admin, đơn của từng khách | Nút cũ không mở gì | xong (`feat/admin-customers`) |
 | Khóa tài khoản khách cho admin | Khách phá đơn thì cửa hàng không có cách chặn; app cũng báo "lỗi lạ" khi tài khoản bị khóa đăng nhập | xong `feat/block-customers` |
+| Ẩn sản phẩm khỏi cửa hàng, soạn trước khi bán | Muốn ngừng bán một thời gian thì chỉ có cách xóa hẳn | xong `feat/hidden-products` |
 | Số liệu bán hàng cho admin | Admin phải tự cộng từ danh sách đơn | xong (`feat/admin-stats`) |
 | Mô tả ảnh cho trình đọc màn hình, cỡ chữ theo sp | Người khiếm thị và người phóng chữ không dùng được | xong `feat/accessibility` |
 | Giá trước khi giảm trên thẻ, trang sản phẩm và form của admin | API đã có, app chưa hiện nên khách không biết máy đang giảm giá | xong `feat/sale-price` |
