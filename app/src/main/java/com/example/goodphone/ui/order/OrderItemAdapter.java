@@ -13,7 +13,7 @@ import com.example.goodphone.databinding.ItemCheckoutProductBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.common.ProductImages;
 
-/** The products of an order, at the binding.tvPriceProductPayment they were bought for. */
+/** The products of an order, at the price they were bought for. */
 class OrderItemAdapter extends ListAdapter<OrderItem, OrderItemAdapter.Holder> {
     private static final DiffUtil.ItemCallback<OrderItem> DIFF =
             new DiffUtil.ItemCallback<OrderItem>() {

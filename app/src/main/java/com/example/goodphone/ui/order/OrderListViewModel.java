@@ -9,7 +9,6 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.PagedViewModel;
 
-/** One tab of orders at a time. */
 /** Three tabs of orders. Where they come from is up to the customer or the staff version. */
 public abstract class OrderListViewModel extends PagedViewModel<Order> {
     private OrderGroup group = OrderGroup.ACTIVE;

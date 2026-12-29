@@ -23,7 +23,7 @@ import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-/** Delivery details and price of an binding.btnOderPayment, for one product or for the ticked cart lines. */
+/** Delivery details and price of an order, for one product or for the ticked cart lines. */
 @AndroidEntryPoint
 public class CheckoutActivity extends AppCompatActivity {
     private final CheckoutAdapter lines = new CheckoutAdapter();

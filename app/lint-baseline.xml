@@ -101,17 +101,6 @@
     </issue>
 
     <issue
-        id="NestedWeights"
-        message="Nested weights are bad for performance"
-        errorLine1="            android:layout_weight=&quot;0.5&quot;"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/activity_product_edit.xml"
-            line="837"
-            column="13"/>
-    </issue>
-
-    <issue
         id="Overdraw"
         message="Possible overdraw: Root element paints background `@color/black_200` with a theme that also paints a background (inferred theme is `@style/Theme.GoodPhone`)"
         errorLine1="    android:background=&quot;@color/black_200&quot;"
@@ -190,17 +179,6 @@
 
     <issue
         id="UselessParent"
-        message="This `LinearLayout` layout or its `RelativeLayout` parent is possibly unnecessary; transfer the `background` attribute to the other view"
-        errorLine1="        &lt;LinearLayout"
-        errorLine2="         ~~~~~~~~~~~~">
-        <location
-            file="src/main/res/layout/fragment_info_profile.xml"
-            line="142"
-            column="10"/>
-    </issue>
-
-    <issue
-        id="UselessParent"
         message="This `LinearLayout` layout or its `RelativeLayout` parent is unnecessary; transfer the `background` attribute to the other view"
         errorLine1="    &lt;LinearLayout"
         errorLine2="     ~~~~~~~~~~~~">
@@ -217,7 +195,7 @@
         errorLine2="             ~~~~~~~~~~~~">
         <location
             file="src/main/res/layout/item_checkout_product.xml"
-            line="58"
+            line="57"
             column="14"/>
     </issue>
 
@@ -228,7 +206,7 @@
         errorLine2="                 ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="617"
+            line="616"
             column="18"/>
     </issue>
 
@@ -264,7 +242,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="72"
+            line="71"
             column="26"/>
     </issue>
 
@@ -275,7 +253,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="95"
+            line="94"
             column="26"/>
     </issue>
 
@@ -286,7 +264,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="120"
+            line="119"
             column="26"/>
     </issue>
 
@@ -297,7 +275,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="143"
+            line="142"
             column="26"/>
     </issue>
 
@@ -308,7 +286,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="217"
+            line="216"
             column="26"/>
     </issue>
 
@@ -319,7 +297,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="241"
+            line="240"
             column="26"/>
     </issue>
 
@@ -330,7 +308,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="264"
+            line="263"
             column="26"/>
     </issue>
 
@@ -341,7 +319,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="311"
+            line="310"
             column="26"/>
     </issue>
 
@@ -352,7 +330,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="334"
+            line="333"
             column="26"/>
     </issue>
 
@@ -363,7 +341,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="382"
+            line="381"
             column="26"/>
     </issue>
 
@@ -374,7 +352,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="405"
+            line="404"
             column="26"/>
     </issue>
 
@@ -385,7 +363,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="451"
+            line="450"
             column="26"/>
     </issue>
 
@@ -396,7 +374,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="499"
+            line="498"
             column="26"/>
     </issue>
 
@@ -407,7 +385,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="525"
+            line="524"
             column="26"/>
     </issue>
 
@@ -418,7 +396,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="573"
+            line="572"
             column="26"/>
     </issue>
 
@@ -429,7 +407,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="596"
+            line="595"
             column="26"/>
     </issue>
 
@@ -440,7 +418,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="643"
+            line="642"
             column="26"/>
     </issue>
 
@@ -451,7 +429,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="667"
+            line="666"
             column="26"/>
     </issue>
 
@@ -462,7 +440,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="693"
+            line="692"
             column="26"/>
     </issue>
 
@@ -473,7 +451,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="716"
+            line="715"
             column="26"/>
     </issue>
 
@@ -484,7 +462,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="740"
+            line="739"
             column="26"/>
     </issue>
 
@@ -495,7 +473,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="787"
+            line="786"
             column="26"/>
     </issue>
 
@@ -506,7 +484,7 @@
         errorLine2="                         ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_edit.xml"
-            line="810"
+            line="809"
             column="26"/>
     </issue>
 
@@ -583,7 +561,7 @@
         errorLine2="                 ~~~~~~~~">
         <location
             file="src/main/res/layout/activity_product_detail.xml"
-            line="108"
+            line="125"
             column="18"/>
     </issue>
 
@@ -594,7 +572,7 @@
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/res/layout/item_admin_order.xml"
-            line="98"
+            line="96"
             column="10"/>
     </issue>
 
@@ -605,7 +583,7 @@
         errorLine2="         ~~~~~~~~">
         <location
             file="src/main/res/layout/item_order.xml"
-            line="88"
+            line="86"
             column="10"/>
     </issue>
 
