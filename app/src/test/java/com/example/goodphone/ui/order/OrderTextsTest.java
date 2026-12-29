@@ -6,6 +6,7 @@ import static org.junit.Assert.assertTrue;
 import android.app.Application;
 import android.content.Context;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 
 import org.junit.Test;
@@ -43,6 +44,28 @@ public class OrderTextsTest {
     @Test
     public void customersGetNoHistory() {
         assertEquals("", OrderTexts.history(context, new Order()));
+    }
+
+    @Test
+    public void aReturnStandsForTheStatusAndTellsItsSteps() {
+        Order order = new Order();
+        order.status = "completed";
+        assertEquals(R.string.order_completed, OrderTexts.status(order));
+        assertEquals("", OrderReturnSection.progress(context, order.returned));
+
+        order.returned = new Order.Return();
+        order.returned.status = "rejected";
+        order.returned.reason = "Màn hình nhấp nháy";
+        order.returned.answer = "Máy bị rơi vỡ";
+        order.returned.requestedAt = "2026-12-30T01:00:00.000Z";
+        order.returned.decidedAt = "2026-12-30T02:00:00.000Z";
+        assertEquals(R.string.return_status_rejected, OrderTexts.status(order));
+        String[] lines = OrderReturnSection.progress(context, order.returned).split("\n");
+        assertEquals(4, lines.length);
+        assertTrue(lines[0], lines[0].endsWith("Yêu cầu trả hàng"));
+        assertEquals("Lý do: Màn hình nhấp nháy", lines[1]);
+        assertTrue(lines[2], lines[2].endsWith("Không nhận trả hàng"));
+        assertEquals("Lý do: Máy bị rơi vỡ", lines[3]);
     }
 
     private static Order.Step step(String status, String by, String name) {

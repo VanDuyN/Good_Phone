@@ -63,6 +63,8 @@ public final class ErrorMessages {
             case AppError.INVALID_RESET_CODE:
             case AppError.INVALID_EMAIL_CODE:
                 return R.string.error_invalid_reset_code;
+            case AppError.RETURN_NOT_POSSIBLE:
+                return R.string.error_return_not_possible;
             case AppError.ORDERS_IN_PROGRESS:
                 return R.string.error_orders_in_progress;
             case AppError.TOO_MANY_REQUESTS:

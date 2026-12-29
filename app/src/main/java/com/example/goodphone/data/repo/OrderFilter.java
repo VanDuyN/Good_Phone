@@ -60,27 +60,37 @@ public final class OrderFilter {
     @Nullable
     public final String customerId;
 
+    /** Set when the list holds only orders whose return is there; see {@link Order.Return}. */
+    @Nullable
+    public final String returnStatus;
+
     public OrderFilter(@Nullable String customerId) {
-        this(Sort.NEWEST, Period.ALL, Buyer.ANYONE, customerId);
+        this(Sort.NEWEST, Period.ALL, Buyer.ANYONE, customerId, null);
     }
 
-    private OrderFilter(Sort sort, Period period, Buyer buyer, @Nullable String customerId) {
+    private OrderFilter(Sort sort, Period period, Buyer buyer, @Nullable String customerId,
+                        @Nullable String returnStatus) {
         this.sort = sort;
         this.period = period;
         this.buyer = buyer;
         this.customerId = customerId;
+        this.returnStatus = returnStatus;
     }
 
     public OrderFilter withSort(@NonNull Sort newSort) {
-        return new OrderFilter(newSort, period, buyer, customerId);
+        return new OrderFilter(newSort, period, buyer, customerId, returnStatus);
     }
 
     public OrderFilter withPeriod(@NonNull Period newPeriod) {
-        return new OrderFilter(sort, newPeriod, buyer, customerId);
+        return new OrderFilter(sort, newPeriod, buyer, customerId, returnStatus);
     }
 
     public OrderFilter withBuyer(@NonNull Buyer newBuyer) {
-        return new OrderFilter(sort, period, newBuyer, customerId);
+        return new OrderFilter(sort, period, newBuyer, customerId, returnStatus);
+    }
+
+    public OrderFilter withReturn(@Nullable String status) {
+        return new OrderFilter(sort, period, buyer, customerId, status);
     }
 
     void addTo(@NonNull Map<String, String> parameters, long now) {
@@ -88,6 +98,9 @@ public final class OrderFilter {
         String customer = customerId == null ? buyer.value : customerId;
         if (customer != null) {
             parameters.put("customer", customer);
+        }
+        if (returnStatus != null) {
+            parameters.put("returnStatus", returnStatus);
         }
         if (period != Period.ALL) {
             parameters.put("from", firstDay(now));

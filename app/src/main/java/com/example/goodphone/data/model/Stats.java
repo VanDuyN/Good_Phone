@@ -14,6 +14,15 @@ public class Stats {
     /** The products with the fewest left; {@link #lowStockTotal} counts them all. */
     public List<ProductSummary> lowStock;
     public int lowStockTotal;
+    public Returns openReturns;
+
+    /** Returns that wait for the shop. */
+    public static class Returns {
+        /** For an answer. */
+        public int requested;
+        /** For the phones and the refund. */
+        public int accepted;
+    }
 
     public static class Day {
         /** yyyy-MM-dd, a day in Vietnam. */

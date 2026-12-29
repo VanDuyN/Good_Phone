@@ -526,7 +526,41 @@ public class BackendContractTest {
     }
 
     /** Buys one of the product and has it delivered. */
-    private static void receive(App customer, String productId) {
+    @Test
+    public void sendingAnOrderBack() {
+        App customer = new App().register(newEmail());
+        String id = receive(customer, customer.productInStock().id);
+        Order delivered = ok((ResultCallback<Order> done) -> customer.orders.get(id, done));
+        assertTrue(delivered.allows(Order.ACTION_REQUEST_RETURN));
+        assertNull(delivered.returned);
+
+        Order asked = ok((ResultCallback<Order> done) ->
+                customer.orders.requestReturn(id, REASON, done));
+        assertEquals("requested", asked.returned.status);
+        assertEquals(AppError.RETURN_NOT_POSSIBLE, error((ResultCallback<Order> done) ->
+                customer.orders.requestReturn(id, REASON, done)).code);
+
+        App staff = admin();
+        assertTrue(ok(staff.stats::get).openReturns.requested >= 1);
+        assertEquals(1, ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
+                OrderGroup.COMPLETED, asked.code, new OrderFilter(null).withReturn("requested"),
+                1, done)).pagination.total);
+        Order accepted = ok((ResultCallback<Order> done) ->
+                staff.adminOrders.acceptReturn(id, done));
+        assertTrue(accepted.allows(Order.ACTION_REFUND_RETURN));
+        assertFalse(accepted.allows(Order.ACTION_REJECT_RETURN));
+        Order refunded = ok((ResultCallback<Order> done) ->
+                staff.adminOrders.refundReturn(id, true, done));
+        assertEquals("refunded", refunded.returned.status);
+        assertEquals("refunded", refunded.payment.status);
+
+        String other = receive(customer, customer.productInStock().id);
+        ok((ResultCallback<Order> done) -> customer.orders.requestReturn(other, REASON, done));
+        assertEquals(REASON, ok((ResultCallback<Order> done) ->
+                staff.adminOrders.rejectReturn(other, REASON, done)).returned.answer);
+    }
+
+    private static String receive(App customer, String productId) {
         OrderRequest selection = OrderRequest.buyNow(productId, 1);
         Quote quote = ok(done -> customer.orders.quote(selection, done));
         Order order = ok(done -> customer.orders.place(FORM.toOrder(selection, quote.total, false),
@@ -538,6 +572,7 @@ public class BackendContractTest {
         }
         String id = order.id;
         ok((ResultCallback<Order> done) -> customer.orders.confirmReceived(id, done));
+        return id;
     }
 
     private static App admin() {

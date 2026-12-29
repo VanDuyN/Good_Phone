@@ -11,8 +11,13 @@ import com.example.goodphone.ui.common.PagedViewModel;
 
 /** Three tabs of orders. Where they come from is up to the customer or the staff version. */
 public abstract class OrderListViewModel extends PagedViewModel<Order> {
-    private OrderGroup group = OrderGroup.ACTIVE;
+    private OrderGroup group;
     private String text = "";
+
+    /** Starts on that tab. */
+    protected OrderListViewModel(@NonNull OrderGroup first) {
+        group = first;
+    }
 
     protected abstract void cancel(@NonNull String id, @NonNull String reason,
                                    @NonNull ResultCallback<Order> callback);

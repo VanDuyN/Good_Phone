@@ -48,6 +48,19 @@ public class AdminOrderRepository {
         ApiCall.enqueue(api.adminCancelOrder(id, new Requests.Reason(reason)), callback);
     }
 
+    public void acceptReturn(String id, @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.acceptReturn(id), callback);
+    }
+
+    public void rejectReturn(String id, String reason, @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.rejectReturn(id, new Requests.Reason(reason)), callback);
+    }
+
+    /** Notes that the phones are back and the money was paid back; the server moves no money. */
+    public void refundReturn(String id, boolean restock, @NonNull ResultCallback<Order> callback) {
+        ApiCall.enqueue(api.refundReturn(id, new Requests.Refund(restock)), callback);
+    }
+
     /** Possible until the parcel leaves the shop. */
     public void changeDelivery(String id, @NonNull Delivery delivery,
                                @NonNull ResultCallback<Order> callback) {

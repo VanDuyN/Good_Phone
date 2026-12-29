@@ -229,6 +229,9 @@ public interface ApiService {
     @POST("orders/{id}/confirm-received")
     Call<Order> confirmReceived(@Path("id") String id);
 
+    @POST("orders/{id}/return")
+    Call<Order> requestReturn(@Path("id") String id, @Body Requests.Reason body);
+
     // Admin orders
 
     @GET("admin/stats")
@@ -263,6 +266,15 @@ public interface ApiService {
 
     @POST("admin/orders/{id}/cancel")
     Call<Order> adminCancelOrder(@Path("id") String id, @Body Requests.Reason body);
+
+    @POST("admin/orders/{id}/return/accept")
+    Call<Order> acceptReturn(@Path("id") String id);
+
+    @POST("admin/orders/{id}/return/reject")
+    Call<Order> rejectReturn(@Path("id") String id, @Body Requests.Reason body);
+
+    @POST("admin/orders/{id}/return/refund")
+    Call<Order> refundReturn(@Path("id") String id, @Body Requests.Refund body);
 
     @PATCH("admin/orders/{id}/delivery")
     Call<Order> adminChangeDelivery(@Path("id") String id, @Body Delivery body);

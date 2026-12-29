@@ -76,6 +76,10 @@ public class StatsActivity extends AppCompatActivity {
         addStatus(stats, "completed", R.string.order_completed);
         addStatus(stats, "cancelled", R.string.stats_cancelled);
 
+        if (stats.openReturns != null) {
+            addReturns("requested", R.string.stats_returns_requested, stats.openReturns.requested);
+            addReturns("accepted", R.string.stats_returns_accepted, stats.openReturns.accepted);
+        }
         binding.tvLowStock.setText(getString(R.string.stats_low_stock, stats.lowStockTotal));
         binding.tvLowStockNone.setVisibility(stats.lowStock.isEmpty() ? View.VISIBLE : View.GONE);
         binding.lowStockRows.removeAllViews();
@@ -89,6 +93,13 @@ public class StatsActivity extends AppCompatActivity {
     private void addStatus(Stats stats, String status, @StringRes int label) {
         Integer count = stats.ordersByStatus.get(status);
         addRow(binding.orderRows, getString(label), null, String.valueOf(count == null ? 0 : count));
+    }
+
+    private void addReturns(String status, @StringRes int label, int count) {
+        View row = addRow(binding.orderRows, getString(label), null, String.valueOf(count));
+        if (count > 0) {
+            row.setOnClickListener(view -> Navigator.openReturns(this, status));
+        }
     }
 
     private View addRow(@NonNull ViewGroup rows, String label, @Nullable String detail,

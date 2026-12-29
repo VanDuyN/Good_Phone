@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.Page;
+import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
@@ -21,6 +22,7 @@ public class CustomerOrdersViewModel extends OrderListViewModel {
     @Inject
     public CustomerOrdersViewModel(@NonNull OrderRepository orders,
                                    @NonNull SessionManager sessions) {
+        super(OrderGroup.ACTIVE);
         this.orders = orders;
         this.sessions = sessions;
     }

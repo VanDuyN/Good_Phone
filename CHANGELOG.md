@@ -22,6 +22,7 @@ Newest first. The app has not been released under a version number since the reb
 - The price before a sale, set by staff and shown struck through
 - Discount codes at checkout and on the order, made and turned off by staff
 - Orders without an account: looking one up by code and phone number, and cancelling it
+- Returns: a customer asks, the shop accepts or refuses and notes the refund
 - Correcting the recipient, address and note of an order that is not on its way yet
 - Answers of the shop below reviews, and a staff list of reviews that wait for one
 - For staff: customers and their orders, order lists by day, kind of buyer and total, the steps of an order with who took them, blocking of accounts, hidden products, sales figures, product photos, sign-out

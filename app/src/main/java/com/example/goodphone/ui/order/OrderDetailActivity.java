@@ -41,7 +41,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding.btnExit.setOnClickListener(view -> finish());
         binding.btnCancelOrder.setOnClickListener(view -> Dialogs.cancelReason(this,
                 R.string.order_cancel_detail, viewModel::cancelAsGuest));
-        busyDialog = new BusyDialog(this, R.string.order_cancelling);
+        busyDialog = new BusyDialog(this, R.string.order_updating);
         viewModel.busy().observe(this, busyDialog::show);
         viewModel.order().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -104,6 +104,7 @@ public class OrderDetailActivity extends AppCompatActivity {
         binding.tvPriceShipping.setText(Money.format(order.shippingFee));
         binding.tvSumMoney.setText(Money.format(order.total));
         optional(binding.relativeLayoutReason, binding.tvReason, order.cancelReason);
+        OrderReturnSection.show(binding.orderReturn, order, viewModel);
         optional(binding.orderHistory, binding.tvHistory, OrderTexts.history(this, order));
         if (order.items != null) {
             items.submitList(order.items);

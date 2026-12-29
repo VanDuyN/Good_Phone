@@ -44,6 +44,12 @@ public class OrderFilterTest {
                 .withBuyer(OrderFilter.Buyer.GUEST)).get("customer"));
     }
 
+    @Test
+    public void returnsAreAskedForByTheirStep() {
+        assertEquals("requested", sent(new OrderFilter(null).withReturn("requested")
+                .withPeriod(OrderFilter.Period.TODAY)).get("returnStatus"));
+    }
+
     private static Map<String, String> sent(OrderFilter filter) {
         Map<String, String> parameters = new HashMap<>();
         filter.addTo(parameters, NEW_YEAR);

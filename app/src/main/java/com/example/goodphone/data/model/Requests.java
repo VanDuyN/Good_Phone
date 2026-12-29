@@ -144,6 +144,15 @@ public final class Requests {
         }
     }
 
+    public static class Refund {
+        /** False when the phones cannot be sold again. */
+        public final boolean restock;
+
+        public Refund(boolean restock) {
+            this.restock = restock;
+        }
+    }
+
     public static class Lookup {
         public final String code;
         public final String phone;

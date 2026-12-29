@@ -18,7 +18,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - See the price before a sale, struck through
 - Use a discount code at checkout
 - Keep a cart, order from it or with "buy now", with an account or as a guest
-- Follow an order, correct its recipient or address or cancel it while it is pending, confirm that it arrived, and review the phone
+- Follow an order, correct its recipient or address or cancel it while it is pending, confirm that it arrived, review the phone, and ask to send it back
 
 **Staff**
 
@@ -27,6 +27,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Move orders to the next step, correct where they go, or cancel them with a reason
 - Answer reviews, starting with those that still wait for a reply
 - Filter orders by day and by kind of customer, sort them by age or total
+- Answer requests to send an order back and note the refund, which is paid outside the app
 - See who took each step of an order, and when
 - Look up customers, see the orders of each one, block an account
 - See revenue, orders per status and products that are running out
