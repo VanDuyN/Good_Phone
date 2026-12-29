@@ -150,7 +150,7 @@
     <string name="sign_in_email_hint">Nhập email của bạn</string>
     <string name="sign_in_password_hint">Nhập mật khẩu của bạn</string>
     <string name="cancel_reason_hint">Nhập lý do</string>
-    <string name="product_field_hint">Nhập...</string>
+    <string name="product_field_hint">Nhập…</string>
     <string name="address_district">Quận/Huyện</string>
     <string name="address_street">Số nhà</string>
     <string name="address_ward">Xã/Phường</string>

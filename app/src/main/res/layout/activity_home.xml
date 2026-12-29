@@ -34,11 +34,11 @@
                 android:id="@+id/btn_Login"
                 android:layout_width="140dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="2dp"
+                android:layout_marginStart="2dp"
                 android:text="@string/sign_in"
                 android:textSize="19dp"
                 android:textAllCaps="false"
-                android:layout_alignParentRight="true"/>
+                android:layout_alignParentEnd="true"/>
         </RelativeLayout>
 
         <androidx.core.widget.NestedScrollView
@@ -61,8 +61,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/home_all"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -74,8 +74,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>
@@ -98,8 +98,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/brand_iphone"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -111,8 +111,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>
@@ -134,8 +134,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/brand_xiaomi"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -147,8 +147,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>
@@ -170,8 +170,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/brand_samsung"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -183,8 +183,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>
@@ -206,8 +206,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/brand_oppo"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -219,8 +219,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>
@@ -242,8 +242,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="45dp"
                         android:background="@color/green_light"
-                        android:gravity="center|left"
-                        android:paddingLeft="10dp"
+                        android:gravity="center|start"
+                        android:paddingStart="10dp"
                         android:text="@string/home_other"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
@@ -255,8 +255,8 @@
                         android:textSize="17dp"
                         android:textAllCaps="false"
                         android:background="@null"
-                        android:paddingLeft="5dp"
-                        android:paddingRight="10dp"
+                        android:paddingStart="5dp"
+                        android:paddingEnd="10dp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
                 </RelativeLayout>

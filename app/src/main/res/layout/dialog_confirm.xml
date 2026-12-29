@@ -58,7 +58,7 @@
             android:id="@+id/btn_Refuse"
             android:layout_width="0dp"
             android:layout_height="50dp"
-            android:layout_marginRight="3dp"
+            android:layout_marginEnd="3dp"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/decline"

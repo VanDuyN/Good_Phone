@@ -25,7 +25,8 @@
             android:text="@string/orders_all"
             android:textSize="27dp"
             android:textColor="@color/black_700"
-            android:textFontWeight="600"/>
+            android:textFontWeight="600"
+            tools:targetApi="p"/>
     </LinearLayout>
     <androidx.appcompat.widget.SearchView
         android:id="@+id/search_view_order"
@@ -49,7 +50,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginRight="2dp">
+            android:layout_marginEnd="2dp">
             <TextView
                 android:id="@+id/tv_Waiting_for_delivery"
                 android:layout_width="match_parent"
@@ -70,7 +71,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_weight="1"
-            android:layout_marginRight="2dp">
+            android:layout_marginEnd="2dp">
             <TextView
                 android:id="@+id/tv_delivered"
                 android:layout_width="match_parent"
