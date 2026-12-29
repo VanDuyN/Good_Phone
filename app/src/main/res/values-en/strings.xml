@@ -594,4 +594,8 @@
     <string name="history_original_price">Price before the sale</string>
     <string name="history_hidden">Hidden from the shop</string>
     <string name="history_model">Phone model</string>
+
+    <!-- More ways to filter and sort -->
+    <string name="customers_blocked_only">Blocked accounts only</string>
+    <string name="sort_top_rated">Best rated</string>
 </resources>

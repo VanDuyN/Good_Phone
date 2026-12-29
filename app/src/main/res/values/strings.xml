@@ -606,4 +606,8 @@
     <string name="history_original_price">Giá trước khi giảm</string>
     <string name="history_hidden">Ẩn khỏi cửa hàng</string>
     <string name="history_model">Dòng máy</string>
+
+    <!-- More ways to filter and sort -->
+    <string name="customers_blocked_only">Chỉ tài khoản bị khóa</string>
+    <string name="sort_top_rated">Đánh giá tốt nhất</string>
 </resources>

@@ -30,6 +30,16 @@
         android:textColor="@color/black_800"
         android:textSize="@dimen/text_15" />
 
+    <CheckBox
+        android:id="@+id/cb_blocked"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_10"
+        android:minHeight="48dp"
+        android:text="@string/customers_blocked_only"
+        android:textColor="@color/black_800"
+        android:textSize="@dimen/text_15" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/customer_list"
         android:layout_width="match_parent"

@@ -25,12 +25,16 @@ public class CustomerRepository {
     }
 
     /** Newest first, unless those who spent the most should lead. */
-    public void list(@NonNull String text, boolean topSpendingFirst, int page,
+    public void list(@NonNull String text, boolean topSpendingFirst,
+                     boolean blockedOnly, int page,
                      @NonNull ResultCallback<Page<Customer>> callback) {
         Map<String, String> parameters = new HashMap<>();
         parameters.put("sort", topSpendingFirst ? "top_spending" : "newest");
         parameters.put("page", String.valueOf(page));
         parameters.put("limit", String.valueOf(PAGE_SIZE));
+        if (blockedOnly) {
+            parameters.put("isBlocked", "true");
+        }
         if (!text.isEmpty()) {
             parameters.put("q", text);
         }

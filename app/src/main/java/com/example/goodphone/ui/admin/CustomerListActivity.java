@@ -58,6 +58,8 @@ public class CustomerListActivity extends AppCompatActivity {
         SearchInput.bind(binding.customerSearch, viewModel::search);
         binding.cbTopSpending.setOnCheckedChangeListener(
                 (box, checked) -> viewModel.putTopSpendingFirst(checked));
+        binding.cbBlocked.setOnCheckedChangeListener(
+                (box, checked) -> viewModel.showBlockedOnly(checked));
 
         viewModel.items().observe(this, this::show);
         viewModel.message().observe(this, event -> {
@@ -86,8 +88,8 @@ public class CustomerListActivity extends AppCompatActivity {
         } else if (loaded.error != null) {
             binding.customerState.showError(loaded.error, viewModel::reload);
         } else if (!filled) {
-            binding.customerState.showEmpty(viewModel.text().isEmpty()
-                    ? R.string.customers_empty : R.string.customers_not_found);
+            binding.customerState.showEmpty(viewModel.isNarrowed()
+                    ? R.string.customers_not_found : R.string.customers_empty);
         } else {
             binding.customerState.hide();
         }
