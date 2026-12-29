@@ -430,4 +430,7 @@
     <string name="discount_invalid_end">The last day is not valid or is before the first</string>
     <string name="discount_invalid_uses">The number of uses must be 1 to 1,000,000</string>
     <string name="error_discount_exists">This discount code already exists</string>
+
+    <!-- Suggestions below a product -->
+    <string name="related_title">You may also like</string>
 </resources>

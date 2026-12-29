@@ -1,10 +1,8 @@
 package com.example.goodphone;
-import com.example.goodphone.data.model.Discount;
-import com.example.goodphone.domain.DiscountForm;
-import com.example.goodphone.data.repo.DiscountRepository;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -18,7 +16,9 @@ import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
 import com.example.goodphone.data.model.Customer;
+import com.example.goodphone.data.model.Discount;
 import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.MyReview;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
@@ -40,6 +40,7 @@ import com.example.goodphone.data.repo.AdminOrderRepository;
 import com.example.goodphone.data.repo.AuthRepository;
 import com.example.goodphone.data.repo.CartRepository;
 import com.example.goodphone.data.repo.CustomerRepository;
+import com.example.goodphone.data.repo.DiscountRepository;
 import com.example.goodphone.data.repo.FavouriteRepository;
 import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.repo.OrderRepository;
@@ -51,15 +52,16 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.CheckoutForm;
+import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.domain.ProductForm;
+
+import org.junit.Before;
+import org.junit.Test;
 
 import java.util.Base64;
 import java.util.Collections;
 import java.util.UUID;
 import java.util.function.Consumer;
-
-import org.junit.Before;
-import org.junit.Test;
 
 /**
  * Drives the app's repositories against a real backend, to catch the two drifting apart.
@@ -164,6 +166,10 @@ public class BackendContractTest {
         Product detail = ok(done -> guest.products.get(product.id, done));
         assertEquals(product.name, detail.name);
         assertNotNull(detail.specs);
+        for (ProductSummary other : ok((ResultCallback<ItemList<ProductSummary>> done) ->
+                guest.products.related(product.id, done)).items) {
+            assertNotEquals(product.id, other.id);
+        }
         Page<ProductSummary> found = ok(done -> guest.products.list(
                 new ProductQuery(product.name, null, ProductQuery.Sort.NEWEST), 1, done));
         assertTrue(found.pagination.total >= 1);

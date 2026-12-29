@@ -442,4 +442,7 @@
     <string name="discount_invalid_end">Ngày kết thúc không đúng hoặc trước ngày bắt đầu</string>
     <string name="discount_invalid_uses">Số lượt dùng phải từ 1 đến 1.000.000</string>
     <string name="error_discount_exists">Mã giảm giá này đã có</string>
+
+    <!-- Suggestions below a product -->
+    <string name="related_title">Có thể bạn cũng thích</string>
 </resources>
