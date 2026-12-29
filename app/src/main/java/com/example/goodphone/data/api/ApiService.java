@@ -204,6 +204,12 @@ public interface ApiService {
     @GET("admin/customers")
     Call<Page<Customer>> customers(@QueryMap Map<String, String> query);
 
+    @POST("admin/customers/{id}/block")
+    Call<Customer> blockCustomer(@Path("id") String id);
+
+    @POST("admin/customers/{id}/unblock")
+    Call<Customer> unblockCustomer(@Path("id") String id);
+
     @GET("admin/discounts")
     Call<Page<Discount>> discounts(@Query("page") int page, @Query("limit") int limit);
 

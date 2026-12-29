@@ -451,4 +451,14 @@
     <string name="email_new">New email</string>
     <string name="email_code_sent">The code was sent to %1$s. It works for 15 minutes.</string>
     <string name="email_changed">Email changed. Sign in with the new address from now on.</string>
+
+    <!-- Blocked accounts -->
+    <string name="customer_blocked">%1$s (blocked)</string>
+    <string name="customer_block">Block</string>
+    <string name="customer_unblock">Unblock</string>
+    <string name="customer_block_title">Block this account?</string>
+    <string name="customer_block_detail">The customer is signed out and cannot sign in again. Orders already placed stay.</string>
+    <string name="customer_now_blocked">Account blocked</string>
+    <string name="customer_now_unblocked">Account unblocked</string>
+    <string name="error_account_blocked">The shop has blocked this account</string>
 </resources>

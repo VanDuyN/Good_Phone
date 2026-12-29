@@ -36,4 +36,10 @@ public class CustomerRepository {
         }
         ApiCall.enqueue(api.customers(parameters), callback);
     }
+
+    /** Closes the account and signs it out everywhere, or opens it again. */
+    public void setBlocked(@NonNull String id, boolean blocked,
+                           @NonNull ResultCallback<Customer> callback) {
+        ApiCall.enqueue(blocked ? api.blockCustomer(id) : api.unblockCustomer(id), callback);
+    }
 }

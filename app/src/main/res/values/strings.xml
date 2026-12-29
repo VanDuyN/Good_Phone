@@ -463,4 +463,14 @@
     <string name="email_new">Email mới</string>
     <string name="email_code_sent">Mã đã được gửi tới %1$s. Mã dùng được trong 15 phút.</string>
     <string name="email_changed">Đã đổi email. Lần sau hãy đăng nhập bằng địa chỉ mới.</string>
+
+    <!-- Blocked accounts -->
+    <string name="customer_blocked">%1$s (đã khóa)</string>
+    <string name="customer_block">Khóa</string>
+    <string name="customer_unblock">Mở khóa</string>
+    <string name="customer_block_title">Khóa tài khoản này?</string>
+    <string name="customer_block_detail">Khách sẽ bị đăng xuất và không đăng nhập lại được. Đơn đã đặt vẫn được giữ.</string>
+    <string name="customer_now_blocked">Đã khóa tài khoản</string>
+    <string name="customer_now_unblocked">Đã mở khóa tài khoản</string>
+    <string name="error_account_blocked">Cửa hàng đã khóa tài khoản này</string>
 </resources>

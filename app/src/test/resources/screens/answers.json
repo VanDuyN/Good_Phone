@@ -779,7 +779,8 @@
     "phone": "0912345678",
     "createdAt": "2026-12-29T20:24:34.642Z",
     "orderCount": 0,
-    "totalSpent": 0
+    "totalSpent": 0,
+    "isBlocked": false
    },
    {
     "id": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
@@ -789,7 +790,8 @@
     "phone": "0912345678",
     "createdAt": "2026-12-29T20:24:32.964Z",
     "orderCount": 1,
-    "totalSpent": 2030000
+    "totalSpent": 2030000,
+    "isBlocked": true
    },
    {
     "id": "7ceea255-12df-4b18-9236-e5486d169ebd",
@@ -799,7 +801,8 @@
     "phone": "0912345678",
     "createdAt": "2026-12-29T20:24:32.111Z",
     "orderCount": 0,
-    "totalSpent": 0
+    "totalSpent": 0,
+    "isBlocked": false
    },
    {
     "id": "88269770-9d67-410f-ba1c-0b49f47c76cc",
@@ -809,7 +812,8 @@
     "phone": "0912345678",
     "createdAt": "2026-12-29T20:24:29.863Z",
     "orderCount": 1,
-    "totalSpent": 1030000
+    "totalSpent": 1030000,
+    "isBlocked": false
    }
   ],
   "pagination": {

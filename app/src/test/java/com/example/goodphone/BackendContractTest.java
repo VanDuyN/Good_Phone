@@ -394,6 +394,14 @@ public class BackendContractTest {
         assertEquals(1, ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
                 OrderGroup.COMPLETED, "", found.id, 1, done)).pagination.total);
 
+        assertTrue(ok((ResultCallback<Customer> done) ->
+                staff.customers.setBlocked(found.id, true, done)).isBlocked);
+        assertEquals(AppError.ACCOUNT_BLOCKED, error((ResultCallback<User> done) ->
+                new App().auth.login(email, "first-Pass-123", done)).code);
+        assertFalse(ok((ResultCallback<Customer> done) ->
+                staff.customers.setBlocked(found.id, false, done)).isBlocked);
+        customer.signIn(email, "first-Pass-123");
+
         Stats after = ok(staff.stats::get);
         assertEquals(7, after.salesByDay.size());
         assertTrue(after.revenueToday >= before.revenueToday + found.totalSpent);

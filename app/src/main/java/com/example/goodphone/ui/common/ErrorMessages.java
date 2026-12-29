@@ -18,6 +18,8 @@ public final class ErrorMessages {
                 return R.string.error_network;
             case AppError.INVALID_CREDENTIALS:
                 return R.string.error_invalid_credentials;
+            case AppError.ACCOUNT_BLOCKED:
+                return R.string.error_account_blocked;
             case AppError.EMAIL_TAKEN:
                 return R.string.error_email_taken;
             case AppError.UNAUTHORIZED:

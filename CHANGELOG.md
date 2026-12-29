@@ -21,7 +21,7 @@ Newest first. The app has not been released under a version number since the reb
 - The price before a sale, set by staff and shown struck through
 - Discount codes at checkout and on the order, made and turned off by staff
 - Orders without an account, and looking one up by code and phone number
-- For staff: customers and their orders, sales figures, product photos, sign-out
+- For staff: customers and their orders, blocking of accounts, sales figures, product photos, sign-out
 - English, next to Vietnamese
 - Loading, empty and error states with a retry button on every list
 - Descriptions for screen readers and text that follows the size set on the phone
