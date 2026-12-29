@@ -133,6 +133,12 @@ public final class Navigator {
                 .putExtra(ProductDetailViewModel.ARG_ID, productId));
     }
 
+    /** Shows another version in place of this one, so that "back" leaves the phone. */
+    public static void switchProduct(@NonNull Activity from, @NonNull String productId) {
+        openProduct(from, productId);
+        from.finish();
+    }
+
     public static void openProductPhotos(@NonNull Context from, @NonNull String productId) {
         from.startActivity(intent(from, ProductPhotosActivity.class)
                 .putExtra(ProductPhotosViewModel.ARG_ID, productId));

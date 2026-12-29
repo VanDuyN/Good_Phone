@@ -11,6 +11,7 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.RecyclerView;
@@ -25,14 +26,12 @@ import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 
+import com.google.android.material.chip.Chip;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import dagger.hilt.android.testing.HiltAndroidRule;
 import dagger.hilt.android.testing.HiltAndroidTest;
-
-import java.util.List;
-import java.util.stream.Collectors;
 
 import org.junit.After;
 import org.junit.Rule;
@@ -45,6 +44,9 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 /** What a person does on a screen, from the tap to the request the backend gets. */
 @HiltAndroidTest
@@ -103,6 +105,23 @@ public class ScreenFlowTest {
         tap(dialog.findViewById(R.id.btn_Add_Quantity_Cart_Product));
 
         assertSent("POST cart/items", "\"quantity\":2");
+    }
+
+    @Test
+    public void anotherVersionTakesThePlaceOfTheOneOnScreen() {
+        open(new Intent(app(), ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, ID));
+        ViewGroup versions = screen.get().findViewById(R.id.versions);
+        assertEquals(3, versions.getChildCount());
+        assertTrue(((Chip) versions.getChildAt(0)).isChecked());
+
+        tap(versions.getChildAt(1));
+
+        Intent next = Shadows.shadowOf(screen.get()).getNextStartedActivity();
+        assertEquals(ProductDetailActivity.class.getName(), next.getComponent().getClassName());
+        assertEquals("b1f0c1de-0000-4000-8000-000000000256",
+                next.getStringExtra(ProductDetailViewModel.ARG_ID));
+        assertTrue(screen.get().isFinishing());
     }
 
     @Test

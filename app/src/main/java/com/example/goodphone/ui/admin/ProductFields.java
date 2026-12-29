@@ -27,6 +27,8 @@ final class ProductFields {
     void show(@NonNull Product product) {
         views.edtAddNameProduct.setText(product.name);
         views.edtAddProductionCompanyProduct.setText(product.brand);
+        views.edtModel.setText(product.model);
+        views.edtVersionName.setText(product.versionName);
         views.edtAddPriceProduct.setText(String.valueOf(product.price));
         views.edtOriginalPrice.setText(product.originalPrice == null
                 ? "" : String.valueOf(product.originalPrice));
@@ -46,7 +48,8 @@ final class ProductFields {
         return new ProductForm(typed(views.edtAddNameProduct),
                 typed(views.edtAddProductionCompanyProduct),
                 typed(views.edtAddPriceProduct), typed(views.edtOriginalPrice),
-                typed(views.edtAddQuantityProduct));
+                typed(views.edtAddQuantityProduct))
+                .versionOf(typed(views.edtModel), typed(views.edtVersionName));
     }
 
     boolean isHidden() {
@@ -61,6 +64,12 @@ final class ProductFields {
                 break;
             case BRAND:
                 reject(views.edtAddProductionCompanyProduct, R.string.product_brand_invalid);
+                break;
+            case MODEL:
+                reject(views.edtModel, R.string.product_model_invalid);
+                break;
+            case VERSION:
+                reject(views.edtVersionName, R.string.product_version_invalid);
                 break;
             case PRICE:
                 reject(views.edtAddPriceProduct, R.string.product_price_invalid);

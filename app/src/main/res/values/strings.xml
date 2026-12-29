@@ -513,4 +513,12 @@
     <string name="order_by_shop">Cửa hàng</string>
     <string name="order_by_customer">Khách hàng</string>
     <string name="order_by_guest">Khách không có tài khoản</string>
+
+    <!-- Versions of a phone -->
+    <string name="versions">Phiên bản</string>
+    <string name="version_choice">%1$s · %2$s</string>
+    <string name="product_model">Dòng máy (nếu có nhiều phiên bản)</string>
+    <string name="product_version">Tên phiên bản</string>
+    <string name="product_model_invalid">Nhập dòng máy, tối đa 100 ký tự</string>
+    <string name="product_version_invalid">Nhập tên phiên bản, tối đa 60 ký tự</string>
 </resources>

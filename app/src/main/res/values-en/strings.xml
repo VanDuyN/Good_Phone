@@ -501,4 +501,12 @@
     <string name="order_by_shop">The shop</string>
     <string name="order_by_customer">The customer</string>
     <string name="order_by_guest">Customer without an account</string>
+
+    <!-- Versions of a phone -->
+    <string name="versions">Versions</string>
+    <string name="version_choice">%1$s · %2$s</string>
+    <string name="product_model">Model (if it has several versions)</string>
+    <string name="product_version">Name of the version</string>
+    <string name="product_model_invalid">Enter the model, at most 100 characters</string>
+    <string name="product_version_invalid">Enter the name of the version, at most 60 characters</string>
 </resources>

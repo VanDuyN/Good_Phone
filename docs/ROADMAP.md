@@ -85,6 +85,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Sửa người nhận, địa chỉ, ghi chú sau khi đặt | Gõ sai số nhà là phải hủy đơn rồi đặt lại | xong `feat/correct-delivery` |
 | Khách không có tài khoản tự hủy đơn | Chỉ còn cách gọi cho cửa hàng, dù đơn chưa xác nhận | xong `feat/guest-cancel` |
 | Lịch sử từng bước của đơn cho quản lý | Không biết ai đã xác nhận, ai đã hủy | xong `feat/order-history` |
+| Chọn phiên bản của cùng một máy (128 GB, 256 GB…) | Mỗi dung lượng là một sản phẩm rời, khách phải quay ra tìm lại | xong `feat/phone-versions` |
 
 ## Tài liệu
 
