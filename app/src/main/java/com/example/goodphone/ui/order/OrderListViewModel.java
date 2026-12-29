@@ -4,21 +4,22 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
-import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.repo.OrderGroup;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.ui.common.PagedViewModel;
 
 /** One tab of orders at a time. */
-public class OrderListViewModel extends PagedViewModel<Order> {
-    private final OrderSource source;
+/** Three tabs of orders. Where they come from is up to the customer or the staff version. */
+public abstract class OrderListViewModel extends PagedViewModel<Order> {
     private OrderGroup group = OrderGroup.ACTIVE;
     private String text = "";
 
-    public OrderListViewModel(@NonNull OrderSource source) {
-        this.source = source;
-    }
+    protected abstract void cancel(@NonNull String id, @NonNull String reason,
+                                   @NonNull ResultCallback<Order> callback);
+
+    /** Moves the order to its next status. */
+    protected abstract void proceed(@NonNull Order order, @NonNull ResultCallback<Order> callback);
 
     public OrderGroup group() {
         return group;
@@ -42,20 +43,15 @@ public class OrderListViewModel extends PagedViewModel<Order> {
         return text;
     }
 
-    @Override
-    protected void fetch(int page, @NonNull ResultCallback<Page<Order>> callback) {
-        source.list(group, text, page, callback);
-    }
-
     public void cancel(@NonNull Order order, @NonNull String reason) {
         if (begin()) {
-            source.cancel(order, reason, new Change(R.string.order_cancelled));
+            cancel(order.id, reason, new Change(R.string.order_cancelled));
         }
     }
 
     public void proceed(@NonNull Order order) {
         if (begin()) {
-            source.proceed(order, new Change(R.string.order_updated));
+            proceed(order, new Change(R.string.order_updated));
         }
     }
 

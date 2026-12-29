@@ -5,11 +5,11 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.ui.common.Dialogs;
@@ -17,10 +17,12 @@ import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.List;
 
+@AndroidEntryPoint
 public class AdminProductsActivity extends AppCompatActivity
         implements AdminProductAdapter.Listener {
 
@@ -33,8 +35,7 @@ public class AdminProductsActivity extends AppCompatActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_qlsanpham);
-        viewModel = ViewModels.get(this, AdminProductsViewModel.class,
-                () -> new AdminProductsViewModel(AppContainer.of(this).products));
+        viewModel = new ViewModelProvider(this).get(AdminProductsViewModel.class);
         state = findViewById(R.id.admin_products_state);
         adapter = new AdminProductAdapter(this);
         list = findViewById(R.id.rcv_sanpham);

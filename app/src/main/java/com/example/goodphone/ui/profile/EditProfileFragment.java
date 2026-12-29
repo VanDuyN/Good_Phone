@@ -7,14 +7,17 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class EditProfileFragment extends Fragment {
     private EditText lastName;
     private EditText firstName;
@@ -37,7 +40,7 @@ public class EditProfileFragment extends Fragment {
         ward = view.findViewById(R.id.edt_Address_Wards_Profile);
         district = view.findViewById(R.id.edt_Address_District_Profile);
 
-        ProfileViewModel viewModel = ProfileActivity.viewModel((AppCompatActivity) requireActivity());
+        ProfileViewModel viewModel = new ViewModelProvider(requireActivity()).get(ProfileViewModel.class);
         // After a rotation the fields restore what the user typed, so they are filled only once.
         addressFilled = savedInstanceState != null;
         User user = viewModel.user().getValue();

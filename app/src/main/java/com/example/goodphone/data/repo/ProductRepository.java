@@ -11,6 +11,8 @@ import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.result.ResultCallback;
 
+import javax.inject.Inject;
+
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
@@ -21,6 +23,7 @@ public class ProductRepository {
 
     private final ApiService api;
 
+    @Inject
     public ProductRepository(@NonNull ApiService api) {
         this.api = api;
     }

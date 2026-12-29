@@ -12,10 +12,13 @@ import com.example.goodphone.data.result.ResultCallback;
 
 import java.util.Map;
 
+import javax.inject.Inject;
+
 /** Orders of all customers and guests. The server refuses these routes to anyone but an admin. */
 public class AdminOrderRepository {
     private final ApiService api;
 
+    @Inject
     public AdminOrderRepository(@NonNull ApiService api) {
         this.api = api;
     }

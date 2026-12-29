@@ -4,26 +4,39 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Quote;
+import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.domain.CheckoutForm;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import java.util.List;
 import java.util.UUID;
 
+import javax.inject.Inject;
+
 /** Shows what an order costs and places it. Every amount comes from the server's quote. */
+@HiltViewModel
 public class CheckoutViewModel extends SubmitViewModel {
+    static final String ARG_PRODUCT = "product";
+    static final String ARG_QUANTITY = "quantity";
+    static final String ARG_CART_PRODUCTS = "cartProducts";
+
     private final OrderRepository orders;
     private final OrderRequest selection;
-    private final boolean signedIn;
+    private final User customer;
     private final MutableLiveData<UiState<Quote>> quote = new MutableLiveData<>();
     private final MutableLiveData<Address> savedAddress = new MutableLiveData<>();
     private final MutableLiveData<Order> placed = new MutableLiveData<>();
@@ -33,15 +46,31 @@ public class CheckoutViewModel extends SubmitViewModel {
     /** True once the server has said that the account has no address. */
     private boolean firstAddress;
 
+    @Inject
     public CheckoutViewModel(@NonNull OrderRepository orders, @NonNull AddressRepository addresses,
-                             boolean signedIn, @NonNull OrderRequest selection) {
+                             @NonNull SessionManager sessions, @NonNull SavedStateHandle args) {
         this.orders = orders;
-        this.selection = selection;
-        this.signedIn = signedIn;
+        this.selection = selection(args);
+        this.customer = sessions.user();
         loadQuote();
-        if (signedIn) {
+        if (customer != null) {
             loadAddress(addresses);
         }
+    }
+
+    private static OrderRequest selection(@NonNull SavedStateHandle args) {
+        List<String> cartProducts = args.get(ARG_CART_PRODUCTS);
+        if (cartProducts != null) {
+            return OrderRequest.fromCart(cartProducts);
+        }
+        Integer quantity = args.get(ARG_QUANTITY);
+        return OrderRequest.buyNow(args.get(ARG_PRODUCT), quantity == null ? 1 : quantity);
+    }
+
+    /** Whose name and phone number to start the form with; null for a guest. */
+    @Nullable
+    public User customer() {
+        return customer;
     }
 
     public LiveData<UiState<Quote>> quote() {
@@ -111,7 +140,7 @@ public class CheckoutViewModel extends SubmitViewModel {
             return;
         }
         long total = quote.getValue().data.total;
-        orders.place(form.toOrder(selection, total, signedIn && firstAddress), attempt,
+        orders.place(form.toOrder(selection, total, customer != null && firstAddress), attempt,
                 new ResultCallback<Order>() {
                     @Override
                     public void onSuccess(Order result) {

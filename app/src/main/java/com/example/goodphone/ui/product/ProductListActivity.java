@@ -9,25 +9,24 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SearchView;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
-import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.List;
 
 /** All products, one brand, or the result of a search. */
+@AndroidEntryPoint
 public class ProductListActivity extends AppCompatActivity {
-    private static final String EXTRA_BRAND = "brand";
-    private static final String EXTRA_SEARCH = "search";
     private static final int COLUMNS = 2;
 
     private final ProductAdapter adapter = new ProductAdapter();
@@ -36,21 +35,18 @@ public class ProductListActivity extends AppCompatActivity {
     private StateView state;
 
     public static Intent forBrand(@NonNull Context context, @NonNull String brand) {
-        return new Intent(context, ProductListActivity.class).putExtra(EXTRA_BRAND, brand);
+        return new Intent(context, ProductListActivity.class).putExtra(ProductListViewModel.ARG_BRAND, brand);
     }
 
     public static Intent forSearch(@NonNull Context context, @NonNull String text) {
-        return new Intent(context, ProductListActivity.class).putExtra(EXTRA_SEARCH, text);
+        return new Intent(context, ProductListActivity.class).putExtra(ProductListViewModel.ARG_SEARCH, text);
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.product);
-        viewModel = ViewModels.get(this, ProductListViewModel.class, () ->
-                new ProductListViewModel(AppContainer.of(this).products, new ProductQuery(
-                        getIntent().getStringExtra(EXTRA_SEARCH),
-                        getIntent().getStringExtra(EXTRA_BRAND), ProductQuery.Sort.NEWEST)));
+        viewModel = new ViewModelProvider(this).get(ProductListViewModel.class);
         state = findViewById(R.id.product_list_state);
         findViewById(R.id.btnExitProduct).setOnClickListener(view -> finish());
         bindList();

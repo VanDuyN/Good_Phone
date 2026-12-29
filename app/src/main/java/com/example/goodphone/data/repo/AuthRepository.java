@@ -11,11 +11,14 @@ import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.data.session.SessionManager;
 
+import javax.inject.Inject;
+
 /** Sign-up, sign-in and the customer's own profile. */
 public class AuthRepository {
     private final ApiService api;
     private final SessionManager sessions;
 
+    @Inject
     public AuthRepository(@NonNull ApiService api, @NonNull SessionManager sessions) {
         this.api = api;
         this.sessions = sessions;

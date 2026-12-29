@@ -16,12 +16,18 @@ import com.example.goodphone.ui.common.ErrorMessages;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
 /** The cart and which of its lines are ticked. The ticks live here, the cart on the server. */
+@HiltViewModel
 public class CartViewModel extends SubmitViewModel {
     private final CartRepository repository;
     private final CartSelection selection = new CartSelection();
     private final MutableLiveData<UiState<Cart>> cart = new MutableLiveData<>();
 
+    @Inject
     public CartViewModel(@NonNull CartRepository repository) {
         this.repository = repository;
     }

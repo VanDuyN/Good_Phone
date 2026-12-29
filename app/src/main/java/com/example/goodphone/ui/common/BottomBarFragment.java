@@ -10,23 +10,29 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
+import com.example.goodphone.R;
+import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.order.OrdersActivity;
-import com.example.goodphone.R;
-import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.profile.ProfileActivity;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
 /** Tabs of the customer screens. Home stays at the bottom of the stack, the others replace each other. */
+@AndroidEntryPoint
 public class BottomBarFragment extends Fragment {
+    private BottomBarViewModel viewModel;
+
     public BottomBarFragment() {
         super(R.layout.fragment_navigation_bar);
     }
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        viewModel = new ViewModelProvider(this).get(BottomBarViewModel.class);
         bind(view, R.id.btnBar_Home, HomeActivity.class, false);
         bind(view, R.id.btnBar_Cart, CartActivity.class, true);
         bind(view, R.id.btnBar_Convert, OrdersActivity.class, true);
@@ -44,7 +50,7 @@ public class BottomBarFragment extends Fragment {
             if (current) {
                 return;
             }
-            if (needsAccount && !AppContainer.of(requireContext()).sessions.isSignedIn()) {
+            if (!viewModel.mayOpen(needsAccount)) {
                 askToSignIn();
             } else {
                 open(screen);

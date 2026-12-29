@@ -3,21 +3,17 @@ package com.example.goodphone.ui.admin;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
-import com.example.goodphone.data.model.Page;
-import com.example.goodphone.data.repo.AdminOrderRepository;
-import com.example.goodphone.data.repo.OrderGroup;
-import com.example.goodphone.data.result.ResultCallback;
 import com.example.goodphone.domain.OrderStatus;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.order.OrderListActivity;
-import com.example.goodphone.ui.order.OrderSource;
+
+import dagger.hilt.android.AndroidEntryPoint;
 
 /** Every customer's orders, with the buttons that move them on. */
+@AndroidEntryPoint
 public class AdminOrdersActivity extends OrderListActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,25 +52,7 @@ public class AdminOrdersActivity extends OrderListActivity {
 
     @NonNull
     @Override
-    protected OrderSource source() {
-        AdminOrderRepository orders = AppContainer.of(this).adminOrders;
-        return new OrderSource() {
-            @Override
-            public void list(@NonNull OrderGroup group, @Nullable String text, int page,
-                             @NonNull ResultCallback<Page<Order>> callback) {
-                orders.list(group, text, page, callback);
-            }
-
-            @Override
-            public void cancel(@NonNull Order order, @NonNull String reason,
-                               @NonNull ResultCallback<Order> callback) {
-                orders.cancel(order.id, reason, callback);
-            }
-
-            @Override
-            public void proceed(@NonNull Order order, @NonNull ResultCallback<Order> callback) {
-                orders.advance(order, callback);
-            }
-        };
+    protected Class<AdminOrdersViewModel> viewModelType() {
+        return AdminOrdersViewModel.class;
     }
 }

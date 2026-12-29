@@ -3,6 +3,7 @@ package com.example.goodphone.ui.product;
 import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Cart;
@@ -11,21 +12,45 @@ import com.example.goodphone.data.repo.CartRepository;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.data.session.SessionManager;
+import com.example.goodphone.domain.QuantityRules;
 import com.example.goodphone.ui.common.SubmitViewModel;
 import com.example.goodphone.ui.common.UiState;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
+@HiltViewModel
 public class ProductDetailViewModel extends SubmitViewModel {
+    static final String ARG_ID = "id";
+
     private final ProductRepository products;
     private final CartRepository cart;
+    private final SessionManager sessions;
     private final String productId;
     private final MutableLiveData<UiState<Product>> product = new MutableLiveData<>();
 
+    @Inject
     public ProductDetailViewModel(@NonNull ProductRepository products, @NonNull CartRepository cart,
-                                  @NonNull String productId) {
+                                  @NonNull SessionManager sessions,
+                                  @NonNull SavedStateHandle args) {
         this.products = products;
         this.cart = cart;
-        this.productId = productId;
+        this.sessions = sessions;
+        this.productId = args.get(ARG_ID);
         load();
+    }
+
+    public boolean isSignedIn() {
+        return sessions.isSignedIn();
+    }
+
+    /** How many of this product one order may hold; 0 when there are none. */
+    public int maxQuantity() {
+        UiState<Product> shown = product.getValue();
+        return shown == null || shown.data == null
+                ? 0 : QuantityRules.max(isSignedIn(), shown.data.stock);
     }
 
     public LiveData<UiState<Product>> product() {

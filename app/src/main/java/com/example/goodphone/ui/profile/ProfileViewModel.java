@@ -19,23 +19,39 @@ import com.example.goodphone.domain.Validators;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.SubmitViewModel;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
 /** Shared by the profile screen and its two fragments. */
+@HiltViewModel
 public class ProfileViewModel extends SubmitViewModel {
     private final AuthRepository auth;
     private final AddressRepository addresses;
+    private final SessionManager sessions;
     private final MutableLiveData<User> user = new MutableLiveData<>();
     private final MutableLiveData<Address> address = new MutableLiveData<>();
     private final MutableLiveData<Event<Boolean>> saved = new MutableLiveData<>();
     private boolean addressLoaded;
 
+    @Inject
     public ProfileViewModel(@NonNull AuthRepository auth, @NonNull AddressRepository addresses,
                             @NonNull SessionManager sessions) {
         this.auth = auth;
         this.addresses = addresses;
+        this.sessions = sessions;
         user.setValue(sessions.user());
         if (sessions.isSignedIn()) {
             load();
         }
+    }
+
+    public boolean isSignedIn() {
+        return sessions.isSignedIn();
+    }
+
+    public boolean isAdmin() {
+        return sessions.isAdmin();
     }
 
     /** Null for a guest. Starts with the stored account, then the server's version. */

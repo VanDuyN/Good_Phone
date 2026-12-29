@@ -10,24 +10,23 @@ import android.widget.Toast;
 import androidx.annotation.IdRes;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
-import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductSpecs;
 import com.example.goodphone.domain.Money;
-import com.example.goodphone.domain.QuantityRules;
 import com.example.goodphone.ui.auth.LoginActivity;
+import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.ProductImages;
 import com.example.goodphone.ui.common.StateView;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.common.ViewModels;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class ProductDetailActivity extends AppCompatActivity {
-    private static final String EXTRA_ID = "id";
-
     private ProductDetailViewModel viewModel;
     private StateView state;
     private View content;
@@ -35,23 +34,20 @@ public class ProductDetailActivity extends AppCompatActivity {
     private boolean started;
 
     public static Intent intent(@NonNull Context context, @NonNull String productId) {
-        return new Intent(context, ProductDetailActivity.class).putExtra(EXTRA_ID, productId);
+        return new Intent(context, ProductDetailActivity.class).putExtra(ProductDetailViewModel.ARG_ID, productId);
     }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        String productId = getIntent().getStringExtra(EXTRA_ID);
-        if (productId == null) {
+        if (!getIntent().hasExtra(ProductDetailViewModel.ARG_ID)) {
             finish();
             return;
         }
         setContentView(R.layout.detail_product);
         state = findViewById(R.id.product_state);
         content = findViewById(R.id.product_content);
-        AppContainer app = AppContainer.of(this);
-        viewModel = ViewModels.get(this, ProductDetailViewModel.class,
-                () -> new ProductDetailViewModel(app.products, app.cart, productId));
+        viewModel = new ViewModelProvider(this).get(ProductDetailViewModel.class);
 
         findViewById(R.id.img_return).setOnClickListener(view -> finish());
         findViewById(R.id.btn_Add_Cart).setOnClickListener(view -> addToCart());
@@ -78,7 +74,7 @@ public class ProductDetailActivity extends AppCompatActivity {
     }
 
     private void addToCart() {
-        if (!AppContainer.of(this).sessions.isSignedIn()) {
+        if (!viewModel.isSignedIn()) {
             Dialogs.confirm(this, R.string.sign_in_required_title,
                     R.string.sign_in_required_detail, R.string.sign_in,
                     () -> startActivity(new Intent(this, LoginActivity.class)));
@@ -93,7 +89,7 @@ public class ProductDetailActivity extends AppCompatActivity {
     }
 
     private void askQuantity(int title, int action, QuantityDialog.Listener listener) {
-        int max = QuantityRules.max(AppContainer.of(this).sessions.isSignedIn(), product.stock);
+        int max = viewModel.maxQuantity();
         if (max == 0) {
             Toast.makeText(this, R.string.out_of_stock, Toast.LENGTH_SHORT).show();
             return;

@@ -5,15 +5,14 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.WindowManager;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 
-import com.example.goodphone.AppContainer;
 import com.example.goodphone.R;
-import com.example.goodphone.data.model.User;
-import com.example.goodphone.data.result.AppError;
-import com.example.goodphone.data.result.ResultCallback;
 
+import dagger.hilt.android.AndroidEntryPoint;
+
+@AndroidEntryPoint
 public class SplashActivity extends AppCompatActivity {
     /** The logo animation takes one second. */
     private static final long SHOWN_FOR_MS = 1500;
@@ -27,30 +26,13 @@ public class SplashActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.motion_layout);
 
-        AppContainer app = AppContainer.of(this);
-        if (savedInstanceState == null && app.sessions.isSignedIn()) {
-            refreshAccount(app);
-        }
-        // The stored session decides, so the app also starts without a connection.
-        handler.postDelayed(() -> StartScreen.open(this, app.sessions.user()), SHOWN_FOR_MS);
+        SplashViewModel viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
+        handler.postDelayed(() -> StartScreen.open(this, viewModel.user()), SHOWN_FOR_MS);
     }
 
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
-    }
-
-    private static void refreshAccount(AppContainer app) {
-        app.auth.refreshProfile(new ResultCallback<User>() {
-            @Override
-            public void onSuccess(User user) {
-            }
-
-            @Override
-            public void onError(@NonNull AppError error) {
-                // An ended session is handled for the whole app by SessionExpiryHandler.
-            }
-        });
     }
 }

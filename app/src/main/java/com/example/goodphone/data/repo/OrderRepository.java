@@ -14,12 +14,15 @@ import com.example.goodphone.data.result.ResultCallback;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.inject.Inject;
+
 /** Checkout and the customer's own orders. Prices, stock and totals come from the server. */
 public class OrderRepository {
     static final int PAGE_SIZE = 20;
 
     private final ApiService api;
 
+    @Inject
     public OrderRepository(@NonNull ApiService api) {
         this.api = api;
     }

@@ -9,16 +9,29 @@ import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.repo.ProductRepository;
 import com.example.goodphone.data.result.AppError;
 import com.example.goodphone.data.result.ResultCallback;
+import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.ui.common.UiState;
 
+import dagger.hilt.android.lifecycle.HiltViewModel;
+
+import javax.inject.Inject;
+
+@HiltViewModel
 public class HomeViewModel extends ViewModel {
     private final ProductRepository products;
+    private final SessionManager sessions;
     private final MutableLiveData<UiState<HomeSections>> sections = new MutableLiveData<>();
     private boolean loading;
 
-    public HomeViewModel(@NonNull ProductRepository products) {
+    @Inject
+    public HomeViewModel(@NonNull ProductRepository products, @NonNull SessionManager sessions) {
+        this.sessions = sessions;
         this.products = products;
         load();
+    }
+
+    public boolean isSignedIn() {
+        return sessions.isSignedIn();
     }
 
     public LiveData<UiState<HomeSections>> sections() {

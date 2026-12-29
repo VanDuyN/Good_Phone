@@ -2,24 +2,23 @@ package com.example.goodphone;
 
 import android.app.Application;
 
-import androidx.annotation.NonNull;
-
+import com.example.goodphone.data.session.SessionManager;
 import com.example.goodphone.ui.common.SessionExpiryHandler;
 import com.example.goodphone.ui.common.SystemBarInsets;
 
+import dagger.hilt.android.HiltAndroidApp;
+
+import javax.inject.Inject;
+
+@HiltAndroidApp
 public class GoodPhoneApp extends Application {
-    private AppContainer container;
+    @Inject
+    SessionManager sessions;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        container = new AppContainer(this);
         SystemBarInsets.applyToAllActivities(this);
-        SessionExpiryHandler.install(this, container.sessions);
-    }
-
-    @NonNull
-    AppContainer container() {
-        return container;
+        SessionExpiryHandler.install(this, sessions);
     }
 }

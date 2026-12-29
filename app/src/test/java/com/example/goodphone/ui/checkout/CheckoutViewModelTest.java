@@ -7,17 +7,16 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+import androidx.lifecycle.SavedStateHandle;
 
 import com.example.goodphone.data.api.ApiServerRule;
-import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.repo.AddressRepository;
 import com.example.goodphone.data.repo.OrderRepository;
 import com.example.goodphone.domain.CheckoutForm;
 
+import okhttp3.mockwebserver.RecordedRequest;
 import org.junit.Rule;
 import org.junit.Test;
-
-import okhttp3.mockwebserver.RecordedRequest;
 
 public class CheckoutViewModelTest {
     private static final CheckoutForm FORM =
@@ -114,8 +113,14 @@ public class CheckoutViewModelTest {
     }
 
     private CheckoutViewModel open(boolean signedIn) {
+        if (signedIn) {
+            backend.signIn("customer");
+        }
+        SavedStateHandle args = new SavedStateHandle();
+        args.set(CheckoutViewModel.ARG_PRODUCT, "p1");
+        args.set(CheckoutViewModel.ARG_QUANTITY, 1);
         return new CheckoutViewModel(new OrderRepository(backend.api),
-                new AddressRepository(backend.api), signedIn, OrderRequest.buyNow("p1", 1));
+                new AddressRepository(backend.api), backend.sessions, args);
     }
 
     private static String quote(long total, boolean available) {
