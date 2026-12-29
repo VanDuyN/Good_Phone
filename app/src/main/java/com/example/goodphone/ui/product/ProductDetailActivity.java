@@ -44,6 +44,7 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.btnBuyNow.setOnClickListener(view -> buyNow());
         binding.tvDetail.setOnClickListener(view ->
                 SpecsDialog.show(this, specsOf(product)));
+        binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this, product.id));
         bindHeart(getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
 
         viewModel.product().observe(this, this::show);
@@ -118,6 +119,7 @@ public class ProductDetailActivity extends AppCompatActivity {
                 : getString(R.string.not_rated));
         binding.tvQuantity.setText(shown.isInStock()
                 ? getString(R.string.stock_left, shown.stock) : getString(R.string.out_of_stock));
+        binding.btnReviews.setText(getString(R.string.reviews_open, shown.ratingCount));
         ProductSpecs specs = specsOf(shown);
         binding.tvScreenSize.setText(SpecsDialog.orDash(specs.screenSize));
         binding.tvScreenTechnology.setText(SpecsDialog.orDash(specs.screenTechnology));

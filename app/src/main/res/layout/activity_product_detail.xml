@@ -351,6 +351,19 @@
                 android:textColor="@color/black_800"
                 android:textStyle="bold" />
 
+            <TextView
+                android:id="@+id/btn_reviews"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_10"
+                android:background="@drawable/line_grey_light"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:padding="@dimen/space_8"
+                android:text="@string/reviews_title"
+                android:textColor="@color/black_800"
+                android:textStyle="bold" />
+
         </LinearLayout>
 
     </RelativeLayout>

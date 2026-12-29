@@ -4,6 +4,7 @@ import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.model.ItemList;
+import com.example.goodphone.data.model.MyReview;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.data.model.OrderRequest;
 import com.example.goodphone.data.model.Page;
@@ -13,6 +14,8 @@ import com.example.goodphone.data.model.ProductInput;
 import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.model.Quote;
 import com.example.goodphone.data.model.Requests;
+import com.example.goodphone.data.model.Review;
+import com.example.goodphone.data.model.ReviewInput;
 import com.example.goodphone.data.model.Session;
 import com.example.goodphone.data.model.User;
 
@@ -130,6 +133,22 @@ public interface ApiService {
 
     @POST("orders/lookup")
     Call<Order> lookupOrder(@Body Requests.Lookup body);
+
+    @GET("products/{id}/reviews")
+    Call<Page<Review>> reviews(@Path("id") String productId, @Query("page") int page,
+                               @Query("limit") int limit);
+
+    @GET("products/{id}/reviews/me")
+    Call<MyReview> myReview(@Path("id") String productId);
+
+    @PUT("products/{id}/reviews/me")
+    Call<Review> saveReview(@Path("id") String productId, @Body ReviewInput review);
+
+    @DELETE("products/{id}/reviews/me")
+    Call<Void> deleteMyReview(@Path("id") String productId);
+
+    @DELETE("admin/reviews/{id}")
+    Call<Void> deleteReview(@Path("id") String reviewId);
 
     @GET("me/favourites")
     Call<Page<ProductSummary>> favourites(@Query("page") int page, @Query("limit") int limit);
