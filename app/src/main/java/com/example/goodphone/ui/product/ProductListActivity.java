@@ -14,6 +14,7 @@ import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.databinding.ActivityProductListBinding;
 import com.example.goodphone.ui.common.LoadMoreListener;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.SearchInput;
 import com.example.goodphone.ui.common.UiState;
 

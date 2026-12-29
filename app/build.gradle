@@ -111,6 +111,7 @@ dependencies {
     implementation libs.glide
 
     testImplementation libs.androidx.arch.core.testing
+    testImplementation libs.archunit
     testImplementation libs.junit
     testImplementation libs.okhttp.mockwebserver
 }

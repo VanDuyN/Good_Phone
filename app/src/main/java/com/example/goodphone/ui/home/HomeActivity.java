@@ -15,8 +15,8 @@ import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.databinding.ActivityHomeBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Navigator;
+import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.UiState;
-import com.example.goodphone.ui.product.ProductAdapter;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
