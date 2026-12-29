@@ -50,7 +50,6 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="NCDHF126213"
                     android:textColor="@color/black_800"/>
             </TableRow>
             <TableRow>
@@ -67,7 +66,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="01-11-2023 15:12" />
+                     />
             </TableRow>
             <TableRow>
                 <TextView
@@ -82,7 +81,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="0123456789"/>
+                    />
             </TableRow>
             <TableRow>
                 <TextView
@@ -98,7 +97,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.4"
                     android:gravity="end"
-                    android:text="tên" />
+                     />
             </TableRow>
             <TableRow>
                 <TextView
@@ -114,7 +113,7 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="123 Sư Vạn Hạnh phường 12 Quận 10, Tp HCM"/>
+                    />
             </TableRow>
             <TableRow>
                 <TextView
@@ -129,9 +128,20 @@
                     android:layout_width="0dp"
                     android:layout_weight="0.6"
                     android:gravity="end"
-                    android:text="12 000đ"/>
+                    />
             </TableRow>
         </TableLayout>
+    <TextView
+        android:id="@+id/guest_order_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:gravity="center"
+        android:text="@string/checkout_guest_hint"
+        android:textColor="@color/black_800"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
         <Button
             android:id="@+id/btnContinue"
             android:layout_width="wrap_content"

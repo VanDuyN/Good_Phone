@@ -1,0 +1,116 @@
+package com.example.goodphone.ui.checkout;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import androidx.arch.core.executor.testing.InstantTaskExecutorRule;
+
+import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.model.OrderRequest;
+import com.example.goodphone.data.repo.AddressRepository;
+import com.example.goodphone.data.repo.OrderRepository;
+import com.example.goodphone.domain.CheckoutForm;
+
+import org.junit.Rule;
+import org.junit.Test;
+
+import okhttp3.mockwebserver.RecordedRequest;
+
+public class CheckoutViewModelTest {
+    private static final CheckoutForm FORM =
+            new CheckoutForm("An", "0900000000", "D", "W", "S", "");
+    private static final String ORDER = "{\"id\":\"o1\",\"code\":\"GP-1\",\"status\":\"pending\","
+            + "\"itemCount\":1,\"total\":31000,\"allowedActions\":[]}";
+
+    @Rule
+    public final InstantTaskExecutorRule instant = new InstantTaskExecutorRule();
+    @Rule
+    public final ApiServerRule backend = new ApiServerRule();
+
+    @Test
+    public void ordersAtTheTotalThatWasShown() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answer(201, ORDER);
+        checkout.place(FORM);
+        String body = backend.request().getBody().readUtf8();
+        assertTrue(body, body.contains("\"expectedTotal\":31000"));
+        assertFalse(body, body.contains("saveAddress"));
+        assertEquals("GP-1", checkout.placed().getValue().code);
+    }
+
+    @Test
+    public void anOrderIsPlacedOnlyOnce() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answer(201, ORDER);
+        checkout.place(FORM);
+        checkout.place(FORM);
+        assertEquals(2, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void aRetryCarriesTheSameKey() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answerError(500, "INTERNAL_ERROR");
+        checkout.place(FORM);
+        String first = backend.request().getHeader("Idempotency-Key");
+        backend.answer(201, ORDER);
+        checkout.place(FORM);
+        assertNotNull(first);
+        assertEquals(first, backend.request().getHeader("Idempotency-Key"));
+    }
+
+    @Test
+    public void aChangedTotalIsShownBeforeTheNextTry() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, true));
+        backend.answerError(409, "TOTAL_CHANGED");
+        backend.answer(200, quote(35000, true));
+        checkout.place(FORM);
+        assertNull(checkout.placed().getValue());
+        assertEquals(35000L, checkout.quote().getValue().data.total);
+        assertNotNull(checkout.message().getValue().take());
+    }
+
+    @Test
+    public void nothingIsSentForAnUnavailableProduct() throws Exception {
+        CheckoutViewModel checkout = guest(quote(31000, false));
+        assertFalse(checkout.canPlace());
+        checkout.place(FORM);
+        assertEquals(1, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void theFirstAddressOfAnAccountIsSaved() throws Exception {
+        backend.signIn("customer");
+        backend.answer(200, quote(31000, true));
+        backend.answer(200, "{\"items\":[]}");
+        CheckoutViewModel checkout = open(true);
+        backend.request();
+        backend.request();
+        backend.answer(201, ORDER);
+        checkout.place(FORM);
+        RecordedRequest request = backend.request();
+        String body = request.getBody().readUtf8();
+        assertTrue(body, body.contains("\"saveAddress\":true"));
+    }
+
+    private CheckoutViewModel guest(String quote) throws Exception {
+        backend.answer(200, quote);
+        CheckoutViewModel checkout = open(false);
+        backend.request();
+        return checkout;
+    }
+
+    private CheckoutViewModel open(boolean signedIn) {
+        return new CheckoutViewModel(new OrderRepository(backend.api),
+                new AddressRepository(backend.api), signedIn, OrderRequest.buyNow("p1", 1));
+    }
+
+    private static String quote(long total, boolean available) {
+        return "{\"items\":[{\"productId\":\"p1\",\"name\":\"A\",\"unitPrice\":1000,"
+                + "\"quantity\":1,\"lineTotal\":1000,\"available\":" + available + "}],"
+                + "\"subtotal\":1000,\"shippingFee\":30000,\"total\":" + total + "}";
+    }
+}

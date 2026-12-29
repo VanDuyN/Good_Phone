@@ -1,0 +1,125 @@
+package com.example.goodphone.ui.checkout;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import com.example.goodphone.data.api.ApiCallback;
+import com.example.goodphone.data.api.ApiError;
+import com.example.goodphone.data.model.Address;
+import com.example.goodphone.data.model.Order;
+import com.example.goodphone.data.model.OrderRequest;
+import com.example.goodphone.data.model.Quote;
+import com.example.goodphone.data.repo.AddressRepository;
+import com.example.goodphone.data.repo.OrderRepository;
+import com.example.goodphone.domain.CheckoutForm;
+import com.example.goodphone.ui.common.SubmitViewModel;
+import com.example.goodphone.ui.common.UiState;
+
+import java.util.UUID;
+
+/** Shows what an order costs and places it. Every amount comes from the server's quote. */
+public class CheckoutViewModel extends SubmitViewModel {
+    private final OrderRepository orders;
+    private final OrderRequest selection;
+    private final boolean signedIn;
+    private final MutableLiveData<UiState<Quote>> quote = new MutableLiveData<>();
+    private final MutableLiveData<Address> savedAddress = new MutableLiveData<>();
+    private final MutableLiveData<Order> placed = new MutableLiveData<>();
+    /** The same for every try from this screen, so a repeated request cannot order twice. */
+    private final String attempt = UUID.randomUUID().toString();
+    /** True once the server has said that the account has no address. */
+    private boolean firstAddress;
+
+    public CheckoutViewModel(@NonNull OrderRepository orders, @NonNull AddressRepository addresses,
+                             boolean signedIn, @NonNull OrderRequest selection) {
+        this.orders = orders;
+        this.selection = selection;
+        this.signedIn = signedIn;
+        loadQuote();
+        if (signedIn) {
+            loadAddress(addresses);
+        }
+    }
+
+    public LiveData<UiState<Quote>> quote() {
+        return quote;
+    }
+
+    /** Arrives once, to fill the form in. */
+    public LiveData<Address> savedAddress() {
+        return savedAddress;
+    }
+
+    /** The order, once it exists. */
+    public LiveData<Order> placed() {
+        return placed;
+    }
+
+    public void loadQuote() {
+        quote.setValue(UiState.loading());
+        orders.quote(selection, new ApiCallback<Quote>() {
+            @Override
+            public void onSuccess(Quote result) {
+                quote.setValue(UiState.of(result));
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                quote.setValue(UiState.failed(error));
+            }
+        });
+    }
+
+    private void loadAddress(AddressRepository addresses) {
+        addresses.getDefault(new ApiCallback<Address>() {
+            @Override
+            public void onSuccess(@Nullable Address result) {
+                if (result == null) {
+                    firstAddress = true;
+                } else {
+                    savedAddress.setValue(result);
+                }
+            }
+
+            @Override
+            public void onError(@NonNull ApiError error) {
+                // The customer can still type the address.
+            }
+        });
+    }
+
+    /** True when there is something to order at a price the customer can see. */
+    public boolean canPlace() {
+        UiState<Quote> shown = quote.getValue();
+        return shown != null && shown.data != null && shown.data.isOrderable()
+                && placed.getValue() == null;
+    }
+
+    public void place(@NonNull CheckoutForm form) {
+        if (!canPlace() || !begin()) {
+            return;
+        }
+        long total = quote.getValue().data.total;
+        orders.place(form.toOrder(selection, total, signedIn && firstAddress), attempt,
+                new ApiCallback<Order>() {
+                    @Override
+                    public void onSuccess(Order result) {
+                        finish();
+                        placed.setValue(result);
+                    }
+
+                    @Override
+                    public void onError(@NonNull ApiError error) {
+                        fail(error);
+                        if (error.is(ApiError.TOTAL_CHANGED)
+                                || error.is(ApiError.INSUFFICIENT_STOCK)
+                                || error.is(ApiError.PRODUCT_UNAVAILABLE)
+                                || error.is(ApiError.CART_ITEM_MISSING)) {
+                            loadQuote();
+                        }
+                    }
+                });
+    }
+}

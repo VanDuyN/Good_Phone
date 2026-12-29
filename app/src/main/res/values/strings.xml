@@ -73,4 +73,11 @@
     <string name="quantity_increase">Tăng số lượng</string>
     <string name="quantity_decrease">Giảm số lượng</string>
     <string name="back">Quay lại</string>
+    <string name="placing_order">Đang đặt hàng, vui lòng chờ</string>
+    <string name="checkout_name_invalid">Nhập tên người nhận (tối đa 100 ký tự)</string>
+    <string name="address_part_invalid">Điền đủ quận/huyện, phường/xã và số nhà (tối đa 100 ký tự mỗi ô)</string>
+    <string name="checkout_note_invalid">Ghi chú tối đa 500 ký tự</string>
+    <string name="checkout_confirm_title">Đặt hàng</string>
+    <string name="checkout_confirm_detail">Xác nhận đặt đơn hàng này?</string>
+    <string name="checkout_guest_hint">Lưu lại mã đơn và số điện thoại này để tra cứu đơn hàng.</string>
 </resources>

@@ -66,7 +66,7 @@ public class OrderRepositoryTest {
         request.paymentMethod = "cod";
         request.expectedTotal = 33_000L;
 
-        orders.place(request, callback);
+        orders.place(request, "k1", callback);
 
         assertEquals("{\"cartProductIds\":[\"p1\",\"p2\"],\"recipientName\":\"An\","
                         + "\"shippingAddress\":{\"street\":\"S\",\"ward\":\"W\",\"district\":\"D\"},"
@@ -78,7 +78,7 @@ public class OrderRepositoryTest {
     @Test
     public void changedTotalIsReported() {
         backend.answerError(409, ApiError.TOTAL_CHANGED);
-        orders.place(OrderRequest.buyNow("p1", 1), callback);
+        orders.place(OrderRequest.buyNow("p1", 1), "k1", callback);
         assertTrue(callback.error.is(ApiError.TOTAL_CHANGED));
     }
 

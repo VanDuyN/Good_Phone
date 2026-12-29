@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/black_200"
-    tools:context=".Payment">
+    tools:context=".ui.checkout.CheckoutActivity">
 
     <LinearLayout
         android:id="@+id/titlePayment"
@@ -14,6 +14,7 @@
         <ImageView
             android:backgroundTint="@null"
             android:id="@+id/ic_back"
+            android:contentDescription="@string/back"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_margin="18dp"
@@ -35,6 +36,7 @@
         android:layout_height="0.7dp"
         android:background="@color/black_600" />
     <ScrollView
+        android:id="@+id/checkout_content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_above="@+id/titleBottom"
@@ -81,7 +83,7 @@
                         android:textColorHint="@color/black_500" />
 
                     <EditText
-                        android:inputType="number"
+                        android:inputType="phone"
                         android:id="@+id/edt_PhoneNumber_Payment"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -229,7 +231,7 @@
                             android:layout_weight="0.3"
                             android:layout_width="0dp"
                             android:gravity="end"
-                            android:text="1 000 000đ"/>
+                            />
                     </TableRow>
                     <TableRow
                         android:padding="5dp">
@@ -242,7 +244,7 @@
                             android:layout_weight="0.3"
                             android:layout_width="0dp"
                             android:gravity="end"
-                            android:text="15 000đ"/>
+                            />
                     </TableRow>
                     <TableRow
                         android:padding="5dp">
@@ -266,6 +268,13 @@
 
         </RelativeLayout>
     </ScrollView>
+
+    <com.example.goodphone.ui.common.StateView
+        android:id="@+id/checkout_state"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/line"
+        android:visibility="gone" />
     <LinearLayout
         android:id="@+id/titleBottom"
         android:layout_alignParentBottom="true"

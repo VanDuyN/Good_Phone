@@ -28,8 +28,10 @@ public class OrderRepository {
         ApiCall.enqueue(api.quote(request.selectionOnly()), callback);
     }
 
-    public void place(@NonNull OrderRequest request, @NonNull ApiCallback<Order> callback) {
-        ApiCall.enqueue(api.placeOrder(request), callback);
+    /** Repeating a request with the same key must not order twice, so retries reuse it. */
+    public void place(@NonNull OrderRequest request, @NonNull String key,
+                      @NonNull ApiCallback<Order> callback) {
+        ApiCall.enqueue(api.placeOrder(key, request), callback);
     }
 
     /** How a guest finds an order again. */
