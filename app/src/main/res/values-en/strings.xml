@@ -170,7 +170,8 @@
     <string name="logout">Sign out</string>
     <string name="close">Close</string>
     <string name="exit">Exit</string>
-    <string name="decline">Decline</string>
+    <string name="cancel">Cancel</string>
+    <string name="keep_order">Keep order</string>
     <string name="edit">Edit</string>
     <string name="profile_role">Account type</string>
     <string name="profile_info">Personal information</string>

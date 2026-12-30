@@ -113,7 +113,7 @@ public abstract class OrderListActivity extends AppCompatActivity
     @Override
     public void onProceed(Order order) {
         Dialogs.confirm(this, R.string.order_proceed_title, proceedDetail(order),
-                R.string.confirm, () -> viewModel.proceed(order));
+                OrderTexts.nextStep(order), () -> viewModel.proceed(order));
     }
 
     @Override

@@ -33,7 +33,7 @@ final class OrderReturnSection {
                         R.string.return_request_detail, viewModel::requestReturn));
         button(views.btnAcceptReturn, order.allows(Order.ACTION_ACCEPT_RETURN),
                 () -> Dialogs.confirm(context, R.string.return_accept,
-                        R.string.return_accept_detail, R.string.confirm, viewModel::acceptReturn));
+                        R.string.return_accept_detail, R.string.return_accept, viewModel::acceptReturn));
         button(views.btnRejectReturn, order.allows(Order.ACTION_REJECT_RETURN),
                 () -> Dialogs.reason(context, R.string.return_reject,
                         R.string.return_reject_detail, viewModel::rejectReturn));
@@ -56,7 +56,7 @@ final class OrderReturnSection {
                 restock -> Dialogs.confirm(context, R.string.return_refund,
                         restock ? R.string.return_refund_restock_detail
                                 : R.string.return_refund_detail,
-                        R.string.confirm, () -> viewModel.refundReturn(restock)));
+                        R.string.return_refund, () -> viewModel.refundReturn(restock)));
     }
 
     /** One line per step; empty when nobody asked for a return. */

@@ -106,7 +106,7 @@ public class ReviewListActivity extends AppCompatActivity {
                     @Override
                     public void onDelete() {
                         Dialogs.confirm(ReviewListActivity.this, R.string.review_delete,
-                                R.string.review_delete_mine, R.string.confirm,
+                                R.string.review_delete_mine, R.string.review_delete,
                                 viewModel::deleteMine);
                     }
                 }));

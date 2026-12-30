@@ -44,7 +44,7 @@ public class ProductPhotosActivity extends AppCompatActivity {
         picker = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(),
                 this::readPhoto);
         adapter = new ProductPhotoAdapter(photo -> Dialogs.confirm(this, R.string.photos_delete,
-                R.string.photos_delete_detail, R.string.confirm, () -> viewModel.delete(photo)));
+                R.string.photos_delete_detail, R.string.photos_delete, () -> viewModel.delete(photo)));
 
         binding.titleBar.tvTitle.setText(R.string.photos_title);
         binding.titleBar.btnBack.setOnClickListener(view -> finish());

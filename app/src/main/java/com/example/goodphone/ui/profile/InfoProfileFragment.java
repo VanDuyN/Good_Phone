@@ -64,7 +64,7 @@ public class InfoProfileFragment extends Fragment {
         binding.tvRoleProfile
                 .setText(user.isAdmin() ? R.string.role_admin : R.string.role_customer);
         sessionButton.setOnClickListener(button -> Dialogs.confirm(requireContext(),
-                R.string.logout_title, R.string.logout_detail, R.string.confirm, this::logout));
+                R.string.logout_title, R.string.logout_detail, R.string.logout, this::logout));
     }
 
     private void logout() {
