@@ -137,7 +137,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
         void bind(ProductSummary product) {
             binding.tvNameProductItem.setText(product.name);
             binding.tvPriceProductItem.setText(Money.format(product.price));
-            SalePrice.show(binding.tvOriginalPrice, product);
+            SalePrice.showInCard(binding.tvOriginalPrice, product);
             binding.tvRatingItem.setText(itemView.getResources()
                     .getString(R.string.rating_value, product.rating));
             binding.tvSoldItem.setText(itemView.getResources()

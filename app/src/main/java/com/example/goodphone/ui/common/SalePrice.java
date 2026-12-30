@@ -15,6 +15,14 @@ public final class SalePrice {
     private SalePrice() {
     }
 
+    /** Keeps the line of the price free, so that cards next to each other are equally tall. */
+    static void showInCard(@NonNull TextView view, @NonNull ProductSummary product) {
+        show(view, product);
+        if (product.originalPrice == null) {
+            view.setVisibility(View.INVISIBLE);
+        }
+    }
+
     public static void show(@NonNull TextView view, @NonNull ProductSummary product) {
         boolean onSale = product.originalPrice != null;
         view.setVisibility(onSale ? View.VISIBLE : View.GONE);
