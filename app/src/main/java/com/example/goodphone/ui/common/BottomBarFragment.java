@@ -37,7 +37,7 @@ public class BottomBarFragment extends Fragment {
         boolean current = tab.isShownBy(requireActivity());
         button.setSelected(current);
         button.setBackgroundColor(ContextCompat.getColor(requireContext(),
-                current ? R.color.green_dark : R.color.white));
+                current ? R.color.brand_soft : R.color.white));
         button.setOnClickListener(view -> {
             if (current) {
                 return;

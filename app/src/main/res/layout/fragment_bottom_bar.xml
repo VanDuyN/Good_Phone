@@ -1,65 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/green_light"
     android:id="@+id/fragment_navigationBar"
     tools:context=".ui.common.BottomBarFragment"
-    android:gravity="center"
     android:baselineAligned="false"
     android:orientation="horizontal">
-    <LinearLayout
+    <TextView
         android:id="@+id/btnBar_Home"
-        android:layout_width="0dp"
-        android:layout_weight="0.25"
-        android:layout_height="match_parent"
-        android:padding="@dimen/space_15"
-        android:gravity="center"
-        android:orientation="vertical">
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/home_outcolor"
-            android:contentDescription="@string/nav_home" />
-    </LinearLayout>
-    <LinearLayout
+        style="@style/Widget.GoodPhone.Tab"
+        android:text="@string/nav_home"
+        app:drawableTopCompat="@drawable/ic_tab_home" />
+    <TextView
         android:id="@+id/btnBar_Cart"
-        android:layout_width="0dp"
-        android:layout_weight="0.25"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical">
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/cart_outcolor"
-            android:contentDescription="@string/nav_cart" />
-    </LinearLayout>
-    <LinearLayout
+        style="@style/Widget.GoodPhone.Tab"
+        android:text="@string/nav_cart"
+        app:drawableTopCompat="@drawable/ic_tab_cart" />
+    <TextView
         android:id="@+id/btnBar_Convert"
-        android:layout_width="0dp"
-        android:layout_weight="0.25"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical">
-        <ImageView
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:src="@drawable/orders"
-            android:contentDescription="@string/nav_orders" />
-    </LinearLayout>
-    <LinearLayout
+        style="@style/Widget.GoodPhone.Tab"
+        android:text="@string/nav_orders"
+        app:drawableTopCompat="@drawable/ic_tab_orders" />
+    <TextView
         android:id="@+id/btnBar_Profile"
-        android:layout_width="0dp"
-        android:layout_weight="0.25"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical">
-        <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
-            android:src="@drawable/person_outcolor"
-            android:contentDescription="@string/nav_profile" />
-    </LinearLayout>
+        style="@style/Widget.GoodPhone.Tab"
+        android:text="@string/nav_profile"
+        app:drawableTopCompat="@drawable/ic_tab_profile" />
 </LinearLayout>
