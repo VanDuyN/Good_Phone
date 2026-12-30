@@ -57,6 +57,8 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.tvDetail.setOnClickListener(view ->
                 SpecsDialog.show(this, specsOf(product)));
         binding.btnReviews.setOnClickListener(view -> Navigator.openReviews(this, product.id));
+        binding.btnCompare.setOnClickListener(
+                view -> Navigator.chooseToCompare(this, product.id));
         FavouritesViewModel hearts = Favourites.bind(this);
         bindHeart(hearts, getIntent().getStringExtra(ProductDetailViewModel.ARG_ID));
         bindRelated(hearts);

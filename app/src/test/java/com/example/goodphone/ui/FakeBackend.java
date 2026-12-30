@@ -26,7 +26,7 @@ import org.junit.rules.ExternalResource;
 /**
  * A backend for whole screens. It answers by route with what the real backend said for its demo
  * data (screens/answers.json), until a test says otherwise. Route keys look like
- * {@code GET products/&#42;/reviews}: no ids and no query.
+ * {@code GET products/&#42;/reviews}: no ids and no query. A key with an id in it goes first.
  */
 public final class FakeBackend extends ExternalResource {
     private static final String ROOT = "/api/v1/";
@@ -129,7 +129,8 @@ public final class FakeBackend extends ExternalResource {
         if (!path.startsWith(ROOT)) {
             return new MockResponse().setResponseCode(404);
         }
-        String route = request.getMethod() + " " + route(path.substring(ROOT.length()));
+        String exact = request.getMethod() + " " + path.substring(ROOT.length()).split("\\?")[0];
+        String route = route(exact);
         requests.add((route + " " + request.getBody().readUtf8()).trim());
         if (down) {
             return error(500, "INTERNAL");
@@ -137,9 +138,11 @@ public final class FakeBackend extends ExternalResource {
         if (errors.containsKey(route)) {
             return error(409, errors.get(route));
         }
+        if (answers.containsKey(exact)) {
+            return json(answers.get(exact));
+        }
         if (answers.containsKey(route)) {
-            return new MockResponse().setHeader("Content-Type", "application/json")
-                    .setBody(answers.get(route));
+            return json(answers.get(route));
         }
         if (request.getMethod().equals("GET")) {
             throw new AssertionError("No answer for " + route);
@@ -147,9 +150,12 @@ public final class FakeBackend extends ExternalResource {
         return new MockResponse().setResponseCode(204);
     }
 
+    private static MockResponse json(String body) {
+        return new MockResponse().setHeader("Content-Type", "application/json").setBody(body);
+    }
+
     private static String route(String path) {
-        String withoutQuery = path.split("\\?")[0];
-        return withoutQuery.replaceAll("(?<=/)([0-9a-f]+-[0-9a-f-]+|[a-z]?[0-9]+)(?=/|$)", "*");
+        return path.replaceAll("(?<=/)([0-9a-f]+-[0-9a-f-]+|[a-z]?[0-9]+)(?=/|$)", "*");
     }
 
     private static MockResponse error(int status, String code) {

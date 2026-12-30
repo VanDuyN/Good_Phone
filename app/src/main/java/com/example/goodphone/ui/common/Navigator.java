@@ -40,6 +40,8 @@ import com.example.goodphone.ui.order.DeliveryEditActivity;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.order.OrdersActivity;
+import com.example.goodphone.ui.product.CompareActivity;
+import com.example.goodphone.ui.product.CompareViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 import com.example.goodphone.ui.product.ProductListActivity;
@@ -146,6 +148,19 @@ public final class Navigator {
     public static void switchProduct(@NonNull Activity from, @NonNull String productId) {
         openProduct(from, productId);
         from.finish();
+    }
+
+    /** The product list, where a tap picks the phone to compare this one with. */
+    public static void chooseToCompare(@NonNull Context from, @NonNull String productId) {
+        from.startActivity(intent(from, ProductListActivity.class)
+                .putExtra(ProductListActivity.ARG_COMPARE_WITH, productId));
+    }
+
+    public static void compare(@NonNull Context from, @NonNull String firstId,
+                               @NonNull String secondId) {
+        from.startActivity(intent(from, CompareActivity.class)
+                .putExtra(CompareViewModel.ARG_FIRST, firstId)
+                .putExtra(CompareViewModel.ARG_SECOND, secondId));
     }
 
     public static void openProductPhotos(@NonNull Context from, @NonNull String productId) {

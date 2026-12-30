@@ -13,6 +13,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Register, sign in, edit the profile, change or reset the password, change the email, delete the account
 - Browse by brand, search by name, filter by brand, price and sale, sort, keep favourites
 - Switch between the versions of a phone, such as 128 and 256 GB, and see similar phones
+- Compare the specifications of two phones side by side, with the differences marked
 - Ask to be told when a sold-out phone is back; the mail is sent by the server, if it has a mail account set up
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
 - See the price before a sale, struck through

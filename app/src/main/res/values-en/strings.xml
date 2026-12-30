@@ -617,4 +617,15 @@
     <!-- More ways to filter and sort -->
     <string name="customers_blocked_only">Blocked accounts only</string>
     <string name="sort_top_rated">Best rated</string>
+
+    <!-- Two phones side by side -->
+    <string name="compare_title">Compare phones</string>
+    <string name="compare_open">Compare with another phone</string>
+    <string name="compare_choose_hint">Choose the phone to compare with</string>
+    <string name="compare_same_phone">This is the phone you are viewing. Choose another one.</string>
+    <string name="compare_choose_other">Compare with a different phone</string>
+    <string name="compare_only_differences">Only show differences</string>
+    <string name="compare_different">%1$s, different</string>
+    <string name="compare_no_differences">Both phones have the same specifications.</string>
+    <string name="compare_no_specs">The shop has not entered specifications for these phones.</string>
 </resources>

@@ -36,12 +36,27 @@
             app:queryHint="@string/search_hint" />
         </RelativeLayout>
 
+    <TextView
+        android:id="@+id/tv_compare_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/relativeLayout"
+        android:background="@color/green_light"
+        android:paddingStart="@dimen/space_15"
+        android:paddingTop="@dimen/space_10"
+        android:paddingEnd="@dimen/space_15"
+        android:paddingBottom="@dimen/space_10"
+        android:text="@string/compare_choose_hint"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_16"
+        android:visibility="gone" />
+
     <include
         android:id="@+id/filters"
         layout="@layout/view_product_filters"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/relativeLayout" />
+        android:layout_below="@id/tv_compare_hint" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh"
