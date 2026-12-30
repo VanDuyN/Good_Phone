@@ -1,6 +1,4 @@
 <resources>
-    <string name="app_name" translatable="false">GoodPhone</string>
-
     <!-- Shared states and actions -->
     <string name="loading">Đang tải</string>
     <string name="retry">Thử lại</string>
@@ -262,16 +260,6 @@
     <string name="orders_tab_delivered_staff">Đã giao</string>
     <string name="orders_tab_cancelled">Đã hủy</string>
     <string name="delivery_city">TP. Hồ Chí Minh</string>
-
-    <!-- The same in every language -->
-    <string name="symbol_plus" translatable="false">+</string>
-    <string name="symbol_minus" translatable="false">\u2212</string>
-    <string name="symbol_times" translatable="false">x</string>
-    <string name="quantity_initial" translatable="false">1</string>
-    <string name="brand_iphone" translatable="false">IPhone</string>
-    <string name="brand_samsung" translatable="false">SamSung</string>
-    <string name="brand_oppo" translatable="false">OPPO</string>
-    <string name="brand_xiaomi" translatable="false">Xiaomi</string>
 
     <!-- Read aloud for icons without a text of their own -->
     <string name="nav_home">Trang chủ</string>
