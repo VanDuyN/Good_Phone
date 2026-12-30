@@ -4,13 +4,15 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.text.Editable;
+import android.text.InputFilter;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
@@ -88,8 +90,10 @@ public final class Dialogs {
         views.btnConfirm.setText(confirmLabel);
         views.btnConfirm.setOnClickListener(view -> {
             view.setEnabled(false);
-            dialog.dismiss();
             onConfirm.run();
+            // Behind the first frame of whatever the action shows, so that the dimmed background
+            // does not light up in between.
+            view.post(dialog::dismiss);
         });
         views.btnRefuse.setVisibility(refusable ? View.VISIBLE : View.GONE);
         views.btnRefuse.setOnClickListener(view -> dialog.dismiss());
@@ -118,11 +122,12 @@ public final class Dialogs {
         views.tvDetailConfirm.setText(detail);
         views.btnConfirm.setText(title);
         views.btnRefuse.setText(refuseLabel);
-        views.edtConfirm.setVisibility(View.VISIBLE);
+        bindReasonField(views);
         views.btnConfirm.setOnClickListener(view -> {
-            String text = views.edtConfirm.getText().toString().trim();
+            String text = reasonIn(views);
             if (!Validators.isCancelReason(text)) {
-                Toast.makeText(context, R.string.cancel_reason_invalid, Toast.LENGTH_SHORT).show();
+                showReasonError(views, true);
+                views.edtConfirm.requestFocus();
                 return;
             }
             dialog.dismiss();
@@ -130,5 +135,46 @@ public final class Dialogs {
         });
         views.btnRefuse.setOnClickListener(view -> dialog.dismiss());
         dialog.show();
+    }
+
+    /** The field with its limits and a count under it. */
+    private static void bindReasonField(DialogConfirmBinding views) {
+        views.edtConfirm.setVisibility(View.VISIBLE);
+        views.edtConfirm.setFilters(
+                new InputFilter[]{new InputFilter.LengthFilter(Validators.REASON_MAX)});
+        views.rowConfirmHelp.setVisibility(View.VISIBLE);
+        showReasonLength(views);
+        views.edtConfirm.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                showReasonError(views, false);
+                showReasonLength(views);
+            }
+        });
+    }
+
+    /** Counts what is checked and sent: spaces around the reason do not help. */
+    private static void showReasonLength(DialogConfirmBinding views) {
+        views.tvConfirmCount.setText(views.getRoot().getContext().getString(
+                R.string.cancel_reason_count, reasonIn(views).length(), Validators.REASON_MAX));
+    }
+
+    /** The error takes the place of the help, so that the dialog does not jump. */
+    private static void showReasonError(DialogConfirmBinding views, boolean refused) {
+        views.edtConfirm.setActivated(refused);
+        views.tvConfirmError.setVisibility(refused ? View.VISIBLE : View.GONE);
+        views.tvConfirmHelp.setVisibility(refused ? View.GONE : View.VISIBLE);
+    }
+
+    private static String reasonIn(DialogConfirmBinding views) {
+        return views.edtConfirm.getText().toString().trim();
     }
 }

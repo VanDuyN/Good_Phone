@@ -244,15 +244,12 @@
                     android:padding="@dimen/space_5">
                     <EditText
                         android:id="@+id/edt_discount"
+                        style="@style/Widget.GoodPhone.TextField"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:background="@null"
                         android:importantForAutofill="no"
                         android:inputType="textCapCharacters|textNoSuggestions"
-                        android:maxLength="20"
-                        android:minHeight="48dp"
-                        android:padding="@dimen/space_5" />
+                        android:maxLength="20" />
                     <Button
                         android:id="@+id/btn_discount"
                         style="?android:attr/buttonBarButtonStyle"

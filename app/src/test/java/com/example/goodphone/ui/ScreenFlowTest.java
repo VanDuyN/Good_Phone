@@ -38,12 +38,14 @@ import com.example.goodphone.ui.admin.ProductEditViewModel;
 import com.example.goodphone.ui.admin.ProductHistoryActivity;
 import com.example.goodphone.ui.admin.ProductHistoryViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
+import com.example.goodphone.ui.auth.SplashActivity;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.chat.ChatActivity;
 import com.example.goodphone.ui.chat.ChatListActivity;
 import com.example.goodphone.ui.chat.ChatViewModel;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
+import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.home.HomeViewModel;
@@ -411,6 +413,30 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void aConfirmationStaysUntilItsActionHasShownWhatComesNext() {
+        open(new Intent(app(), LoginActivity.class));
+        boolean[] shownDuringAction = new boolean[1];
+        Dialogs.confirm(screen.get(), R.string.confirm, "?", R.string.confirm, () ->
+                shownDuringAction[0] = ShadowDialog.getLatestDialog().isShowing());
+        Dialog dialog = ShadowDialog.getLatestDialog();
+        tap(dialog.findViewById(R.id.btn_Confirm));
+        assertTrue(shownDuringAction[0]);
+        assertFalse(dialog.isShowing());
+    }
+
+    /** A new task gets an empty starting window: a white moment after the splash screen. */
+    @Test
+    public void theSplashScreenLeadsToHomeInTheSameTask() {
+        open(new Intent(app(), SplashActivity.class));
+        assertNull(Shadows.shadowOf(app()).getNextStartedActivity());
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2));
+        Intent home = Shadows.shadowOf(app()).getNextStartedActivity();
+        assertEquals(HomeActivity.class.getName(), home.getComponent().getClassName());
+        assertEquals(0, home.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK);
+        assertTrue(screen.get().isFinishing());
+    }
+
+    @Test
     public void aDiscountCodeIsAppliedAndTakenOff() {
         String discounted = backend.answerTo("POST orders/quote");
         JsonObject plain = JsonParser.parseString(discounted).getAsJsonObject();
@@ -498,10 +524,27 @@ public class ScreenFlowTest {
         Dialog dialog = ShadowDialog.getLatestDialog();
         TextView keep = dialog.findViewById(R.id.btn_Refuse);
         assertEquals(app().getString(R.string.keep_order), keep.getText().toString());
+        TextView reason = dialog.findViewById(R.id.edt_Confirm);
+        TextView count = dialog.findViewById(R.id.tv_confirm_count);
+        View help = dialog.findViewById(R.id.tv_confirm_help);
+        View error = dialog.findViewById(R.id.tv_confirm_error);
+        assertTrue(help.isShown());
+        assertFalse(error.isShown());
+        assertEquals("0/500", count.getText().toString());
+
+        reason.setText("  test ");
+        assertEquals("only what is sent counts", "4/500", count.getText().toString());
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertTrue(sent("POST admin/orders/*/cancel").isEmpty());
+        assertTrue(dialog.isShowing());
+        assertTrue(error.isShown());
+        assertTrue(reason.isActivated());
+        assertFalse(help.isShown());
 
-        ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
+        reason.setText("Khách đổi ý");
+        assertFalse(error.isShown());
+        assertFalse(reason.isActivated());
+        assertTrue(help.isShown());
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertSent("POST admin/orders/*/cancel", "Khách đổi ý");
     }
