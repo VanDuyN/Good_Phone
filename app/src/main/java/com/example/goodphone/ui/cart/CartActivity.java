@@ -135,7 +135,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
     @Override
     public void onRemove(CartLine line) {
         Dialogs.confirm(this, R.string.cart_remove_title,
-                getString(R.string.cart_remove_detail, line.product.name), R.string.confirm,
+                getString(R.string.cart_remove_detail, line.product.name), R.string.cart_remove_title,
                 () -> viewModel.remove(line));
     }
 }

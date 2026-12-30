@@ -9,6 +9,8 @@ import static org.junit.Assert.assertTrue;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
@@ -75,7 +77,9 @@ import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 
+import java.time.Duration;
 import java.util.List;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
@@ -143,6 +147,41 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void aMistypedEmailIsPointedOutOnLeavingItsField() {
+        open(new Intent(app(), LoginActivity.class));
+        View email = screen.get().findViewById(R.id.edtEmailLogin);
+        email.requestFocus();
+        type(R.id.edtEmailLogin, "an@");
+        assertGone(R.id.tv_email_error);
+
+        screen.get().findViewById(R.id.edtPassLogin).requestFocus();
+        assertShows(R.id.tv_email_error, app().getString(R.string.invalid_email));
+        assertTrue(screen.get().findViewById(R.id.edtPassLogin).isFocused());
+        type(R.id.edtPassLogin, "correct horse 1");
+        assertShows(R.id.tv_email_error, app().getString(R.string.invalid_email));
+
+        type(R.id.edtEmailLogin, "an@example.com");
+        assertGone(R.id.tv_email_error);
+    }
+
+    @Test
+    public void countsTheItemsOfAnOrder() {
+        Resources english = app().createConfigurationContext(in(Locale.ENGLISH)).getResources();
+        assertEquals("1 item", english.getQuantityString(R.plurals.order_items, 1, 1));
+        assertEquals("2 items", english.getQuantityString(R.plurals.order_items, 2, 2));
+        Resources vietnamese = app().createConfigurationContext(
+                in(Locale.forLanguageTag("vi"))).getResources();
+        assertEquals("1 sản phẩm", vietnamese.getQuantityString(R.plurals.order_items, 1, 1));
+    }
+
+    private static Configuration in(Locale language) {
+        Configuration configuration = new Configuration(
+                app().getResources().getConfiguration());
+        configuration.setLocale(language);
+        return configuration;
+    }
+
+    @Test
     public void addsTheChosenQuantityToTheCart() {
         backend.signIn("customer");
         open(new Intent(app(), ProductDetailActivity.class)
@@ -160,6 +199,29 @@ public class ScreenFlowTest {
         tap(com.google.android.material.R.id.snackbar_action);
         assertEquals(CartActivity.class.getName(), nextScreen());
         assertFalse("back returns to the product", screen.get().isFinishing());
+    }
+
+    @Test
+    public void theCartMessageSitsOnTheBuyBar() {
+        backend.signIn("customer");
+        open(new Intent(app(), ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, ID));
+        // The room that the bars of the system take must not push the message up.
+        screen.get().findViewById(android.R.id.content).setPadding(0, 48, 0, 96);
+        idle();
+        tap(R.id.btn_Add_Cart);
+        tap(ShadowDialog.getLatestDialog().findViewById(
+                R.id.btn_Add_Quantity_Cart_Product));
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
+
+        View message = (View) screen.get().findViewById(
+                com.google.android.material.R.id.snackbar_text).getParent().getParent();
+        int[] at = new int[2];
+        message.getLocationInWindow(at);
+        int bottom = at[1] + message.getHeight();
+        screen.get().findViewById(R.id.optionPay).getLocationInWindow(at);
+        assertTrue(bottom + " covers " + at[1], bottom <= at[1]);
+        assertTrue(bottom + " floats above " + at[1], at[1] - bottom <= 32);
     }
 
     @Test
@@ -253,8 +315,12 @@ public class ScreenFlowTest {
         assertGone(R.id.home_state);
 
         sections.setValue(loaded);
+        // The products are there before the outlines have faded away.
+        View content = screen.get().findViewById(R.id.home_content);
+        assertEquals(View.VISIBLE, content.getVisibility());
+        assertEquals(1f, content.getAlpha(), 0f);
+        Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
         assertGone(R.id.home_loading);
-        assertEquals(View.VISIBLE, screen.get().findViewById(R.id.home_content).getVisibility());
     }
 
     @Test
@@ -332,11 +398,16 @@ public class ScreenFlowTest {
         TextView total = screen.get().findViewById(R.id.pricePayment);
         TextView detail = ShadowDialog.getLatestDialog().findViewById(R.id.tv_Detail_Confirm);
         assertTrue(detail.getText().toString().contains(total.getText()));
+        TextView place = ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm);
+        assertEquals(app().getString(R.string.checkout_confirm_title), place.getText().toString());
 
         tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
         assertEquals(1, sent("POST orders ").size());
         TextView code = ShadowDialog.getLatestDialog().findViewById(R.id.tv_idOther);
         assertEquals("GP-HJ2HW45R", code.getText().toString());
+        idle();
+        assertEquals("only the answer is left on screen", 1, ShadowDialog.getShownDialogs()
+                .stream().filter(Dialog::isShowing).count());
     }
 
     @Test
@@ -425,6 +496,8 @@ public class ScreenFlowTest {
         open(new Intent(app(), AdminOrdersActivity.class));
         tap(row(R.id.order_list, 0).findViewById(R.id.btn_order_cancel));
         Dialog dialog = ShadowDialog.getLatestDialog();
+        TextView keep = dialog.findViewById(R.id.btn_Refuse);
+        assertEquals(app().getString(R.string.keep_order), keep.getText().toString());
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertTrue(sent("POST admin/orders/*/cancel").isEmpty());
 

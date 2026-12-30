@@ -55,7 +55,7 @@ public class CheckoutActivity extends AppCompatActivity {
 
         viewModel.quote().observe(this, this::show);
         viewModel.savedAddress().observe(this, fields::suggest);
-        viewModel.busy().observe(this, busy::show);
+        viewModel.busy().observe(this, this::showBusy);
         viewModel.placed().observe(this, this::showPlaced);
         viewModel.earlierOrder().observe(this, this::showEarlierOrder);
         viewModel.message().observe(this, event -> {
@@ -103,10 +103,19 @@ public class CheckoutActivity extends AppCompatActivity {
         if (problem == CheckoutForm.Problem.NONE) {
             Dialogs.confirm(this, R.string.checkout_confirm_title,
                     getString(R.string.checkout_confirm_detail, binding.pricePayment.getText()),
-                    R.string.confirm,
+                    R.string.checkout_confirm_title,
                     () -> viewModel.place(form));
         } else {
             fields.reject(problem);
+        }
+    }
+
+    /** Stays until the answer has been drawn over it; the form must not light up in between. */
+    private void showBusy(boolean placing) {
+        if (placing || success == null) {
+            busy.show(placing);
+        } else {
+            busy.dismissBehind(success);
         }
     }
 

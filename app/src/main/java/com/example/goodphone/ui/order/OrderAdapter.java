@@ -72,7 +72,8 @@ class OrderAdapter extends ListAdapter<Order, OrderAdapter.Holder> {
         holder.code.setText(text.getString(R.string.order_code_line, order.code));
         holder.date.setText(text.getString(
                 R.string.order_date_line, Timestamps.format(order.createdAt)));
-        holder.itemCount.setText(String.valueOf(order.itemCount));
+        holder.itemCount.setText(text.getQuantityString(
+                R.plurals.order_items, order.itemCount, order.itemCount));
         holder.total.setText(Money.format(order.total));
 
         holder.cancel.setEnabled(order.allows(Order.ACTION_CANCEL));

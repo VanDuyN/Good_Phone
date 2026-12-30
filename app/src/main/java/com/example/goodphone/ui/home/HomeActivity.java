@@ -109,10 +109,16 @@ public class HomeActivity extends AppCompatActivity {
         if (sections.data == null) {
             binding.homeContent.setVisibility(View.GONE);
         } else {
-            Motion.reveal(binding.homeContent);
+            // Fully there at once: the outlines fade away over it, without a blank moment.
+            binding.homeContent.setVisibility(View.VISIBLE);
         }
-        binding.homeLoading.getRoot().setVisibility(
-                sections.isLoading() ? View.VISIBLE : View.GONE);
+        View outlines = binding.homeLoading.getRoot();
+        if (sections.isLoading()) {
+            Motion.settle(outlines);
+            outlines.setVisibility(View.VISIBLE);
+        } else {
+            Motion.dismiss(outlines);
+        }
         if (sections.isLoading()) {
             binding.homeState.hide();
         } else if (sections.error != null) {

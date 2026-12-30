@@ -100,16 +100,24 @@ public final class Dialogs {
     /** Asks for the reason of a cancellation. */
     public static void cancelReason(@NonNull Context context, @StringRes int detail,
                                     @NonNull ReasonListener listener) {
-        reason(context, R.string.cancel_order_title, detail, listener);
+        // "Cancel" next to "Cancel order" would leave it open which one keeps the order.
+        reason(context, R.string.cancel_order_title, detail, R.string.keep_order, listener);
     }
 
     /** Asks for a reason, in the length that the server wants. */
     public static void reason(@NonNull Context context, @StringRes int title,
                               @StringRes int detail, @NonNull ReasonListener listener) {
+        reason(context, title, detail, R.string.cancel, listener);
+    }
+
+    private static void reason(Context context, @StringRes int title, @StringRes int detail,
+                               @StringRes int refuseLabel, ReasonListener listener) {
         Dialog dialog = create(context);
         DialogConfirmBinding views = setContent(dialog, DialogConfirmBinding::inflate);
         views.tvTitleConfirm.setText(title);
         views.tvDetailConfirm.setText(detail);
+        views.btnConfirm.setText(title);
+        views.btnRefuse.setText(refuseLabel);
         views.edtConfirm.setVisibility(View.VISIBLE);
         views.btnConfirm.setOnClickListener(view -> {
             String text = views.edtConfirm.getText().toString().trim();

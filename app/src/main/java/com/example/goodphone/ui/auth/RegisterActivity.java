@@ -34,7 +34,7 @@ public class RegisterActivity extends AppCompatActivity {
             Requests.Register form = readForm();
             if (viewModel.validate(form)) {
                 Dialogs.confirm(this, R.string.register_confirm_title,
-                        R.string.register_confirm_detail, R.string.confirm,
+                        R.string.register_confirm_detail, R.string.register,
                         () -> viewModel.register(form));
             }
         });

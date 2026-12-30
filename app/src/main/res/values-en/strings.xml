@@ -170,7 +170,8 @@
     <string name="logout">Sign out</string>
     <string name="close">Close</string>
     <string name="exit">Exit</string>
-    <string name="decline">Decline</string>
+    <string name="cancel">Cancel</string>
+    <string name="keep_order">Keep order</string>
     <string name="edit">Edit</string>
     <string name="profile_role">Account type</string>
     <string name="profile_info">Personal information</string>
@@ -235,7 +236,10 @@
     <string name="order_amount_due">Amount due</string>
     <string name="order_amount_due_inline">"Amount due: "</string>
     <string name="order_status_label">"Status: "</string>
-    <string name="order_items_unit">items</string>
+    <plurals name="order_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
     <string name="order_cancel_reason">Cancellation reason</string>
     <string name="order_cancel">Cancel order</string>
     <string name="order_received">Received</string>

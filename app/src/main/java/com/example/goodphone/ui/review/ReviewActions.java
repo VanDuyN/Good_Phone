@@ -22,7 +22,7 @@ final class ReviewActions implements ReviewAdapter.Listener {
     public void onDelete(@NonNull Review review) {
         Dialogs.confirm(context, R.string.review_delete,
                 context.getString(R.string.review_delete_detail, review.authorName),
-                R.string.confirm, () -> viewModel.delete(review));
+                R.string.review_delete, () -> viewModel.delete(review));
     }
 
     @Override

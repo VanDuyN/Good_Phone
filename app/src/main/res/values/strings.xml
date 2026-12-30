@@ -171,7 +171,8 @@
     <string name="logout">Đăng xuất</string>
     <string name="close">Đóng</string>
     <string name="exit">Thoát</string>
-    <string name="decline">Từ chối</string>
+    <string name="cancel">Huỷ</string>
+    <string name="keep_order">Giữ đơn</string>
     <string name="edit">Chỉnh sửa</string>
     <string name="profile_role">Phân loại</string>
     <string name="profile_info">Thông tin cá nhân</string>
@@ -236,7 +237,9 @@
     <string name="order_amount_due">Thành tiền</string>
     <string name="order_amount_due_inline">"Thành tiền: "</string>
     <string name="order_status_label">"Trạng thái: "</string>
-    <string name="order_items_unit">sản phẩm</string>
+    <plurals name="order_items">
+        <item quantity="other">%1$d sản phẩm</item>
+    </plurals>
     <string name="order_cancel_reason">Lý do hủy</string>
     <string name="order_cancel">Huỷ đơn</string>
     <string name="order_received">Đã nhận</string>

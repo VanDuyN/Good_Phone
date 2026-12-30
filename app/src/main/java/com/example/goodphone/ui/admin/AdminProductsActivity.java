@@ -97,7 +97,7 @@ public class AdminProductsActivity extends AppCompatActivity
     @Override
     public void onDelete(ProductSummary product) {
         Dialogs.confirm(this, R.string.product_delete_title,
-                getString(R.string.product_delete_detail, product.name), R.string.confirm,
+                getString(R.string.product_delete_detail, product.name), R.string.product_delete_title,
                 () -> viewModel.delete(product));
     }
 }

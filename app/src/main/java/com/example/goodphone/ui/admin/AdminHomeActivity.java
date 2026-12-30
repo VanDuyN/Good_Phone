@@ -34,7 +34,7 @@ public class AdminHomeActivity extends AppCompatActivity {
         binding.btnChats.setOnClickListener(view -> Navigator.openChats(this));
         binding.btnDiscounts.setOnClickListener(view -> Navigator.openDiscounts(this));
         binding.btnLogout.setOnClickListener(view -> Dialogs.confirm(this,
-                R.string.logout_title, R.string.logout_detail, R.string.confirm, this::logout));
+                R.string.logout_title, R.string.logout_detail, R.string.logout, this::logout));
     }
 
     private void logout() {

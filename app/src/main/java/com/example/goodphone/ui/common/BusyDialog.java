@@ -2,6 +2,7 @@ package com.example.goodphone.ui.common;
 
 import android.app.Dialog;
 import android.content.Context;
+import android.view.Window;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
@@ -23,6 +24,17 @@ public final class BusyDialog {
             dialog.show();
         } else {
             dialog.dismiss();
+        }
+    }
+
+    /** Goes away once the dialog that comes after it is on screen. */
+    public void dismissBehind(@NonNull Dialog next) {
+        Window window = next.getWindow();
+        if (window == null) {
+            dialog.dismiss();
+        } else {
+            // Runs after the first frame of the next dialog.
+            window.getDecorView().post(dialog::dismiss);
         }
     }
 
