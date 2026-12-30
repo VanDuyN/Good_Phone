@@ -75,13 +75,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/space_5"
-            android:textSize="@dimen/text_13"
-            />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_toEndOf="@id/tv_order_item_count"
-            android:text="@string/order_items_unit"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@+id/title"
             android:textSize="@dimen/text_13" />
         <TextView
             android:id="@+id/title"
