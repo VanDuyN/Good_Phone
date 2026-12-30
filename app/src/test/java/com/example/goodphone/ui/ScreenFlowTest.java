@@ -448,7 +448,7 @@ public class ScreenFlowTest {
                         android.R.attr.activityCloseExitAnimation});
         for (int i = 0; i < 2; i++) {
             assertTrue(AnimationUtils.loadAnimation(screen.get(), style.getResourceId(i, 0))
-                    .getDuration() <= 180);
+                    .getDuration() <= 100);
         }
         style.recycle();
     }

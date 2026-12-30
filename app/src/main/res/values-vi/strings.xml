@@ -1,0 +1,654 @@
+<resources>
+    <!-- Shared states and actions -->
+    <string name="loading">Đang tải</string>
+    <string name="retry">Thử lại</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="cancel_order_title">Hủy đơn hàng</string>
+    <string name="cancel_reason_invalid">Lý do cần từ 10 đến 500 ký tự</string>
+
+    <!-- Server and connection errors -->
+    <string name="error_network">Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.</string>
+    <string name="error_unexpected">Máy chủ đang gặp lỗi. Vui lòng thử lại sau.</string>
+    <string name="error_validation">Thông tin chưa hợp lệ. Vui lòng kiểm tra lại.</string>
+    <string name="error_session_expired">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</string>
+    <string name="error_invalid_credentials">Email hoặc mật khẩu không đúng</string>
+    <string name="error_forbidden">Tài khoản này không có quyền thực hiện thao tác</string>
+    <string name="error_not_found">Không tìm thấy dữ liệu. Có thể nội dung đã bị xóa.</string>
+    <string name="error_email_taken">Email này đã được đăng ký</string>
+    <string name="error_insufficient_stock">Số lượng trong kho không đủ</string>
+    <string name="error_quantity_limit">Vượt quá số lượng được mua cho mỗi sản phẩm</string>
+    <string name="error_product_unavailable">Sản phẩm này không còn được bán</string>
+    <string name="error_cart_item_missing">Sản phẩm không còn trong giỏ hàng</string>
+    <string name="error_total_changed">Giá đơn hàng vừa thay đổi. Vui lòng xem lại trước khi đặt.</string>
+    <string name="error_invalid_status_change">Trạng thái đơn hàng đã thay đổi. Vui lòng tải lại.</string>
+    <string name="error_invalid_upload">Ảnh phải là tệp JPEG, PNG hoặc WebP</string>
+    <string name="error_file_too_large">Ảnh không được lớn hơn 5 MB</string>
+
+    <!-- Sign-in and account -->
+    <string name="sign_in">Đăng nhập</string>
+    <string name="signing_in">Đang đăng nhập, vui lòng chờ</string>
+    <string name="registering">Đang tạo tài khoản, vui lòng chờ</string>
+    <string name="register_confirm_title">Xác nhận đăng ký</string>
+    <string name="register_confirm_detail">Bạn muốn đăng ký tài khoản mới với thông tin này?</string>
+    <string name="register_done">Đăng ký thành công</string>
+    <string name="sign_in_required_title">Yêu cầu đăng nhập</string>
+    <string name="sign_in_required_detail">Bạn cần đăng nhập để dùng chức năng này</string>
+    <string name="logout_title">Xác nhận đăng xuất</string>
+    <string name="logout_detail">Bạn có chắc muốn đăng xuất không?</string>
+    <string name="role_admin">Quản lý</string>
+    <string name="role_customer">Khách hàng</string>
+    <string name="address_not_loaded">Chưa tải được địa chỉ hiện tại. Vui lòng thử lưu lại.</string>
+    <string name="invalid_email">Email chưa đúng định dạng</string>
+    <string name="invalid_password">Mật khẩu cần từ 8 đến 50 ký tự</string>
+    <string name="invalid_name">Họ và tên không được để trống và tối đa 30 ký tự</string>
+    <string name="invalid_phone">Số điện thoại chưa đúng</string>
+    <string name="invalid_address">Nhập đủ số nhà, phường và quận</string>
+
+    <!-- Products -->
+    <string name="no_products">Không tìm thấy sản phẩm nào</string>
+    <string name="no_filtered_products">Không có máy nào khớp bộ lọc</string>
+    <string name="filters_clear">Bỏ bộ lọc</string>
+    <string name="rating_value">%1$.1f</string>
+    <string name="rating_out_of_five">%1$.1f/5</string>
+    <string name="not_rated">Chưa có đánh giá</string>
+    <string name="sold_count">Đã bán: %1$d</string>
+    <string name="stock_left">Số lượng còn lại: %1$d</string>
+    <string name="out_of_stock">Hết hàng</string>
+    <string name="quantity_to_add">Nhập số lượng muốn thêm:</string>
+    <string name="quantity_to_buy">Nhập số lượng muốn mua:</string>
+    <string name="quantity_range">Chọn từ 1 đến %1$d sản phẩm</string>
+    <string name="add_now">Thêm ngay</string>
+    <string name="buy_now">Mua ngay</string>
+    <string name="added_to_cart">Đã thêm vào giỏ hàng</string>
+
+    <!-- Cart -->
+    <string name="cart_empty">Giỏ hàng của bạn đang trống</string>
+    <string name="cart_empty_action">Xem sản phẩm</string>
+    <string name="cart_nothing_selected">Chọn ít nhất một sản phẩm để đặt hàng</string>
+    <string name="cart_only_left">Chỉ còn %1$d sản phẩm</string>
+    <string name="cart_remove_title">Xóa sản phẩm</string>
+    <string name="cart_remove_detail">Xóa %1$s khỏi giỏ hàng?</string>
+    <string name="cart_remove">Xóa %1$s khỏi giỏ hàng</string>
+    <string name="cart_clear">Xóa cả giỏ</string>
+    <string name="cart_clear_detail">Xóa mọi sản phẩm khỏi giỏ hàng? Không hoàn tác được.</string>
+    <string name="quantity_increase">Tăng số lượng</string>
+    <string name="quantity_decrease">Giảm số lượng</string>
+    <string name="back">Quay lại</string>
+    <string name="placing_order">Đang đặt hàng, vui lòng chờ</string>
+    <string name="checkout_name_invalid">Nhập tên người nhận (tối đa 100 ký tự)</string>
+    <string name="address_part_invalid">Điền đủ quận/huyện, phường/xã và số nhà (tối đa 100 ký tự mỗi ô)</string>
+    <string name="checkout_note_invalid">Ghi chú tối đa 500 ký tự</string>
+    <string name="checkout_confirm_title">Đặt hàng</string>
+    <string name="checkout_confirm_detail">Tổng thanh toán %1$s. Xác nhận đặt đơn hàng này?</string>
+    <string name="checkout_earlier_title">Đơn hàng đã được đặt</string>
+    <string name="checkout_earlier_detail">Lần gửi trước đã thành công với mã đơn %1$s. Thông tin vừa sửa không được áp dụng.</string>
+    <string name="checkout_go_home">Về trang chủ</string>
+    <string name="checkout_guest_hint">Lưu lại mã đơn và số điện thoại này để tra cứu đơn hàng.</string>
+
+    <!-- Orders -->
+    <string name="order_pending">Chờ xác nhận</string>
+    <string name="order_confirmed">Chờ giao hàng</string>
+    <string name="order_shipping">Đang giao hàng</string>
+    <string name="order_delivered">Đã giao cho khách</string>
+    <string name="order_completed">Thành công</string>
+    <string name="order_cancelled_by_customer">Khách hàng hủy</string>
+    <string name="order_cancelled_by_admin">Quản lý hủy</string>
+    <string name="order_unknown">Chưa rõ</string>
+    <string name="order_status_line">Trạng thái: %1$s</string>
+    <string name="order_code_line">Mã đơn hàng: %1$s</string>
+    <string name="order_date_line">Ngày đặt: %1$s</string>
+    <string name="order_date_none">Chưa có</string>
+    <string name="order_note_line">Ghi chú: %1$s</string>
+    <string name="order_cancelled">Đã hủy đơn hàng</string>
+    <string name="order_updated">Đã cập nhật đơn hàng</string>
+    <string name="order_cancel_detail">Bạn có chắc là muốn hủy đơn hàng này không?</string>
+    <string name="order_proceed_title">Xác nhận</string>
+    <string name="order_received_detail">Bạn đã nhận được hàng của đơn này?</string>
+    <string name="orders_empty">Chưa có đơn hàng nào</string>
+    <string name="orders_not_found">Không tìm thấy đơn hàng phù hợp</string>
+    <string name="orders_guest">Đăng nhập để xem các đơn đã đặt. Nếu đặt hàng không cần tài khoản, bạn có thể tra cứu bằng mã đơn hàng và số điện thoại.</string>
+    <string name="order_lookup_title">Tra cứu đơn hàng</string>
+    <string name="order_lookup_code">Mã đơn hàng (GP-…)</string>
+    <string name="order_lookup_phone">Số điện thoại đã đặt hàng</string>
+    <string name="order_lookup_code_missing">Nhập mã đơn hàng</string>
+    <string name="order_lookup_close">Đóng</string>
+    <string name="order_lookup_action">Tra cứu</string>
+    <string name="order_guest_line">%1$s (khách không tài khoản)</string>
+    <string name="order_code_label">Mã đơn hàng</string>
+    <string name="order_action_ship">Giao hàng</string>
+    <string name="order_action_deliver">Xác nhận giao</string>
+    <string name="order_confirm_detail">Xác nhận đơn hàng này?</string>
+    <string name="order_ship_detail">Chuyển đơn hàng này sang đang giao?</string>
+    <string name="order_deliver_detail">Xác nhận đã giao đơn hàng này cho khách?</string>
+    <string name="orders_search_hint">Mã đơn, tên hoặc số điện thoại</string>
+
+    <!-- Administration -->
+    <string name="save">Lưu</string>
+    <string name="product_edit">Sửa sản phẩm</string>
+    <string name="product_saving">Đang lưu sản phẩm, vui lòng chờ</string>
+    <string name="product_saved">Đã lưu sản phẩm</string>
+    <string name="product_deleted">Đã xóa sản phẩm</string>
+    <string name="product_delete_title">Xóa sản phẩm</string>
+    <string name="product_delete_detail">Xóa %1$s khỏi cửa hàng?</string>
+    <string name="product_image_not_saved">Đã lưu thông tin nhưng chưa tải được ảnh lên. Bấm Lưu để thử lại.</string>
+    <string name="product_image_unreadable">Không đọc được ảnh này</string>
+    <string name="product_name_invalid">Tên sản phẩm cần từ 1 đến 150 ký tự</string>
+    <string name="product_brand_invalid">Hãng cần từ 1 đến 50 ký tự</string>
+    <string name="product_price_invalid">Giá cần từ 1 đến 1 000 000 000</string>
+    <string name="product_stock_invalid">Số lượng cần từ 0 đến 100 000</string>
+    <string name="product_add_title">Thêm sản phẩm</string>
+    <string name="refresh">Tải lại</string>
+    <string name="product_image_pick">Chọn ảnh sản phẩm</string>
+    <string name="error_stock_changed">Tồn kho vừa thay đổi vì có khách đặt mua. Vui lòng kiểm tra lại số lượng rồi lưu.</string>
+    <string name="error_not_purchased">Chỉ khách đã nhận hàng mới đánh giá được sản phẩm này</string>
+    <string name="error_too_many_requests">Bạn thử quá nhiều lần. Vui lòng đợi ít phút rồi thử lại.</string>
+
+    <!-- Labels of the screens -->
+    <string name="checkout_note_hint">Ghi chú khác (Nếu có)</string>
+    <string name="checkout_name_hint">Họ và tên (bắt buộc)</string>
+    <string name="checkout_phone_hint">Số điện thoại (bắt buộc)</string>
+    <string name="quantity_hint">Nhập</string>
+    <string name="cancel_reason_hint">Nhập lý do</string>
+    <string name="cancel_reason_help">10 đến 500 ký tự</string>
+    <string name="cancel_reason_count">%1$d/%2$d</string>
+    <string name="product_field_hint">Nhập…</string>
+    <string name="address_district">Quận/Huyện</string>
+    <string name="address_street">Số nhà</string>
+    <string name="address_ward">Xã/Phường</string>
+    <string name="address_city">Tỉnh/Thành Phố</string>
+    <string name="address">Địa chỉ</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="last_name">Họ</string>
+    <string name="first_name">Tên</string>
+    <string name="phone_number">Số điện thoại</string>
+    <string name="register_phone">Số Điện Thoại</string>
+    <string name="sign_in_no_account">"Bạn chưa có tài khoản ? "</string>
+    <string name="sign_in_register_now">"Đăng ký ngay "</string>
+    <string name="register_have_account">"Bạn đã có tài khoản ? "</string>
+    <string name="register_sign_in_now">"Đăng nhập ngay "</string>
+    <string name="register">Đăng ký</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="close">Đóng</string>
+    <string name="exit">Thoát</string>
+    <string name="cancel">Hủy</string>
+    <string name="keep_order">Giữ đơn</string>
+    <string name="edit">Chỉnh sửa</string>
+    <string name="profile_role">Phân loại</string>
+    <string name="profile_info">Thông tin cá nhân</string>
+    <string name="admin_profile">Hồ sơ của bạn</string>
+    <string name="admin_sections">Danh mục quản lý</string>
+    <string name="admin_deliveries">Quản lý giao hàng</string>
+    <string name="admin_customers">Quản lý khách hàng</string>
+    <string name="admin_products">Quản lý sản phẩm</string>
+    <string name="home_all">Tất cả</string>
+    <string name="home_other">Khác</string>
+    <string name="home_see_all">Xem tất cả</string>
+    <string name="product_warranty">Bảo hành 18 tháng tại trung tâm bảo hành Chính hãng. 1 đổi 1 trong 30 ngày nếu có lỗi phần cứng từ nhà sản xuất.</string>
+    <string name="product_buy_now">Mua ngay</string>
+    <string name="product_add_to_cart">Thêm vào giỏ</string>
+    <string name="product_info">Thông tin sản phẩm</string>
+    <string name="product_basic_info">Thông tin cơ bản</string>
+    <string name="product_name">Tên sản phẩm</string>
+    <string name="product_brand">Hãng</string>
+    <string name="product_price">Giá</string>
+    <string name="product_stock">Số lượng</string>
+    <string name="product_image">Ảnh</string>
+    <string name="product_add">Thêm</string>
+    <string name="specs_title">Thông số kỹ thuật</string>
+    <string name="specs_open">Xem cấu hình chi tiết</string>
+    <string name="specs_screen">Màn hình</string>
+    <string name="specs_screen_size">Kích thước màn hình</string>
+    <string name="specs_screen_technology">Công nghệ màn hình</string>
+    <string name="specs_screen_feature">Tính năng màn hình</string>
+    <string name="specs_rear_camera">Camera sau</string>
+    <string name="specs_front_camera">Camera trước</string>
+    <string name="specs_rear_video">Quay video</string>
+    <string name="specs_front_video">Quay video trước</string>
+    <string name="specs_processor">Vi xử lý &amp; đồ họa</string>
+    <string name="specs_chipset">Chipset</string>
+    <string name="specs_memory">RAM &amp; Lưu trữ</string>
+    <string name="specs_ram">Dung Lượng\nRAM</string>
+    <string name="specs_rom">Bộ nhớ trong</string>
+    <string name="specs_battery_charging">Pin &amp; Công nghệ sạc</string>
+    <string name="specs_battery">Pin</string>
+    <string name="specs_charger">Công nghệ sạc</string>
+    <string name="specs_connectivity">Giao tiếp &amp; Kết nối</string>
+    <string name="specs_operating_system">Hệ điều hành</string>
+    <string name="specs_network">Hỗ trợ mạng</string>
+    <string name="specs_wifi">Wifi</string>
+    <string name="specs_bluetooth">Bluetooth</string>
+    <string name="specs_gps">GPS</string>
+    <string name="specs_other">Thông tin khác</string>
+    <string name="specs_waterproof">Chỉ số kháng nước, bụi</string>
+    <string name="specs_audio">Công nghệ âm thanh</string>
+    <string name="cart_title">Giỏ hàng của bạn</string>
+    <string name="cart_select_all">Chọn tất cả</string>
+    <string name="cart_subtotal">Tạm tính</string>
+    <string name="checkout_action">Đặt hàng</string>
+    <string name="checkout_delivery_info">Thông tin giao hàng</string>
+    <string name="checkout_customer_info">Thông tin khách hàng</string>
+    <string name="checkout_payment_details">Chi tiết thanh toán</string>
+    <string name="checkout_total_due">Tổng thanh toán</string>
+    <string name="checkout_total">Tổng tiền</string>
+    <string name="shipping_fee">Phí vận chuyển</string>
+    <string name="order_items_total">Tổng tiền hàng</string>
+    <string name="order_shipping_total">Tổng tiền phí vận chuyển</string>
+    <string name="order_amount_due">Thành tiền</string>
+    <string name="order_amount_due_inline">"Thành tiền: "</string>
+    <string name="order_status_label">"Trạng thái: "</string>
+    <plurals name="order_items">
+        <item quantity="other">%1$d sản phẩm</item>
+    </plurals>
+    <string name="order_cancel_reason">Lý do hủy</string>
+    <string name="order_cancel">Hủy đơn</string>
+    <string name="order_received">Đã nhận</string>
+    <string name="order_details">Xem chi tiết</string>
+    <string name="order_placed_at">Thời gian đặt hàng</string>
+    <string name="order_confirmed_at">Thời gian xác nhận</string>
+    <string name="order_received_at">Thời gian nhận hàng</string>
+    <string name="order_delivery_address">Địa chỉ nhận hàng</string>
+    <string name="order_recipient">Tên người nhận</string>
+    <string name="order_placed_title">Đặt hàng thành công!</string>
+    <string name="order_placed_total">Tổng tiền đơn hàng</string>
+    <string name="order_placed_continue">Tiếp tục mua hàng</string>
+    <string name="orders_title">Đơn hàng đã đặt</string>
+    <string name="orders_all">Tất cả đơn hàng</string>
+    <string name="orders_tab_undelivered">Chưa giao</string>
+    <string name="orders_tab_shipping">Chờ giao hàng</string>
+    <string name="orders_tab_delivered">Đã giao hàng</string>
+    <string name="orders_tab_delivered_staff">Đã giao</string>
+    <string name="orders_tab_cancelled">Đã hủy</string>
+    <string name="delivery_city">TP. Hồ Chí Minh</string>
+
+    <!-- Read aloud for icons without a text of their own -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_orders">Đơn hàng</string>
+    <string name="nav_profile">Tài khoản</string>
+    <string name="profile_edit">Sửa thông tin</string>
+    <string name="cart_select_item">Chọn %1$s để đặt hàng</string>
+    <string name="product_delete_item">Xóa %1$s</string>
+
+    <!-- Searching and sorting products -->
+    <string name="search_hint">Tìm kiếm</string>
+    <string name="sort_title">Sắp xếp theo</string>
+    <string name="sort_by">Sắp xếp: %1$s ▾</string>
+    <string name="sort_newest">Mới nhất</string>
+    <string name="sort_best_selling">Bán chạy</string>
+    <string name="sort_price_asc">Giá thấp đến cao</string>
+    <string name="sort_price_desc">Giá cao đến thấp</string>
+    <string name="sort_name">Tên A–Z</string>
+    <string name="sort_stock_asc">Tồn kho ít nhất</string>
+    <string name="filter_in_stock">Còn hàng</string>
+
+    <!-- Account security -->
+    <string name="account_security">Bảo mật tài khoản</string>
+    <string name="password_current">Mật khẩu hiện tại</string>
+    <string name="password_new">Mật khẩu mới</string>
+    <string name="password_repeat">Nhập lại mật khẩu mới</string>
+    <string name="password_change">Đổi mật khẩu</string>
+    <string name="password_changing">Đang cập nhật tài khoản, vui lòng chờ</string>
+    <string name="password_changed">Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.</string>
+    <string name="password_changed_sign_in">Đã đổi mật khẩu. Vui lòng đăng nhập lại.</string>
+    <string name="password_wrong">Mật khẩu hiện tại không đúng</string>
+    <string name="password_mismatch">Hai lần nhập mật khẩu mới không giống nhau</string>
+    <string name="password_same">Mật khẩu mới phải khác mật khẩu hiện tại</string>
+    <string name="account_delete">Xóa tài khoản</string>
+    <string name="account_delete_explained">Xóa tài khoản sẽ xóa luôn giỏ hàng, địa chỉ, sản phẩm yêu thích và đánh giá của bạn. Không thể khôi phục.</string>
+    <string name="account_delete_password">Nhập mật khẩu để xác nhận</string>
+    <string name="account_delete_forever">Xóa vĩnh viễn</string>
+    <string name="account_keep">Giữ lại tài khoản</string>
+    <string name="account_deleted">Đã xóa tài khoản</string>
+    <string name="error_orders_in_progress">Bạn còn đơn hàng chưa hoàn tất. Hãy chờ đơn hoàn tất hoặc hủy đơn trước.</string>
+
+    <!-- Password reset -->
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="reset_title">Đặt lại mật khẩu</string>
+    <string name="reset_explained">Nhập email của tài khoản. Chúng tôi sẽ gửi một mã gồm 8 chữ số để đặt mật khẩu mới.</string>
+    <string name="reset_email">Email</string>
+    <string name="reset_send_code">Gửi mã</string>
+    <string name="reset_code_sent">Nếu %1$s có tài khoản, mã đã được gửi tới địa chỉ này. Mã dùng được trong 15 phút.</string>
+    <string name="reset_code">Mã trong email</string>
+    <string name="reset_set_password">Đặt mật khẩu mới</string>
+    <string name="reset_start_again">Gửi lại mã hoặc đổi email</string>
+    <string name="reset_working">Đang xử lý, vui lòng chờ</string>
+    <string name="reset_code_format">Mã gồm 8 chữ số</string>
+    <string name="reset_done">Đã đặt mật khẩu mới. Vui lòng đăng nhập.</string>
+    <string name="error_mail_unavailable">Hiện chưa gửi được email. Vui lòng thử lại sau.</string>
+    <string name="error_invalid_reset_code">Mã không đúng hoặc đã hết hạn</string>
+
+    <!-- Favourites -->
+    <string name="favourites_title">Sản phẩm yêu thích</string>
+    <string name="favourites_empty">Bạn chưa có sản phẩm yêu thích nào. Bấm hình trái tim ở một sản phẩm để lưu lại.</string>
+    <string name="favourite_add">Thêm vào yêu thích</string>
+    <string name="favourite_remove">Bỏ khỏi yêu thích</string>
+
+    <!-- Reviews -->
+    <string name="reviews_title">Đánh giá sản phẩm</string>
+    <string name="reviews_open">Xem đánh giá (%1$d)</string>
+    <string name="reviews_empty">Chưa có đánh giá nào cho sản phẩm này</string>
+    <string name="review_write">Viết đánh giá</string>
+    <string name="review_edit">Sửa đánh giá của tôi</string>
+    <string name="review_rating">Số sao</string>
+    <string name="review_comment">Nhận xét (không bắt buộc)</string>
+    <string name="review_rating_missing">Hãy chọn từ 1 đến 5 sao</string>
+    <string name="review_saved">Đã lưu đánh giá</string>
+    <string name="review_deleted">Đã xóa đánh giá</string>
+    <string name="review_delete">Xóa đánh giá</string>
+    <string name="review_delete_detail">Xóa đánh giá của %1$s?</string>
+    <string name="review_delete_mine">Xóa đánh giá của bạn?</string>
+    <string name="review_edited">%1$s (đã sửa)</string>
+
+    <!-- Customers -->
+    <string name="customers_empty">Chưa có khách hàng nào</string>
+    <string name="customers_not_found">Không tìm thấy khách hàng nào</string>
+    <string name="customers_search_hint">Tên, email hoặc số điện thoại</string>
+    <string name="customers_top_spending">Chi nhiều nhất trước</string>
+    <string name="customer_orders">Số đơn: %1$d</string>
+    <string name="customer_spent">Đã mua: %1$s</string>
+    <string name="customer_since">Khách từ %1$s</string>
+    <string name="customer_orders_title">Đơn của %1$s</string>
+
+    <!-- Sales figures -->
+    <string name="stats_title">Số liệu bán hàng</string>
+    <string name="stats_today">Doanh thu hôm nay</string>
+    <string name="stats_month">Doanh thu tháng này</string>
+    <string name="stats_week">7 ngày qua</string>
+    <string name="stats_orders">Đơn hàng theo trạng thái</string>
+    <string name="stats_low_stock">Sắp hết hàng (%1$d)</string>
+    <string name="stats_low_stock_none">Không có sản phẩm nào sắp hết</string>
+    <string name="stats_day_orders">%1$d đơn</string>
+    <string name="stats_stock_left">Còn %1$d</string>
+
+    <!-- Status row -->
+    <string name="stats_cancelled">Đã hủy</string>
+
+    <!-- Admin tile -->
+    <string name="admin_stats">Số liệu</string>
+
+    <!-- Product photos -->
+    <string name="photos_title">Ảnh sản phẩm</string>
+    <string name="photos_add">Thêm ảnh</string>
+    <string name="photos_empty">Chưa có ảnh nào ngoài ảnh chính</string>
+    <string name="photos_added">Đã thêm ảnh</string>
+    <string name="photos_deleted">Đã xóa ảnh</string>
+    <string name="photos_delete">Xóa ảnh</string>
+    <string name="photos_delete_detail">Khách hàng sẽ không còn thấy ảnh này.</string>
+    <string name="photos_position">%1$d/%2$d</string>
+    <string name="photos_description">ảnh %1$d/%2$d</string>
+    <string name="error_too_many_photos">Sản phẩm đã có đủ số ảnh cho phép</string>
+
+    <!-- Reviews per star -->
+    <string name="reviews_all">Tất cả đánh giá (%1$d)</string>
+    <string name="reviews_with_stars">%1$d★ (%2$d)</string>
+    <string name="reviews_filter">Lọc theo số sao</string>
+    <string name="reviews_empty_stars">Chưa có đánh giá nào với số sao này</string>
+
+    <!-- Sale price -->
+    <string name="price_before_sale">Giá trước khi giảm: %1$s</string>
+    <string name="product_original_price">Giá trước khi giảm (nếu có)</string>
+    <string name="product_original_price_invalid">Giá trước khi giảm cần cao hơn giá bán và không quá 1 000 000 000</string>
+
+    <!-- Discount codes -->
+    <string name="discount">Giảm giá</string>
+    <string name="discount_code">Mã giảm giá</string>
+    <string name="discount_apply">Áp dụng</string>
+    <string name="discount_remove">Bỏ mã</string>
+    <string name="order_discount">Mã giảm giá %1$s</string>
+    <string name="error_discount_not_valid">Mã giảm giá không đúng, đã hết hạn hoặc hết lượt dùng</string>
+    <string name="error_discount_below_minimum">Tiền hàng chưa đủ mức tối thiểu của mã giảm giá này</string>
+
+    <!-- Discount codes for staff -->
+    <string name="admin_discounts">Mã giảm giá</string>
+    <string name="discounts_empty">Chưa có mã giảm giá nào</string>
+    <string name="discount_add">Thêm mã giảm giá</string>
+    <string name="discount_save">Tạo mã</string>
+    <string name="discount_saving">Đang tạo mã…</string>
+    <string name="discount_saved">Đã lưu mã giảm giá</string>
+    <string name="discount_kind_percent">Giảm theo phần trăm</string>
+    <string name="discount_kind_amount">Giảm một số tiền</string>
+    <string name="discount_value">Mức giảm (phần trăm hoặc đồng)</string>
+    <string name="discount_max_amount">Giảm nhiều nhất, đồng (nếu có)</string>
+    <string name="discount_min_subtotal">Tiền hàng ít nhất, đồng (nếu có)</string>
+    <string name="discount_starts_on">Từ ngày, ngày/tháng/năm (nếu có)</string>
+    <string name="discount_ends_on">Đến hết ngày, ngày/tháng/năm (nếu có)</string>
+    <string name="discount_max_uses">Số lượt dùng (nếu có)</string>
+    <string name="discount_code_stopped">%1$s (đang tắt)</string>
+    <string name="discount_percent_off">Giảm %1$d%%</string>
+    <string name="discount_percent_off_most">Giảm %1$d%%, nhiều nhất %2$s</string>
+    <string name="discount_amount_off">Giảm %1$s</string>
+    <string name="discount_minimum">Tiền hàng từ %1$s</string>
+    <string name="discount_from">Từ ngày %1$s</string>
+    <string name="discount_until">Đến hết ngày %1$s</string>
+    <string name="discount_between">Từ %1$s đến hết %2$s</string>
+    <string name="discount_used">Đã dùng: %1$d</string>
+    <string name="discount_used_of">Đã dùng: %1$d/%2$d</string>
+    <string name="discount_stop">Tắt</string>
+    <string name="discount_start">Bật</string>
+    <string name="discount_stopped">Đã tắt mã giảm giá</string>
+    <string name="discount_started">Đã bật mã giảm giá</string>
+    <string name="discount_invalid_code">Mã gồm 3–20 chữ không dấu, số hoặc dấu gạch</string>
+    <string name="discount_invalid_value">Mức giảm phải từ 1 đến 100 phần trăm, hoặc từ 1 đến 1 tỷ đồng</string>
+    <string name="discount_invalid_max_amount">Mức giảm nhiều nhất không hợp lệ</string>
+    <string name="discount_invalid_min_subtotal">Tiền hàng ít nhất không hợp lệ</string>
+    <string name="discount_invalid_start">Ngày bắt đầu không đúng, ví dụ 20/01/2027</string>
+    <string name="discount_invalid_end">Ngày kết thúc không đúng hoặc trước ngày bắt đầu</string>
+    <string name="discount_invalid_uses">Số lượt dùng phải từ 1 đến 1.000.000</string>
+    <string name="error_discount_exists">Mã giảm giá này đã có</string>
+
+    <!-- Suggestions below a product -->
+    <string name="related_title">Có thể bạn cũng thích</string>
+
+    <!-- Price and sale filters -->
+    <string name="filter_on_sale">Đang giảm giá</string>
+    <string name="price_filter_title">Khoảng giá</string>
+    <string name="price_filter">Giá: %1$s ▾</string>
+    <string name="price_any">Tất cả</string>
+    <string name="brand_filter_title">Hãng</string>
+    <string name="brand_filter">Hãng: %1$s ▾</string>
+    <string name="brand_any">Tất cả</string>
+    <string name="price_under_5">Dưới 5 triệu</string>
+    <string name="price_5_to_10">5 đến 10 triệu</string>
+    <string name="price_10_to_20">10 đến 20 triệu</string>
+    <string name="price_from_20">Từ 20 triệu</string>
+
+    <!-- Change of email -->
+    <string name="email_change">Đổi email</string>
+    <string name="email_change_reason">Email là tên đăng nhập của tài khoản.</string>
+    <string name="email_change_explained">Chúng tôi sẽ gửi một mã gồm 8 chữ số tới địa chỉ mới. Email cũ vẫn dùng được cho tới khi bạn nhập mã.</string>
+    <string name="email_new">Email mới</string>
+    <string name="email_code_sent">Mã đã được gửi tới %1$s. Mã dùng được trong 15 phút.</string>
+    <string name="email_changed">Đã đổi email. Lần sau hãy đăng nhập bằng địa chỉ mới.</string>
+
+    <!-- Blocked accounts -->
+    <string name="customer_blocked">%1$s (đã khóa)</string>
+    <string name="customer_block">Khóa</string>
+    <string name="customer_unblock">Mở khóa</string>
+    <string name="customer_block_title">Khóa tài khoản này?</string>
+    <string name="customer_block_detail">Khách sẽ bị đăng xuất và không đăng nhập lại được. Đơn đã đặt vẫn được giữ.</string>
+    <string name="customer_detail">Chi tiết khách hàng</string>
+    <string name="customer_email">Email</string>
+    <string name="customer_phone">Số điện thoại</string>
+    <string name="customer_order_count">Số đơn đã đặt, kể cả đơn hủy</string>
+    <string name="customer_total_spent">Đã mua, chỉ tính đơn hoàn thành</string>
+    <string name="customer_see_orders">Xem đơn của khách</string>
+    <string name="customer_block_account">Khóa tài khoản</string>
+    <string name="customer_unblock_account">Mở khóa tài khoản</string>
+    <string name="customer_unblock_detail">Tài khoản đang bị khóa. Mở khóa thì khách đăng nhập lại được.</string>
+    <string name="customer_now_blocked">Đã khóa tài khoản</string>
+    <string name="customer_now_unblocked">Đã mở khóa tài khoản</string>
+    <string name="error_account_blocked">Cửa hàng đã khóa tài khoản này</string>
+
+    <!-- Products kept from customers -->
+    <string name="product_hidden">%1$s (đang ẩn)</string>
+    <string name="product_hide">Ẩn khỏi cửa hàng</string>
+    <string name="filter_hidden">Chỉ máy đang ẩn</string>
+
+    <!-- Replies to reviews -->
+    <string name="admin_reviews">Đánh giá</string>
+    <string name="review_reply">Trả lời</string>
+    <string name="review_reply_edit">Sửa câu trả lời</string>
+    <string name="review_reply_shown">Cửa hàng trả lời: %1$s</string>
+    <string name="review_reply_title">Trả lời đánh giá</string>
+    <string name="review_reply_detail">Mọi khách xem sản phẩm đều đọc được câu trả lời này.</string>
+    <string name="review_reply_edit_detail">Để trống rồi xác nhận nếu muốn xóa câu trả lời.</string>
+    <string name="review_reply_hint">Nhập câu trả lời</string>
+    <string name="review_reply_missing">Vui lòng nhập câu trả lời</string>
+    <string name="review_reply_saved">Đã gửi câu trả lời</string>
+    <string name="review_reply_deleted">Đã xóa câu trả lời</string>
+    <string name="reviews_unanswered">Chỉ đánh giá chưa trả lời</string>
+    <string name="reviews_all_answered">Không còn đánh giá nào chờ trả lời</string>
+
+    <!-- Correcting where an order goes -->
+    <string name="delivery_edit">Sửa thông tin giao hàng</string>
+    <string name="delivery_change">Sửa</string>
+    <string name="delivery_recipient">Người nhận</string>
+    <string name="delivery_note">Ghi chú (nếu có)</string>
+    <string name="delivery_saving">Đang lưu…</string>
+    <string name="delivery_saved">Đã sửa thông tin giao hàng</string>
+
+    <!-- Cancelling an order without an account -->
+
+    <!-- Steps of an order, for staff -->
+    <string name="order_history">Lịch sử đơn hàng</string>
+    <string name="order_history_line">%1$s · %2$s</string>
+    <string name="order_history_by">%1$s · %2$s</string>
+    <string name="order_delivery_changed">Sửa thông tin giao hàng</string>
+    <string name="order_by_shop">Cửa hàng</string>
+    <string name="order_by_customer">Khách hàng</string>
+    <string name="order_by_guest">Khách không có tài khoản</string>
+
+    <!-- Versions of a phone -->
+    <string name="versions">Phiên bản</string>
+    <string name="version_choice">%1$s · %2$s</string>
+    <string name="product_model">Dòng máy (nếu có nhiều phiên bản)</string>
+    <string name="product_version">Tên phiên bản</string>
+    <string name="product_model_invalid">Nhập dòng máy, tối đa 100 ký tự</string>
+    <string name="product_version_invalid">Nhập tên phiên bản, tối đa 60 ký tự</string>
+
+    <!-- Stock alerts -->
+    <string name="stock_alert_ask">Báo tôi khi có hàng</string>
+    <string name="stock_alert_stop">Thôi báo khi có hàng</string>
+    <string name="stock_alert_set">Cửa hàng sẽ gửi email khi máy có hàng lại</string>
+    <string name="stock_alert_removed">Đã tắt báo có hàng</string>
+    <string name="error_in_stock">Máy vừa có hàng lại, bạn đặt được ngay</string>
+
+    <!-- Filters of the staff order list -->
+    <string name="sort_oldest">Cũ nhất</string>
+    <string name="sort_highest_total">Tổng tiền cao nhất</string>
+    <string name="order_period_title">Đặt trong khoảng</string>
+    <string name="order_period">Thời gian: %1$s ▾</string>
+    <string name="period_all">Tất cả</string>
+    <string name="period_today">Hôm nay</string>
+    <string name="period_7_days">7 ngày qua</string>
+    <string name="period_30_days">30 ngày qua</string>
+    <string name="order_buyer_title">Người đặt</string>
+    <string name="order_buyer">Khách: %1$s ▾</string>
+    <string name="buyer_anyone">Tất cả</string>
+    <string name="buyer_with_account">Có tài khoản</string>
+    <string name="buyer_guest">Không tài khoản</string>
+
+    <!-- Returns -->
+    <string name="return_title">Trả hàng</string>
+    <string name="return_request">Yêu cầu trả hàng</string>
+    <string name="return_request_detail">Mỗi đơn chỉ gửi yêu cầu được một lần và trả lại cả đơn. Bạn cho cửa hàng biết lý do nhé.</string>
+    <string name="return_accept">Nhận trả hàng</string>
+    <string name="return_accept_detail">Khách sẽ gửi máy về. Khi đã nhận máy và trả tiền, bạn quay lại đây để ghi nhận hoàn tiền.</string>
+    <string name="return_reject">Từ chối</string>
+    <string name="return_reject_detail">Khách sẽ đọc được lý do này.</string>
+    <string name="return_refund">Đã hoàn tiền</string>
+    <string name="return_restock_title">Máy trả về còn bán được không?</string>
+    <string name="return_restock_yes">Còn bán được, nhập lại kho</string>
+    <string name="return_restock_no">Không, để riêng</string>
+    <string name="return_refund_restock_detail">Ghi nhận đã nhận máy và đã trả tiền cho khách, đồng thời nhập máy lại kho? Ứng dụng không tự chuyển tiền.</string>
+    <string name="return_refund_detail">Ghi nhận đã nhận máy và đã trả tiền cho khách? Ứng dụng không tự chuyển tiền.</string>
+    <string name="return_requested">Đã gửi yêu cầu trả hàng</string>
+    <string name="return_accepted">Đã nhận yêu cầu trả hàng</string>
+    <string name="return_rejected">Đã từ chối trả hàng</string>
+    <string name="return_refunded">Đã ghi nhận hoàn tiền</string>
+    <string name="return_status_requested">Yêu cầu trả hàng</string>
+    <string name="return_status_accepted">Chờ khách gửi máy về</string>
+    <string name="return_status_rejected">Không nhận trả hàng</string>
+    <string name="return_status_refunded">Đã trả hàng, hoàn tiền</string>
+    <string name="return_reason">Lý do: %1$s</string>
+    <string name="error_return_not_possible">Đơn này không trả lại được nữa</string>
+    <string name="stats_returns_requested">Yêu cầu trả hàng chờ trả lời</string>
+    <string name="stats_returns_accepted">Trả hàng chờ hoàn tiền</string>
+    <string name="order_updating">Đang cập nhật đơn hàng…</string>
+
+    <!-- Sales report -->
+    <string name="sales_title">Báo cáo bán hàng</string>
+    <string name="sales_open">Xem theo tháng, năm</string>
+    <string name="sales_period">Khoảng thời gian</string>
+    <string name="sales_this_month">Tháng này</string>
+    <string name="sales_last_month">Tháng trước</string>
+    <string name="sales_last_90_days">90 ngày qua</string>
+    <string name="sales_this_year">Năm nay</string>
+    <string name="sales_last_year">Năm trước</string>
+    <string name="sales_range">Từ %1$s đến %2$s</string>
+    <string name="sales_orders">Số đơn thành công: %1$d</string>
+    <string name="sales_quantity">x %1$d</string>
+    <string name="sales_products">Bán chạy nhất</string>
+    <string name="sales_by_day">Theo ngày</string>
+    <string name="sales_by_month">Theo tháng</string>
+    <string name="export_orders">Lưu danh sách đơn đã đặt (CSV)</string>
+    <string name="export_loading">Đang lấy danh sách đơn…</string>
+    <string name="export_saved">Đã lưu. Tệp có tên, số điện thoại và địa chỉ của khách, hãy giữ cẩn thận.</string>
+    <string name="export_failed">Không lưu được tệp. Hãy thử lại.</string>
+    <string name="error_export_too_large">Quá nhiều đơn cho một tệp. Hãy chọn khoảng thời gian ngắn hơn.</string>
+
+    <!-- Editing a discount code -->
+    <string name="discount_edit">Sửa mã giảm giá</string>
+    <string name="discount_once">Mỗi tài khoản chỉ dùng cho một đơn (khách không đăng nhập không dùng được)</string>
+    <string name="discount_used_once_each">%1$s · mỗi tài khoản một lần</string>
+
+    <!-- What staff did to a product -->
+    <string name="product_history">Lịch sử thay đổi</string>
+    <string name="history_none">Chưa có thay đổi nào được ghi lại</string>
+    <string name="history_created">Thêm sản phẩm</string>
+    <string name="history_deleted">Xóa sản phẩm</string>
+    <string name="history_changed">Sửa sản phẩm</string>
+    <string name="history_change">%1$s: %2$s → %3$s</string>
+    <string name="history_replaced">%1$s: đã đổi</string>
+    <string name="history_empty">trống</string>
+    <string name="history_yes">có</string>
+    <string name="history_no">không</string>
+    <string name="history_original_price">Giá trước khi giảm</string>
+    <string name="history_hidden">Ẩn khỏi cửa hàng</string>
+    <string name="history_model">Dòng máy</string>
+
+    <!-- More ways to filter and sort -->
+    <string name="customers_blocked_only">Chỉ tài khoản bị khóa</string>
+    <string name="sort_top_rated">Đánh giá tốt nhất</string>
+
+    <!-- Two phones side by side -->
+    <string name="compare_title">So sánh điện thoại</string>
+    <string name="compare_open">So sánh với máy khác</string>
+    <string name="compare_choose_hint">Chọn máy muốn so sánh</string>
+    <string name="compare_same_phone">Đây là máy bạn đang xem. Hãy chọn máy khác.</string>
+    <string name="compare_choose_other">Chọn máy khác để so sánh</string>
+    <string name="compare_only_differences">Chỉ hiện chỗ khác nhau</string>
+    <string name="compare_different">%1$s, khác nhau</string>
+    <string name="compare_no_differences">Thông số của hai máy giống nhau.</string>
+    <string name="compare_no_specs">Cửa hàng chưa nhập thông số của hai máy này.</string>
+    <string name="chat_title">Hỗ trợ khách hàng</string>
+    <string name="admin_chats">Tin nhắn hỗ trợ</string>
+    <string name="chat_open_customer">Nhắn tin với khách</string>
+    <string name="chat_hint">Nhập tin nhắn</string>
+    <string name="chat_send">Gửi</string>
+    <string name="chat_you">Bạn</string>
+    <string name="chat_shop">Cửa hàng</string>
+    <string name="chat_customer">Khách</string>
+    <string name="chat_sent_by">%1$s, %2$s</string>
+    <string name="chat_shop_wrote">Cửa hàng: %1$s</string>
+    <string name="chat_unread_count">Chưa đọc: %1$d</string>
+    <string name="chat_empty">Bạn cần hỏi gì về máy hoặc đơn hàng? Hãy nhắn cho cửa hàng.</string>
+    <string name="chat_empty_staff">Khách này chưa có tin nhắn nào.</string>
+    <string name="chat_reconnecting">Mất kết nối, đang nối lại. Chạm để thử ngay.</string>
+    <string name="chat_behind">Có thể thiếu tin nhắn mới. Chạm để tải lại.</string>
+    <string name="chats_unread_only">Chỉ hiện tin chưa đọc</string>
+    <string name="chats_empty">Chưa có khách nào nhắn tin.</string>
+    <string name="chats_all_read">Không còn tin nhắn chưa đọc.</string>
+    <string name="view_cart">Xem giỏ</string>
+</resources>
