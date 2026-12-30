@@ -187,16 +187,17 @@ public class CheckoutViewModel extends SubmitViewModel {
                 new ResultCallback<Order>() {
                     @Override
                     public void onSuccess(Order result) {
-                        finish();
+                        // The answer goes first, so that the form never shows in between.
                         placed.setValue(result);
+                        finish();
                     }
 
                     @Override
                     public void onError(@NonNull AppError error) {
                         String code = error.detail("code");
                         if (error.is(AppError.IDEMPOTENCY_KEY_REUSED) && code != null) {
-                            finish();
                             earlierOrder.setValue(code);
+                            finish();
                             return;
                         }
                         fail(error);
