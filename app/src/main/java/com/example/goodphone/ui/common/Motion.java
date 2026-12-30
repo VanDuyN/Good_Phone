@@ -30,6 +30,8 @@ public final class Motion {
     private static final int POP_MS = 120;
     private static final int GLOW_MS = 220;
     private static final float POP_FROM = 0.96f;
+    /** The placeholder is gone by then; from nothing at all the photo would blink. */
+    private static final float PHOTO_FROM = 0.4f;
     private static final int OPAQUE = 255;
 
     private Motion() {
@@ -51,12 +53,12 @@ public final class Motion {
         }
         content.setVisibility(View.VISIBLE);
         if (isOnScreen(content)) {
-            fadeIn(content, REVEAL_MS);
+            fadeIn(content, 0f, REVEAL_MS);
         }
     }
 
     /** Takes a view away, quicker than it came. */
-    static void dismiss(@NonNull View view) {
+    public static void dismiss(@NonNull View view) {
         if (view.getVisibility() != View.VISIBLE || !isOnScreen(view)) {
             settle(view);
             view.setVisibility(View.GONE);
@@ -71,7 +73,7 @@ public final class Motion {
     /** Fades in a photo that had to be fetched. */
     static void showPhoto(@NonNull View photo) {
         if (isOn(photo.getContext())) {
-            fadeIn(photo, PHOTO_MS);
+            fadeIn(photo, PHOTO_FROM, PHOTO_MS);
         }
     }
 
@@ -136,9 +138,9 @@ public final class Motion {
                 on ? R.anim.screen_stay : 0).toBundle();
     }
 
-    private static void fadeIn(View view, int duration) {
+    private static void fadeIn(View view, float from, int duration) {
         view.animate().cancel();
-        view.setAlpha(0f);
+        view.setAlpha(from);
         view.animate().alpha(1f).setDuration(duration)
                 .setInterpolator(new DecelerateInterpolator());
     }
