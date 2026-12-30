@@ -859,6 +859,17 @@
    "totalPages": 1
   }
  },
+ "GET admin/customers/*": {
+  "id": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+  "email": "customer3@goodphone.test",
+  "firstName": "An",
+  "lastName": "Nguyen",
+  "phone": "0912345678",
+  "createdAt": "2026-12-29T20:24:32.964Z",
+  "orderCount": 1,
+  "totalSpent": 2030000,
+  "isBlocked": false
+ },
  "GET admin/orders": {
   "items": [
    {

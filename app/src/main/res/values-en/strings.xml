@@ -463,6 +463,15 @@
     <string name="customer_unblock">Unblock</string>
     <string name="customer_block_title">Block this account?</string>
     <string name="customer_block_detail">The customer is signed out and cannot sign in again. Orders already placed stay.</string>
+    <string name="customer_detail">Customer</string>
+    <string name="customer_email">Email</string>
+    <string name="customer_phone">Phone number</string>
+    <string name="customer_order_count">Orders placed, cancelled ones included</string>
+    <string name="customer_total_spent">Spent on completed orders</string>
+    <string name="customer_see_orders">See their orders</string>
+    <string name="customer_block_account">Block the account</string>
+    <string name="customer_unblock_account">Unblock the account</string>
+    <string name="customer_unblock_detail">This account is blocked. Unblock it to let the customer sign in again.</string>
     <string name="customer_now_blocked">Account blocked</string>
     <string name="customer_now_unblocked">Account unblocked</string>
     <string name="error_account_blocked">The shop has blocked this account</string>

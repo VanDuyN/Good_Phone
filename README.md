@@ -33,7 +33,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
   that time as a CSV file
 - Answer requests to send an order back and note the refund, which is paid outside the app
 - See who took each step of an order, and when
-- Look up customers, see the orders of each one, block an account
+- Look up customers, open one to see how to reach them, what they spent and their orders, block an account
 - See revenue, orders per status and products that are running out
 
 The app speaks Vietnamese and English and follows the language of the phone. Since Android 13 the system settings can also give it a language of its own.
