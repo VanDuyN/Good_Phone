@@ -77,15 +77,15 @@ public class CustomerDetailActivity extends AppCompatActivity {
                 ? R.string.customer_unblock_detail : R.string.customer_block_detail);
         binding.btnBlock.setText(customer.isBlocked
                 ? R.string.customer_unblock_account : R.string.customer_block_account);
-        binding.btnBlock.setOnClickListener(view -> toggleBlocked(customer));
+        binding.btnBlock.setOnClickListener(view -> askToBlock(customer));
     }
 
-    private void toggleBlocked(Customer customer) {
+    private void askToBlock(Customer customer) {
         if (customer.isBlocked) {
-            viewModel.toggleBlocked();
+            viewModel.setBlocked(false);
         } else {
             Dialogs.confirm(this, R.string.customer_block_title, R.string.customer_block_detail,
-                    R.string.customer_block, viewModel::toggleBlocked);
+                    R.string.customer_block, () -> viewModel.setBlocked(true));
         }
     }
 }

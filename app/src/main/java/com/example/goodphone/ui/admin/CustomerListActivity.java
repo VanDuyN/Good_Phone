@@ -45,7 +45,7 @@ public class CustomerListActivity extends AppCompatActivity {
 
             @Override
             public void onToggleBlocked(@NonNull Customer customer) {
-                toggleBlocked(customer);
+                askToBlock(customer);
             }
         });
         binding.titleBar.tvTitle.setText(R.string.admin_customers);
@@ -78,12 +78,12 @@ public class CustomerListActivity extends AppCompatActivity {
         viewModel.refresh();
     }
 
-    private void toggleBlocked(Customer customer) {
+    private void askToBlock(Customer customer) {
         if (customer.isBlocked) {
-            viewModel.toggleBlocked(customer);
+            viewModel.setBlocked(customer, false);
         } else {
             Dialogs.confirm(this, R.string.customer_block_title, R.string.customer_block_detail,
-                    R.string.customer_block, () -> viewModel.toggleBlocked(customer));
+                    R.string.customer_block, () -> viewModel.setBlocked(customer, true));
         }
     }
 

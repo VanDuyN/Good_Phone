@@ -51,16 +51,33 @@ public class CustomerDetailViewModelTest {
         assertEquals(12_020_000L, shown.totalSpent);
 
         backend.answer(200, CUSTOMER.replace("\"isBlocked\":false", "\"isBlocked\":true"));
-        detail.toggleBlocked();
+        detail.setBlocked(true);
         assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/block"));
         assertTrue(detail.customer().getValue().data.isBlocked);
         assertEquals(R.string.customer_now_blocked, (int) detail.message().getValue().take());
 
         backend.answer(200, CUSTOMER);
-        detail.toggleBlocked();
+        detail.setBlocked(false);
         assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/unblock"));
         assertFalse(detail.customer().getValue().data.isBlocked);
         assertEquals(R.string.customer_now_unblocked, (int) detail.message().getValue().take());
+    }
+
+    @Test
+    public void blocksAsConfirmedThoughTheCustomerChangedMeanwhile() throws Exception {
+        backend.answer(200, CUSTOMER);
+        CustomerDetailViewModel detail = open(new CustomerRepository(backend.api));
+        String blocked = CUSTOMER.replace("\"isBlocked\":false", "\"isBlocked\":true");
+        backend.answer(200, blocked);
+        detail.refresh();
+        assertTrue(detail.customer().getValue().data.isBlocked);
+        backend.request();
+        backend.request();
+
+        backend.answer(200, blocked);
+        detail.setBlocked(true);
+        assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/block"));
+        assertTrue(detail.customer().getValue().data.isBlocked);
     }
 
     @Test
@@ -68,7 +85,7 @@ public class CustomerDetailViewModelTest {
         backend.answerError(404, AppError.NOT_FOUND);
         CustomerDetailViewModel detail = open(new CustomerRepository(backend.api));
         assertEquals(AppError.NOT_FOUND, detail.customer().getValue().error.code);
-        detail.toggleBlocked();
+        detail.setBlocked(true);
         detail.refresh();
         assertEquals(1, backend.server.getRequestCount());
 
@@ -82,7 +99,7 @@ public class CustomerDetailViewModelTest {
         backend.answer(200, CUSTOMER);
         CustomerDetailViewModel detail = open(new CustomerRepository(backend.api));
         backend.answerError(404, AppError.NOT_FOUND);
-        detail.toggleBlocked();
+        detail.setBlocked(true);
         assertEquals(R.string.error_not_found, (int) detail.message().getValue().take());
         assertEquals(false, detail.busy().getValue());
 
@@ -107,7 +124,7 @@ public class CustomerDetailViewModelTest {
         answers.get(0).onSuccess(new Customer());
 
         detail.refresh();
-        detail.toggleBlocked();
+        detail.setBlocked(true);
         answers.get(1).onSuccess(new Customer());
 
         assertSame(blocked, detail.customer().getValue().data);

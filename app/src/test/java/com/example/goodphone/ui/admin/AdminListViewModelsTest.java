@@ -148,14 +148,14 @@ public class AdminListViewModelsTest {
         customer.id = "c1";
         backend.answer(200, "{\"id\":\"c1\",\"isBlocked\":true}");
         backend.answer(200, NOTHING);
-        customers.toggleBlocked(customer);
+        customers.setBlocked(customer, true);
         assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/block"));
         assertEquals(R.string.customer_now_blocked, (int) customers.message().getValue().take());
         assertTrue(backend.request().getPath().contains("/admin/customers?"));
 
         customer.isBlocked = true;
         backend.answerError(404, AppError.NOT_FOUND);
-        customers.toggleBlocked(customer);
+        customers.setBlocked(customer, false);
         assertTrue(backend.request().getPath().endsWith("/admin/customers/c1/unblock"));
         assertEquals(R.string.error_not_found, (int) customers.message().getValue().take());
     }
