@@ -11,9 +11,11 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
@@ -422,6 +424,21 @@ public class ScreenFlowTest {
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertTrue(shownDuringAction[0]);
         assertFalse(dialog.isShowing());
+    }
+
+    /** The screen behind takes no taps until the closing one is gone. */
+    @Test
+    public void goingBackIsQuick() {
+        open(new Intent(app(), LoginActivity.class));
+        TypedArray style = screen.get().obtainStyledAttributes(
+                screen.get().getWindow().getAttributes().windowAnimations,
+                new int[]{android.R.attr.activityCloseEnterAnimation,
+                        android.R.attr.activityCloseExitAnimation});
+        for (int i = 0; i < 2; i++) {
+            assertTrue(AnimationUtils.loadAnimation(screen.get(), style.getResourceId(i, 0))
+                    .getDuration() <= 180);
+        }
+        style.recycle();
     }
 
     /** A new task gets an empty starting window: a white moment after the splash screen. */
