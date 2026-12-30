@@ -44,11 +44,16 @@ public class StateView extends LinearLayout {
     }
 
     public void hide() {
-        setVisibility(GONE);
+        if (binding.stateProgress.getVisibility() == VISIBLE) {
+            Motion.dismiss(this);
+        } else {
+            setVisibility(GONE);
+        }
     }
 
     private void show(boolean loading, @StringRes int text, @StringRes int actionLabel,
                       @Nullable Runnable run) {
+        Motion.settle(this);
         setVisibility(VISIBLE);
         binding.stateProgress.setVisibility(loading ? View.VISIBLE : View.GONE);
         binding.stateMessage.setVisibility(loading ? View.GONE : View.VISIBLE);

@@ -132,6 +132,11 @@ public final class Navigator {
         }
     }
 
+    /** The cart over the product that was just added, so that "back" returns to it. */
+    public static void openCart(@NonNull Context from) {
+        from.startActivity(intent(from, CartActivity.class));
+    }
+
     public static void openBrand(@NonNull Context from, @NonNull String brand) {
         from.startActivity(intent(from, ProductListActivity.class)
                 .putExtra(ProductListViewModel.ARG_BRAND, brand));
@@ -144,7 +149,7 @@ public final class Navigator {
 
     public static void openProduct(@NonNull Context from, @NonNull String productId) {
         from.startActivity(intent(from, ProductDetailActivity.class)
-                .putExtra(ProductDetailViewModel.ARG_ID, productId));
+                .putExtra(ProductDetailViewModel.ARG_ID, productId), Motion.fadeToScreen(from));
     }
 
     /** Shows another version in place of this one, so that "back" leaves the phone. */

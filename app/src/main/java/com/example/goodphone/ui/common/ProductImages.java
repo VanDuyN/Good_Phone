@@ -5,6 +5,7 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.bumptech.glide.GenericTransitionOptions;
 import com.bumptech.glide.Glide;
 import com.example.goodphone.BuildConfig;
 import com.example.goodphone.R;
@@ -16,6 +17,7 @@ public final class ProductImages {
 
     /** @param path path given by the API, or null when the product has no photo */
     public static void load(@NonNull ImageView view, @Nullable String path) {
+        Motion.settle(view);
         if (path == null) {
             Glide.with(view).clear(view);
             view.setImageResource(R.drawable.product_placeholder);
@@ -25,6 +27,8 @@ public final class ProductImages {
                 .load(url(BuildConfig.API_BASE_URL, path))
                 .placeholder(R.drawable.product_placeholder)
                 .error(R.drawable.product_placeholder)
+                // Glide skips this for photos that are still in memory.
+                .transition(GenericTransitionOptions.with(Motion::showPhoto))
                 .into(view);
     }
 
