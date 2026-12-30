@@ -90,8 +90,25 @@ public final class Navigator {
 
     /** The first screen for this user, with nothing behind it. A null user is a guest. */
     public static void start(@NonNull Activity from, @Nullable User user) {
-        from.startActivity(intent(from, user != null && user.isAdmin()
-                ? AdminHomeActivity.class : HomeActivity.class).addFlags(NEW_START));
+        from.startActivity(firstScreen(from, user).addFlags(NEW_START));
+    }
+
+    /**
+     * The first screen, fading in over the splash screen, which stays until then. As a new task it
+     * would get an empty starting window from the system: a white moment between the two.
+     */
+    public static void startAfterSplash(@NonNull Activity splash, @Nullable User user) {
+        if (!splash.isTaskRoot()) {
+            start(splash, user);
+            return;
+        }
+        splash.startActivity(firstScreen(splash, user), Motion.fadeToScreen(splash));
+        splash.finish();
+    }
+
+    private static Intent firstScreen(Activity from, @Nullable User user) {
+        return intent(from, user != null && user.isAdmin()
+                ? AdminHomeActivity.class : HomeActivity.class);
     }
 
     public static void openLogin(@NonNull Context from) {
