@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.ProductSummary;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.databinding.ActivityHomeBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
@@ -21,8 +22,8 @@ import com.example.goodphone.ui.common.UiState;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
-import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /** Start screen of the shop: one horizontal section per brand. */
@@ -32,6 +33,8 @@ public class HomeActivity extends AppCompatActivity {
     private static final int ROWS = 2;
 
     private final Map<String, ProductAdapter> adapters = new HashMap<>();
+    /** The heading and the list of each section, which come and go together. */
+    private final Map<String, View[]> groups = new HashMap<>();
     private HomeViewModel viewModel;
     private boolean started;
 
@@ -75,6 +78,7 @@ public class HomeActivity extends AppCompatActivity {
     private void bindSection(String key, RecyclerView list, View viewAll) {
         ProductAdapter adapter = new ProductAdapter(product -> Navigator.openProduct(this, product.id));
         adapters.put(key, adapter);
+        groups.put(key, new View[]{(View) viewAll.getParent(), list});
         list.setLayoutManager(
                 new GridLayoutManager(this, ROWS, GridLayoutManager.HORIZONTAL, false));
         list.setAdapter(adapter);
@@ -108,15 +112,28 @@ public class HomeActivity extends AppCompatActivity {
             binding.homeState.showError(sections.error, viewModel::load);
         } else {
             binding.homeState.hide();
-            for (ProductAdapter adapter : adapters.values()) {
-                adapter.submitList(Collections.emptyList());
+            fill(sections.data);
+        }
+    }
+
+    /** Lists keep their products until the new ones replace them; empty sections are left out. */
+    private void fill(HomeSections loaded) {
+        Map<String, List<ProductSummary>> items = new HashMap<>();
+        for (HomeSections.Section section : loaded.sections) {
+            items.put(section.key, section.items);
+        }
+        boolean anything = false;
+        for (Map.Entry<String, ProductAdapter> entry : adapters.entrySet()) {
+            List<ProductSummary> shown = items.get(entry.getKey());
+            boolean filled = shown != null && !shown.isEmpty();
+            anything |= filled;
+            entry.getValue().submitList(shown);
+            for (View view : groups.get(entry.getKey())) {
+                view.setVisibility(filled ? View.VISIBLE : View.GONE);
             }
-            for (HomeSections.Section section : sections.data.sections) {
-                ProductAdapter adapter = adapters.get(section.key);
-                if (adapter != null) {
-                    adapter.submitList(section.items);
-                }
-            }
+        }
+        if (!anything) {
+            binding.homeState.showEmpty(R.string.no_products);
         }
     }
 }

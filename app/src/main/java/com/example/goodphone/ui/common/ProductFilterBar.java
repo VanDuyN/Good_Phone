@@ -44,7 +44,8 @@ public final class ProductFilterBar {
         this.list = list;
     }
 
-    public static void bind(@NonNull LifecycleOwner owner, @NonNull ViewProductFiltersBinding views,
+    @NonNull
+    public static ProductFilterBar bind(@NonNull LifecycleOwner owner, @NonNull ViewProductFiltersBinding views,
                             @NonNull Filtered list, @NonNull Sort... sorts) {
         ProductFilterBar bar = new ProductFilterBar(views, list);
         bar.showChosen();
@@ -70,6 +71,15 @@ public final class ProductFilterBar {
                 (button, checked) -> list.filter(list.query().withInStockOnly(checked)));
         views.cbOnSale.setOnCheckedChangeListener(
                 (button, checked) -> list.filter(list.query().withOnSaleOnly(checked)));
+        return bar;
+    }
+
+    /** Shows another query. The list loads once: the boxes then ask for what it already has. */
+    public void apply(@NonNull ProductQuery query) {
+        list.filter(query);
+        views.cbInStock.setChecked(query.inStockOnly);
+        views.cbOnSale.setChecked(query.onSaleOnly);
+        showChosen();
     }
 
     /** Adds the row for staff, who also see products that are not on sale for now. */

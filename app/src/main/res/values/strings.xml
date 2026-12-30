@@ -48,6 +48,8 @@
 
     <!-- Products -->
     <string name="no_products">Không tìm thấy sản phẩm nào</string>
+    <string name="no_filtered_products">Không có máy nào khớp bộ lọc</string>
+    <string name="filters_clear">Bỏ bộ lọc</string>
     <string name="rating_value">%1$.1f</string>
     <string name="rating_out_of_five">%1$.1f/5</string>
     <string name="not_rated">Chưa có đánh giá</string>

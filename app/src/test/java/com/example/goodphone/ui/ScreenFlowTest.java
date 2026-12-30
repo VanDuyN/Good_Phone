@@ -12,6 +12,7 @@ import android.content.Intent;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CompoundButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -117,6 +118,23 @@ public class ScreenFlowTest {
         assertNull(nextScreen());
         assertFalse(screen.get().isFinishing());
         assertNull(backend.store.stored);
+        assertShows(R.id.tv_login_error, app().getString(R.string.error_invalid_credentials));
+
+        type(R.id.edtPassLogin, "correct horse 1");
+        assertGone(R.id.tv_login_error);
+    }
+
+    @Test
+    public void aMistypedEmailIsPointedOutUnderItsField() {
+        open(new Intent(app(), LoginActivity.class));
+        type(R.id.edtEmailLogin, "an@");
+        type(R.id.edtPassLogin, "correct horse 1");
+        tap(R.id.btnLogin);
+
+        assertTrue(sent("POST auth/login").isEmpty());
+        assertShows(R.id.tv_email_error, app().getString(R.string.invalid_email));
+        assertGone(R.id.tv_password_error);
+        assertGone(R.id.tv_login_error);
     }
 
     @Test
@@ -143,6 +161,9 @@ public class ScreenFlowTest {
                 .putExtra(ProductDetailViewModel.ARG_ID, ID));
         TextView button = screen.get().findViewById(R.id.btn_stock_alert);
         assertEquals(View.VISIBLE, button.getVisibility());
+        assertFalse(screen.get().findViewById(R.id.btn_Buy_Now).isEnabled());
+        assertFalse(screen.get().findViewById(R.id.btn_Add_Cart).isEnabled());
+        assertShows(R.id.btn_Buy_Now, app().getString(R.string.out_of_stock));
 
         tap(R.id.btn_stock_alert);
         assertEquals(1, sent("PUT me/stock-alerts/*").size());
@@ -206,6 +227,23 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void anEmptyFilterResultOffersToClearTheFilters() {
+        String everything = backend.answerTo("GET products");
+        open(new Intent(app(), ProductListActivity.class));
+        CompoundButton inStock = screen.get().findViewById(R.id.cb_in_stock);
+        backend.answer("GET products", "{\"items\":[],\"nextCursor\":null}");
+        tap(inStock);
+        assertShows(R.id.state_message, app().getString(R.string.no_filtered_products));
+
+        backend.answer("GET products", everything);
+        int before = backend.requests().size();
+        tap(R.id.state_action);
+        assertFalse(inStock.isChecked());
+        assertEquals("the list loads once", before + 1, backend.requests().size());
+        assertGone(R.id.product_list_state);
+    }
+
+    @Test
     public void comparesAPhoneWithOnePickedFromTheList() {
         open(new Intent(app(), ProductDetailActivity.class)
                 .putExtra(ProductDetailViewModel.ARG_ID, ID));
@@ -241,10 +279,12 @@ public class ScreenFlowTest {
     public void checksOutTheTickedLines() {
         backend.signIn("customer");
         open(new Intent(app(), CartActivity.class));
-        tap(R.id.btn_Oder_Cart);
-        assertNull("nothing is ticked yet", nextScreen());
+        assertFalse("nothing is ticked yet",
+                screen.get().findViewById(R.id.btn_Oder_Cart).isEnabled());
+        assertShows(R.id.tv_cart_reason, app().getString(R.string.cart_nothing_selected));
 
         tap(row(R.id.rcv_Cart, 0).findViewById(R.id.radio_item_cart));
+        assertGone(R.id.tv_cart_reason);
         tap(R.id.btn_Oder_Cart);
         assertEquals(CheckoutActivity.class.getName(), nextScreen());
     }
@@ -258,6 +298,9 @@ public class ScreenFlowTest {
                 .putExtra(CheckoutViewModel.ARG_QUANTITY, 1));
         tap(R.id.btn_Oder_Payment);
         assertTrue(sent("POST orders ").isEmpty());
+        TextView total = screen.get().findViewById(R.id.pricePayment);
+        TextView detail = ShadowDialog.getLatestDialog().findViewById(R.id.tv_Detail_Confirm);
+        assertTrue(detail.getText().toString().contains(total.getText()));
 
         tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
         assertEquals(1, sent("POST orders ").size());
@@ -561,6 +604,16 @@ public class ScreenFlowTest {
 
     private View row(int list, int position) {
         return ((RecyclerView) screen.get().findViewById(list)).getChildAt(position);
+    }
+
+    private void assertShows(int view, String text) {
+        TextView shown = screen.get().findViewById(view);
+        assertTrue(shown.isShown());
+        assertEquals(text, shown.getText().toString());
+    }
+
+    private void assertGone(int view) {
+        assertEquals(View.GONE, screen.get().findViewById(view).getVisibility());
     }
 
     private String nextScreen() {

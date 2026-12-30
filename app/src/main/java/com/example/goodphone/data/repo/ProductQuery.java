@@ -104,6 +104,13 @@ public final class ProductQuery {
         return new ProductQuery(text, brand, sort, price, inStockOnly, onSaleOnly, only);
     }
 
+    /** Keeps the text and the order, and goes back to the brand the list was opened with. */
+    @NonNull
+    public ProductQuery withoutFilters(@Nullable String openedWith) {
+        return withBrand(openedWith).withPrice(Price.ANY).withInStockOnly(false)
+                .withOnSaleOnly(false).withHiddenOnly(false);
+    }
+
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof ProductQuery)) {
