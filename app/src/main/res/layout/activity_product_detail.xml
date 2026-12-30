@@ -37,13 +37,16 @@
             android:textSize="@dimen/text_14"
             android:visibility="gone" />
 
-        <ImageView
+        <ImageButton
             android:id="@+id/img_return"
-            android:layout_margin="@dimen/space_25"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:src="@drawable/ic_back_left"
-            android:contentDescription="@string/back" />
+            android:layout_margin="@dimen/space_16"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="@dimen/space_12"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_back_left" />
 
         <ImageView
             android:id="@+id/btn_favourite"
