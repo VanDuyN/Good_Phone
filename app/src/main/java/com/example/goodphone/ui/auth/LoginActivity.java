@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.User;
+import com.example.goodphone.domain.Validators;
 import com.example.goodphone.databinding.ActivityLoginBinding;
 import com.example.goodphone.ui.common.BusyDialog;
 import com.example.goodphone.ui.common.Navigator;
@@ -38,8 +39,13 @@ public class LoginActivity extends AppCompatActivity {
             clearErrors();
             viewModel.login(email.getText().toString(), password.getText().toString());
         });
-        clearErrorsWhenEdited(email);
-        clearErrorsWhenEdited(password);
+        clearWhenEdited(email, binding.tvEmailError);
+        clearWhenEdited(password, binding.tvPasswordError);
+        email.setOnFocusChangeListener((view, focused) -> {
+            if (!focused) {
+                checkEmail();
+            }
+        });
         binding.forgotPassword.setOnClickListener(view -> Navigator.openPasswordReset(this));
         binding.registerNow.setOnClickListener(view ->
                 Navigator.openRegister(this));
@@ -70,6 +76,15 @@ public class LoginActivity extends AppCompatActivity {
         }
     }
 
+    /** Speaks up once the field is left; an empty one is only refused by the button. */
+    private void checkEmail() {
+        String typed = binding.edtEmailLogin.getText().toString();
+        if (!typed.trim().isEmpty() && !Validators.isEmail(typed)) {
+            show(binding.tvEmailError, R.string.invalid_email);
+            binding.edtEmailLogin.setActivated(true);
+        }
+    }
+
     private void refuse(EditText field, TextView reason, @StringRes int text) {
         show(reason, text);
         field.setActivated(true);
@@ -89,7 +104,8 @@ public class LoginActivity extends AppCompatActivity {
         binding.tvLoginError.setVisibility(View.GONE);
     }
 
-    private void clearErrorsWhenEdited(EditText field) {
+    /** What is wrong with the other field stays wrong. */
+    private void clearWhenEdited(EditText field, TextView reason) {
         field.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence text, int start, int count, int after) {
@@ -98,7 +114,9 @@ public class LoginActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence text, int start, int before, int count) {
-                clearErrors();
+                field.setActivated(false);
+                reason.setVisibility(View.GONE);
+                binding.tvLoginError.setVisibility(View.GONE);
             }
 
             @Override
