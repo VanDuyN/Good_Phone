@@ -4,17 +4,27 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import com.example.goodphone.data.api.ApiServerRule;
+import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Requests;
 import com.example.goodphone.data.model.User;
 import com.example.goodphone.data.result.AppError;
 
 import okhttp3.mockwebserver.RecordedRequest;
+
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
+import org.mockito.ArgumentCaptor;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class AuthRepositoryTest {
     @Rule
@@ -91,6 +101,30 @@ public class AuthRepositoryTest {
         assertEquals("{\"firstName\":\"Binh\"}", request.getBody().readUtf8());
         assertEquals("Binh", backend.sessions.user().firstName);
         assertEquals("access-1", backend.sessions.current().accessToken);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    public void aProfileReadBeforeAChangeDoesNotUndoIt() {
+        backend.signIn("customer");
+        ApiService api = mock(ApiService.class);
+        Call<User> read = mock(Call.class);
+        when(api.me()).thenReturn(read);
+        User changed = new User();
+        changed.id = backend.sessions.user().id;
+        changed.firstName = "Binh";
+        User old = new User();
+        old.id = changed.id;
+        old.firstName = "An";
+
+        new AuthRepository(api, backend.sessions).refreshProfile(callback);
+        backend.sessions.updateUser(changed);
+        ArgumentCaptor<Callback<User>> answer = ArgumentCaptor.forClass(Callback.class);
+        verify(read).enqueue(answer.capture());
+        answer.getValue().onResponse(read, Response.success(old));
+
+        assertEquals("Binh", backend.sessions.user().firstName);
+        assertEquals("Binh", callback.result.firstName);
     }
 
     @Test

@@ -54,9 +54,29 @@ public class AuthRepository {
         }
     }
 
-    /** Reads the account again, because its name or role may have changed on the server. */
+    /**
+     * Reads the account again, because its name or role may have changed on the server. When the
+     * stored account changed while waiting, that newer one is kept and handed to the callback.
+     */
     public void refreshProfile(@NonNull ResultCallback<User> callback) {
-        ApiCall.enqueue(api.me(), storeUser(callback));
+        User before = sessions.user();
+        ResultCallback<User> store = storeUser(callback);
+        ApiCall.enqueue(api.me(), new ResultCallback<User>() {
+            @Override
+            public void onSuccess(User user) {
+                User stored = sessions.user();
+                if (stored == null || stored == before) {
+                    store.onSuccess(user);
+                } else {
+                    callback.onSuccess(stored);
+                }
+            }
+
+            @Override
+            public void onError(@NonNull AppError error) {
+                callback.onError(error);
+            }
+        });
     }
 
     public void updateProfile(@NonNull Requests.UpdateProfile changes,
