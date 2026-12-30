@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Activated: the value was refused and the reason is shown under the field. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners android:radius="5dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/error" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners android:radius="5dp" />
+            <stroke
+                android:width="2dp"
+                android:color="@color/brand_action" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/white" />
+            <corners android:radius="5dp" />
+            <stroke
+                android:width="1dp"
+                android:color="@color/control_border" />
+        </shape>
+    </item>
+</selector>

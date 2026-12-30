@@ -1,9 +1,13 @@
 package com.example.goodphone.ui.auth;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
-import android.widget.Toast;
+import android.widget.TextView;
 
+import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
@@ -30,8 +34,12 @@ public class LoginActivity extends AppCompatActivity {
 
         EditText email = binding.edtEmailLogin;
         EditText password = binding.edtPassLogin;
-        binding.btnLogin.setOnClickListener(view ->
-                viewModel.login(email.getText().toString(), password.getText().toString()));
+        binding.btnLogin.setOnClickListener(view -> {
+            clearErrors();
+            viewModel.login(email.getText().toString(), password.getText().toString());
+        });
+        clearErrorsWhenEdited(email);
+        clearErrorsWhenEdited(password);
         binding.forgotPassword.setOnClickListener(view -> Navigator.openPasswordReset(this));
         binding.registerNow.setOnClickListener(view ->
                 Navigator.openRegister(this));
@@ -40,13 +48,62 @@ public class LoginActivity extends AppCompatActivity {
         viewModel.message().observe(this, event -> {
             Integer text = event.take();
             if (text != null) {
-                Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+                showError(text);
             }
         });
         viewModel.signedIn().observe(this, event -> {
             User user = event.take();
             if (user != null) {
                 Navigator.start(this, user);
+            }
+        });
+    }
+
+    /** Shows what is wrong next to the field it is about, or above the button. */
+    private void showError(@StringRes int text) {
+        if (text == R.string.invalid_email) {
+            refuse(binding.edtEmailLogin, binding.tvEmailError, text);
+        } else if (text == R.string.invalid_password) {
+            refuse(binding.edtPassLogin, binding.tvPasswordError, text);
+        } else {
+            show(binding.tvLoginError, text);
+        }
+    }
+
+    private void refuse(EditText field, TextView reason, @StringRes int text) {
+        show(reason, text);
+        field.setActivated(true);
+        field.requestFocus();
+    }
+
+    private void show(TextView reason, @StringRes int text) {
+        reason.setText(text);
+        reason.setVisibility(View.VISIBLE);
+    }
+
+    private void clearErrors() {
+        binding.edtEmailLogin.setActivated(false);
+        binding.edtPassLogin.setActivated(false);
+        binding.tvEmailError.setVisibility(View.GONE);
+        binding.tvPasswordError.setVisibility(View.GONE);
+        binding.tvLoginError.setVisibility(View.GONE);
+    }
+
+    private void clearErrorsWhenEdited(EditText field) {
+        field.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence text, int start, int count, int after) {
+                // Only what is typed matters.
+            }
+
+            @Override
+            public void onTextChanged(CharSequence text, int start, int before, int count) {
+                clearErrors();
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                // Only what is typed matters.
             }
         });
     }
