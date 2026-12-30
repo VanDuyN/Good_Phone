@@ -53,12 +53,12 @@ public class CustomerListViewModel extends PagedViewModel<Customer> {
         }
     }
 
-    /** Closes the account, or opens a closed one again. */
-    public void toggleBlocked(@NonNull Customer customer) {
+    /** Closes the account, or opens a closed one again: the caller says which. */
+    public void setBlocked(@NonNull Customer customer, boolean blocked) {
         if (!begin()) {
             return;
         }
-        customers.setBlocked(customer.id, !customer.isBlocked, new ResultCallback<Customer>() {
+        customers.setBlocked(customer.id, blocked, new ResultCallback<Customer>() {
             @Override
             public void onSuccess(Customer changed) {
                 finish();

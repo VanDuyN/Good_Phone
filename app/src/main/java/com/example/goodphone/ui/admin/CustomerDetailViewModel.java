@@ -76,14 +76,16 @@ public class CustomerDetailViewModel extends SubmitViewModel {
         });
     }
 
-    /** Closes the account, or opens a closed one again. */
-    public void toggleBlocked() {
-        Customer before = shown();
-        if (before == null || !begin()) {
+    /**
+     * Closes the account, or opens a closed one again. The caller says which, as the customer on
+     * the screen may have changed since the question was asked.
+     */
+    public void setBlocked(boolean blocked) {
+        if (shown() == null || !begin()) {
             return;
         }
         version++;
-        customers.setBlocked(id(), !before.isBlocked, new ResultCallback<Customer>() {
+        customers.setBlocked(id(), blocked, new ResultCallback<Customer>() {
             @Override
             public void onSuccess(Customer changed) {
                 finish();

@@ -283,6 +283,29 @@ public class ScreenFlowTest {
     }
 
     @Test
+    public void confirmingABlockNeverUnblocksACustomerBlockedMeanwhile() {
+        backend.signIn("admin");
+        JsonObject customer = JsonParser.parseString(backend.answerTo("GET admin/customers/*"))
+                .getAsJsonObject();
+        open(new Intent(app(), CustomerDetailActivity.class)
+                .putExtra(CustomerDetailViewModel.ARG_ID, ID));
+        tap(R.id.btn_block);
+        Dialog question = ShadowDialog.getLatestDialog();
+
+        customer.addProperty("isBlocked", true);
+        backend.answer("GET admin/customers/*", customer.toString());
+        backend.answer("POST admin/customers/*/block", customer.toString());
+        screen.pause().stop().restart().start().resume();
+        idle();
+        assertEquals(app().getString(R.string.customer_unblock_account),
+                ((TextView) screen.get().findViewById(R.id.btn_block)).getText().toString());
+
+        tap(question.findViewById(R.id.btn_Confirm));
+        assertEquals(1, sent("POST admin/customers/*/block").size());
+        assertTrue(sent("POST admin/customers/*/unblock").isEmpty());
+    }
+
+    @Test
     public void staffMustGiveAReasonToCancel() {
         backend.signIn("admin");
         open(new Intent(app(), AdminOrdersActivity.class));
