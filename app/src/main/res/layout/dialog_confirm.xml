@@ -42,13 +42,54 @@
             android:layout_marginTop="@dimen/space_2"
             android:layout_marginEnd="@dimen/space_16"
             android:layout_marginBottom="@dimen/space_2"
-            android:background="@drawable/line_grey_light"
+            android:background="@drawable/bg_form_field"
             android:hint="@string/cancel_reason_hint"
             android:padding="@dimen/space_10"
             android:textSize="@dimen/text_20"
             android:inputType="textMultiLine|textCapSentences"
-            android:maxLines="6"
+            android:maxLines="4"
+            android:textColor="@color/black_900"
+            android:textColorHint="@color/black_600"
             android:importantForAutofill="no" />
+
+        <LinearLayout
+            android:id="@+id/row_confirm_help"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/edt_Confirm"
+            android:layout_marginStart="@dimen/space_16"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_marginEnd="@dimen/space_16"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_confirm_help"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textColor="@color/black_700"
+                android:textSize="@dimen/text_14"
+                android:text="@string/cancel_reason_help" />
+
+            <TextView
+                android:id="@+id/tv_confirm_error"
+                style="@style/Widget.GoodPhone.FormError"
+                android:layout_width="0dp"
+                android:layout_marginTop="0dp"
+                android:layout_weight="1"
+                android:text="@string/cancel_reason_invalid" />
+
+            <TextView
+                android:id="@+id/tv_confirm_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_8"
+                android:textColor="@color/black_700"
+                android:textSize="@dimen/text_14"
+                tools:text="0/500" />
+        </LinearLayout>
 
     </RelativeLayout>
     <LinearLayout
