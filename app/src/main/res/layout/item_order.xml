@@ -111,34 +111,34 @@
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="match_parent"
-            android:minHeight="35dp"
+            android:minHeight="48dp"
             android:layout_marginEnd="@dimen/space_5"
-            android:background="@drawable/line_grey_light"
+            android:background="@drawable/bg_action_outline"
             android:text="@string/order_details"
-            android:textColor="@color/black_600"
+            android:textColor="@color/action_outline_text"
             android:textAllCaps="false" />
         <Button
             android:id="@+id/btn_order_cancel"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="match_parent"
-            android:minHeight="35dp"
+            android:minHeight="48dp"
             android:layout_marginStart="@dimen/space_5"
             android:layout_marginEnd="@dimen/space_5"
-            android:background="@drawable/bg_line_green"
+            android:background="@drawable/bg_action_outline"
             android:text="@string/order_cancel"
             android:textAllCaps="false"
-            android:textColor="@color/brand_action" />
+            android:textColor="@color/action_outline_text" />
         <Button
             android:id="@+id/btn_order_proceed"
             android:layout_width="0dp"
             android:layout_weight="1"
             android:layout_height="match_parent"
-            android:minHeight="35dp"
+            android:minHeight="48dp"
             android:layout_marginStart="@dimen/space_5"
-            android:background="@drawable/bg_line_green"
+            android:background="@drawable/bg_action_outline"
             android:text="@string/order_received"
-            android:textColor="@color/brand_action"
+            android:textColor="@color/action_outline_text"
             android:textAllCaps="false" />
     </LinearLayout>
 </RelativeLayout>

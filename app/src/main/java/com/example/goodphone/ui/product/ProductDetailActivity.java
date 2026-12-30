@@ -26,6 +26,8 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 @AndroidEntryPoint
 public class ProductDetailActivity extends AppCompatActivity {
+    private static final float UNAVAILABLE_ALPHA = 0.5f;
+
     private ActivityProductDetailBinding binding;
     private ProductDetailViewModel viewModel;
     private StockAlertViewModel stockAlert;
@@ -156,7 +158,7 @@ public class ProductDetailActivity extends AppCompatActivity {
 
     private void show(UiState<Product> loaded) {
         product = loaded.data;
-        binding.productContent.setVisibility(product == null ? View.GONE : View.VISIBLE);
+        binding.productPage.setVisibility(product == null ? View.GONE : View.VISIBLE);
         if (loaded.isLoading()) {
             binding.productState.showLoading();
         } else if (loaded.error != null) {
@@ -185,6 +187,7 @@ public class ProductDetailActivity extends AppCompatActivity {
                 : getString(R.string.not_rated));
         binding.tvQuantity.setText(shown.isInStock()
                 ? getString(R.string.stock_left, shown.stock) : getString(R.string.out_of_stock));
+        allowBuying(shown.isInStock());
         binding.btnStockAlert.setVisibility(shown.isInStock() ? View.GONE : View.VISIBLE);
         if (!shown.isInStock()) {
             stockAlert.load();
@@ -198,6 +201,13 @@ public class ProductDetailActivity extends AppCompatActivity {
         binding.tvFrontCamera.setText(SpecsDialog.orDash(specs.frontCamera));
         binding.tvRom.setText(SpecsDialog.orDash(specs.rom));
         binding.tvChipset.setText(SpecsDialog.orDash(specs.chipset));
+    }
+
+    private void allowBuying(boolean inStock) {
+        binding.btnBuyNow.setEnabled(inStock);
+        binding.btnBuyNow.setText(inStock ? R.string.product_buy_now : R.string.out_of_stock);
+        binding.btnAddCart.setEnabled(inStock);
+        binding.btnAddCart.setAlpha(inStock ? 1f : UNAVAILABLE_ALPHA);
     }
 
     private static ProductSpecs specsOf(Product product) {

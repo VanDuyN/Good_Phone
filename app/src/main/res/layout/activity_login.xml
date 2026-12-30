@@ -42,144 +42,125 @@
         tools:ignore="MissingConstraints"
         android:contentDescription="@null" />
 
-    <LinearLayout
-        android:id="@+id/linearLayout2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_32"
-        android:layout_marginEnd="@dimen/space_30"
-        android:orientation="vertical"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/imageView2"
-        tools:ignore="MissingConstraints">
-
-        <TextView
-            android:id="@+id/textView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_50"
-            android:text="@string/sign_in"
-            android:textSize="@dimen/text_50"
-            android:textColor="@color/black_800"
-            android:textStyle="bold"
-            tools:ignore="MissingConstraints"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="292dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_10"
-            android:text="@string/email"
-            android:textColor="@color/black_800"
-            android:textSize="@dimen/text_17"
-            android:textStyle="normal"
-            tools:ignore="MissingConstraints"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="399dp" />
-
-        <EditText
-            android:id="@+id/edtEmailLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_10"
-            android:background="@drawable/bg_line_green"
-            android:hint="@string/sign_in_email_hint"
-            android:textColorHint="@color/black_400"
-            android:textSize="@dimen/text_13"
-            android:padding="@dimen/space_5"
-            tools:ignore="MissingConstraints"
-            tools:layout_editor_absoluteX="35dp"
-            tools:layout_editor_absoluteY="438dp"
-            android:inputType="textEmailAddress"
-            android:autofillHints="emailAddress"
-            android:minHeight="35dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_10"
-            android:text="@string/password"
-            android:textColor="@color/black_800"
-            android:textSize="@dimen/text_17"
-            android:textStyle="normal"
-            tools:ignore="MissingConstraints"
-            tools:layout_editor_absoluteX="20dp"
-            tools:layout_editor_absoluteY="479dp" />
-
-        <EditText
-            android:id="@+id/edtPassLogin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_line_green"
-            android:hint="@string/sign_in_password_hint"
-            android:textColorHint="@color/black_400"
-            android:textSize="@dimen/text_13"
-            android:padding="@dimen/space_5"
-            android:inputType="textPassword"
-            tools:ignore="MissingConstraints"
-            tools:layout_editor_absoluteX="0dp"
-            tools:layout_editor_absoluteY="521dp"
-            android:autofillHints="password"
-            android:minHeight="35dp" />
-
-        <TextView
-            android:id="@+id/forgot_password"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="?attr/selectableItemBackground"
-            android:gravity="center_vertical"
-            android:minHeight="48dp"
-            android:text="@string/forgot_password"
-            android:textColor="@color/black" />
-
-
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/linearLayout3"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="@dimen/space_20"
-        android:gravity="bottom|end"
-        android:orientation="horizontal">
+        android:fillViewport="true">
 
         <LinearLayout
-            android:layout_width="200dp"
+            android:id="@+id/linearLayout2"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/space_10"
-            android:gravity="bottom|start"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_32"
+            android:paddingTop="@dimen/space_24"
+            android:paddingEnd="@dimen/space_32"
+            android:paddingBottom="@dimen/space_24">
 
             <TextView
+                android:id="@+id/textView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/sign_in_no_account"
-                android:textColor="@color/black"
-
-                android:textSize="@dimen/text_10" />
+                android:layout_marginBottom="@dimen/space_24"
+                android:accessibilityHeading="true"
+                android:text="@string/sign_in"
+                android:textColor="@color/black_800"
+                android:textSize="@dimen/text_36"
+                android:textStyle="bold"
+                tools:targetApi="p" />
 
             <TextView
-                android:id="@+id/register_now"
+                style="@style/Widget.GoodPhone.TextFieldLabel"
+                android:labelFor="@+id/edtEmailLogin"
+                android:text="@string/email" />
+
+            <EditText
+                android:id="@+id/edtEmailLogin"
+                style="@style/Widget.GoodPhone.TextField"
+                android:autofillHints="emailAddress"
+                android:imeOptions="actionNext"
+                android:inputType="textEmailAddress"
+                android:minHeight="56dp" />
+
+            <TextView
+                android:id="@+id/tv_email_error"
+                style="@style/Widget.GoodPhone.FormError" />
+
+            <TextView
+                style="@style/Widget.GoodPhone.TextFieldLabel"
+                android:labelFor="@+id/edtPassLogin"
+                android:text="@string/password" />
+
+            <EditText
+                android:id="@+id/edtPassLogin"
+                style="@style/Widget.GoodPhone.TextField"
+                android:autofillHints="password"
+                android:imeOptions="actionDone"
+                android:inputType="textPassword"
+                android:minHeight="56dp" />
+
+            <TextView
+                android:id="@+id/tv_password_error"
+                style="@style/Widget.GoodPhone.FormError" />
+
+            <TextView
+                android:id="@+id/forgot_password"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/sign_in_register_now"
-                android:textColor="@color/black"
-                android:textStyle="bold" />
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:text="@string/forgot_password"
+                android:textColor="@color/black_800" />
 
+            <!-- What is wrong with neither field alone, such as no connection. -->
+            <TextView
+                android:id="@+id/tv_login_error"
+                style="@style/Widget.GoodPhone.FormError"
+                android:layout_marginBottom="@dimen/space_12" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnLogin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_line_green"
+                android:minHeight="52dp"
+                android:text="@string/sign_in"
+                android:textAllCaps="false"
+                android:textColor="@color/action_text"
+                android:textSize="@dimen/text_18"
+                app:backgroundTint="@color/action_fill" />
+
+            <LinearLayout
+                android:id="@+id/linearLayout3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_12"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/sign_in_no_account"
+                    android:textColor="@color/black_800"
+                    android:textSize="@dimen/text_14" />
+
+                <TextView
+                    android:id="@+id/register_now"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:paddingStart="@dimen/space_12"
+                    android:paddingEnd="@dimen/space_12"
+                    android:text="@string/sign_in_register_now"
+                    android:textColor="@color/brand_action"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
-
-        <androidx.appcompat.widget.AppCompatButton
-            android:id="@+id/btnLogin"
-            android:layout_width="150dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/space_10"
-            android:background="@drawable/bg_line_black"
-            android:text="@string/sign_in"
-            android:backgroundTint="@color/white"
-            android:textColor="@color/brand_action"
-            android:textSize="@dimen/text_22" />
-    </LinearLayout>
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -102,7 +102,8 @@ public class CheckoutActivity extends AppCompatActivity {
         CheckoutForm.Problem problem = form.check();
         if (problem == CheckoutForm.Problem.NONE) {
             Dialogs.confirm(this, R.string.checkout_confirm_title,
-                    R.string.checkout_confirm_detail, R.string.confirm,
+                    getString(R.string.checkout_confirm_detail, binding.pricePayment.getText()),
+                    R.string.confirm,
                     () -> viewModel.place(form));
         } else {
             fields.reject(problem);

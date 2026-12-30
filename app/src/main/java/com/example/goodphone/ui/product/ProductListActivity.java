@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.example.goodphone.R;
 import com.example.goodphone.data.model.ProductSummary;
+import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductQuery.Sort;
 import com.example.goodphone.databinding.ActivityProductListBinding;
 import com.example.goodphone.ui.common.Favourites;
@@ -42,6 +43,7 @@ public class ProductListActivity extends AppCompatActivity {
     private final ProductAdapter adapter = new ProductAdapter(
             product -> choose(product.id));
     private ProductListViewModel viewModel;
+    private ProductFilterBar filters;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -91,7 +93,7 @@ public class ProductListActivity extends AppCompatActivity {
     }
 
     private void bindFilters() {
-        ProductFilterBar.bind(this, binding.filters, viewModel,
+        filters = ProductFilterBar.bind(this, binding.filters, viewModel,
                 Sort.NEWEST, Sort.BEST_SELLING, Sort.TOP_RATED, Sort.PRICE_ASC, Sort.PRICE_DESC,
                 Sort.NAME);
     }
@@ -106,12 +108,23 @@ public class ProductListActivity extends AppCompatActivity {
         } else if (items.error != null) {
             binding.productListState.showError(items.error, viewModel::reload);
         } else if (!filled) {
-            binding.productListState.showEmpty(R.string.no_products);
+            showNothingFound();
         } else {
             binding.productListState.hide();
         }
         if (items.data != null) {
             adapter.submitList(items.data);
+        }
+    }
+
+    private void showNothingFound() {
+        ProductQuery unfiltered = viewModel.query().withoutFilters(
+                getIntent().getStringExtra(ProductListViewModel.ARG_BRAND));
+        if (viewModel.query().equals(unfiltered)) {
+            binding.productListState.showEmpty(R.string.no_products);
+        } else {
+            binding.productListState.showEmpty(R.string.no_filtered_products,
+                    R.string.filters_clear, () -> filters.apply(unfiltered));
         }
     }
 }

@@ -47,6 +47,8 @@
 
     <!-- Products -->
     <string name="no_products">No products found</string>
+    <string name="no_filtered_products">No phones match these filters</string>
+    <string name="filters_clear">Clear filters</string>
     <string name="rating_value">%1$.1f</string>
     <string name="rating_out_of_five">%1$.1f/5</string>
     <string name="not_rated">Not rated yet</string>
@@ -78,7 +80,7 @@
     <string name="address_part_invalid">Fill in the district, ward and house number (100 characters at most each)</string>
     <string name="checkout_note_invalid">The note can have 500 characters at most</string>
     <string name="checkout_confirm_title">Place order</string>
-    <string name="checkout_confirm_detail">Place this order?</string>
+    <string name="checkout_confirm_detail">The total is %1$s. Place this order?</string>
     <string name="checkout_earlier_title">The order has already been placed</string>
     <string name="checkout_earlier_detail">The previous attempt succeeded with order code %1$s. The details you just changed were not applied.</string>
     <string name="checkout_go_home">Go to home</string>
@@ -147,8 +149,6 @@
     <string name="checkout_name_hint">Full name (required)</string>
     <string name="checkout_phone_hint">Phone number (required)</string>
     <string name="quantity_hint">Enter</string>
-    <string name="sign_in_email_hint">Enter your email</string>
-    <string name="sign_in_password_hint">Enter your password</string>
     <string name="cancel_reason_hint">Enter a reason</string>
     <string name="product_field_hint">Enter…</string>
     <string name="address_district">District</string>
@@ -181,9 +181,9 @@
     <string name="admin_products">Manage products</string>
     <string name="home_all">All</string>
     <string name="home_other">Other</string>
-    <string name="home_see_all">See all &gt;&gt;</string>
+    <string name="home_see_all">See all</string>
     <string name="product_warranty">18-month warranty at official service centres. One-for-one exchange within 30 days for manufacturer hardware faults.</string>
-    <string name="product_buy_now">BUY NOW</string>
+    <string name="product_buy_now">Buy now</string>
     <string name="product_add_to_cart">Add to cart</string>
     <string name="product_info">Product information</string>
     <string name="product_basic_info">Basic information</string>
