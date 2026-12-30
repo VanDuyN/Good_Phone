@@ -26,6 +26,7 @@ public class FavouritesViewModel extends ViewModel {
     private final MutableLiveData<Set<String>> ids = new MutableLiveData<>(Collections.emptySet());
     private final MutableLiveData<Event<Boolean>> signInNeeded = new MutableLiveData<>();
     private final MutableLiveData<Event<Integer>> message = new MutableLiveData<>();
+    private final MutableLiveData<Event<String>> saved = new MutableLiveData<>();
     /** Products with a change on its way; a second tap waits for the first. */
     private final Set<String> changing = new HashSet<>();
     /** A list asked for before a change must not undo it on the screen. */
@@ -45,6 +46,11 @@ public class FavouritesViewModel extends ViewModel {
 
     public LiveData<Event<Boolean>> signInNeeded() {
         return signInNeeded;
+    }
+
+    /** Id of a product the server has just accepted as a favourite. */
+    public LiveData<Event<String>> saved() {
+        return saved;
     }
 
     /** String resource to show. */
@@ -90,6 +96,9 @@ public class FavouritesViewModel extends ViewModel {
             public void onSuccess(Void result) {
                 changing.remove(productId);
                 changes++;
+                if (favourite) {
+                    saved.setValue(new Event<>(productId));
+                }
             }
 
             @Override

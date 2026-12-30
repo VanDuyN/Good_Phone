@@ -53,6 +53,14 @@ public final class Favourites {
             list.setHeartListener(hearts::toggle);
             hearts.ids().observe(screen, list::showFavourites);
         }
+        hearts.saved().observe(screen, event -> {
+            String saved = event.take();
+            if (saved != null) {
+                for (ProductAdapter list : lists) {
+                    list.popHeart(saved);
+                }
+            }
+        });
         return hearts;
     }
 

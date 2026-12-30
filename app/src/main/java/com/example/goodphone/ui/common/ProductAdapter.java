@@ -49,6 +49,7 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
     private final Listener listener;
     private HeartListener heartListener = productId -> { };
     private Set<String> favourites = Collections.emptySet();
+    private RecyclerView list;
 
     public ProductAdapter(@NonNull Listener listener) {
         super(DIFF);
@@ -65,6 +66,31 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
             favourites = productIds;
             notifyItemRangeChanged(0, getItemCount(), HEART);
         }
+    }
+
+    /** Moves the heart of a product that was just saved, if it is on the screen. */
+    public void popHeart(@NonNull String productId) {
+        for (int position = 0; list != null && position < getItemCount(); position++) {
+            RecyclerView.ViewHolder shown = list.findViewHolderForAdapterPosition(position);
+            if (shown instanceof Holder && getItem(position).id.equals(productId)) {
+                Motion.pop(((Holder) shown).binding.imgFavouriteItem);
+            }
+        }
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        list = recyclerView;
+    }
+
+    @Override
+    public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
+        list = null;
+    }
+
+    @Override
+    public void onViewRecycled(@NonNull Holder holder) {
+        Motion.settle(holder.binding.imgFavouriteItem);
     }
 
     @NonNull
