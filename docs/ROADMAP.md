@@ -98,6 +98,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Lưu danh sách đơn ra tệp CSV | Cửa hàng phải chép tay từng đơn sang bảng tính để đối soát | xong `feat/order-export` |
 | Chọn ngôn ngữ riêng cho ứng dụng | Người để máy tiếng Anh vẫn có thể muốn đọc tiếng Việt | xong `refactor/string-resources`: trong cài đặt hệ thống từ Android 13 |
 | Lọc theo hãng ngay trong danh sách; xoá cả giỏ | Tìm kiếm xong không thu hẹp được theo hãng; bỏ giỏ phải xoá từng dòng | xong `feature/brand-filter-clear-cart` |
+| Màn chi tiết một khách cho admin | Chạm vào khách chỉ mở danh sách đơn, không có chỗ xem cách liên hệ và số đã mua | xong `feature/customer-detail` |
 
 ## Tài liệu
 

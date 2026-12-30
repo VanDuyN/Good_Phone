@@ -21,6 +21,9 @@ import com.example.goodphone.R;
 import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
+import com.example.goodphone.ui.admin.CustomerDetailActivity;
+import com.example.goodphone.ui.admin.CustomerDetailViewModel;
+import com.example.goodphone.ui.admin.CustomerListActivity;
 import com.example.goodphone.ui.admin.DiscountEditActivity;
 import com.example.goodphone.ui.admin.DiscountEditViewModel;
 import com.example.goodphone.ui.admin.ProductEditActivity;
@@ -247,6 +250,36 @@ public class ScreenFlowTest {
         tap(R.id.btn_discount);
         assertTrue(field.isEnabled());
         assertEquals(View.GONE, row.getVisibility());
+    }
+
+    @Test
+    public void aTapOnACustomerOpensThem() {
+        backend.signIn("admin");
+        open(new Intent(app(), CustomerListActivity.class));
+        tap(row(R.id.customer_list, 0));
+
+        assertEquals(CustomerDetailActivity.class.getName(), nextScreen());
+    }
+
+    @Test
+    public void asksBeforeBlockingACustomer() {
+        backend.signIn("admin");
+        JsonObject customer = JsonParser.parseString(backend.answerTo("GET admin/customers/*"))
+                .getAsJsonObject();
+        customer.addProperty("isBlocked", true);
+        backend.answer("POST admin/customers/*/block", customer.toString());
+        open(new Intent(app(), CustomerDetailActivity.class)
+                .putExtra(CustomerDetailViewModel.ARG_ID, ID));
+        tap(R.id.btn_block);
+        assertTrue(sent("POST admin/customers/*/block").isEmpty());
+
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        assertEquals(1, sent("POST admin/customers/*/block").size());
+        assertEquals(app().getString(R.string.customer_unblock_account),
+                ((TextView) screen.get().findViewById(R.id.btn_block)).getText().toString());
+
+        tap(R.id.btn_orders);
+        assertEquals(AdminOrdersActivity.class.getName(), nextScreen());
     }
 
     @Test

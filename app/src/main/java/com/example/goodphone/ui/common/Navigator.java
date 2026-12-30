@@ -14,6 +14,8 @@ import com.example.goodphone.ui.admin.AdminHomeActivity;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.AdminOrdersViewModel;
 import com.example.goodphone.ui.admin.AdminProductsActivity;
+import com.example.goodphone.ui.admin.CustomerDetailActivity;
+import com.example.goodphone.ui.admin.CustomerDetailViewModel;
 import com.example.goodphone.ui.admin.CustomerListActivity;
 import com.example.goodphone.ui.admin.DiscountEditActivity;
 import com.example.goodphone.ui.admin.DiscountEditViewModel;
@@ -232,6 +234,11 @@ public final class Navigator {
 
     public static void openCustomers(@NonNull Context from) {
         from.startActivity(intent(from, CustomerListActivity.class));
+    }
+
+    public static void openCustomer(@NonNull Context from, @NonNull String customerId) {
+        from.startActivity(intent(from, CustomerDetailActivity.class)
+                .putExtra(CustomerDetailViewModel.ARG_ID, customerId));
     }
 
     public static void openCustomerOrders(@NonNull Context from, @NonNull String customerId,

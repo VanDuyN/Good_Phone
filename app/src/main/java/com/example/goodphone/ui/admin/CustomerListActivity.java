@@ -24,7 +24,7 @@ import dagger.hilt.android.AndroidEntryPoint;
 
 import java.util.List;
 
-/** Who shops here. A tap opens that customer's orders; the button closes the account. */
+/** Who shops here. A tap opens one customer; the button closes the account. */
 @AndroidEntryPoint
 public class CustomerListActivity extends AppCompatActivity {
     private ActivityCustomerListBinding binding;
@@ -40,8 +40,7 @@ public class CustomerListActivity extends AppCompatActivity {
         adapter = new CustomerAdapter(new CustomerAdapter.Listener() {
             @Override
             public void onOpen(@NonNull Customer customer) {
-                Navigator.openCustomerOrders(
-                        CustomerListActivity.this, customer.id, customer.fullName());
+                Navigator.openCustomer(CustomerListActivity.this, customer.id);
             }
 
             @Override
@@ -70,6 +69,13 @@ public class CustomerListActivity extends AppCompatActivity {
                 Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    /** Back from a customer, whose account may have been closed there. */
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        viewModel.refresh();
     }
 
     private void toggleBlocked(Customer customer) {

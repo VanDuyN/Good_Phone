@@ -77,6 +77,9 @@
             android:name=".ui.admin.CustomerListActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.admin.CustomerDetailActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.admin.DiscountListActivity"
             android:exported="false" />
         <activity

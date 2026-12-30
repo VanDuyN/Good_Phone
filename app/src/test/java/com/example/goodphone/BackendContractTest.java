@@ -556,6 +556,8 @@ public class BackendContractTest {
                 staff.customers.list(email, true, false, 1, done)).items.get(0);
         assertEquals(email, found.email);
         assertEquals(1, found.orderCount);
+        assertTrue(found.hasSameContent(ok((ResultCallback<Customer> done) ->
+                staff.customers.get(found.id, done))));
         List<Order> theirs = ok((ResultCallback<Page<Order>> done) -> staff.adminOrders.list(
                 OrderGroup.COMPLETED, "", new OrderFilter(found.id), 1, done)).items;
         assertEquals(1, theirs.size());

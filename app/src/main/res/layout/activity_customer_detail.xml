@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.admin.CustomerDetailActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:id="@+id/customer_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_15">
+
+                <TextView
+                    android:id="@+id/tv_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_20"
+                    android:textStyle="bold"
+                    tools:text="Nguyen An" />
+
+                <TextView
+                    android:id="@+id/tv_since"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:textColor="@color/black_700"
+                    android:textSize="@dimen/text_15"
+                    tools:text="29/12/2026 16:45" />
+
+                <TextView
+                    style="@style/Widget.GoodPhone.FormLabel"
+                    android:text="@string/customer_email" />
+
+                <TextView
+                    android:id="@+id/tv_email"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_18"
+                    android:textIsSelectable="true"
+                    tools:text="customer@example.com" />
+
+                <TextView
+                    style="@style/Widget.GoodPhone.FormLabel"
+                    android:text="@string/customer_phone" />
+
+                <TextView
+                    android:id="@+id/tv_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_18"
+                    android:textIsSelectable="true"
+                    tools:text="0912345678" />
+
+                <TextView
+                    style="@style/Widget.GoodPhone.FormLabel"
+                    android:text="@string/customer_order_count" />
+
+                <TextView
+                    android:id="@+id/tv_orders"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_18"
+                    tools:text="4" />
+
+                <TextView
+                    style="@style/Widget.GoodPhone.FormLabel"
+                    android:text="@string/customer_total_spent" />
+
+                <TextView
+                    android:id="@+id/tv_spent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_3"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_18"
+                    tools:text="12.020.000 đ" />
+
+                <Button
+                    android:id="@+id/btn_orders"
+                    style="@style/Widget.GoodPhone.FormButton"
+                    android:text="@string/customer_see_orders" />
+
+                <TextView
+                    android:id="@+id/tv_block_explained"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_32"
+                    android:textColor="@color/black_700"
+                    android:textSize="@dimen/text_15"
+                    tools:text="@string/customer_block_detail" />
+
+                <Button
+                    android:id="@+id/btn_block"
+                    style="@style/Widget.GoodPhone.FormButton"
+                    tools:text="@string/customer_block_account" />
+            </LinearLayout>
+        </ScrollView>
+
+        <com.example.goodphone.ui.common.StateView
+            android:id="@+id/customer_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
