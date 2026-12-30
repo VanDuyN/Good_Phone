@@ -37,6 +37,8 @@ import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.home.HomeActivity;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
+import com.example.goodphone.ui.product.CompareActivity;
+import com.example.goodphone.ui.product.CompareViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 import com.example.goodphone.ui.product.ProductListActivity;
@@ -195,6 +197,38 @@ public class ScreenFlowTest {
         assertEquals(app().getString(R.string.brand_filter, "Samsung"),
                 ((TextView) screen.get().findViewById(R.id.btn_brand)).getText().toString());
         assertEquals(1, sent("GET brands").size());
+    }
+
+    @Test
+    public void comparesAPhoneWithOnePickedFromTheList() {
+        open(new Intent(app(), ProductDetailActivity.class)
+                .putExtra(ProductDetailViewModel.ARG_ID, ID));
+        tap(R.id.btn_compare);
+        assertEquals(ProductListActivity.class.getName(), nextScreen());
+
+        String listed = JsonParser.parseString(backend.answerTo("GET products")).getAsJsonObject()
+                .getAsJsonArray("items").get(0).getAsJsonObject().get("id").getAsString();
+        open(new Intent(app(), ProductListActivity.class)
+                .putExtra(ProductListActivity.ARG_COMPARE_WITH, listed));
+        tap(row(R.id.recycleView_product, 0));
+        assertNull("a phone is not compared with itself", nextScreen());
+
+        open(new Intent(app(), ProductListActivity.class)
+                .putExtra(ProductListActivity.ARG_COMPARE_WITH, ID.equals(listed) ? "p2" : ID));
+        tap(row(R.id.recycleView_product, 0));
+        assertEquals(CompareActivity.class.getName(), nextScreen());
+        assertTrue(screen.get().isFinishing());
+    }
+
+    @Test
+    public void showsOnlyWhatDiffersBetweenTwoPhones() {
+        open(new Intent(app(), CompareActivity.class)
+                .putExtra(CompareViewModel.ARG_FIRST, ID)
+                .putExtra(CompareViewModel.ARG_SECOND, "7c1f0a52-93be-4d0e-8a35-2f6d1be0c9e4"));
+        ViewGroup rows = screen.get().findViewById(R.id.compare_rows);
+        assertEquals(19, rows.getChildCount());
+        tap(R.id.cb_only_differences);
+        assertEquals(6, rows.getChildCount());
     }
 
     @Test

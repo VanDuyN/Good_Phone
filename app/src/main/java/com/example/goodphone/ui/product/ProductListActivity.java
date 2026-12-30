@@ -27,14 +27,20 @@ import dagger.hilt.android.AndroidEntryPoint;
 import java.util.Collections;
 import java.util.List;
 
-/** All products, one brand, or the result of a search. */
+/**
+ * All products, one brand, or the result of a search. With {@link #ARG_COMPARE_WITH} a tap picks
+ * the second phone of a comparison instead of opening it.
+ */
 @AndroidEntryPoint
 public class ProductListActivity extends AppCompatActivity {
-    private ActivityProductListBinding binding;
+    /** The first phone of a comparison. */
+    public static final String ARG_COMPARE_WITH = "compareWith";
     private static final int COLUMNS = 2;
 
+    private ActivityProductListBinding binding;
+
     private final ProductAdapter adapter = new ProductAdapter(
-            product -> Navigator.openProduct(this, product.id));
+            product -> choose(product.id));
     private ProductListViewModel viewModel;
 
     @Override
@@ -44,6 +50,8 @@ public class ProductListActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(ProductListViewModel.class);
         binding.btnExitProduct.setOnClickListener(view -> finish());
+        binding.tvCompareHint.setVisibility(
+                getIntent().hasExtra(ARG_COMPARE_WITH) ? View.VISIBLE : View.GONE);
         bindList();
         bindSearch();
         bindFilters();
@@ -54,6 +62,18 @@ public class ProductListActivity extends AppCompatActivity {
                 Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private void choose(String productId) {
+        String first = getIntent().getStringExtra(ARG_COMPARE_WITH);
+        if (first == null) {
+            Navigator.openProduct(this, productId);
+        } else if (first.equals(productId)) {
+            Toast.makeText(this, R.string.compare_same_phone, Toast.LENGTH_SHORT).show();
+        } else {
+            Navigator.compare(this, first, productId);
+            finish();
+        }
     }
 
     private void bindList() {

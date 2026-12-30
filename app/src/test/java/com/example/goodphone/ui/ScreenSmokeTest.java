@@ -88,6 +88,7 @@ import java.util.List;
 @RunWith(ParameterizedRobolectricTestRunner.class)
 public class ScreenSmokeTest {
     private static final String ID = "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a";
+    private static final String OTHER_ID = "7c1f0a52-93be-4d0e-8a35-2f6d1be0c9e4";
 
     @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
     public static Collection<Object[]> screens() {
@@ -99,6 +100,9 @@ public class ScreenSmokeTest {
                 screen(HomeActivity.class, null),
                 screen(ProductListActivity.class, null, ProductListViewModel.ARG_BRAND, "iPhone"),
                 screen(ProductDetailActivity.class, "customer", ProductDetailViewModel.ARG_ID, ID),
+                screen(ProductListActivity.class, null, ProductListActivity.ARG_COMPARE_WITH, ID),
+                screen(CompareActivity.class, null, CompareViewModel.ARG_FIRST, ID,
+                        CompareViewModel.ARG_SECOND, OTHER_ID),
                 screen(ReviewListActivity.class, "customer", ReviewListViewModel.ARG_PRODUCT, ID),
                 screen(FavouriteListActivity.class, "customer"),
                 screen(CartActivity.class, "customer"),

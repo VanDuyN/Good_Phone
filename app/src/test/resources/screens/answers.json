@@ -359,6 +359,67 @@
    }
   ]
  },
+ "GET products/7c1f0a52-93be-4d0e-8a35-2f6d1be0c9e4": {
+  "id": "7c1f0a52-93be-4d0e-8a35-2f6d1be0c9e4",
+  "name": "Samsung Galaxy Demo Ultra 5G",
+  "brand": "Samsung",
+  "price": 18490000,
+  "stock": 3,
+  "sold": 14,
+  "rating": 4,
+  "ratingCount": 1,
+  "imageUrl": null,
+  "specs": {
+   "screenSize": "6.8 inch",
+   "screenTechnology": "AMOLED",
+   "screenFeature": "120 Hz, HDR",
+   "rearCamera": "200 MP + 12 MP + 10 MP",
+   "rearVideo": "4K 30 fps",
+   "frontCamera": "16 MP",
+   "frontVideo": "1080p 60 fps",
+   "chipset": "Demo Chip fast",
+   "ram": "12 GB",
+   "rom": "256 GB",
+   "battery": "5000 mAh",
+   "charger": "45  w",
+   "operatingSystem": "Android",
+   "network": "5G",
+   "wifi": "Wi-Fi 6",
+   "bluetooth": "5.3",
+   "gps": "GPS, GLONASS, Galileo",
+   "waterproof": "",
+   "audio": "Stereo speakers"
+  },
+  "photos": [],
+  "createdAt": "2026-12-29T20:10:48.990Z",
+  "updatedAt": "2026-12-29T20:10:48.990Z",
+  "originalPrice": null,
+  "model": "iPhone Demo",
+  "versionName": "128 GB",
+  "versions": [
+   {
+    "id": "26a2ad76-4548-4daa-8d48-dc4fa2cfad2a",
+    "versionName": "128 GB",
+    "price": 21990000,
+    "stock": 3,
+    "imageUrl": "/uploads/b6b604b4-e7a2-4ee2-8cc8-10553fce9bb1.webp"
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000256",
+    "versionName": "256 GB",
+    "price": 24990000,
+    "stock": 0,
+    "imageUrl": null
+   },
+   {
+    "id": "b1f0c1de-0000-4000-8000-000000000512",
+    "versionName": "512 GB",
+    "price": 29990000,
+    "stock": 4,
+    "imageUrl": null
+   }
+  ]
+ },
  "GET products/*/reviews": {
   "items": [
    {

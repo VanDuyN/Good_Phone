@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.product.CompareActivity">
+
+    <include
+        android:id="@+id/title_bar"
+        layout="@layout/view_title_bar" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/compare_content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <!-- Stays in place, so that the columns keep their names while the sheet scrolls. -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_15"
+                android:paddingTop="@dimen/space_10"
+                android:paddingEnd="@dimen/space_15"
+                android:paddingBottom="@dimen/space_10">
+
+                <TextView
+                    android:id="@+id/tv_first_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_16"
+                    android:textStyle="bold"
+                    tools:targetApi="p"
+                    tools:text="iPhone 15" />
+
+                <TextView
+                    android:id="@+id/tv_second_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_10"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_16"
+                    android:textStyle="bold"
+                    tools:targetApi="p"
+                    tools:text="iPhone 15" />
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="@dimen/space_15">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/space_15"
+                        android:paddingEnd="@dimen/space_15">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/img_first"
+                                android:layout_width="match_parent"
+                                android:layout_height="120dp"
+                                android:importantForAccessibility="no"
+                                android:scaleType="fitCenter"
+                                tools:src="@drawable/product_placeholder" />
+
+                            <TextView
+                                android:id="@+id/tv_first_price"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_5"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/text_16"
+                                android:textStyle="bold"
+                                tools:text="21.990.000₫" />
+
+                            <TextView
+                                android:id="@+id/tv_first_original_price"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black_700"
+                                android:textSize="@dimen/text_15"
+                                tools:text="24.990.000₫" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/space_10"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:id="@+id/img_second"
+                                android:layout_width="match_parent"
+                                android:layout_height="120dp"
+                                android:importantForAccessibility="no"
+                                android:scaleType="fitCenter"
+                                tools:src="@drawable/product_placeholder" />
+
+                            <TextView
+                                android:id="@+id/tv_second_price"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/space_5"
+                                android:textColor="@color/black"
+                                android:textSize="@dimen/text_16"
+                                android:textStyle="bold"
+                                tools:text="21.990.000₫" />
+
+                            <TextView
+                                android:id="@+id/tv_second_original_price"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="@color/black_700"
+                                android:textSize="@dimen/text_15"
+                                tools:text="24.990.000₫" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/btn_choose_other"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_15"
+                        android:layout_marginTop="@dimen/space_15"
+                        android:layout_marginEnd="@dimen/space_15"
+                        android:background="@drawable/line_grey_light"
+                        android:gravity="center"
+                        android:minHeight="48dp"
+                        android:padding="@dimen/space_8"
+                        android:text="@string/compare_choose_other"
+                        android:textColor="@color/black_800"
+                        android:textStyle="bold" />
+
+                    <CheckBox
+                        android:id="@+id/cb_only_differences"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_15"
+                        android:layout_marginTop="@dimen/space_5"
+                        android:layout_marginEnd="@dimen/space_15"
+                        android:minHeight="48dp"
+                        android:text="@string/compare_only_differences"
+                        android:textColor="@color/black_800"
+                        android:textSize="@dimen/text_15" />
+
+                    <LinearLayout
+                        android:id="@+id/compare_rows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_grey"
+                        android:orientation="vertical"
+                        android:showDividers="beginning|middle|end" />
+
+                    <TextView
+                        android:id="@+id/tv_no_rows"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="@dimen/space_15"
+                        android:textColor="@color/black_700"
+                        android:textSize="@dimen/text_15"
+                        android:visibility="gone"
+                        tools:text="@string/compare_no_differences" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+
+        <com.example.goodphone.ui.common.StateView
+            android:id="@+id/compare_state"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
