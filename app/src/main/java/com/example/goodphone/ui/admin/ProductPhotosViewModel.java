@@ -31,6 +31,8 @@ public class ProductPhotosViewModel extends SubmitViewModel {
     private final ProductRepository products;
     private final String id;
     private final MutableLiveData<UiState<List<Photo>>> photos = new MutableLiveData<>();
+    /** Counts changes: photos read before one must not undo it on the screen. */
+    private int changes;
 
     @Inject
     public ProductPhotosViewModel(@NonNull ProductRepository products,
@@ -58,6 +60,7 @@ public class ProductPhotosViewModel extends SubmitViewModel {
             public void onSuccess(Product result) {
                 finish();
                 show(R.string.photos_added);
+                changes++;
                 put(result);
             }
 
@@ -77,6 +80,7 @@ public class ProductPhotosViewModel extends SubmitViewModel {
             public void onSuccess(Void result) {
                 finish();
                 show(R.string.photos_deleted);
+                changes++;
                 remove(photo);
                 read();
             }
@@ -89,10 +93,13 @@ public class ProductPhotosViewModel extends SubmitViewModel {
     }
 
     private void read() {
+        int before = changes;
         products.getAny(id, new ResultCallback<Product>() {
             @Override
             public void onSuccess(Product result) {
-                put(result);
+                if (before == changes) {
+                    put(result);
+                }
             }
 
             @Override
