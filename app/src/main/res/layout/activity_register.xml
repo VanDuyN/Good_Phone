@@ -246,7 +246,7 @@
             android:background="@drawable/bg_line_black"
             android:text="@string/register"
             android:backgroundTint="@color/white"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_23" />
 
 

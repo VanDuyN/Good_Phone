@@ -19,7 +19,7 @@
             android:textStyle="bold"
             android:textAlignment="center"
             android:padding="@dimen/space_5"
-            android:textColor="@color/white"
+            android:textColor="@color/black_900"
             android:background="@drawable/shape_green_dark_radiustop" />
 
         <TextView
@@ -67,7 +67,7 @@
             android:gravity="center"
             android:text="@string/decline"
             android:textSize="@dimen/text_20"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textAllCaps="false"
             android:background="@drawable/bg_line_green" />
 
@@ -78,9 +78,9 @@
             android:layout_weight="1"
             android:textSize="@dimen/text_20"
             android:text="@string/confirm"
-            android:textColor="@color/white"
+            android:textColor="@color/action_text"
             android:textAllCaps="false"
-            android:backgroundTint="@color/green_dark"
+            android:backgroundTint="@color/action_fill"
             android:background="@drawable/bg_line_green" />
     </LinearLayout>
 </RelativeLayout>

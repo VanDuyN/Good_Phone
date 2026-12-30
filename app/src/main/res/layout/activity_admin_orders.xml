@@ -11,12 +11,16 @@
         android:id="@+id/titleOrder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <ImageView
+        <ImageButton
             android:id="@+id/ic_back"
+            android:layout_gravity="center_vertical"
+            android:layout_margin="@dimen/space_5"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
-            android:layout_margin="@dimen/space_18"
+            android:padding="@dimen/space_12"
+            android:scaleType="fitCenter"
             android:src="@drawable/ic_back_left" />
         <TextView
             android:id="@+id/tv_orders_title"
@@ -26,7 +30,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/orders_all"
-            android:textSize="@dimen/text_27"
+            android:textSize="@dimen/text_20"
             android:textColor="@color/black_700"
             android:textFontWeight="600"
             tools:targetApi="p" />
@@ -62,12 +66,12 @@
                 android:gravity="center"
                 android:text="@string/orders_tab_undelivered"
                 android:textSize="@dimen/text_18"
-                android:textColor="@color/green_dark" />
+                android:textColor="@color/brand_action" />
             <View
                 android:id="@+id/v_Waiting_for_delivery"
                 android:layout_width="match_parent"
                 android:layout_height="2dp"
-                android:background="@color/green_dark" />
+                android:background="@color/brand_action" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/btn_delivered"

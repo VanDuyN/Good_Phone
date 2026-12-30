@@ -68,7 +68,7 @@
     <string name="cart_only_left">Chỉ còn %1$d sản phẩm</string>
     <string name="cart_remove_title">Xóa sản phẩm</string>
     <string name="cart_remove_detail">Xóa %1$s khỏi giỏ hàng?</string>
-    <string name="cart_remove">Xóa khỏi giỏ hàng</string>
+    <string name="cart_remove">Xóa %1$s khỏi giỏ hàng</string>
     <string name="cart_clear">Xóa cả giỏ</string>
     <string name="cart_clear_detail">Xóa mọi sản phẩm khỏi giỏ hàng? Không hoàn tác được.</string>
     <string name="quantity_increase">Tăng số lượng</string>
@@ -260,9 +260,8 @@
 
     <!-- The same in every language -->
     <string name="symbol_plus" translatable="false">+</string>
-    <string name="symbol_minus" translatable="false">-</string>
+    <string name="symbol_minus" translatable="false">\u2212</string>
     <string name="symbol_times" translatable="false">x</string>
-    <string name="symbol_separator" translatable="false">\u007C</string>
     <string name="quantity_initial" translatable="false">1</string>
     <string name="brand_iphone" translatable="false">IPhone</string>
     <string name="brand_samsung" translatable="false">SamSung</string>

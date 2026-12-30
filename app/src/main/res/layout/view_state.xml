@@ -6,7 +6,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:contentDescription="@string/loading"
-        android:indeterminateTint="@color/green_dark" />
+        android:indeterminateTint="@color/brand_action" />
 
     <TextView
         android:id="@+id/state_message"

@@ -170,7 +170,7 @@
                     android:minWidth="48dp"
                     android:minHeight="48dp"
                     android:text="@string/delivery_change"
-                    android:textColor="@color/green_dark"
+                    android:textColor="@color/brand_action"
                     android:textSize="@dimen/text_15"
                     android:textStyle="bold"
                     android:visibility="gone" />
@@ -250,7 +250,7 @@
                     android:layout_width="0dp"
                     android:gravity="end"
                     android:textSize="@dimen/text_17"
-                    android:textColor="@color/green_dark" />
+                    android:textColor="@color/brand_action" />
             </TableRow>
         </TableLayout>
         <RelativeLayout
@@ -334,7 +334,7 @@
                 android:minWidth="120dp"
                 android:text="@string/order_cancel"
                 android:textAllCaps="false"
-                android:textColor="@color/green_dark"
+                android:textColor="@color/brand_action"
                 android:textSize="@dimen/text_16"
                 android:visibility="gone" />
 
@@ -345,10 +345,10 @@
                 android:layout_marginStart="@dimen/space_10"
                 android:layout_marginEnd="@dimen/space_5"
                 android:background="@drawable/bg_line_green"
-                android:backgroundTint="@color/green_dark"
+                android:backgroundTint="@color/action_fill"
                 android:text="@string/exit"
                 android:textAllCaps="false"
-                android:textColor="@color/white"
+                android:textColor="@color/action_text"
                 android:textSize="@dimen/text_16" />
         </LinearLayout>
     </RelativeLayout>

@@ -15,7 +15,7 @@
         android:gravity="center_horizontal"
         android:text="@string/specs_title"
         android:textStyle="bold"
-        android:textColor="@color/white"
+        android:textColor="@color/black_900"
         android:textSize="@dimen/text_27"
         android:background="@drawable/shape_green_dark_radiustop"
         android:backgroundTint="@color/green_dark" />

@@ -1,8 +1,6 @@
 package com.example.goodphone.ui.common;
 
-import android.graphics.Rect;
 import android.view.LayoutInflater;
-import android.view.TouchDelegate;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -103,19 +101,6 @@ public class ProductAdapter extends ListAdapter<ProductSummary, ProductAdapter.H
         Holder(@NonNull ItemProductBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            itemView.addOnLayoutChangeListener((view, left, top, right, bottom,
-                                                oldLeft, oldTop, oldRight, oldBottom) ->
-                    enlargeHeart());
-        }
-
-        /** The heart is drawn small; the corner of the card around it counts as the heart too. */
-        private void enlargeHeart() {
-            Rect area = new Rect();
-            binding.imgFavouriteItem.getDrawingRect(area);
-            binding.getRoot().offsetDescendantRectToMyCoords(binding.imgFavouriteItem, area);
-            int margin = itemView.getResources().getDimensionPixelSize(R.dimen.space_15);
-            area.inset(-margin, -margin);
-            itemView.setTouchDelegate(new TouchDelegate(area, binding.imgFavouriteItem));
         }
 
         void bindHeart(ProductSummary product) {

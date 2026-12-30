@@ -18,7 +18,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/space_5"
-            android:textColor="@color/green_dark" />
+            android:textColor="@color/brand_action" />
     </LinearLayout>
     <LinearLayout
         android:id="@+id/item_product_order"
@@ -99,7 +99,7 @@
             android:layout_alignParentEnd="true"
             tools:text="--"
             android:textSize="@dimen/text_16"
-            android:textColor="@color/green_dark"            />
+            android:textColor="@color/brand_action"            />
     </RelativeLayout>
     <LinearLayout
         android:layout_width="match_parent"
@@ -128,7 +128,7 @@
             android:background="@drawable/bg_line_green"
             android:text="@string/order_cancel"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark" />
+            android:textColor="@color/brand_action" />
         <Button
             android:id="@+id/btn_order_proceed"
             android:layout_width="0dp"
@@ -138,7 +138,7 @@
             android:layout_marginStart="@dimen/space_5"
             android:background="@drawable/bg_line_green"
             android:text="@string/order_received"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textAllCaps="false" />
     </LinearLayout>
 </RelativeLayout>

@@ -7,24 +7,30 @@
     android:background="@color/green_dark"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="@dimen/space_5"
+    android:paddingStart="@dimen/space_5"
+    android:paddingTop="@dimen/space_4"
+    android:paddingEnd="@dimen/space_15"
+    android:paddingBottom="@dimen/space_4"
     tools:ignore="Overdraw">
 
-    <Button
+    <ImageButton
         android:id="@+id/btn_back"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:background="@drawable/ic_back_left"
-        android:contentDescription="@string/back" />
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/back"
+        android:padding="@dimen/space_12"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_back_left" />
 
     <TextView
         android:id="@+id/tv_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/space_10"
+        android:layout_marginStart="@dimen/space_5"
         android:layout_weight="1"
         android:accessibilityHeading="true"
-        android:textColor="@color/white"
+        android:textColor="@color/black_900"
         android:textSize="@dimen/text_20"
         android:textStyle="bold"
         tools:targetApi="p"

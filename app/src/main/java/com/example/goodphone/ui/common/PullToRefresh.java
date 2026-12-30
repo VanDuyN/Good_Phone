@@ -13,7 +13,7 @@ public final class PullToRefresh {
 
     public static void bind(@NonNull LifecycleOwner screen, @NonNull SwipeRefreshLayout area,
                             @NonNull PagedViewModel<?> viewModel) {
-        area.setColorSchemeResources(R.color.green_dark);
+        area.setColorSchemeResources(R.color.brand_action);
         area.setOnRefreshListener(viewModel::pull);
         viewModel.pulled().observe(screen, area::setRefreshing);
     }

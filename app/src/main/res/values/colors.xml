@@ -11,6 +11,10 @@
     <color name="black_200">#eeeeee</color>
     <color name="black_100">#f5f5f5</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- Decoration only: too light for text or for white text on top of it. -->
     <color name="green_dark">#31D488</color>
+    <!-- Buttons, prices and icons that mean something: 5.4:1 against white. -->
+    <color name="brand_action">#0B7A4B</color>
+    <color name="brand_soft">#D6F5E7</color>
     <color name="green_light" >#202D7F59</color>
 </resources>

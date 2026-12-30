@@ -77,7 +77,7 @@ public abstract class OrderListActivity extends AppCompatActivity
     private void markTabs() {
         views.tabs.forEach((group, tab) -> {
             int color = ContextCompat.getColor(this,
-                    group == viewModel.group() ? R.color.green_dark : R.color.black);
+                    group == viewModel.group() ? R.color.brand_action : R.color.black);
             tab.label.setTextColor(color);
             tab.line.setBackgroundColor(color);
         });

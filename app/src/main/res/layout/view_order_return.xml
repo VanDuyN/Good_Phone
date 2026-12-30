@@ -45,7 +45,7 @@
             android:minHeight="48dp"
             android:text="@string/return_request"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_16"
             android:visibility="gone" />
 
@@ -59,7 +59,7 @@
             android:minHeight="48dp"
             android:text="@string/return_reject"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_16"
             android:visibility="gone" />
 
@@ -73,7 +73,7 @@
             android:minHeight="48dp"
             android:text="@string/return_accept"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_16"
             android:visibility="gone" />
 
@@ -87,7 +87,7 @@
             android:minHeight="48dp"
             android:text="@string/return_refund"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_16"
             android:visibility="gone" />
     </LinearLayout>

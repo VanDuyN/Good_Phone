@@ -152,9 +152,9 @@
             android:layout_marginTop="@dimen/space_20"
             android:padding="@dimen/space_5"
             android:background="@drawable/bg_line_green"
-            android:backgroundTint="@color/green_dark"
+            android:backgroundTint="@color/action_fill"
             android:text="@string/order_placed_continue"
             android:textSize="@dimen/text_15"
-            android:textColor="@color/white" />
+            android:textColor="@color/action_text" />
     </LinearLayout>
 </LinearLayout>

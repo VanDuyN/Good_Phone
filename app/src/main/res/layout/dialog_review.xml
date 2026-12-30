@@ -18,7 +18,7 @@
             android:background="@drawable/shape_green_dark_radiustop"
             android:padding="@dimen/space_5"
             android:textAlignment="center"
-            android:textColor="@color/white"
+            android:textColor="@color/black_900"
             android:textSize="@dimen/text_27"
             android:textStyle="bold"
             tools:text="@string/review_write" />

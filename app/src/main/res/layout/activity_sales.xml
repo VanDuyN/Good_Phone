@@ -18,7 +18,7 @@
         android:background="@drawable/bg_line_green"
         android:minHeight="48dp"
         android:textAllCaps="false"
-        android:textColor="@color/green_dark"
+        android:textColor="@color/brand_action"
         android:textSize="@dimen/text_16" />
 
     <ScrollView
@@ -67,7 +67,7 @@
                 android:minHeight="48dp"
                 android:text="@string/export_orders"
                 android:textAllCaps="false"
-                android:textColor="@color/green_dark"
+                android:textColor="@color/brand_action"
                 android:textSize="@dimen/text_16" />
 
             <TextView
@@ -77,7 +77,7 @@
                 android:layout_marginTop="@dimen/space_20"
                 android:accessibilityHeading="true"
                 android:text="@string/sales_products"
-                android:textColor="@color/green_dark"
+                android:textColor="@color/brand_action"
                 android:textSize="@dimen/text_18"
                 android:textStyle="bold"
                 tools:targetApi="p" />
@@ -94,7 +94,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/space_20"
                 android:accessibilityHeading="true"
-                android:textColor="@color/green_dark"
+                android:textColor="@color/brand_action"
                 android:textSize="@dimen/text_18"
                 android:textStyle="bold"
                 tools:targetApi="p" />

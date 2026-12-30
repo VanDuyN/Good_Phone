@@ -67,7 +67,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAllCaps="false"
-        android:textColor="@color/green_dark"
+        android:textColor="@color/brand_action"
         android:textSize="@dimen/text_16"
         tools:text="@string/discount_stop" />
 </LinearLayout>

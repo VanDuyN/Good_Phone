@@ -2,11 +2,11 @@
     <!-- Light only: the layouts use fixed light backgrounds, on which the text colours of a
          dark theme are unreadable. -->
     <style name="Theme.GoodPhone" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
-        <item name="colorPrimary">@color/green_dark</item>
+        <item name="colorPrimary">@color/brand_action</item>
         <item name="colorPrimaryVariant">@color/green_dark</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <item name="colorSecondary">@color/green_dark</item>
-        <item name="colorOnSecondary">@color/black</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/brand_action</item>
+        <item name="colorOnSecondary">@color/white</item>
         <!-- colorAccent is left at the AppCompat value the check boxes and fields already show. -->
         <item name="android:windowLightStatusBar">true</item>
         <!-- <Button> and <CheckBox> keep the AppCompat widgets the screens were drawn with.

@@ -111,6 +111,8 @@ class CartAdapter extends ListAdapter<CartAdapter.Row, CartAdapter.Holder> {
                     listener.onTick(line, binding.radioItemCart.isChecked()));
             binding.btnCartPlus.setOnClickListener(view -> listener.onIncrease(line));
             binding.btnCartMinus.setOnClickListener(view -> listener.onDecrease(line));
+            binding.btnDeleteProductCart.setContentDescription(itemView.getResources()
+                    .getString(R.string.cart_remove, line.product.name));
             binding.btnDeleteProductCart.setOnClickListener(view -> listener.onRemove(line));
         }
     }

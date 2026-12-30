@@ -11,16 +11,17 @@
         android:background="@color/green_dark"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <Button
-            android:layout_centerVertical="true"
+        <ImageButton
             android:id="@+id/btnExitProduct"
-            android:layout_marginStart="@dimen/space_5"
-            android:layout_marginEnd="@dimen/space_5"
             android:layout_alignParentStart="true"
-            android:layout_height="40dp"
-            android:layout_width="40dp"
-            android:background="@drawable/ic_back_left"
-            android:contentDescription="@string/back" />
+            android:layout_centerVertical="true"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="@dimen/space_12"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_back_left" />
 
         <androidx.appcompat.widget.SearchView
             android:id="@+id/search_view_product"
