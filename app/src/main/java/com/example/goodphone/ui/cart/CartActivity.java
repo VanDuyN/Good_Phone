@@ -38,6 +38,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
 
         binding.checkboxSelectAll.setOnClickListener(view ->
                 viewModel.tickAll(binding.checkboxSelectAll.isChecked()));
+        binding.btnClearCart.setOnClickListener(view -> Dialogs.confirm(this,
+                R.string.cart_clear, R.string.cart_clear_detail, R.string.cart_clear,
+                viewModel::clear));
         binding.btnOderCart.setOnClickListener(view -> checkOut());
         if (savedInstanceState == null) {
             getSupportFragmentManager().beginTransaction()
@@ -75,6 +78,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
         if (cart != null) {
             adapter.show(cart.items, viewModel.selection());
         }
+        binding.btnClearCart.setVisibility(filled ? View.VISIBLE : View.GONE);
         binding.checkboxSelectAll.setEnabled(filled);
         binding.checkboxSelectAll.setChecked(filled && viewModel.selection().isAll(cart));
         binding.priceTemp.setText(

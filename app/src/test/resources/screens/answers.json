@@ -1148,6 +1148,27 @@
   "totalQuantity": 2,
   "subtotal": 36980000
  },
+ "DELETE cart": {
+  "items": [],
+  "totalQuantity": 0,
+  "subtotal": 0
+ },
+ "GET brands": {
+  "items": [
+   {
+    "name": "iPhone",
+    "productCount": 4
+   },
+   {
+    "name": "Samsung",
+    "productCount": 3
+   },
+   {
+    "name": "vivo",
+    "productCount": 2
+   }
+  ]
+ },
  "GET admin/discounts": {
   "items": [
    {

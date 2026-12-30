@@ -35,4 +35,8 @@ public class CartRepository {
     public void remove(String productId, @NonNull ResultCallback<Cart> callback) {
         ApiCall.enqueue(api.removeFromCart(productId), callback);
     }
+
+    public void clear(@NonNull ResultCallback<Cart> callback) {
+        ApiCall.enqueue(api.clearCart(), callback);
+    }
 }

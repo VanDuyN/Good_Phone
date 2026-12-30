@@ -62,7 +62,7 @@ public class AdminProductsActivity extends AppCompatActivity
     }
 
     private void bindFilters() {
-        ProductFilterBar.bind(binding.filters, viewModel,
+        ProductFilterBar.bind(this, binding.filters, viewModel,
                 Sort.NEWEST, Sort.STOCK_ASC, Sort.BEST_SELLING, Sort.NAME);
         ProductFilterBar.bindHidden(binding.filters, viewModel);
     }

@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 
 import com.example.goodphone.data.api.ApiCall;
 import com.example.goodphone.data.api.ApiService;
+import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.Page;
@@ -37,6 +38,11 @@ public class ProductRepository {
     public void list(@NonNull ProductQuery query, int page,
                      @NonNull ResultCallback<Page<ProductSummary>> callback) {
         ApiCall.enqueue(api.products(query.toParameters(page)), callback);
+    }
+
+    /** The brands in the shop, by name. */
+    public void brands(@NonNull ResultCallback<ItemList<Brand>> callback) {
+        ApiCall.enqueue(api.brands(), callback);
     }
 
     public void get(String id, @NonNull ResultCallback<Product> callback) {

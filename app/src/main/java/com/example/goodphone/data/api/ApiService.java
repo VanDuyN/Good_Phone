@@ -1,6 +1,7 @@
 package com.example.goodphone.data.api;
 
 import com.example.goodphone.data.model.Address;
+import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.Delivery;
@@ -96,6 +97,9 @@ public interface ApiService {
     @GET("products/home")
     Call<HomeSections> home(@Query("limit") int limit);
 
+    @GET("brands")
+    Call<ItemList<Brand>> brands();
+
     @GET("products/{id}")
     Call<Product> product(@Path("id") String id);
 
@@ -145,6 +149,9 @@ public interface ApiService {
 
     @DELETE("cart/items/{productId}")
     Call<Cart> removeFromCart(@Path("productId") String productId);
+
+    @DELETE("cart")
+    Call<Cart> clearCart();
 
     // Addresses
 

@@ -57,6 +57,14 @@ public class CartRepositoryTest {
     }
 
     @Test
+    public void clearingAnswersWithTheEmptyCart() throws Exception {
+        backend.answer(200, "{\"items\":[],\"totalQuantity\":0,\"subtotal\":0}");
+        cart.clear(callback);
+        assertEquals("DELETE /api/v1/cart HTTP/1.1", backend.request().getRequestLine());
+        assertTrue(callback.result.items.isEmpty());
+    }
+
+    @Test
     public void stockErrorKeepsTheProductItIsAbout() {
         backend.answer(409, "{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"x\","
                 + "\"details\":[{\"field\":\"p1\",\"message\":\"1 left\"}]}}");

@@ -97,6 +97,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Kéo danh sách xuống để tải lại | Muốn xem đơn mới phải thoát ra vào lại | xong `feat/pull-to-refresh` |
 | Lưu danh sách đơn ra tệp CSV | Cửa hàng phải chép tay từng đơn sang bảng tính để đối soát | xong `feat/order-export` |
 | Chọn ngôn ngữ riêng cho ứng dụng | Người để máy tiếng Anh vẫn có thể muốn đọc tiếng Việt | xong `refactor/string-resources`: trong cài đặt hệ thống từ Android 13 |
+| Lọc theo hãng ngay trong danh sách; xoá cả giỏ | Tìm kiếm xong không thu hẹp được theo hãng; bỏ giỏ phải xoá từng dòng | xong `feature/brand-filter-clear-cart` |
 
 ## Tài liệu
 

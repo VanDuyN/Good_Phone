@@ -48,7 +48,7 @@ public class HomeActivity extends AppCompatActivity {
         bindSection("Xiaomi", binding.recycleViewHomeXiaomi, binding.btnViewAllXiaomi);
         bindSection("Samsung", binding.recycleViewHomeSamsung, binding.btnViewAllSamSung);
         bindSection("OPPO", binding.recycleViewHomeOPPO, binding.btnViewAllOPPO);
-        bindSection("other", binding.recycleViewHomeOther, binding.btnViewAllOther);
+        bindSection(ProductQuery.OTHER_BRANDS, binding.recycleViewHomeOther, binding.btnViewAllOther);
         Favourites.bind(this, adapters.values());
 
         binding.btnLogin.setOnClickListener(view ->

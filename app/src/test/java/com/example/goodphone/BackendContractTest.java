@@ -13,6 +13,7 @@ import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.ApiService;
 import com.example.goodphone.data.api.RecordingCallback;
 import com.example.goodphone.data.model.Address;
+import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.model.Cart;
 import com.example.goodphone.data.model.CartLine;
 import com.example.goodphone.data.model.Customer;
@@ -191,6 +192,10 @@ public class BackendContractTest {
         for (ProductSummary bargain : bargains.items) {
             assertTrue(bargain.price >= 20_000_000 && bargain.originalPrice != null);
         }
+        Brand brand = ok(guest.products::brands).items.get(0);
+        Page<ProductSummary> ofBrand = ok(done -> guest.products.list(
+                new ProductQuery(null, brand.name, ProductQuery.Sort.NEWEST), 1, done));
+        assertEquals(brand.productCount, ofBrand.pagination.total);
         assertEquals(AppError.NOT_FOUND,
                 error((ResultCallback<Product> done) -> guest.products.get("missing", done)).code);
     }
@@ -217,6 +222,8 @@ public class BackendContractTest {
                 FORM.toOrder(selection, quote.total, true), key, done));
         assertEquals(quote.total, placed.total);
         assertTrue(ok(customer.cart::get).items.isEmpty());
+        ok((ResultCallback<Cart> done) -> customer.cart.add(product.id, 1, done));
+        assertTrue(ok(customer.cart::clear).items.isEmpty());
         assertEquals("1 Kim Mã", ok(customer.addresses::getDefault).street);
 
         Order repeated = ok(done -> customer.orders.place(

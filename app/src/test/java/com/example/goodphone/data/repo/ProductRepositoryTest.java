@@ -7,7 +7,9 @@ import static org.junit.Assert.assertTrue;
 
 import com.example.goodphone.data.api.ApiServerRule;
 import com.example.goodphone.data.api.RecordingCallback;
+import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.model.HomeSections;
+import com.example.goodphone.data.model.ItemList;
 import com.example.goodphone.data.model.Page;
 import com.example.goodphone.data.model.Product;
 import com.example.goodphone.data.model.ProductInput;
@@ -71,6 +73,16 @@ public class ProductRepositoryTest {
         assertEquals(19_990_000L, first.price);
         assertEquals("/uploads/p1.jpg", first.imageUrl);
         assertTrue(callback.result.hasNext());
+    }
+
+    @Test
+    public void brandsComeWithTheirNumberOfProducts() throws Exception {
+        backend.answer(200, "{\"items\":[{\"name\":\"Xiaomi\",\"productCount\":4}]}");
+        RecordingCallback<ItemList<Brand>> callback = new RecordingCallback<>();
+        products.brands(callback);
+        assertEquals("/api/v1/brands", backend.request().getPath());
+        assertEquals("Xiaomi", callback.result.items.get(0).name);
+        assertEquals(4, callback.result.items.get(0).productCount);
     }
 
     @Test
