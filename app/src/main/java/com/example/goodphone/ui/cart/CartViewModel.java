@@ -102,6 +102,13 @@ public class CartViewModel extends SubmitViewModel {
         }
     }
 
+    public void clear() {
+        if (begin()) {
+            version++;
+            repository.clear(new Change());
+        }
+    }
+
     public void tick(@NonNull CartLine line, boolean ticked) {
         selection.set(line.product.id, ticked);
         cart.setValue(cart.getValue());

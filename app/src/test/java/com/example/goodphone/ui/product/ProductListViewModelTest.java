@@ -1,6 +1,7 @@
 package com.example.goodphone.ui.product;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -94,6 +95,42 @@ public class ProductListViewModelTest {
         list.filter(list.query().withInStockOnly(true));
         list.filter(list.query().withSort(ProductQuery.Sort.PRICE_DESC));
         assertEquals(4, backend.server.getRequestCount());
+    }
+
+    @Test
+    public void aChosenBrandStartsOverAndKeepsTheRest() throws Exception {
+        backend.answer(200, page(1, 1, "p1"));
+        ProductListViewModel list = open();
+        backend.request();
+        backend.answer(200, page(1, 1, "p2"));
+        list.search("pro");
+        backend.request();
+        backend.answer(200, page(1, 1, "p3"));
+        list.filter(list.query().withBrand("Xiaomi"));
+        String path = backend.request().getPath();
+        assertTrue(path.contains("brand=Xiaomi") && path.contains("q=pro"));
+        backend.answer(200, page(1, 1, "p4"));
+        list.filter(list.query().withBrand(""));
+        assertFalse(backend.request().getPath().contains("brand="));
+    }
+
+    @Test
+    public void brandsAreLoadedWhenAskedAndHandedOverOnce() throws Exception {
+        backend.answer(200, page(1, 1, "p1"));
+        ProductListViewModel list = open();
+        backend.request();
+        backend.answerError(500, "INTERNAL_ERROR");
+        list.askBrands();
+        backend.request();
+        assertNull(list.brands().getValue());
+        assertNotNull(list.message().getValue().take());
+
+        backend.answer(200, "{\"items\":[{\"name\":\"Xiaomi\",\"productCount\":4}]}");
+        list.askBrands();
+        assertEquals("GET /api/v1/brands HTTP/1.1", backend.request().getRequestLine());
+        assertEquals("Xiaomi", list.brands().getValue().take().get(0).name);
+        assertNull(list.brands().getValue().take());
+        assertEquals(1, list.items().getValue().data.size());
     }
 
     private ProductListViewModel open() {

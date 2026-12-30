@@ -36,6 +36,7 @@ import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
+import com.example.goodphone.ui.product.ProductListActivity;
 import com.example.goodphone.ui.review.ReviewListActivity;
 import com.example.goodphone.ui.review.StaffReviewsActivity;
 
@@ -163,6 +164,34 @@ public class ScreenFlowTest {
 
         tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
         assertEquals(1, sent("DELETE cart/items/*").size());
+    }
+
+    @Test
+    public void asksBeforeClearingTheCart() {
+        backend.signIn("customer");
+        open(new Intent(app(), CartActivity.class));
+        View button = screen.get().findViewById(R.id.btn_clear_cart);
+        tap(button);
+        assertTrue(sent("DELETE cart").isEmpty());
+
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        assertEquals(1, sent("DELETE cart").size());
+        assertEquals(View.GONE, button.getVisibility());
+    }
+
+    @Test
+    public void choosingABrandFiltersTheList() {
+        open(new Intent(app(), ProductListActivity.class));
+        assertTrue(sent("GET brands").isEmpty());
+        tap(R.id.btn_brand);
+        AlertDialog choice = (AlertDialog) ShadowDialog.getLatestDialog();
+        assertEquals(4, choice.getListView().getCount());
+        choice.getListView().performItemClick(null, 2, 2);
+        idle();
+
+        assertEquals(app().getString(R.string.brand_filter, "Samsung"),
+                ((TextView) screen.get().findViewById(R.id.btn_brand)).getText().toString());
+        assertEquals(1, sent("GET brands").size());
     }
 
     @Test

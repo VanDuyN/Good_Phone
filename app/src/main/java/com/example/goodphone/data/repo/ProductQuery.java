@@ -11,6 +11,8 @@ import java.util.Objects;
 public final class ProductQuery {
     /** Section key of the home screen that means "no brand filter". */
     public static final String ALL = "all";
+    /** Every brand that has no section of its own on the home screen. */
+    public static final String OTHER_BRANDS = "other";
 
     public enum Sort {
         NEWEST("newest"),
@@ -75,6 +77,11 @@ public final class ProductQuery {
 
     public ProductQuery withText(@Nullable String newText) {
         return new ProductQuery(newText, brand, sort, price, inStockOnly, onSaleOnly, hiddenOnly);
+    }
+
+    /** An empty brand stands for all of them. */
+    public ProductQuery withBrand(@Nullable String newBrand) {
+        return new ProductQuery(text, newBrand, sort, price, inStockOnly, onSaleOnly, hiddenOnly);
     }
 
     public ProductQuery withSort(@NonNull Sort newSort) {

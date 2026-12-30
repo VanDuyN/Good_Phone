@@ -96,6 +96,27 @@ public class CartViewModelTest {
     }
 
     @Test
+    public void clearingEmptiesTheCartAndTheTicks() throws Exception {
+        open(cart(2, 5, true));
+        viewModel.tickAll(true);
+        backend.answer(200, "{\"items\":[],\"totalQuantity\":0,\"subtotal\":0}");
+        viewModel.clear();
+        assertEquals("DELETE /api/v1/cart HTTP/1.1", backend.request().getRequestLine());
+        assertTrue(viewModel.cart().getValue().data.items.isEmpty());
+        assertTrue(viewModel.selection().isEmpty());
+    }
+
+    @Test
+    public void aCartThatCouldNotBeClearedStays() throws Exception {
+        open(cart(2, 5, true));
+        backend.answerError(500, "INTERNAL_ERROR");
+        backend.answer(200, cart(2, 5, true));
+        viewModel.clear();
+        assertEquals(2, line().quantity);
+        assertNotNull(viewModel.message().getValue().take());
+    }
+
+    @Test
     @SuppressWarnings("unchecked")
     public void anOldAnswerDoesNotUndoAChange() {
         CartRepository slow = mock(CartRepository.class);

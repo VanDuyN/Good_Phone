@@ -68,6 +68,8 @@
     <string name="cart_remove_title">Remove product</string>
     <string name="cart_remove_detail">Remove %1$s from your cart?</string>
     <string name="cart_remove">Remove from cart</string>
+    <string name="cart_clear">Clear cart</string>
+    <string name="cart_clear_detail">Remove every product from your cart? This cannot be undone.</string>
     <string name="quantity_increase">Increase quantity</string>
     <string name="quantity_decrease">Decrease quantity</string>
     <string name="back">Back</string>
@@ -439,6 +441,9 @@
     <string name="price_filter_title">Price range</string>
     <string name="price_filter">Price: %1$s ▾</string>
     <string name="price_any">Any</string>
+    <string name="brand_filter_title">Brand</string>
+    <string name="brand_filter">Brand: %1$s ▾</string>
+    <string name="brand_any">All</string>
     <string name="price_under_5">Under 5 million</string>
     <string name="price_5_to_10">5 to 10 million</string>
     <string name="price_10_to_20">10 to 20 million</string>

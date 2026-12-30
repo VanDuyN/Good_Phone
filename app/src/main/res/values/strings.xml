@@ -69,6 +69,8 @@
     <string name="cart_remove_title">Xóa sản phẩm</string>
     <string name="cart_remove_detail">Xóa %1$s khỏi giỏ hàng?</string>
     <string name="cart_remove">Xóa khỏi giỏ hàng</string>
+    <string name="cart_clear">Xóa cả giỏ</string>
+    <string name="cart_clear_detail">Xóa mọi sản phẩm khỏi giỏ hàng? Không hoàn tác được.</string>
     <string name="quantity_increase">Tăng số lượng</string>
     <string name="quantity_decrease">Giảm số lượng</string>
     <string name="back">Quay lại</string>
@@ -451,6 +453,9 @@
     <string name="price_filter_title">Khoảng giá</string>
     <string name="price_filter">Giá: %1$s ▾</string>
     <string name="price_any">Tất cả</string>
+    <string name="brand_filter_title">Hãng</string>
+    <string name="brand_filter">Hãng: %1$s ▾</string>
+    <string name="brand_any">Tất cả</string>
     <string name="price_under_5">Dưới 5 triệu</string>
     <string name="price_5_to_10">5 đến 10 triệu</string>
     <string name="price_10_to_20">10 đến 20 triệu</string>

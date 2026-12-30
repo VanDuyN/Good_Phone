@@ -5,13 +5,17 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.lifecycle.LifecycleOwner;
+import androidx.lifecycle.LiveData;
 
 import com.example.goodphone.R;
+import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.data.repo.ProductQuery.Price;
 import com.example.goodphone.data.repo.ProductQuery.Sort;
 import com.example.goodphone.databinding.ViewProductFiltersBinding;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
@@ -24,6 +28,12 @@ public final class ProductFilterBar {
         ProductQuery query();
 
         void filter(@NonNull ProductQuery query);
+
+        /** Loads the brands to choose from; they arrive in {@link #brands}. */
+        void askBrands();
+
+        @NonNull
+        LiveData<Event<List<Brand>>> brands();
     }
 
     private final ViewProductFiltersBinding views;
@@ -34,8 +44,8 @@ public final class ProductFilterBar {
         this.list = list;
     }
 
-    public static void bind(@NonNull ViewProductFiltersBinding views, @NonNull Filtered list,
-                            @NonNull Sort... sorts) {
+    public static void bind(@NonNull LifecycleOwner owner, @NonNull ViewProductFiltersBinding views,
+                            @NonNull Filtered list, @NonNull Sort... sorts) {
         ProductFilterBar bar = new ProductFilterBar(views, list);
         bar.showChosen();
         views.btnSort.setOnClickListener(view -> bar.choose(R.string.sort_title,
@@ -44,6 +54,13 @@ public final class ProductFilterBar {
         views.btnPrice.setOnClickListener(view -> bar.choose(R.string.price_filter_title,
                 Arrays.asList(Price.values()), list.query().price, ProductFilterBar::label,
                 price -> list.query().withPrice(price)));
+        views.btnBrand.setOnClickListener(view -> list.askBrands());
+        list.brands().observe(owner, event -> {
+            List<Brand> brands = event.take();
+            if (brands != null) {
+                bar.chooseBrand(brands);
+            }
+        });
         // Not saved with the views: the query in the ViewModel is what the list shows.
         views.cbInStock.setSaveEnabled(false);
         views.cbOnSale.setSaveEnabled(false);
@@ -73,12 +90,36 @@ public final class ProductFilterBar {
         });
     }
 
+    private void chooseBrand(List<Brand> brands) {
+        Context context = views.getRoot().getContext();
+        List<String> names = new ArrayList<>();
+        names.add("");
+        for (Brand brand : brands) {
+            names.add(brand.name);
+        }
+        Choices.askNamed(context, R.string.brand_filter_title, names, list.query().brand,
+                name -> brandLabel(context, name), name -> {
+                    list.filter(list.query().withBrand(name));
+                    showChosen();
+                });
+    }
+
     private void showChosen() {
         Context context = views.getRoot().getContext();
+        views.btnBrand.setText(context.getString(R.string.brand_filter,
+                brandLabel(context, list.query().brand)));
         views.btnSort.setText(context.getString(R.string.sort_by,
                 context.getString(label(list.query().sort))));
         views.btnPrice.setText(context.getString(R.string.price_filter,
                 context.getString(label(list.query().price))));
+    }
+
+    private static String brandLabel(Context context, String brand) {
+        if (brand.isEmpty()) {
+            return context.getString(R.string.brand_any);
+        }
+        return ProductQuery.OTHER_BRANDS.equals(brand)
+                ? context.getString(R.string.home_other) : brand;
     }
 
     @StringRes
