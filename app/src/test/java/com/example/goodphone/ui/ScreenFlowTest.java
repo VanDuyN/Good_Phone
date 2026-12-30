@@ -153,6 +153,13 @@ public class ScreenFlowTest {
         tap(dialog.findViewById(R.id.btn_Add_Quantity_Cart_Product));
 
         assertSent("POST cart/items", "\"quantity\":2");
+        assertShows(com.google.android.material.R.id.snackbar_text,
+                app().getString(R.string.added_to_cart));
+        assertShows(com.google.android.material.R.id.snackbar_action,
+                app().getString(R.string.view_cart));
+        tap(com.google.android.material.R.id.snackbar_action);
+        assertEquals(CartActivity.class.getName(), nextScreen());
+        assertFalse("back returns to the product", screen.get().isFinishing());
     }
 
     @Test
