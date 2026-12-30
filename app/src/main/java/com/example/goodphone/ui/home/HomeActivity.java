@@ -116,7 +116,10 @@ public class HomeActivity extends AppCompatActivity {
         if (sections.isLoading()) {
             Motion.settle(outlines);
             outlines.setVisibility(View.VISIBLE);
+            binding.homeLoading.tvHomeLoading.setVisibility(View.VISIBLE);
         } else {
+            // The first heading is in the same place: two texts would show through each other.
+            binding.homeLoading.tvHomeLoading.setVisibility(View.INVISIBLE);
             Motion.dismiss(outlines);
         }
         if (sections.isLoading()) {

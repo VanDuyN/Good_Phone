@@ -323,6 +323,8 @@ public class ScreenFlowTest {
         View content = screen.get().findViewById(R.id.home_content);
         assertEquals(View.VISIBLE, content.getVisibility());
         assertEquals(1f, content.getAlpha(), 0f);
+        assertFalse("would show through the first heading",
+                screen.get().findViewById(R.id.tv_home_loading).isShown());
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
         assertGone(R.id.home_loading);
     }
