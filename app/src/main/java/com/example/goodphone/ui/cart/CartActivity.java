@@ -81,6 +81,9 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
         binding.btnClearCart.setVisibility(filled ? View.VISIBLE : View.GONE);
         binding.checkboxSelectAll.setEnabled(filled);
         binding.checkboxSelectAll.setChecked(filled && viewModel.selection().isAll(cart));
+        boolean ticked = filled && !viewModel.selection().isEmpty();
+        binding.btnOderCart.setEnabled(ticked);
+        binding.tvCartReason.setVisibility(filled && !ticked ? View.VISIBLE : View.GONE);
         binding.priceTemp.setText(
                 Money.format(cart == null ? 0 : viewModel.selection().total(cart)));
     }
@@ -91,10 +94,6 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.Liste
     }
 
     private void checkOut() {
-        if (viewModel.selection().isEmpty()) {
-            Toast.makeText(this, R.string.cart_nothing_selected, Toast.LENGTH_SHORT).show();
-            return;
-        }
         Navigator.checkOutCart(this, viewModel.selection().productIds());
     }
 

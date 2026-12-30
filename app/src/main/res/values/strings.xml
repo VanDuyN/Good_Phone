@@ -79,7 +79,7 @@
     <string name="address_part_invalid">Điền đủ quận/huyện, phường/xã và số nhà (tối đa 100 ký tự mỗi ô)</string>
     <string name="checkout_note_invalid">Ghi chú tối đa 500 ký tự</string>
     <string name="checkout_confirm_title">Đặt hàng</string>
-    <string name="checkout_confirm_detail">Xác nhận đặt đơn hàng này?</string>
+    <string name="checkout_confirm_detail">Tổng thanh toán %1$s. Xác nhận đặt đơn hàng này?</string>
     <string name="checkout_earlier_title">Đơn hàng đã được đặt</string>
     <string name="checkout_earlier_detail">Lần gửi trước đã thành công với mã đơn %1$s. Thông tin vừa sửa không được áp dụng.</string>
     <string name="checkout_go_home">Về trang chủ</string>
@@ -182,9 +182,9 @@
     <string name="admin_products">Quản lý sản phẩm</string>
     <string name="home_all">Tất cả</string>
     <string name="home_other">Khác</string>
-    <string name="home_see_all">Xem tất cả &gt;&gt;</string>
+    <string name="home_see_all">Xem tất cả</string>
     <string name="product_warranty">Bảo hành 18 tháng tại trung tâm bảo hành Chính hãng. 1 đổi 1 trong 30 ngày nếu có lỗi phần cứng từ nhà sản xuất.</string>
-    <string name="product_buy_now">MUA NGAY</string>
+    <string name="product_buy_now">Mua ngay</string>
     <string name="product_add_to_cart">Thêm vào giỏ</string>
     <string name="product_info">Thông tin sản phẩm</string>
     <string name="product_basic_info">Thông tin cơ bản</string>
