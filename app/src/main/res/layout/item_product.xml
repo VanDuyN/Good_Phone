@@ -6,7 +6,11 @@
     android:layout_height="wrap_content"
     android:layout_margin="@dimen/space_5"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    app:cardCornerRadius="10dp">
+    android:clickable="true"
+    android:focusable="true"
+    android:stateListAnimator="@animator/card_press"
+    app:cardCornerRadius="10dp"
+    app:rippleColor="@color/card_ripple">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -16,6 +16,7 @@ import com.example.goodphone.data.repo.ProductQuery;
 import com.example.goodphone.databinding.ActivityHomeBinding;
 import com.example.goodphone.ui.common.BottomBarFragment;
 import com.example.goodphone.ui.common.Favourites;
+import com.example.goodphone.ui.common.Motion;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.UiState;
@@ -105,7 +106,11 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     private void show(UiState<HomeSections> sections) {
-        binding.homeContent.setVisibility(sections.data == null ? View.GONE : View.VISIBLE);
+        if (sections.data == null) {
+            binding.homeContent.setVisibility(View.GONE);
+        } else {
+            Motion.reveal(binding.homeContent);
+        }
         binding.homeLoading.getRoot().setVisibility(
                 sections.isLoading() ? View.VISIBLE : View.GONE);
         if (sections.isLoading()) {

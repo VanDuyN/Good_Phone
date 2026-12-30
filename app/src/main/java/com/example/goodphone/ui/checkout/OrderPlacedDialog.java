@@ -6,11 +6,13 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 
+import com.example.goodphone.R;
 import com.example.goodphone.data.model.Order;
 import com.example.goodphone.databinding.DialogOrderPlacedBinding;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.domain.Timestamps;
 import com.example.goodphone.ui.common.Dialogs;
+import com.example.goodphone.ui.common.Motion;
 
 /** The receipt shown once the server has accepted an order. */
 final class OrderPlacedDialog {
@@ -34,6 +36,7 @@ final class OrderPlacedDialog {
         views.guestOrderHint.setVisibility(placed.isGuest ? View.VISIBLE : View.GONE);
         views.btnContinue.setOnClickListener(view -> onContinue.run());
         dialog.show();
+        Motion.draw(views.imgDone, R.drawable.avd_done);
         return dialog;
     }
 }

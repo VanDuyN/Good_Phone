@@ -5,6 +5,7 @@ import android.view.View;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -17,10 +18,12 @@ import com.example.goodphone.ui.common.Dialogs;
 import com.example.goodphone.ui.common.Event;
 import com.example.goodphone.ui.common.Favourites;
 import com.example.goodphone.ui.common.FavouritesViewModel;
+import com.example.goodphone.ui.common.Motion;
 import com.example.goodphone.ui.common.Navigator;
 import com.example.goodphone.ui.common.ProductAdapter;
 import com.example.goodphone.ui.common.SalePrice;
 import com.example.goodphone.ui.common.UiState;
+import com.google.android.material.snackbar.Snackbar;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -67,7 +70,23 @@ public class ProductDetailActivity extends AppCompatActivity {
         bindStockAlert();
 
         viewModel.product().observe(this, this::show);
-        viewModel.message().observe(this, this::showMessage);
+        viewModel.message().observe(this, this::showCartMessage);
+    }
+
+    private void showCartMessage(Event<Integer> event) {
+        Integer text = event.take();
+        if (text == null) {
+            return;
+        }
+        if (text != R.string.added_to_cart) {
+            Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Snackbar.make(binding.getRoot(), text, Snackbar.LENGTH_LONG)
+                .setAnchorView(binding.optionPay)
+                .setActionTextColor(ContextCompat.getColor(this, R.color.brand_soft))
+                .setAction(R.string.view_cart, view -> Navigator.openCart(this))
+                .show();
     }
 
     private void showMessage(Event<Integer> event) {
@@ -90,6 +109,16 @@ public class ProductDetailActivity extends AppCompatActivity {
         ProductAdapter related =
                 new ProductAdapter(other -> Navigator.openProduct(this, other.id));
         related.setHeartListener(hearts::toggle);
+        hearts.saved().observe(this, event -> {
+            String saved = event.take();
+            if (saved == null) {
+                return;
+            }
+            if (saved.equals(getIntent().getStringExtra(ProductDetailViewModel.ARG_ID))) {
+                Motion.pop(binding.btnFavourite);
+            }
+            related.popHeart(saved);
+        });
         hearts.ids().observe(this, related::showFavourites);
         binding.relatedList.setAdapter(related);
         new ViewModelProvider(this).get(RelatedProductsViewModel.class).items()
@@ -158,7 +187,11 @@ public class ProductDetailActivity extends AppCompatActivity {
 
     private void show(UiState<Product> loaded) {
         product = loaded.data;
-        binding.productPage.setVisibility(product == null ? View.GONE : View.VISIBLE);
+        if (product == null) {
+            binding.productPage.setVisibility(View.GONE);
+        } else {
+            Motion.reveal(binding.productPage);
+        }
         if (loaded.isLoading()) {
             binding.productState.showLoading();
         } else if (loaded.error != null) {

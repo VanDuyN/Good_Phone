@@ -50,6 +50,8 @@ public class FavouritesViewModelTest {
         hearts.toggle("p2");
         assertEquals("PUT /api/v1/me/favourites/p2 HTTP/1.1", backend.request().getRequestLine());
         assertTrue(hearts.ids().getValue().contains("p2"));
+        assertEquals("only a product that was added is announced",
+                "p2", hearts.saved().getValue().take());
         assertNull(hearts.message().getValue());
     }
 
@@ -61,6 +63,7 @@ public class FavouritesViewModelTest {
         hearts.toggle("gone");
 
         assertFalse(hearts.ids().getValue().contains("gone"));
+        assertNull(hearts.saved().getValue());
         assertNotNull(hearts.message().getValue().take());
     }
 
