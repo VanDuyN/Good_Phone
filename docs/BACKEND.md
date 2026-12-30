@@ -40,6 +40,22 @@ Guests have no session. They can browse and buy, and look an order up with its c
 
 Lists come in numbered pages. `PagedViewModel` loads the next one while the user scrolls and ignores answers to a search that has been replaced by a newer one.
 
+## Support chat
+
+Messages are read and sent with ordinary requests. New ones also arrive on a stream of server-sent
+events that stays open while a chat screen is visible (`ChatStream`). A WebSocket would carry
+messages both ways, but only one way is missing: sending as a normal request keeps the token
+renewal, the limits and the error messages that every other request has, and OkHttp reads the
+stream without another library.
+
+The stream does not repeat what was missed. Each time it opens, `ChatViewModel` therefore asks for
+everything after the last message up to which it knows it has them all, and ignores those it already
+shows. When the connection breaks, `ChatStream` opens it again after 1, 2, 4 and at most 30 seconds;
+when the server refuses it, it stops and the screen offers to try again.
+
+Every message is sent with an id made by the app. A message whose answer got lost is sent again under
+the same id, and the server then returns the first one instead of storing a second.
+
 ## Pictures
 
 The server sends paths such as `/uploads/abc.png`; `ProductImages` puts the server address in front and shows a placeholder while loading and when a picture is missing. New photos are scaled down on the phone before they are sent.

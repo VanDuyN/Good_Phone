@@ -38,6 +38,9 @@ import com.example.goodphone.ui.auth.SplashActivity;
 import com.example.goodphone.ui.cart.*;
 import com.example.goodphone.ui.cart.CartActivity;
 import com.example.goodphone.ui.checkout.*;
+import com.example.goodphone.ui.chat.ChatActivity;
+import com.example.goodphone.ui.chat.ChatListActivity;
+import com.example.goodphone.ui.chat.ChatViewModel;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.favourite.*;
@@ -128,6 +131,11 @@ public class ScreenSmokeTest {
                 screen(StaffReviewsActivity.class, "admin"),
                 screen(CustomerListActivity.class, "admin"),
                 screen(CustomerDetailActivity.class, "admin", CustomerDetailViewModel.ARG_ID, ID),
+                screen(ChatActivity.class, "customer"),
+                new Object[]{"ChatActivityStaff", ChatActivity.class, "admin",
+                        new Object[]{ChatViewModel.ARG_CUSTOMER, ID,
+                                ChatViewModel.ARG_NAME, "Nguyễn An"}},
+                screen(ChatListActivity.class, "admin"),
                 screen(DiscountListActivity.class, "admin"),
                 screen(DiscountEditActivity.class, "admin"),
                 screen(StatsActivity.class, "admin"),

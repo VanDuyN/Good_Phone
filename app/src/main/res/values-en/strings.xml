@@ -628,4 +628,22 @@
     <string name="compare_different">%1$s, different</string>
     <string name="compare_no_differences">Both phones have the same specifications.</string>
     <string name="compare_no_specs">The shop has not entered specifications for these phones.</string>
+    <string name="chat_title">Customer support</string>
+    <string name="admin_chats">Support messages</string>
+    <string name="chat_open_customer">Message this customer</string>
+    <string name="chat_hint">Type a message</string>
+    <string name="chat_send">Send</string>
+    <string name="chat_you">You</string>
+    <string name="chat_shop">Shop</string>
+    <string name="chat_customer">Customer</string>
+    <string name="chat_sent_by">%1$s, %2$s</string>
+    <string name="chat_shop_wrote">Shop: %1$s</string>
+    <string name="chat_unread_count">Unread: %1$d</string>
+    <string name="chat_empty">A question about a phone or an order? Send the shop a message.</string>
+    <string name="chat_empty_staff">This customer has no messages yet.</string>
+    <string name="chat_reconnecting">Connection lost, reconnecting. Tap to try now.</string>
+    <string name="chat_behind">New messages may be missing. Tap to load them.</string>
+    <string name="chats_unread_only">Unread only</string>
+    <string name="chats_empty">No customer has written yet.</string>
+    <string name="chats_all_read">No unread messages left.</string>
 </resources>

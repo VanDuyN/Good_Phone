@@ -32,6 +32,9 @@ import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.auth.PasswordResetActivity;
 import com.example.goodphone.ui.auth.RegisterActivity;
 import com.example.goodphone.ui.cart.CartActivity;
+import com.example.goodphone.ui.chat.ChatActivity;
+import com.example.goodphone.ui.chat.ChatListActivity;
+import com.example.goodphone.ui.chat.ChatViewModel;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.favourite.FavouriteListActivity;
@@ -229,6 +232,24 @@ public final class Navigator {
 
     public static void openFavourites(@NonNull Context from) {
         from.startActivity(intent(from, FavouriteListActivity.class));
+    }
+
+    /** The signed-in customer's own chat with the shop. */
+    public static void openSupportChat(@NonNull Context from) {
+        from.startActivity(intent(from, ChatActivity.class));
+    }
+
+    /** Every customer's chat, for staff. */
+    public static void openChats(@NonNull Context from) {
+        from.startActivity(intent(from, ChatListActivity.class));
+    }
+
+    /** One customer's chat, for staff. */
+    public static void openCustomerChat(@NonNull Context from, @NonNull String customerId,
+                                        @NonNull String customerName) {
+        from.startActivity(intent(from, ChatActivity.class)
+                .putExtra(ChatViewModel.ARG_CUSTOMER, customerId)
+                .putExtra(ChatViewModel.ARG_NAME, customerName));
     }
 
     public static void openAdminProducts(@NonNull Context from) {

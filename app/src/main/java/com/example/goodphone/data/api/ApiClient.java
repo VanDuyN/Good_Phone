@@ -5,18 +5,24 @@ import androidx.annotation.NonNull;
 import com.example.goodphone.data.session.SessionManager;
 
 import okhttp3.Cache;
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 
 /** Builds the Retrofit service. */
 public final class ApiClient {
     private static final String API_PATH = "api/v1/";
     private static final long CACHE_BYTES = 5L * 1024 * 1024;
+    /** The server writes to an open stream every 25 seconds, so two may go missing. */
+    private static final int STREAM_SILENCE_SECONDS = 60;
 
     private ApiClient() {
     }
@@ -42,8 +48,16 @@ public final class ApiClient {
         ApiService refreshApi = service(baseUrl, plain);
         OkHttpClient authenticated = plain.newBuilder()
                 .addInterceptor(new AuthInterceptor(sessions, refreshApi))
+                .addInterceptor(ApiClient::waitLongerForStreams)
                 .build();
         return service(baseUrl, authenticated);
+    }
+
+    private static Response waitLongerForStreams(Interceptor.Chain chain) throws IOException {
+        Request request = chain.request();
+        return ApiService.EVENT_STREAM.equals(request.header("Accept"))
+                ? chain.withReadTimeout(STREAM_SILENCE_SECONDS, TimeUnit.SECONDS).proceed(request)
+                : chain.proceed(request);
     }
 
     private static ApiService service(String baseUrl, OkHttpClient client) {

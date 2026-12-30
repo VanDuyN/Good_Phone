@@ -108,7 +108,10 @@ from `di.DataModule`. Nothing outside `di` creates a repository or a Retrofit se
 
 Repository methods are called on the main thread, return at once, and answer once on the main
 thread; OkHttp does the work on its own threads. ViewModels therefore use `setValue` and need no
-locks. The token refresh in `AuthInterceptor` is the one place that blocks, on an OkHttp thread.
+locks. The token refresh in `AuthInterceptor` blocks, on an OkHttp thread.
+
+`ChatStream` is the exception: it reads the open connection on a thread of its own and calls its
+listener on the main thread as often as there is news, until `close()`.
 
 ## Names
 

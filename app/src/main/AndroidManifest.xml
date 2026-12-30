@@ -83,6 +83,12 @@
             android:name=".ui.admin.CustomerDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.chat.ChatListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.chat.ChatActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.admin.DiscountListActivity"
             android:exported="false" />
         <activity

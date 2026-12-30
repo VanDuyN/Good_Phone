@@ -104,6 +104,11 @@
                     style="@style/Widget.GoodPhone.FormButton"
                     android:text="@string/customer_see_orders" />
 
+                <Button
+                    android:id="@+id/btn_chat"
+                    style="@style/Widget.GoodPhone.FormButton"
+                    android:text="@string/chat_open_customer" />
+
                 <TextView
                     android:id="@+id/tv_block_explained"
                     android:layout_width="match_parent"

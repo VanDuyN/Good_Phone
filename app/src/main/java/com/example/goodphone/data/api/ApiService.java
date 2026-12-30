@@ -3,6 +3,9 @@ package com.example.goodphone.data.api;
 import com.example.goodphone.data.model.Address;
 import com.example.goodphone.data.model.Brand;
 import com.example.goodphone.data.model.Cart;
+import com.example.goodphone.data.model.Chat;
+import com.example.goodphone.data.model.ChatMessage;
+import com.example.goodphone.data.model.ChatMessages;
 import com.example.goodphone.data.model.Customer;
 import com.example.goodphone.data.model.Delivery;
 import com.example.goodphone.data.model.Discount;
@@ -37,6 +40,7 @@ import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.Headers;
 import retrofit2.http.Multipart;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
@@ -45,11 +49,15 @@ import retrofit2.http.Part;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 import retrofit2.http.QueryMap;
+import retrofit2.http.Streaming;
 
 import java.util.Map;
 
 /** Every backend route the app uses. The contract is docs/API.md in the backend repository. */
 public interface ApiService {
+    /** What a request accepts that is answered with events for as long as it stays open. */
+    String EVENT_STREAM = "text/event-stream";
+
 
     // Auth and profile
 
@@ -307,4 +315,36 @@ public interface ApiService {
 
     @PATCH("admin/orders/{id}/delivery")
     Call<Order> adminChangeDelivery(@Path("id") String id, @Body Delivery body);
+
+    @GET("me/chat/messages")
+    Call<ChatMessages> myChatMessages(@QueryMap Map<String, String> query);
+
+    @POST("me/chat/messages")
+    Call<ChatMessage> sendMyChatMessage(@Body Requests.ChatText body);
+
+    /** Stays open and carries the messages of the signed-in customer's chat as they are sent. */
+    @Streaming
+    @Headers("Accept: " + EVENT_STREAM)
+    @GET("me/chat/events")
+    Call<ResponseBody> myChatEvents();
+
+    @GET("admin/chats")
+    Call<Page<Chat>> chats(@QueryMap Map<String, String> query);
+
+    /** Stays open and carries the messages of every customer's chat as they are sent. */
+    @Streaming
+    @Headers("Accept: " + EVENT_STREAM)
+    @GET("admin/chats/events")
+    Call<ResponseBody> chatEvents();
+
+    @GET("admin/chats/{customerId}/messages")
+    Call<ChatMessages> chatMessages(@Path("customerId") String customerId,
+                                    @QueryMap Map<String, String> query);
+
+    @POST("admin/chats/{customerId}/messages")
+    Call<ChatMessage> sendChatMessage(@Path("customerId") String customerId,
+                                      @Body Requests.ChatText body);
+
+    @POST("admin/chats/{customerId}/read")
+    Call<Void> markChatRead(@Path("customerId") String customerId, @Body Requests.ReadUpTo body);
 }

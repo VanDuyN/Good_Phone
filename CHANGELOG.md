@@ -19,6 +19,7 @@ Newest first. The app has not been released under a version number since the reb
 - Clearing the whole cart, after a question
 - A screen for one customer, for staff
 - Comparing the specifications of two phones side by side
+- A support chat between customers and staff
 - Similar phones below a product, and a choice between the versions of one phone
 - Password reset by mail, change of password and email, deletion of the account
 - A button on sold-out phones that asks the shop for a mail when they are back
