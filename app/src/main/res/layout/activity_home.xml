@@ -286,6 +286,15 @@
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
+    <include
+        android:id="@+id/home_loading"
+        layout="@layout/view_home_loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/nevigation_bar"
+        android:layout_below="@id/relativeLayout_s"
+        android:visibility="gone" />
+
     <com.example.goodphone.ui.common.StateView
         android:id="@+id/home_state"
         android:layout_width="match_parent"

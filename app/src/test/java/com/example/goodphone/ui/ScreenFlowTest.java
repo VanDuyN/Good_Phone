@@ -16,9 +16,12 @@ import android.widget.CompoundButton;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.goodphone.R;
+import com.example.goodphone.data.model.HomeSections;
 import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.domain.Money;
 import com.example.goodphone.ui.admin.AdminHomeActivity;
@@ -39,7 +42,9 @@ import com.example.goodphone.ui.chat.ChatListActivity;
 import com.example.goodphone.ui.chat.ChatViewModel;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
+import com.example.goodphone.ui.common.UiState;
 import com.example.goodphone.ui.home.HomeActivity;
+import com.example.goodphone.ui.home.HomeViewModel;
 import com.example.goodphone.ui.order.OrderDetailActivity;
 import com.example.goodphone.ui.order.OrderDetailViewModel;
 import com.example.goodphone.ui.product.CompareActivity;
@@ -224,6 +229,25 @@ public class ScreenFlowTest {
         assertEquals(app().getString(R.string.brand_filter, "Samsung"),
                 ((TextView) screen.get().findViewById(R.id.btn_brand)).getText().toString());
         assertEquals(1, sent("GET brands").size());
+    }
+
+    @Test
+    public void homeOutlinesItsProductsUntilTheyArrive() {
+        open(new Intent(app(), HomeActivity.class));
+        // The fake backend answers at once, so the wait is put back by hand.
+        MutableLiveData<UiState<HomeSections>> sections =
+                (MutableLiveData<UiState<HomeSections>>) new ViewModelProvider(
+                        (HomeActivity) screen.get()).get(HomeViewModel.class).sections();
+        UiState<HomeSections> loaded = sections.getValue();
+
+        sections.setValue(UiState.loading());
+        assertEquals(View.VISIBLE, screen.get().findViewById(R.id.home_loading).getVisibility());
+        assertGone(R.id.home_content);
+        assertGone(R.id.home_state);
+
+        sections.setValue(loaded);
+        assertGone(R.id.home_loading);
+        assertEquals(View.VISIBLE, screen.get().findViewById(R.id.home_content).getVisibility());
     }
 
     @Test

@@ -106,8 +106,10 @@ public class HomeActivity extends AppCompatActivity {
 
     private void show(UiState<HomeSections> sections) {
         binding.homeContent.setVisibility(sections.data == null ? View.GONE : View.VISIBLE);
+        binding.homeLoading.getRoot().setVisibility(
+                sections.isLoading() ? View.VISIBLE : View.GONE);
         if (sections.isLoading()) {
-            binding.homeState.showLoading();
+            binding.homeState.hide();
         } else if (sections.error != null) {
             binding.homeState.showError(sections.error, viewModel::load);
         } else {
