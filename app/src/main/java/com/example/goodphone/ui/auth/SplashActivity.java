@@ -28,8 +28,7 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(ActivitySplashBinding.inflate(getLayoutInflater()).getRoot());
 
         SplashViewModel viewModel = new ViewModelProvider(this).get(SplashViewModel.class);
-        handler.postDelayed(() -> Navigator.startAfterSplash(this, viewModel.user()),
-                SHOWN_FOR_MS);
+        handler.postDelayed(() -> Navigator.start(this, viewModel.user()), SHOWN_FOR_MS);
     }
 
     @Override

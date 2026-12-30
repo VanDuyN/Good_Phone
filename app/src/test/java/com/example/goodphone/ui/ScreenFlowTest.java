@@ -451,6 +451,18 @@ public class ScreenFlowTest {
         style.recycle();
     }
 
+    @Test
+    public void signingOutOpensHomeInTheSameTaskWithNothingBehindIt() {
+        backend.signIn("customer");
+        open(new Intent(app(), ProfileActivity.class));
+        tap(R.id.btn_LogOut_Profile);
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        Intent home = Shadows.shadowOf(app()).getNextStartedActivity();
+        assertEquals(HomeActivity.class.getName(), home.getComponent().getClassName());
+        assertEquals(0, home.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK);
+        assertTrue(screen.get().isFinishing());
+    }
+
     /** A new task gets an empty starting window: a white moment after the splash screen. */
     @Test
     public void theSplashScreenLeadsToHomeInTheSameTask() {

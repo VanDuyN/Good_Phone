@@ -80,8 +80,6 @@ public final class Navigator {
         }
     }
 
-    private static final int NEW_START =
-            Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK;
     private static final int BACK_TO_EXISTING =
             Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP;
 
@@ -90,25 +88,17 @@ public final class Navigator {
 
     /** The first screen for this user, with nothing behind it. A null user is a guest. */
     public static void start(@NonNull Activity from, @Nullable User user) {
-        from.startActivity(firstScreen(from, user).addFlags(NEW_START));
+        replaceAll(from, intent(from, user != null && user.isAdmin()
+                ? AdminHomeActivity.class : HomeActivity.class));
     }
 
     /**
-     * The first screen, fading in over the splash screen, which stays until then. As a new task it
-     * would get an empty starting window from the system: a white moment between the two.
+     * Leaves nothing but the new screens. They fade in over the old one, which stays until then;
+     * a new task would get an empty starting window from the system: a white moment in between.
      */
-    public static void startAfterSplash(@NonNull Activity splash, @Nullable User user) {
-        if (!splash.isTaskRoot()) {
-            start(splash, user);
-            return;
-        }
-        splash.startActivity(firstScreen(splash, user), Motion.fadeToScreen(splash));
-        splash.finish();
-    }
-
-    private static Intent firstScreen(Activity from, @Nullable User user) {
-        return intent(from, user != null && user.isAdmin()
-                ? AdminHomeActivity.class : HomeActivity.class);
+    private static void replaceAll(Activity from, Intent... screens) {
+        from.startActivities(screens, Motion.fadeToScreen(from));
+        from.finishAffinity();
     }
 
     public static void openLogin(@NonNull Context from) {
@@ -117,14 +107,12 @@ public final class Navigator {
 
     /** After an admin signs out: the login screen, with nothing behind it. */
     public static void startAtLogin(@NonNull Activity from) {
-        from.startActivity(intent(from, LoginActivity.class).addFlags(NEW_START));
+        replaceAll(from, intent(from, LoginActivity.class));
     }
 
     /** After the session ended: the login screen, with the shop behind it. */
     public static void startAtLoginOverHome(@NonNull Activity from) {
-        from.startActivities(new Intent[]{
-                intent(from, HomeActivity.class).addFlags(NEW_START),
-                intent(from, LoginActivity.class)});
+        replaceAll(from, intent(from, HomeActivity.class), intent(from, LoginActivity.class));
     }
 
     public static void openRegister(@NonNull Context from) {
