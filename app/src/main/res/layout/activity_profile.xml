@@ -12,9 +12,10 @@
         android:background="#70A6FFD5">
 
         <ImageView
-            android:layout_marginTop="@dimen/space_100"
-            android:layout_width="200dp"
-            android:layout_height="200dp"
+            android:layout_marginTop="@dimen/space_16"
+            android:layout_marginBottom="@dimen/space_16"
+            android:layout_width="@dimen/profile_avatar"
+            android:layout_height="@dimen/profile_avatar"
             android:layout_centerInParent="true"
             android:src="@drawable/profile_avt"
             android:contentDescription="@null" />
