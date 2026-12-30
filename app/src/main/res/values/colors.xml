@@ -18,4 +18,7 @@
     <color name="control_border">#697B75</color>
     <color name="brand_soft">#D6F5E7</color>
     <color name="green_light" >#202D7F59</color>
+    <color name="done_start">#03F39F</color>
+    <color name="done_end">#0CC892</color>
+    <color name="card_ripple">#330B7A4B</color>
 </resources>
