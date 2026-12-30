@@ -36,11 +36,8 @@ final class ReplyDialog {
                 new InputFilter[]{new InputFilter.LengthFilter(MAX_LENGTH)});
         views.edtConfirm.setText(review.replyText());
         views.btnConfirm.setText(R.string.review_reply);
-        views.btnConfirm.setOnClickListener(view -> {
-            view.setEnabled(false);
-            dialog.dismiss();
-            listener.onReply(views.edtConfirm.getText().toString());
-        });
+        views.btnConfirm.setOnClickListener(view -> Dialogs.finish(dialog, view,
+                () -> listener.onReply(views.edtConfirm.getText().toString())));
         views.btnRefuse.setOnClickListener(view -> dialog.dismiss());
         dialog.show();
     }

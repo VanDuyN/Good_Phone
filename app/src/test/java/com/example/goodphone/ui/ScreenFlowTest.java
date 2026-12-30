@@ -424,6 +424,16 @@ public class ScreenFlowTest {
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertTrue(shownDuringAction[0]);
         assertFalse(dialog.isShowing());
+
+        Dialogs.cancelReason(screen.get(), R.string.order_cancel_detail, reason ->
+                shownDuringAction[0] = reason.equals("Khách đổi ý")
+                        && ShadowDialog.getLatestDialog().isShowing());
+        dialog = ShadowDialog.getLatestDialog();
+        shownDuringAction[0] = false;
+        ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
+        tap(dialog.findViewById(R.id.btn_Confirm));
+        assertTrue(shownDuringAction[0]);
+        assertFalse(dialog.isShowing());
     }
 
     /** The screen behind takes no taps until the closing one is gone. */

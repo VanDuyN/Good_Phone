@@ -73,6 +73,17 @@ public final class Dialogs {
         ask(context, title, detail, confirmLabel, onConfirm, true);
     }
 
+    /**
+     * Runs the action once and closes the dialog behind the first frame of whatever the action
+     * shows, so that the dimmed background does not light up in between.
+     */
+    public static void finish(@NonNull Dialog dialog, @NonNull View button,
+                              @NonNull Runnable action) {
+        button.setEnabled(false);
+        action.run();
+        button.post(dialog::dismiss);
+    }
+
     /** Tells something the user can only acknowledge. */
     @NonNull
     public static Dialog inform(@NonNull Context context, @StringRes int title,
@@ -89,11 +100,7 @@ public final class Dialogs {
         views.tvDetailConfirm.setText(detail);
         views.btnConfirm.setText(confirmLabel);
         views.btnConfirm.setOnClickListener(view -> {
-            view.setEnabled(false);
-            onConfirm.run();
-            // Behind the first frame of whatever the action shows, so that the dimmed background
-            // does not light up in between.
-            view.post(dialog::dismiss);
+            finish(dialog, view, onConfirm);
         });
         views.btnRefuse.setVisibility(refusable ? View.VISIBLE : View.GONE);
         views.btnRefuse.setOnClickListener(view -> dialog.dismiss());
@@ -130,8 +137,7 @@ public final class Dialogs {
                 views.edtConfirm.requestFocus();
                 return;
             }
-            dialog.dismiss();
-            listener.onReason(text);
+            finish(dialog, view, () -> listener.onReason(text));
         });
         views.btnRefuse.setOnClickListener(view -> dialog.dismiss());
         dialog.show();
