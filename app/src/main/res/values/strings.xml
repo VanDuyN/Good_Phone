@@ -150,8 +150,6 @@
     <string name="checkout_name_hint">Họ và tên (bắt buộc)</string>
     <string name="checkout_phone_hint">Số điện thoại (bắt buộc)</string>
     <string name="quantity_hint">Nhập</string>
-    <string name="sign_in_email_hint">Nhập email của bạn</string>
-    <string name="sign_in_password_hint">Nhập mật khẩu của bạn</string>
     <string name="cancel_reason_hint">Nhập lý do</string>
     <string name="product_field_hint">Nhập…</string>
     <string name="address_district">Quận/Huyện</string>

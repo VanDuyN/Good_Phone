@@ -79,7 +79,6 @@
                 android:id="@+id/edtEmailLogin"
                 style="@style/Widget.GoodPhone.TextField"
                 android:autofillHints="emailAddress"
-                android:hint="@string/sign_in_email_hint"
                 android:imeOptions="actionNext"
                 android:inputType="textEmailAddress"
                 android:minHeight="56dp" />
@@ -97,7 +96,6 @@
                 android:id="@+id/edtPassLogin"
                 style="@style/Widget.GoodPhone.TextField"
                 android:autofillHints="password"
-                android:hint="@string/sign_in_password_hint"
                 android:imeOptions="actionDone"
                 android:inputType="textPassword"
                 android:minHeight="56dp" />
