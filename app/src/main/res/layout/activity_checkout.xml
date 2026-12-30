@@ -228,6 +228,11 @@
                     android:textColor="@color/black_800"
                     android:textAllCaps="true"
                     android:textSize="@dimen/text_18" />
+                <TextView
+                    style="@style/Widget.GoodPhone.TextFieldLabel"
+                    android:labelFor="@+id/edt_discount"
+                    android:text="@string/discount_code" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -243,13 +248,11 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:background="@null"
-                        android:hint="@string/discount_code"
                         android:importantForAutofill="no"
                         android:inputType="textCapCharacters|textNoSuggestions"
                         android:maxLength="20"
                         android:minHeight="48dp"
-                        android:padding="@dimen/space_5"
-                        android:textColorHint="@color/black_600" />
+                        android:padding="@dimen/space_5" />
                     <Button
                         android:id="@+id/btn_discount"
                         style="?android:attr/buttonBarButtonStyle"
