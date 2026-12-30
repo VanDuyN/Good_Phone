@@ -27,16 +27,16 @@
             tools:targetApi="p"
             android:textSize="@dimen/text_27" />
         <ImageView
-            android:layout_marginEnd="@dimen/space_10"
             android:id="@+id/btn_order_lookup"
-            android:contentDescription="@string/order_lookup_title"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:padding="@dimen/space_3"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/order_lookup_title"
+            android:padding="@dimen/space_13"
             android:src="@drawable/ic_search"
-            android:textSize="@dimen/text_18" />
+            app:tint="@color/black_900" />
     </RelativeLayout>
     <LinearLayout
         android:baselineAligned="false"

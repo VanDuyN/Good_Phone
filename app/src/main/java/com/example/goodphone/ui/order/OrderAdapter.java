@@ -9,7 +9,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
@@ -76,8 +75,8 @@ class OrderAdapter extends ListAdapter<Order, OrderAdapter.Holder> {
         holder.itemCount.setText(String.valueOf(order.itemCount));
         holder.total.setText(Money.format(order.total));
 
-        enable(holder.cancel, order.allows(Order.ACTION_CANCEL));
-        enable(holder.proceed, order.allows(staff ? Order.ACTION_ADVANCE
+        holder.cancel.setEnabled(order.allows(Order.ACTION_CANCEL));
+        holder.proceed.setEnabled(order.allows(staff ? Order.ACTION_ADVANCE
                 : Order.ACTION_CONFIRM_RECEIVED));
         if (holder.customer != null) {
             holder.customer.setText(order.isGuest
@@ -88,14 +87,6 @@ class OrderAdapter extends ListAdapter<Order, OrderAdapter.Holder> {
         holder.cancel.setOnClickListener(view -> listener.onCancel(order));
         holder.proceed.setOnClickListener(view -> listener.onProceed(order));
         holder.detail.setOnClickListener(view -> listener.onDetail(order));
-    }
-
-    private static void enable(Button button, boolean enabled) {
-        button.setEnabled(enabled);
-        button.setBackgroundResource(
-                enabled ? R.drawable.bg_line_green : R.drawable.line_grey_light);
-        button.setTextColor(ContextCompat.getColor(button.getContext(),
-                enabled ? R.color.brand_action : R.color.black));
     }
 
     static class Holder extends RecyclerView.ViewHolder {
