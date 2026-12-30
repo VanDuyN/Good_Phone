@@ -2,4 +2,6 @@
 <resources>
     <integer name="screen_fade_ms">200</integer>
     <integer name="press_ms">100</integer>
+    <!-- Quicker than opening: the screen behind takes no taps until it is over. -->
+    <integer name="screen_close_ms">150</integer>
 </resources>

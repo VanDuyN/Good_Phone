@@ -8,11 +8,18 @@
         <item name="colorSecondary">@color/brand_action</item>
         <item name="colorOnSecondary">@color/white</item>
         <!-- colorAccent is left at the AppCompat value the check boxes and fields already show. -->
+        <item name="android:windowAnimationStyle">@style/Animation.GoodPhone.Screen</item>
         <item name="android:windowLightStatusBar">true</item>
         <!-- <Button> and <CheckBox> keep the AppCompat widgets the screens were drawn with.
              Material widgets are used where a layout names them. -->
         <item name="viewInflaterClass">androidx.appcompat.app.AppCompatViewInflater</item>
         <item name="materialCardViewStyle">@style/Widget.GoodPhone.Card</item>
+    </style>
+
+    <!-- Going back takes 450 ms by default, and taps are lost until it is over. -->
+    <style name="Animation.GoodPhone.Screen" parent="@android:style/Animation.Activity">
+        <item name="android:activityCloseEnterAnimation">@anim/screen_close_stay</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close</item>
     </style>
 
     <style name="Widget.GoodPhone.Card" parent="Widget.MaterialComponents.CardView">

@@ -11,9 +11,11 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.content.res.TypedArray;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AnimationUtils;
 import android.widget.CompoundButton;
 import android.widget.TextView;
 
@@ -321,6 +323,8 @@ public class ScreenFlowTest {
         View content = screen.get().findViewById(R.id.home_content);
         assertEquals(View.VISIBLE, content.getVisibility());
         assertEquals(1f, content.getAlpha(), 0f);
+        assertFalse("would show through the first heading",
+                screen.get().findViewById(R.id.tv_home_loading).isShown());
         Shadows.shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1));
         assertGone(R.id.home_loading);
     }
@@ -422,6 +426,43 @@ public class ScreenFlowTest {
         tap(dialog.findViewById(R.id.btn_Confirm));
         assertTrue(shownDuringAction[0]);
         assertFalse(dialog.isShowing());
+
+        Dialogs.cancelReason(screen.get(), R.string.order_cancel_detail, reason ->
+                shownDuringAction[0] = reason.equals("Khách đổi ý")
+                        && ShadowDialog.getLatestDialog().isShowing());
+        dialog = ShadowDialog.getLatestDialog();
+        shownDuringAction[0] = false;
+        ((TextView) dialog.findViewById(R.id.edt_Confirm)).setText("Khách đổi ý");
+        tap(dialog.findViewById(R.id.btn_Confirm));
+        assertTrue(shownDuringAction[0]);
+        assertFalse(dialog.isShowing());
+    }
+
+    /** The screen behind takes no taps until the closing one is gone. */
+    @Test
+    public void goingBackIsQuick() {
+        open(new Intent(app(), LoginActivity.class));
+        TypedArray style = screen.get().obtainStyledAttributes(
+                screen.get().getWindow().getAttributes().windowAnimations,
+                new int[]{android.R.attr.activityCloseEnterAnimation,
+                        android.R.attr.activityCloseExitAnimation});
+        for (int i = 0; i < 2; i++) {
+            assertTrue(AnimationUtils.loadAnimation(screen.get(), style.getResourceId(i, 0))
+                    .getDuration() <= 180);
+        }
+        style.recycle();
+    }
+
+    @Test
+    public void signingOutOpensHomeInTheSameTaskWithNothingBehindIt() {
+        backend.signIn("customer");
+        open(new Intent(app(), ProfileActivity.class));
+        tap(R.id.btn_LogOut_Profile);
+        tap(ShadowDialog.getLatestDialog().findViewById(R.id.btn_Confirm));
+        Intent home = Shadows.shadowOf(app()).getNextStartedActivity();
+        assertEquals(HomeActivity.class.getName(), home.getComponent().getClassName());
+        assertEquals(0, home.getFlags() & Intent.FLAG_ACTIVITY_NEW_TASK);
+        assertTrue(screen.get().isFinishing());
     }
 
     /** A new task gets an empty starting window: a white moment after the splash screen. */
