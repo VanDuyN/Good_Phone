@@ -48,7 +48,7 @@
                         tools:text="25000000"
                         android:textStyle="bold"
                         android:textSize="@dimen/text_18"
-                        android:textColor="@color/green_dark" />
+                        android:textColor="@color/brand_action" />
                 </LinearLayout>
                 <TextView
                     android:id="@+id/tv_original_price"

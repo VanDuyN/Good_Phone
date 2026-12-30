@@ -257,7 +257,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/discount_apply"
                         android:textAllCaps="false"
-                        android:textColor="@color/green_dark"
+                        android:textColor="@color/brand_action"
                         android:textSize="@dimen/text_16" />
                 </LinearLayout>
                 <TableLayout
@@ -320,7 +320,7 @@
                             android:gravity="end"
                             tools:text="--"
                             android:textSize="@dimen/text_17"
-                            android:textColor="@color/green_dark" />
+                            android:textColor="@color/brand_action" />
                     </TableRow>
                 </TableLayout>
             </LinearLayout>
@@ -365,7 +365,7 @@
                     android:textFontWeight="700"
                     tools:targetApi="p"
                     android:textSize="@dimen/text_20"
-                    android:textColor="@color/green_dark"
+                    android:textColor="@color/brand_action"
                     tools:text="0 ₫" />
 
             </RelativeLayout>
@@ -380,10 +380,10 @@
                 android:layout_height="wrap_content"
                 android:padding="@dimen/space_10"
                 android:background="@drawable/bg_line_green"
-                android:backgroundTint="@color/green_dark"
+                android:backgroundTint="@color/action_fill"
                 android:text="@string/checkout_action"
                 android:textSize="@dimen/text_20"
-                android:textColor="@color/white"
+                android:textColor="@color/action_text"
                 android:textAllCaps="false" />
         </LinearLayout>
     </LinearLayout>

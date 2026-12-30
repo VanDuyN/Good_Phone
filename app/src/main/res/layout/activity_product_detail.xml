@@ -81,7 +81,7 @@
                 android:id="@+id/priceDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/green_dark"
+                android:textColor="@color/brand_action"
                 android:textSize="@dimen/text_29"
                 android:textStyle="bold" />
 
@@ -175,11 +175,11 @@
                 android:layout_gravity="center_vertical"
                 android:layout_weight="0.75"
                 android:background="@drawable/line_grey_light"
-                android:backgroundTint="@color/green_dark"
+                android:backgroundTint="@color/action_fill"
                 android:gravity="center"
                 android:text="@string/product_buy_now"
                 android:textAlignment="center"
-                android:textColor="@color/white"
+                android:textColor="@color/action_text"
                 android:textSize="@dimen/text_22"
                 android:textStyle="bold" />
 

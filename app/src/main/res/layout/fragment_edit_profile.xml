@@ -240,9 +240,9 @@
                 android:layout_width="wrap_content"
                 android:layout_marginEnd="@dimen/space_18"
                 android:background="@drawable/bg_line_green"
-                android:backgroundTint="@color/green_dark"
+                android:backgroundTint="@color/action_fill"
                 android:layout_alignParentEnd="true"
-                android:textColor="@color/white"
+                android:textColor="@color/action_text"
                 android:textSize="@dimen/text_20"
                 android:textAllCaps="false"
                 android:text="@string/save" />

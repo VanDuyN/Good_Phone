@@ -95,7 +95,7 @@ class OrderAdapter extends ListAdapter<Order, OrderAdapter.Holder> {
         button.setBackgroundResource(
                 enabled ? R.drawable.bg_line_green : R.drawable.line_grey_light);
         button.setTextColor(ContextCompat.getColor(button.getContext(),
-                enabled ? R.color.green_dark : R.color.black));
+                enabled ? R.color.brand_action : R.color.black));
     }
 
     static class Holder extends RecyclerView.ViewHolder {

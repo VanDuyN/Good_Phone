@@ -31,8 +31,8 @@
             android:layout_gravity="center_vertical"
             android:padding="0dp"
             android:textSize="@dimen/text_20"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/green_dark"
+            android:textColor="@color/action_text"
+            android:backgroundTint="@color/action_fill"
             android:background="@drawable/bg_line_green"
             android:text="@string/symbol_minus" />
         <EditText
@@ -55,8 +55,8 @@
             android:layout_height="30dp"
             android:layout_gravity="center_vertical"
             android:textSize="@dimen/text_20"
-            android:textColor="@color/white"
-            android:backgroundTint="@color/green_dark"
+            android:textColor="@color/action_text"
+            android:backgroundTint="@color/action_fill"
             android:background="@drawable/bg_line_green"
             android:layout_weight="1"
             android:text="@string/symbol_plus" />
@@ -68,10 +68,10 @@
         android:layout_height="wrap_content"
         android:layout_gravity="end"
         android:padding="@dimen/space_5"
-        android:backgroundTint="@color/green_dark"
+        android:backgroundTint="@color/action_fill"
         android:background="@drawable/bg_line_green"
         android:text="@string/add_now"
-        android:textColor="@color/white"
+        android:textColor="@color/action_text"
         android:textSize="@dimen/text_20"
         android:textAllCaps="false" />
 

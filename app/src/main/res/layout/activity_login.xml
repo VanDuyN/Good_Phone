@@ -179,7 +179,7 @@
             android:background="@drawable/bg_line_black"
             android:text="@string/sign_in"
             android:backgroundTint="@color/white"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_22" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

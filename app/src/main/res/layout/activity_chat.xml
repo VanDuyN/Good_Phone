@@ -79,7 +79,7 @@
             android:layout_height="wrap_content"
             android:text="@string/chat_send"
             android:textAllCaps="false"
-            android:textColor="@color/green_dark"
+            android:textColor="@color/brand_action"
             android:textSize="@dimen/text_16" />
     </LinearLayout>
 </LinearLayout>

@@ -15,7 +15,7 @@
         <ProgressBar
             android:layout_width="32dp"
             android:layout_height="32dp"
-            android:indeterminateTint="@color/green_dark" />
+            android:indeterminateTint="@color/brand_action" />
 
         <TextView
             android:id="@+id/busy_message"
