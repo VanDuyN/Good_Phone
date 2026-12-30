@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.goodphone.R;
 import com.example.goodphone.domain.DiscountForm;
 import com.example.goodphone.domain.Money;
+import com.example.goodphone.ui.admin.AdminHomeActivity;
 import com.example.goodphone.ui.admin.AdminOrdersActivity;
 import com.example.goodphone.ui.admin.CustomerDetailActivity;
 import com.example.goodphone.ui.admin.CustomerDetailViewModel;
@@ -32,6 +33,9 @@ import com.example.goodphone.ui.admin.ProductHistoryActivity;
 import com.example.goodphone.ui.admin.ProductHistoryViewModel;
 import com.example.goodphone.ui.auth.LoginActivity;
 import com.example.goodphone.ui.cart.CartActivity;
+import com.example.goodphone.ui.chat.ChatActivity;
+import com.example.goodphone.ui.chat.ChatListActivity;
+import com.example.goodphone.ui.chat.ChatViewModel;
 import com.example.goodphone.ui.checkout.CheckoutActivity;
 import com.example.goodphone.ui.checkout.CheckoutViewModel;
 import com.example.goodphone.ui.home.HomeActivity;
@@ -42,6 +46,7 @@ import com.example.goodphone.ui.product.CompareViewModel;
 import com.example.goodphone.ui.product.ProductDetailActivity;
 import com.example.goodphone.ui.product.ProductDetailViewModel;
 import com.example.goodphone.ui.product.ProductListActivity;
+import com.example.goodphone.ui.profile.ProfileActivity;
 import com.example.goodphone.ui.review.ReviewListActivity;
 import com.example.goodphone.ui.review.StaffReviewsActivity;
 
@@ -65,6 +70,7 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.shadows.ShadowDialog;
 
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 /** What a person does on a screen, from the tap to the request the backend gets. */
@@ -430,6 +436,90 @@ public class ScreenFlowTest {
         assertSent("POST admin/orders/*/return/refund", "\"restock\":false");
     }
 
+    @Test
+    public void aCustomerWritesToTheShop() throws InterruptedException {
+        backend.signIn("customer");
+        open(new Intent(app(), ProfileActivity.class));
+        tap(R.id.btn_support_chat);
+        assertEquals(ChatActivity.class.getName(), nextScreen());
+
+        open(new Intent(app(), ChatActivity.class));
+        RecyclerView messages = screen.get().findViewById(R.id.message_list);
+        assertEquals(4, messages.getAdapter().getItemCount());
+        TextView field = screen.get().findViewById(R.id.edt_message);
+        tap(R.id.btn_send);
+        assertTrue(sent("POST me/chat/messages").isEmpty());
+
+        backend.answer("POST me/chat/messages", chatMessage(9, "customer", "Còn hàng không?"));
+        type(R.id.edt_message, "Còn hàng không? ");
+        tap(R.id.btn_send);
+        assertSent("POST me/chat/messages", "\"text\":\"Còn hàng không?\"");
+        assertEquals("", field.getText().toString());
+        waitForRows(messages, 5);
+        assertTrue(sent("POST admin/chats/*/read").isEmpty());
+    }
+
+    @Test
+    public void aMessageThatFailedStaysInTheFieldAndKeepsItsId() {
+        backend.signIn("customer");
+        open(new Intent(app(), ChatActivity.class));
+        backend.refuse("POST me/chat/messages", "INTERNAL");
+        type(R.id.edt_message, "Xin chào");
+        tap(R.id.btn_send);
+        TextView field = screen.get().findViewById(R.id.edt_message);
+        assertEquals("Xin chào", field.getText().toString());
+        assertTrue(screen.get().findViewById(R.id.btn_send).isEnabled());
+
+        backend.answer("POST me/chat/messages", chatMessage(9, "customer", "Xin chào"));
+        tap(R.id.btn_send);
+        List<String> attempts = sent("POST me/chat/messages");
+        assertEquals(2, attempts.size());
+        assertEquals(attempts.get(0), attempts.get(1));
+        assertEquals("", field.getText().toString());
+    }
+
+    @Test
+    public void staffReadAndAnswerACustomer() {
+        backend.signIn("admin");
+        open(new Intent(app(), AdminHomeActivity.class));
+        tap(R.id.btn_chats);
+        assertEquals(ChatListActivity.class.getName(), nextScreen());
+
+        open(new Intent(app(), ChatListActivity.class));
+        tap(row(R.id.chat_list, 0));
+        Intent chat = Shadows.shadowOf(screen.get()).getNextStartedActivity();
+        assertEquals("Nguyen An", chat.getStringExtra(ChatViewModel.ARG_NAME));
+
+        open(chat);
+        assertSent("POST admin/chats/*/read", "\"upTo\":5");
+        backend.answer("POST admin/chats/*/messages", chatMessage(9, "staff", "Dạ còn"));
+        type(R.id.edt_message, "Dạ còn");
+        tap(R.id.btn_send);
+        assertSent("POST admin/chats/*/messages", "\"text\":\"Dạ còn\"");
+    }
+
+    @Test
+    public void staffWriteToACustomerFromTheirDetails() {
+        backend.signIn("admin");
+        open(new Intent(app(), CustomerDetailActivity.class)
+                .putExtra(CustomerDetailViewModel.ARG_ID, ID));
+        tap(R.id.btn_chat);
+        assertEquals(ChatActivity.class.getName(), nextScreen());
+    }
+
+    @Test
+    public void staffHaveNoChatOfTheirOwn() {
+        backend.signIn("admin");
+        open(new Intent(app(), ProfileActivity.class));
+        assertEquals(View.GONE,
+                screen.get().findViewById(R.id.btn_support_chat).getVisibility());
+    }
+
+    private static String chatMessage(int id, String sender, String text) {
+        return "{\"id\":" + id + ",\"customerId\":\"" + ID + "\",\"sender\":\"" + sender
+                + "\",\"text\":\"" + text + "\",\"createdAt\":\"2026-12-30T03:00:00.000Z\"}";
+    }
+
     private static android.app.Application app() {
         return RuntimeEnvironment.getApplication();
     }
@@ -487,6 +577,17 @@ public class ScreenFlowTest {
         List<String> sent = sent(route);
         assertEquals(backend.requests().toString(), 1, sent.size());
         assertTrue(sent.get(0), sent.get(0).contains(body));
+    }
+
+    /** A list compares its old and new rows on a thread of its own before it shows the new ones. */
+    private static void waitForRows(RecyclerView list, int count)
+            throws InterruptedException {
+        long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
+        while (list.getAdapter().getItemCount() != count && System.nanoTime() < end) {
+            Thread.sleep(20);
+            idle();
+        }
+        assertEquals(count, list.getAdapter().getItemCount());
     }
 
     private static void idle() {

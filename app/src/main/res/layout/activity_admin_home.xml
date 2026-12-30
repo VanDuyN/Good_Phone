@@ -24,7 +24,7 @@
             android:layout_marginStart="@dimen/space_24"
             android:layout_marginEnd="@dimen/space_25"
             android:columnCount="2"
-            android:rowCount="5">
+            android:rowCount="6">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="0dp"
@@ -270,6 +270,28 @@
                     android:textSize="@dimen/text_18"
                     android:textStyle="bold"
                     app:drawableTopCompat="@drawable/ic_reviews" />
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="155dp"
+                android:layout_row="5"
+                android:layout_rowWeight="1"
+                android:layout_column="0"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/space_12"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="12dp">
+
+                <TextView
+                    android:id="@+id/btn_chats"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="@string/admin_chats"
+                    android:textColor="@color/black"
+                    android:textSize="@dimen/text_18"
+                    android:textStyle="bold"
+                    app:drawableTopCompat="@drawable/ic_chat" />
             </com.google.android.material.card.MaterialCardView>
         </GridLayout>
     </ScrollView>

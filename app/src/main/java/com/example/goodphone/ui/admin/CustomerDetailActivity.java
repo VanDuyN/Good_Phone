@@ -73,6 +73,8 @@ public class CustomerDetailActivity extends AppCompatActivity {
         binding.tvSpent.setText(Money.format(customer.totalSpent));
         binding.btnOrders.setOnClickListener(view ->
                 Navigator.openCustomerOrders(this, customer.id, customer.fullName()));
+        binding.btnChat.setOnClickListener(view ->
+                Navigator.openCustomerChat(this, customer.id, customer.fullName()));
         binding.tvBlockExplained.setText(customer.isBlocked
                 ? R.string.customer_unblock_detail : R.string.customer_block_detail);
         binding.btnBlock.setText(customer.isBlocked

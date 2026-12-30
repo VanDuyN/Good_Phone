@@ -153,6 +153,20 @@
         android:textStyle="bold" />
 
     <TextView
+        android:id="@+id/btn_support_chat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:minHeight="48dp"
+        android:padding="@dimen/space_10"
+        android:text="@string/chat_title"
+        android:textColor="@color/black_600"
+        android:textSize="@dimen/text_18"
+        android:textStyle="bold" />
+
+    <TextView
         android:id="@+id/btn_account_security"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

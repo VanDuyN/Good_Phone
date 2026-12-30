@@ -18,6 +18,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - See several photos of a phone, its rating, and reviews that can be filtered by stars
 - See the price before a sale, struck through
 - Use a discount code at checkout
+- Write to the shop and read its answers as they arrive, in a chat that also brings back what was written before
 - Keep a cart, order from it or with "buy now", with an account or as a guest
 - Follow an order, correct its recipient or address or cancel it while it is pending, confirm that it arrived, review the phone, and ask to send it back
 
@@ -35,6 +36,7 @@ The project began in 2023 as a team exercise in which the app read and wrote Fir
 - Answer requests to send an order back and note the refund, which is paid outside the app
 - See who took each step of an order, and when
 - Look up customers, open one to see how to reach them, what they spent and their orders, block an account
+- Answer customers in a chat, with a list of who still waits for an answer
 - See revenue, orders per status and products that are running out
 
 The app speaks Vietnamese and English and follows the language of the phone. Since Android 13 the system settings can also give it a language of its own.

@@ -171,4 +171,23 @@ public final class Requests {
             this.reason = reason;
         }
     }
+
+    public static class ChatText {
+        public final String text;
+        /** Names this message, so that sending it twice leaves one. */
+        public final String clientId;
+
+        public ChatText(String text, String clientId) {
+            this.text = text;
+            this.clientId = clientId;
+        }
+    }
+
+    public static class ReadUpTo {
+        public final int upTo;
+
+        public ReadUpTo(int upTo) {
+            this.upTo = upTo;
+        }
+    }
 }

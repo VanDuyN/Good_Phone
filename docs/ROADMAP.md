@@ -100,6 +100,7 @@ chưa làm (lý do, kế hoạch một dòng). Trạng thái đổi trong chính
 | Lọc theo hãng ngay trong danh sách; xoá cả giỏ | Tìm kiếm xong không thu hẹp được theo hãng; bỏ giỏ phải xoá từng dòng | xong `feature/brand-filter-clear-cart` |
 | Màn chi tiết một khách cho admin | Chạm vào khách chỉ mở danh sách đơn, không có chỗ xem cách liên hệ và số đã mua | xong `feature/customer-detail` |
 | So sánh thông số hai máy | Muốn chọn giữa hai máy phải mở qua lại từng bảng thông số | xong `feature/compare-phones` |
+| Chat hỗ trợ giữa khách và nhân viên | Khách có câu hỏi trước khi mua phải tìm cách liên hệ ngoài ứng dụng | xong `feature/support-chat`; chưa có thông báo đẩy, nên chỉ thấy tin mới khi đang mở màn hình |
 
 ## Tài liệu
 

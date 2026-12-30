@@ -34,6 +34,8 @@ public class InfoProfileFragment extends Fragment {
                 button -> Navigator.openAccountSecurity(requireContext()));
         binding.btnFavourites.setOnClickListener(
                 button -> Navigator.openFavourites(requireContext()));
+        binding.btnSupportChat.setOnClickListener(
+                button -> Navigator.openSupportChat(requireContext()));
         viewModel.user().observe(getViewLifecycleOwner(), user -> showUser(binding, user));
         viewModel.address().observe(getViewLifecycleOwner(), address ->
                 binding.tvAddressProfile.setText(address == null ? "" : address.singleLine()));
@@ -43,6 +45,9 @@ public class InfoProfileFragment extends Fragment {
         LinearLayout sessionButton = binding.btnLogOutProfile;
         binding.btnAccountSecurity.setVisibility(user == null ? View.GONE : View.VISIBLE);
         binding.btnFavourites.setVisibility(user == null ? View.GONE : View.VISIBLE);
+        // Staff have no chat of their own; they answer from the management screens.
+        binding.btnSupportChat.setVisibility(
+                user == null || user.isAdmin() ? View.GONE : View.VISIBLE);
         if (user == null) {
             binding.imgLogout.setVisibility(View.GONE);
             binding.tvLogout.setText(R.string.sign_in);

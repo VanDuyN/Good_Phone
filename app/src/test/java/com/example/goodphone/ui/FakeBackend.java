@@ -21,6 +21,7 @@ import okhttp3.mockwebserver.Dispatcher;
 import okhttp3.mockwebserver.MockResponse;
 import okhttp3.mockwebserver.MockWebServer;
 import okhttp3.mockwebserver.RecordedRequest;
+import okhttp3.mockwebserver.SocketPolicy;
 import org.junit.rules.ExternalResource;
 
 /**
@@ -131,6 +132,10 @@ public final class FakeBackend extends ExternalResource {
         }
         String exact = request.getMethod() + " " + path.substring(ROOT.length()).split("\\?")[0];
         String route = route(exact);
+        if (route.endsWith("/events") && !down) {
+            // An open stream on which nothing is said.
+            return new MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE);
+        }
         requests.add((route + " " + request.getBody().readUtf8()).trim());
         if (down) {
             return error(500, "INTERNAL");

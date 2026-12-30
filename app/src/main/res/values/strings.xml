@@ -640,4 +640,22 @@
     <string name="compare_different">%1$s, khác nhau</string>
     <string name="compare_no_differences">Thông số của hai máy giống nhau.</string>
     <string name="compare_no_specs">Cửa hàng chưa nhập thông số của hai máy này.</string>
+    <string name="chat_title">Hỗ trợ khách hàng</string>
+    <string name="admin_chats">Tin nhắn hỗ trợ</string>
+    <string name="chat_open_customer">Nhắn tin với khách</string>
+    <string name="chat_hint">Nhập tin nhắn</string>
+    <string name="chat_send">Gửi</string>
+    <string name="chat_you">Bạn</string>
+    <string name="chat_shop">Cửa hàng</string>
+    <string name="chat_customer">Khách</string>
+    <string name="chat_sent_by">%1$s, %2$s</string>
+    <string name="chat_shop_wrote">Cửa hàng: %1$s</string>
+    <string name="chat_unread_count">Chưa đọc: %1$d</string>
+    <string name="chat_empty">Bạn cần hỏi gì về máy hoặc đơn hàng? Hãy nhắn cho cửa hàng.</string>
+    <string name="chat_empty_staff">Khách này chưa có tin nhắn nào.</string>
+    <string name="chat_reconnecting">Mất kết nối, đang nối lại. Chạm để thử ngay.</string>
+    <string name="chat_behind">Có thể thiếu tin nhắn mới. Chạm để tải lại.</string>
+    <string name="chats_unread_only">Chỉ hiện tin chưa đọc</string>
+    <string name="chats_empty">Chưa có khách nào nhắn tin.</string>
+    <string name="chats_all_read">Không còn tin nhắn chưa đọc.</string>
 </resources>

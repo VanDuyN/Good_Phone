@@ -1727,5 +1727,113 @@
    "total": 3,
    "totalPages": 1
   }
+ },
+ "GET me/chat/messages": {
+  "items": [
+   {
+    "id": 1,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Chào shop, iPhone 16 bản 256 GB màu đen còn hàng không ạ?",
+    "createdAt": "2026-12-30T02:10:05.000Z"
+   },
+   {
+    "id": 2,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "staff",
+    "text": "Chào bạn, bản 256 GB màu đen còn hàng. Bạn đặt trước 16 giờ thì shop gửi trong ngày.",
+    "createdAt": "2026-12-30T02:12:40.000Z"
+   },
+   {
+    "id": 4,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Mình ở Đà Nẵng thì mấy ngày nhận được máy, và nếu máy lỗi thì mình đổi trả ở đâu?",
+    "createdAt": "2026-12-30T02:13:02.000Z"
+   },
+   {
+    "id": 5,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Cảm ơn shop.",
+    "createdAt": "2026-12-30T02:13:20.000Z"
+   }
+  ],
+  "hasMore": false
+ },
+ "GET admin/chats/*/messages": {
+  "items": [
+   {
+    "id": 1,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Chào shop, iPhone 16 bản 256 GB màu đen còn hàng không ạ?",
+    "createdAt": "2026-12-30T02:10:05.000Z"
+   },
+   {
+    "id": 2,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "staff",
+    "text": "Chào bạn, bản 256 GB màu đen còn hàng. Bạn đặt trước 16 giờ thì shop gửi trong ngày.",
+    "createdAt": "2026-12-30T02:12:40.000Z"
+   },
+   {
+    "id": 4,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Mình ở Đà Nẵng thì mấy ngày nhận được máy, và nếu máy lỗi thì mình đổi trả ở đâu?",
+    "createdAt": "2026-12-30T02:13:02.000Z"
+   },
+   {
+    "id": 5,
+    "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+    "sender": "customer",
+    "text": "Cảm ơn shop.",
+    "createdAt": "2026-12-30T02:13:20.000Z"
+   }
+  ],
+  "hasMore": false
+ },
+ "GET admin/chats": {
+  "items": [
+   {
+    "customer": {
+     "id": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+     "firstName": "An",
+     "lastName": "Nguyen",
+     "email": "customer3@goodphone.test"
+    },
+    "lastMessage": {
+     "id": 5,
+     "customerId": "fd7f2073-c50f-483b-8598-cbaa9cc1b1ef",
+     "sender": "customer",
+     "text": "Cảm ơn shop.",
+     "createdAt": "2026-12-30T02:13:20.000Z"
+    },
+    "unreadCount": 2
+   },
+   {
+    "customer": {
+     "id": "0b7d2a4e-5a1c-4f0e-9d53-3f2f4a6b7c8d",
+     "firstName": "Binh",
+     "lastName": "Tran",
+     "email": "customer2@goodphone.test"
+    },
+    "lastMessage": {
+     "id": 3,
+     "customerId": "0b7d2a4e-5a1c-4f0e-9d53-3f2f4a6b7c8d",
+     "sender": "staff",
+     "text": "Đơn của bạn đã giao cho đơn vị vận chuyển sáng nay, dự kiến ngày mai tới nơi.",
+     "createdAt": "2026-12-30T02:12:55.000Z"
+    },
+    "unreadCount": 0
+   }
+  ],
+  "pagination": {
+   "page": 1,
+   "limit": 20,
+   "total": 2,
+   "totalPages": 1
+  }
  }
 }
